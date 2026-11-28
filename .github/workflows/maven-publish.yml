@@ -1,4 +1,4 @@
-name: Publish packages to the Maven Central Repository
+name: Publish to the Maven Central
 on:
   workflow_dispatch:
   release:
@@ -8,6 +8,7 @@ permissions:
   pull-requests: write
 jobs:
   publish:
+    if: ${{ vars.ENABLE_MAVEN_CENTRAL_PUBLISH == 'true' }}
     runs-on: ubuntu-22.04
     steps:
       - name: Setup Maven Action

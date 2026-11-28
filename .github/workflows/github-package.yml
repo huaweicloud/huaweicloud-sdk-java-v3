@@ -1,0 +1,33 @@
+name: Publish to GitHub Packages
+
+on:
+  workflow_dispatch:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up JDK 8
+        uses: actions/setup-java@v6
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+          server-id: github
+          settings-path: ${{ github.workspace }}
+      - name: Publish package
+        run: |
+          mvn -B clean deploy \
+            -DskipTests \
+            -Dgpg.skip=true \
+            -DaltDeploymentRepository="github::default::https://maven.pkg.github.com/${{ github.repository }}" \
+            -s "${{ github.workspace }}/settings.xml"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
