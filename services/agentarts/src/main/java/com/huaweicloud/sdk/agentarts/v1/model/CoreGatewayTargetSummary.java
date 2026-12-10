@@ -155,7 +155,7 @@ public class CoreGatewayTargetSummary {
     private String inactiveReason;
 
     /**
-     * **参数解释：** 目标服务类型。 **取值范围：** - `mcp_server`: MCP 服务器 - `openapi`: 基于 OpenAPI 规范的 REST API 
+     * **参数解释：** 目标服务类型。 **取值范围：** - `mcp_server`: MCP 服务器 - `openapi`: 基于 OpenAPI 规范的 REST API - `dedicated_gateway_api`: APIG专享版API - `cloud_service_open_api`: 云服务Open API - `inference`: 推理目标 
      */
     public static final class TargetTypeEnum {
 
@@ -348,7 +348,7 @@ public class CoreGatewayTargetSummary {
     }
 
     /**
-     * **参数解释：** 目标服务类型。 **取值范围：** - `mcp_server`: MCP 服务器 - `openapi`: 基于 OpenAPI 规范的 REST API 
+     * **参数解释：** 目标服务类型。 **取值范围：** - `mcp_server`: MCP 服务器 - `openapi`: 基于 OpenAPI 规范的 REST API - `dedicated_gateway_api`: APIG专享版API - `cloud_service_open_api`: 云服务Open API - `inference`: 推理目标 
      * @return targetType
      */
     public TargetTypeEnum getTargetType() {
@@ -365,7 +365,7 @@ public class CoreGatewayTargetSummary {
     }
 
     /**
-     * **参数解释：** 创建时间。 **取值范围：** 不涉及。 
+     * **参数解释：** 创建时间。遵循ISO 8601标准格式，例如：2022-11-09T16:37:24Z。 **取值范围：** 不涉及。 
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -382,7 +382,7 @@ public class CoreGatewayTargetSummary {
     }
 
     /**
-     * **参数解释：** 更新时间。 **取值范围：** 不涉及。 
+     * **参数解释：** 最后更新时间。遵循ISO 8601标准格式，例如：2022-11-09T16:37:24Z。 **取值范围：** 不涉及。 
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {

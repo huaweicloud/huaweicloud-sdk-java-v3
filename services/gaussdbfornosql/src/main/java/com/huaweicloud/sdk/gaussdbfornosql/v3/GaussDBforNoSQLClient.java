@@ -7,6 +7,8 @@ import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationToInstancesRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationToInstancesResponse;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteEnlargeFailedNodesRequest;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteEnlargeFailedNodesResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteManualBackupRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteManualBackupResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchTagActionRequest;
@@ -221,6 +223,8 @@ import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPoliciesRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPoliciesResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPolicyRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPolicyResponse;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowColdVolumeRequest;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowColdVolumeResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowConfigurationDetailRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowConfigurationDetailResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowDisasterRecoverySettingsRequest;
@@ -382,6 +386,36 @@ public class GaussDBforNoSQLClient {
     public SyncInvoker<ApplyConfigurationToInstancesRequest, ApplyConfigurationToInstancesResponse> applyConfigurationToInstancesInvoker(
         ApplyConfigurationToInstancesRequest request) {
         return new SyncInvoker<>(request, GaussDBforNoSQLMeta.applyConfigurationToInstances, hcClient);
+    }
+
+    /**
+     * 删除扩容失败的节点
+     *
+     * 删除扩容失败的节点
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteEnlargeFailedNodesRequest 请求对象
+     * @return BatchDeleteEnlargeFailedNodesResponse
+     */
+    public BatchDeleteEnlargeFailedNodesResponse batchDeleteEnlargeFailedNodes(
+        BatchDeleteEnlargeFailedNodesRequest request) {
+        return hcClient.syncInvokeHttp(request, GaussDBforNoSQLMeta.batchDeleteEnlargeFailedNodes);
+    }
+
+    /**
+     * 删除扩容失败的节点
+     *
+     * 删除扩容失败的节点
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteEnlargeFailedNodesRequest 请求对象
+     * @return SyncInvoker<BatchDeleteEnlargeFailedNodesRequest, BatchDeleteEnlargeFailedNodesResponse>
+     */
+    public SyncInvoker<BatchDeleteEnlargeFailedNodesRequest, BatchDeleteEnlargeFailedNodesResponse> batchDeleteEnlargeFailedNodesInvoker(
+        BatchDeleteEnlargeFailedNodesRequest request) {
+        return new SyncInvoker<>(request, GaussDBforNoSQLMeta.batchDeleteEnlargeFailedNodes, hcClient);
     }
 
     /**
@@ -3441,6 +3475,35 @@ public class GaussDBforNoSQLClient {
     public SyncInvoker<ShowBackupPolicyRequest, ShowBackupPolicyResponse> showBackupPolicyInvoker(
         ShowBackupPolicyRequest request) {
         return new SyncInvoker<>(request, GaussDBforNoSQLMeta.showBackupPolicy, hcClient);
+    }
+
+    /**
+     * 查询实例冷数据存储信息
+     *
+     * 查询实例冷数据存储信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowColdVolumeRequest 请求对象
+     * @return ShowColdVolumeResponse
+     */
+    public ShowColdVolumeResponse showColdVolume(ShowColdVolumeRequest request) {
+        return hcClient.syncInvokeHttp(request, GaussDBforNoSQLMeta.showColdVolume);
+    }
+
+    /**
+     * 查询实例冷数据存储信息
+     *
+     * 查询实例冷数据存储信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowColdVolumeRequest 请求对象
+     * @return SyncInvoker<ShowColdVolumeRequest, ShowColdVolumeResponse>
+     */
+    public SyncInvoker<ShowColdVolumeRequest, ShowColdVolumeResponse> showColdVolumeInvoker(
+        ShowColdVolumeRequest request) {
+        return new SyncInvoker<>(request, GaussDBforNoSQLMeta.showColdVolume, hcClient);
     }
 
     /**

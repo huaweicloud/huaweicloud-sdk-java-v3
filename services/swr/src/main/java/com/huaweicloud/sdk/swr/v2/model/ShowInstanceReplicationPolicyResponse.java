@@ -45,6 +45,11 @@ public class ShowInstanceReplicationPolicyResponse extends SdkResponse {
     private String destNamespace;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "dest_namespace_replace_count")
+
+    private Integer destNamespaceReplaceCount;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "filters")
 
     private List<Filter> filters = null;
@@ -197,6 +202,23 @@ public class ShowInstanceReplicationPolicyResponse extends SdkResponse {
 
     public void setDestNamespace(String destNamespace) {
         this.destNamespace = destNamespace;
+    }
+
+    public ShowInstanceReplicationPolicyResponse withDestNamespaceReplaceCount(Integer destNamespaceReplaceCount) {
+        this.destNamespaceReplaceCount = destNamespaceReplaceCount;
+        return this;
+    }
+
+    /**
+     * 在镜像复制过程中，针对多路径镜像名称，可通过设置替换层级来优化仓库目录结构。支持的值为-1,0,1,2,3。dest_namespace_replace_count不传值，则默认为-1。假设原始镜像路径为 a/b/c/d/img，其中a为原始镜像的命名空间名称，目标命名空间为 ns，不同替换级别的效果如下： -1：替换所有级：'a/b/c/d/img' -> 'ns/img' 0：无替换：'a/b/c/d/img' -> 'ns/a/b/c/d/img' 1：替换1级：'a/b/c/d/img' -> 'ns/b/c/d/img' 2：替换2级：'a/b/c/d/img' -> 'ns/c/d/img' 3：替换3级：'a/b/c/d/img' -> 'ns/d/img'
+     * @return destNamespaceReplaceCount
+     */
+    public Integer getDestNamespaceReplaceCount() {
+        return destNamespaceReplaceCount;
+    }
+
+    public void setDestNamespaceReplaceCount(Integer destNamespaceReplaceCount) {
+        this.destNamespaceReplaceCount = destNamespaceReplaceCount;
     }
 
     public ShowInstanceReplicationPolicyResponse withFilters(List<Filter> filters) {
@@ -355,10 +377,12 @@ public class ShowInstanceReplicationPolicyResponse extends SdkResponse {
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
             && Objects.equals(this.description, that.description) && Objects.equals(this.srcRegistry, that.srcRegistry)
             && Objects.equals(this.destRegistry, that.destRegistry)
-            && Objects.equals(this.destNamespace, that.destNamespace) && Objects.equals(this.filters, that.filters)
-            && Objects.equals(this.repoScopeMode, that.repoScopeMode) && Objects.equals(this.trigger, that.trigger)
-            && Objects.equals(this.override, that.override) && Objects.equals(this.enabled, that.enabled)
-            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.destNamespace, that.destNamespace)
+            && Objects.equals(this.destNamespaceReplaceCount, that.destNamespaceReplaceCount)
+            && Objects.equals(this.filters, that.filters) && Objects.equals(this.repoScopeMode, that.repoScopeMode)
+            && Objects.equals(this.trigger, that.trigger) && Objects.equals(this.override, that.override)
+            && Objects.equals(this.enabled, that.enabled) && Objects.equals(this.createdAt, that.createdAt)
+            && Objects.equals(this.updatedAt, that.updatedAt);
     }
 
     @Override
@@ -369,6 +393,7 @@ public class ShowInstanceReplicationPolicyResponse extends SdkResponse {
             srcRegistry,
             destRegistry,
             destNamespace,
+            destNamespaceReplaceCount,
             filters,
             repoScopeMode,
             trigger,
@@ -388,6 +413,7 @@ public class ShowInstanceReplicationPolicyResponse extends SdkResponse {
         sb.append("    srcRegistry: ").append(toIndentedString(srcRegistry)).append("\n");
         sb.append("    destRegistry: ").append(toIndentedString(destRegistry)).append("\n");
         sb.append("    destNamespace: ").append(toIndentedString(destNamespace)).append("\n");
+        sb.append("    destNamespaceReplaceCount: ").append(toIndentedString(destNamespaceReplaceCount)).append("\n");
         sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
         sb.append("    repoScopeMode: ").append(toIndentedString(repoScopeMode)).append("\n");
         sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");

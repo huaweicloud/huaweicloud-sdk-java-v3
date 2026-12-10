@@ -5,8 +5,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -44,7 +46,7 @@ public class EvaluationOpsSynthesisTaskSummary {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "stats")
 
-    private Object stats;
+    private List<SynthesisTaskStats> stats = null;
 
     /**
      * **参数解释：**   合成任务当前的生命周期状态。 **约束限制：**   枚举类型。 **取值范围：**   pending, running, completed, failed, stopped。 **默认取值：**   pending。 
@@ -249,8 +251,24 @@ public class EvaluationOpsSynthesisTaskSummary {
         this.scenarioDescription = scenarioDescription;
     }
 
-    public EvaluationOpsSynthesisTaskSummary withStats(Object stats) {
+    public EvaluationOpsSynthesisTaskSummary withStats(List<SynthesisTaskStats> stats) {
         this.stats = stats;
+        return this;
+    }
+
+    public EvaluationOpsSynthesisTaskSummary addStatsItem(SynthesisTaskStats statsItem) {
+        if (this.stats == null) {
+            this.stats = new ArrayList<>();
+        }
+        this.stats.add(statsItem);
+        return this;
+    }
+
+    public EvaluationOpsSynthesisTaskSummary withStats(Consumer<List<SynthesisTaskStats>> statsSetter) {
+        if (this.stats == null) {
+            this.stats = new ArrayList<>();
+        }
+        statsSetter.accept(this.stats);
         return this;
     }
 
@@ -258,11 +276,11 @@ public class EvaluationOpsSynthesisTaskSummary {
      * **参数解释：**   合成任务的运行状态统计列表。 **约束限制：**   数组类型。 **取值范围：**   不涉及。 **默认取值：**   不涉及。 
      * @return stats
      */
-    public Object getStats() {
+    public List<SynthesisTaskStats> getStats() {
         return stats;
     }
 
-    public void setStats(Object stats) {
+    public void setStats(List<SynthesisTaskStats> stats) {
         this.stats = stats;
     }
 

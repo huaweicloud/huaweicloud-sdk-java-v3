@@ -59,9 +59,19 @@ public class FtMetric {
     private List<String> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tabs")
+
+    private List<String> tabs = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "unit")
 
     private String unit;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "i18n")
+
+    private List<Extend> i18n = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "data")
@@ -255,6 +265,39 @@ public class FtMetric {
         this.tags = tags;
     }
 
+    public FtMetric withTabs(List<String> tabs) {
+        this.tabs = tabs;
+        return this;
+    }
+
+    public FtMetric addTabsItem(String tabsItem) {
+        if (this.tabs == null) {
+            this.tabs = new ArrayList<>();
+        }
+        this.tabs.add(tabsItem);
+        return this;
+    }
+
+    public FtMetric withTabs(Consumer<List<String>> tabsSetter) {
+        if (this.tabs == null) {
+            this.tabs = new ArrayList<>();
+        }
+        tabsSetter.accept(this.tabs);
+        return this;
+    }
+
+    /**
+     * **参数解释**：存在tab页签时使用，如四维度数据中的评价指标。 **取值范围**：不涉及。
+     * @return tabs
+     */
+    public List<String> getTabs() {
+        return tabs;
+    }
+
+    public void setTabs(List<String> tabs) {
+        this.tabs = tabs;
+    }
+
     public FtMetric withUnit(String unit) {
         this.unit = unit;
         return this;
@@ -270,6 +313,39 @@ public class FtMetric {
 
     public void setUnit(String unit) {
         this.unit = unit;
+    }
+
+    public FtMetric withI18n(List<Extend> i18n) {
+        this.i18n = i18n;
+        return this;
+    }
+
+    public FtMetric addI18nItem(Extend i18nItem) {
+        if (this.i18n == null) {
+            this.i18n = new ArrayList<>();
+        }
+        this.i18n.add(i18nItem);
+        return this;
+    }
+
+    public FtMetric withI18n(Consumer<List<Extend>> i18nSetter) {
+        if (this.i18n == null) {
+            this.i18n = new ArrayList<>();
+        }
+        i18nSetter.accept(this.i18n);
+        return this;
+    }
+
+    /**
+     * **参数解释**：指标扩展字段(extend)名称国际化配置对象。 **取值范围**：不涉及。
+     * @return i18n
+     */
+    public List<Extend> getI18n() {
+        return i18n;
+    }
+
+    public void setI18n(List<Extend> i18n) {
+        this.i18n = i18n;
     }
 
     public FtMetric withData(Object data) {
@@ -302,13 +378,14 @@ public class FtMetric {
             && Objects.equals(this.desEn, that.desEn) && Objects.equals(this.desCn, that.desCn)
             && Objects.equals(this.type, that.type) && Objects.equals(this.group, that.group)
             && Objects.equals(this.groupBy, that.groupBy) && Objects.equals(this.xAxis, that.xAxis)
-            && Objects.equals(this.tags, that.tags) && Objects.equals(this.unit, that.unit)
+            && Objects.equals(this.tags, that.tags) && Objects.equals(this.tabs, that.tabs)
+            && Objects.equals(this.unit, that.unit) && Objects.equals(this.i18n, that.i18n)
             && Objects.equals(this.data, that.data);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nameCn, nameEn, desEn, desCn, type, group, groupBy, xAxis, tags, unit, data);
+        return Objects.hash(nameCn, nameEn, desEn, desCn, type, group, groupBy, xAxis, tags, tabs, unit, i18n, data);
     }
 
     @Override
@@ -324,7 +401,9 @@ public class FtMetric {
         sb.append("    groupBy: ").append(toIndentedString(groupBy)).append("\n");
         sb.append("    xAxis: ").append(toIndentedString(xAxis)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    tabs: ").append(toIndentedString(tabs)).append("\n");
         sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
+        sb.append("    i18n: ").append(toIndentedString(i18n)).append("\n");
         sb.append("    data: ").append(toIndentedString(data)).append("\n");
         sb.append("}");
         return sb.toString();

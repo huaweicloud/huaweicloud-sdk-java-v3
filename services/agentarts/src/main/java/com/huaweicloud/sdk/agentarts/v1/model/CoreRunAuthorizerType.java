@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * **参数解释**：  Agent运行时所需的入站认证类型，Agent网关将根据该配置进行入站认证。 - CUSTOM_JWT: OAuth 2.0认证方式，使用自定义JWT认证机制 - IAM: IAM认证方式，使用IAM签名认证机制 - API_KEY: API Key认证方式，使用自定义API Key进行认证 **约束限制**: 不涉及。 **取值范围**： 长度为1-10个字符。允许的值： - CUSTOM_JWT - IAM - API_KEY **默认取值**: IAM
+ * **参数解释**：  Agent运行时所需的入站认证类型，Agent网关将根据该配置进行入站认证。 - CUSTOM_JWT: OAuth 2.0认证方式，使用自定义JWT认证机制 - IAM: IAM认证方式，使用IAM签名认证机制 - API_KEY: API Key认证方式，使用自定义API Key进行认证 - NONE：无认证方式 **约束限制**: 不涉及。 **取值范围**： 长度为1-10个字符。允许的值： - CUSTOM_JWT - IAM - API_KEY - NONE **默认取值**: IAM
  */
 public class CoreRunAuthorizerType {
 
@@ -27,6 +27,11 @@ public class CoreRunAuthorizerType {
      */
     public static final CoreRunAuthorizerType API_KEY = new CoreRunAuthorizerType("API_KEY");
 
+    /**
+     * Enum NONE for value: "NONE"
+     */
+    public static final CoreRunAuthorizerType NONE = new CoreRunAuthorizerType("NONE");
+
     private static final Map<String, CoreRunAuthorizerType> STATIC_FIELDS = createStaticFields();
 
     private static Map<String, CoreRunAuthorizerType> createStaticFields() {
@@ -34,6 +39,7 @@ public class CoreRunAuthorizerType {
         map.put("CUSTOM_JWT", CUSTOM_JWT);
         map.put("IAM", IAM);
         map.put("API_KEY", API_KEY);
+        map.put("NONE", NONE);
         return Collections.unmodifiableMap(map);
     }
 

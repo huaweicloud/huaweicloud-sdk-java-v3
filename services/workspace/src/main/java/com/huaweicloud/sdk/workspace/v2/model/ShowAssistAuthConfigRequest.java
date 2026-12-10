@@ -15,6 +15,11 @@ public class ShowAssistAuthConfigRequest {
 
     private String mainAuthConfigId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "config_id")
+
+    private String configId;
+
     public ShowAssistAuthConfigRequest withMainAuthConfigId(String mainAuthConfigId) {
         this.mainAuthConfigId = mainAuthConfigId;
         return this;
@@ -32,6 +37,23 @@ public class ShowAssistAuthConfigRequest {
         this.mainAuthConfigId = mainAuthConfigId;
     }
 
+    public ShowAssistAuthConfigRequest withConfigId(String configId) {
+        this.configId = configId;
+        return this;
+    }
+
+    /**
+     * 策略 ID
+     * @return configId
+     */
+    public String getConfigId() {
+        return configId;
+    }
+
+    public void setConfigId(String configId) {
+        this.configId = configId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +63,13 @@ public class ShowAssistAuthConfigRequest {
             return false;
         }
         ShowAssistAuthConfigRequest that = (ShowAssistAuthConfigRequest) obj;
-        return Objects.equals(this.mainAuthConfigId, that.mainAuthConfigId);
+        return Objects.equals(this.mainAuthConfigId, that.mainAuthConfigId)
+            && Objects.equals(this.configId, that.configId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(mainAuthConfigId);
+        return Objects.hash(mainAuthConfigId, configId);
     }
 
     @Override
@@ -54,6 +77,7 @@ public class ShowAssistAuthConfigRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowAssistAuthConfigRequest {\n");
         sb.append("    mainAuthConfigId: ").append(toIndentedString(mainAuthConfigId)).append("\n");
+        sb.append("    configId: ").append(toIndentedString(configId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

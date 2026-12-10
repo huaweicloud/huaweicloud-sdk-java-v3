@@ -101,7 +101,7 @@ public class OpsSessionDetail {
     /**
      * 耗时
      * minimum: 0
-     * maximum: 1E+6
+     * maximum: 1000000
      * @return latency
      */
     public BigDecimal getLatency() {
@@ -120,7 +120,7 @@ public class OpsSessionDetail {
     /**
      * tokens消耗
      * minimum: 0
-     * maximum: 4.110338427E+12
+     * maximum: 4110338427000
      * @return tokens
      */
     public BigDecimal getTokens() {
@@ -139,7 +139,7 @@ public class OpsSessionDetail {
     /**
      * input tokens消耗
      * minimum: 0
-     * maximum: 4.110338427E+12
+     * maximum: 4110338427000
      * @return inputTokens
      */
     public BigDecimal getInputTokens() {
@@ -158,7 +158,7 @@ public class OpsSessionDetail {
     /**
      * output tokens消耗
      * minimum: 0
-     * maximum: 4.110338427E+12
+     * maximum: 4110338427000
      * @return outputTokens
      */
     public BigDecimal getOutputTokens() {
@@ -177,7 +177,7 @@ public class OpsSessionDetail {
     /**
      * trace数
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return traceNum
      */
     public BigDecimal getTraceNum() {

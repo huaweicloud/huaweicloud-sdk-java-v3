@@ -1872,18 +1872,6 @@ public class VpcMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListTrafficMirrorFiltersRequest::getDescription,
                 ListTrafficMirrorFiltersRequest::setDescription));
-        builder.<String>withRequestField("created_at",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListTrafficMirrorFiltersRequest::getCreatedAt,
-                ListTrafficMirrorFiltersRequest::setCreatedAt));
-        builder.<String>withRequestField("updated_at",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListTrafficMirrorFiltersRequest::getUpdatedAt,
-                ListTrafficMirrorFiltersRequest::setUpdatedAt));
         builder.<Integer>withRequestField("limit",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -1982,18 +1970,6 @@ public class VpcMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListTrafficMirrorSessionsRequest::getType,
                 ListTrafficMirrorSessionsRequest::setType));
-        builder.<String>withRequestField("created_at",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListTrafficMirrorSessionsRequest::getCreatedAt,
-                ListTrafficMirrorSessionsRequest::setCreatedAt));
-        builder.<String>withRequestField("updated_at",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListTrafficMirrorSessionsRequest::getUpdatedAt,
-                ListTrafficMirrorSessionsRequest::setUpdatedAt));
         builder.<Integer>withRequestField("limit",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,

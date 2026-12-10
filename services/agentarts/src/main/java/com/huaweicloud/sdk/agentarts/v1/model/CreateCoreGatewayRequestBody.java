@@ -30,7 +30,7 @@ public class CreateCoreGatewayRequestBody {
     private String description;
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **约束限制：** 不涉及。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） **默认取值：** 不涉及。 
      */
     public static final class ProtocolTypeEnum {
 
@@ -99,7 +99,7 @@ public class CreateCoreGatewayRequestBody {
     private ProtocolTypeEnum protocolType;
 
     /**
-     * 授权器类型。
+     * **参数解释：** 授权器类型。 **约束限制：** 当authorizer_type为custom_jwt或api_key时，必须携带authorizer_configuration。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证 - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证 **默认取值：** 不涉及。 
      */
     public static final class AuthorizerTypeEnum {
 
@@ -210,6 +210,11 @@ public class CreateCoreGatewayRequestBody {
     private CoreGatewayOutboundNetworkConfiguration outboundNetworkConfiguration;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
     private List<CoreGatewayTagForRequest> tags = null;
@@ -220,7 +225,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 网关名称。
+     * **参数解释：** 网关名称。 **约束限制：** 账户下网关名称唯一（不区分大小写）。 **取值范围：** 长度为 2-40 个字符，匹配以小写字母开头、以小写字母或数字结尾、中间可包含0到38个小写字母、数字或连字符的字符串，符合正则条件^[a-z][a-z0-9-]{0,38}[a-z0-9]$。 **默认取值：** 不涉及。 
      * @return name
      */
     public String getName() {
@@ -237,7 +242,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 网关的详细描述。
+     * **参数解释：** 网关的详细描述。 **约束限制：** 不涉及。 **取值范围：** 长度为 0-1000 个字符。 **默认取值：** 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -254,7 +259,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **约束限制：** 不涉及。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） **默认取值：** 不涉及。 
      * @return protocolType
      */
     public ProtocolTypeEnum getProtocolType() {
@@ -271,7 +276,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 授权器类型。
+     * **参数解释：** 授权器类型。 **约束限制：** 当authorizer_type为custom_jwt或api_key时，必须携带authorizer_configuration。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证 - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证 **默认取值：** 不涉及。 
      * @return authorizerType
      */
     public AuthorizerTypeEnum getAuthorizerType() {
@@ -288,7 +293,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 委托名称。
+     * **参数解释：** 委托名称，用于指定网关使用的委托身份。 **约束限制：** 不涉及。 **取值范围：** 长度为 1-64 个字符。 **默认取值：** 不涉及。 
      * @return agencyName
      */
     public String getAgencyName() {
@@ -389,7 +394,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * AgentGateway ID。
+     * **参数解释：** AgentGateway ID，关联底层 AgentGateway 实例。 可通过查询网关列表接口获取，或在AgentArts平台的网关管理页面查看。 **约束限制：** 不涉及。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值：** 不涉及。 
      * @return agentGatewayId
      */
     public UUID getAgentGatewayId() {
@@ -428,6 +433,23 @@ public class CreateCoreGatewayRequestBody {
         this.outboundNetworkConfiguration = outboundNetworkConfiguration;
     }
 
+    public CreateCoreGatewayRequestBody withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启细粒度鉴权。 **约束限制：** 不涉及。 **取值范围：** true或者false。 **默认取值：** true 
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
     public CreateCoreGatewayRequestBody withTags(List<CoreGatewayTagForRequest> tags) {
         this.tags = tags;
         return this;
@@ -450,7 +472,7 @@ public class CreateCoreGatewayRequestBody {
     }
 
     /**
-     * 资源标签列表。
+     * **参数解释：** 资源标签列表。 **约束限制：** 不涉及。 **取值范围：** 数组长度为 0-20。 **默认取值：** 不涉及。 
      * @return tags
      */
     public List<CoreGatewayTagForRequest> getTags() {
@@ -479,7 +501,7 @@ public class CreateCoreGatewayRequestBody {
             && Objects.equals(this.logDeliveryConfiguration, that.logDeliveryConfiguration)
             && Objects.equals(this.agentGatewayId, that.agentGatewayId)
             && Objects.equals(this.outboundNetworkConfiguration, that.outboundNetworkConfiguration)
-            && Objects.equals(this.tags, that.tags);
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission) && Objects.equals(this.tags, that.tags);
     }
 
     @Override
@@ -494,6 +516,7 @@ public class CreateCoreGatewayRequestBody {
             logDeliveryConfiguration,
             agentGatewayId,
             outboundNetworkConfiguration,
+            isCheckPermission,
             tags);
     }
 
@@ -513,6 +536,7 @@ public class CreateCoreGatewayRequestBody {
         sb.append("    outboundNetworkConfiguration: ")
             .append(toIndentedString(outboundNetworkConfiguration))
             .append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();

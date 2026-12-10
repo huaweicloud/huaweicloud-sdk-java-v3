@@ -69,6 +69,11 @@ public class DesktopDetailInfo {
     private String desktopType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "desktop_pool_type")
+
+    private String desktopPoolType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "metadata")
 
     private Map<String, String> metadata = null;
@@ -696,6 +701,23 @@ public class DesktopDetailInfo {
 
     public void setDesktopType(String desktopType) {
         this.desktopType = desktopType;
+    }
+
+    public DesktopDetailInfo withDesktopPoolType(String desktopPoolType) {
+        this.desktopPoolType = desktopPoolType;
+        return this;
+    }
+
+    /**
+     * 桌面池类型。  - DYNAMIC：动态池。 - STATIC：静态池。
+     * @return desktopPoolType
+     */
+    public String getDesktopPoolType() {
+        return desktopPoolType;
+    }
+
+    public void setDesktopPoolType(String desktopPoolType) {
+        this.desktopPoolType = desktopPoolType;
     }
 
     public DesktopDetailInfo withMetadata(Map<String, String> metadata) {
@@ -1524,9 +1546,11 @@ public class DesktopDetailInfo {
             && Objects.equals(this.ipAddresses, that.ipAddresses) && Objects.equals(this.ipv4, that.ipv4)
             && Objects.equals(this.ipv6, that.ipv6) && Objects.equals(this.userList, that.userList)
             && Objects.equals(this.userGroupList, that.userGroupList)
-            && Objects.equals(this.desktopType, that.desktopType) && Objects.equals(this.metadata, that.metadata)
-            && Objects.equals(this.flavor, that.flavor) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.taskStatus, that.taskStatus) && Objects.equals(this.domainStatus, that.domainStatus)
+            && Objects.equals(this.desktopType, that.desktopType)
+            && Objects.equals(this.desktopPoolType, that.desktopPoolType)
+            && Objects.equals(this.metadata, that.metadata) && Objects.equals(this.flavor, that.flavor)
+            && Objects.equals(this.status, that.status) && Objects.equals(this.taskStatus, that.taskStatus)
+            && Objects.equals(this.domainStatus, that.domainStatus)
             && Objects.equals(this.inMaintenanceMode, that.inMaintenanceMode)
             && Objects.equals(this.created, that.created) && Objects.equals(this.securityGroups, that.securityGroups)
             && Objects.equals(this.loginStatus, that.loginStatus) && Objects.equals(this.userName, that.userName)
@@ -1565,6 +1589,7 @@ public class DesktopDetailInfo {
             userList,
             userGroupList,
             desktopType,
+            desktopPoolType,
             metadata,
             flavor,
             status,
@@ -1621,6 +1646,7 @@ public class DesktopDetailInfo {
         sb.append("    userList: ").append(toIndentedString(userList)).append("\n");
         sb.append("    userGroupList: ").append(toIndentedString(userGroupList)).append("\n");
         sb.append("    desktopType: ").append(toIndentedString(desktopType)).append("\n");
+        sb.append("    desktopPoolType: ").append(toIndentedString(desktopPoolType)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
         sb.append("    flavor: ").append(toIndentedString(flavor)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");

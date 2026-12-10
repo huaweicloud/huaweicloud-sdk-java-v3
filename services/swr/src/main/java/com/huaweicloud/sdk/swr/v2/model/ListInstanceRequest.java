@@ -26,7 +26,7 @@ public class ListInstanceRequest {
     private Integer limit;
 
     /**
-     * 实例状态, Initial, Creating, Running, Unavailable
+     * 实例状态 取值范围： - Initial：初始化 - Creating：创建中 - Running：运行中 - Unavailable：不可用 - Frozen：已冻结 - DeploymentAbnormal：部署异常 - PartiallyUnavailable：部分不可用 - CoreDialFailed：核心拨测失败
      */
     public static final class StatusEnum {
 
@@ -50,6 +50,26 @@ public class ListInstanceRequest {
          */
         public static final StatusEnum UNAVAILABLE = new StatusEnum("Unavailable");
 
+        /**
+         * Enum FROZEN for value: "Frozen"
+         */
+        public static final StatusEnum FROZEN = new StatusEnum("Frozen");
+
+        /**
+         * Enum DEPLOYMENTABNORMAL for value: "DeploymentAbnormal"
+         */
+        public static final StatusEnum DEPLOYMENTABNORMAL = new StatusEnum("DeploymentAbnormal");
+
+        /**
+         * Enum PARTIALLYUNAVAILABLE for value: "PartiallyUnavailable"
+         */
+        public static final StatusEnum PARTIALLYUNAVAILABLE = new StatusEnum("PartiallyUnavailable");
+
+        /**
+         * Enum COREDIALFAILED for value: "CoreDialFailed"
+         */
+        public static final StatusEnum COREDIALFAILED = new StatusEnum("CoreDialFailed");
+
         private static final Map<String, StatusEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, StatusEnum> createStaticFields() {
@@ -58,6 +78,10 @@ public class ListInstanceRequest {
             map.put("Creating", CREATING);
             map.put("Running", RUNNING);
             map.put("Unavailable", UNAVAILABLE);
+            map.put("Frozen", FROZEN);
+            map.put("DeploymentAbnormal", DEPLOYMENTABNORMAL);
+            map.put("PartiallyUnavailable", PARTIALLYUNAVAILABLE);
+            map.put("CoreDialFailed", COREDIALFAILED);
             return Collections.unmodifiableMap(map);
         }
 
@@ -159,7 +183,7 @@ public class ListInstanceRequest {
     }
 
     /**
-     * 实例状态, Initial, Creating, Running, Unavailable
+     * 实例状态 取值范围： - Initial：初始化 - Creating：创建中 - Running：运行中 - Unavailable：不可用 - Frozen：已冻结 - DeploymentAbnormal：部署异常 - PartiallyUnavailable：部分不可用 - CoreDialFailed：核心拨测失败
      * @return status
      */
     public StatusEnum getStatus() {

@@ -462,6 +462,8 @@ import com.huaweicloud.sdk.dataartsstudio.v1.model.ListConsistencyTaskRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListConsistencyTaskResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataArtsStudioInstancesRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataArtsStudioInstancesResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataServiceApproversRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataServiceApproversResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataServiceInstanceAccesslogsRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataServiceInstanceAccesslogsResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.ListDataServiceInstancesDetailRequest;
@@ -7254,6 +7256,53 @@ public class DataArtsStudioMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListDataArtsStudioInstancesRequest::getOffset,
                 ListDataArtsStudioInstancesRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListDataServiceApproversRequest, ListDataServiceApproversResponse> listDataServiceApprovers =
+        genForListDataServiceApprovers();
+
+    private static HttpRequestDef<ListDataServiceApproversRequest, ListDataServiceApproversResponse> genForListDataServiceApprovers() {
+        // basic
+        HttpRequestDef.Builder<ListDataServiceApproversRequest, ListDataServiceApproversResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET, ListDataServiceApproversRequest.class, ListDataServiceApproversResponse.class)
+                .withName("ListDataServiceApprovers")
+                .withUri("/v1/{project_id}/service/authorizeapply/approver")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("page",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListDataServiceApproversRequest::getPage, ListDataServiceApproversRequest::setPage));
+        builder.<Integer>withRequestField("size",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListDataServiceApproversRequest::getSize, ListDataServiceApproversRequest::setSize));
+        builder.<String>withRequestField("approver_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListDataServiceApproversRequest::getApproverName,
+                ListDataServiceApproversRequest::setApproverName));
+        builder.<String>withRequestField("workspace",
+            LocationType.Header,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListDataServiceApproversRequest::getWorkspace,
+                ListDataServiceApproversRequest::setWorkspace));
+        builder.<ListDataServiceApproversRequest.DlmTypeEnum>withRequestField("Dlm-Type",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListDataServiceApproversRequest.DlmTypeEnum.class),
+            f -> f.withMarshaller(ListDataServiceApproversRequest::getDlmType,
+                ListDataServiceApproversRequest::setDlmType));
 
         // response
 

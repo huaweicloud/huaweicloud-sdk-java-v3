@@ -62,7 +62,7 @@ public class OpsTuningStepMetric {
     /**
      * **参数解释：** 在该步数下计算得出的奖励值，反映模型生成结果的质量。  **取值范围：** 浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return rewardValue
      */
     public Double getRewardValue() {
@@ -81,7 +81,7 @@ public class OpsTuningStepMetric {
     /**
      * **参数解释：** 在该步数下计算得出验证集上的奖励值，反映模型生成结果的质量。  **取值范围：** 浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return evalRewardValue
      */
     public Double getEvalRewardValue() {
@@ -100,7 +100,7 @@ public class OpsTuningStepMetric {
     /**
      * **参数解释：** 该步数的耗时时长，单位：秒。  **取值范围**： 大于等于0的浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return timeConsume
      */
     public Double getTimeConsume() {
@@ -119,7 +119,7 @@ public class OpsTuningStepMetric {
     /**
      * **参数解释：** 模型在该步数生成的平均响应长度，单位：token。  **取值范围：** 大于等于0的浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return responseLength
      */
     public Double getResponseLength() {

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 请求限速配置。
+ * **参数解释：** 请求限速配置 **约束限制：** 不涉及
  */
 public class RequestLimitRules {
 
@@ -56,7 +56,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * status只支持on，off无效。  > request_limit_rules字段置空时代表关闭请求限速功能。  > 旧接口中的参数，后续将下线。
+     * **参数解释：** 是否开启请求限速 - 此为旧接口中的参数，后续将下线  **约束限制：** - request_limit_rules字段置空时代表关闭请求限速功能 - 只支持on，off无效  **取值范围：** on **默认取值：** 不涉及
      * @return status
      */
     public String getStatus() {
@@ -73,7 +73,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 优先级，值越大，优先级越高,取值范围：1-100。
+     * **参数解释：** 优先级 > 数值越大优先级越高  **约束限制：** 优先级不能相同 **取值范围：** 1-1000 **默认取值：** 不涉及
      * @return priority
      */
     public Integer getPriority() {
@@ -90,7 +90,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 匹配类型，all：所有文件，catalog：目录。
+     * **参数解释：** 匹配类型 **约束限制：** 不涉及 **取值范围：** - all：所有文件 - catalog：目录  **默认取值：** 不涉及
      * @return matchType
      */
     public String getMatchType() {
@@ -107,7 +107,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 匹配类型值。 当match_type为all时传空值，例如：\"\"； 当match_type为catalog时传目录地址，以“/”作为首字符,例如：\"/test\"。  > 值为catalog的时候必填
+     * **参数解释：** 匹配类型值 **约束限制：** - 当match_type为all时传空值，例如：\"\" - 当match_type为catalog时传目录地址，以“/”作为首字符,例如：\"/test\" - 值为catalog的时候必填  **取值范围：** 不涉及 **默认取值：** 不涉及
      * @return matchValue
      */
     public String getMatchValue() {
@@ -124,7 +124,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 限速方式，当前仅支持按流量大小限速，取值为size。
+     * **参数解释：** 限速方式 **约束限制：** 当前仅支持按流量大小限速，取值为size **取值范围：** 不涉及 **默认取值：** 不涉及
      * @return type
      */
     public String getType() {
@@ -141,7 +141,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 限速条件,type=size,limit_rate_after=50表示从传输表示传输50个字节后开始限速且限速值为limit_rate_value， 单位byte，取值范围：0-1073741824。
+     * **参数解释：** 限速条件 > 例如：type=size，limit_rate_after=50表示从传输50个字节后开始限速且限速值为limit_rate_value  **约束限制：** 不涉及 **取值范围：** 0-1073741824，单位：byte **默认取值：** 不涉及
      * @return limitRateAfter
      */
     public Long getLimitRateAfter() {
@@ -158,7 +158,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 限速值,单位Bps，取值范围 0-104857600。
+     * **参数解释：** 限速值，即达到限速条件后的最大访问速度 **约束限制：** 不涉及 **取值范围：** 0-104857600，单位：Bps **默认取值：** 不涉及
      * @return limitRateValue
      */
     public Integer getLimitRateValue() {
@@ -175,7 +175,7 @@ public class RequestLimitRules {
     }
 
     /**
-     * 指明限速的时段，按照每天24小时设置限速时段，格式为：HHMM-HHMM（HH为时，MM为分，时区为UTC+8），多个时段限速时用“,”分隔，最多可配置10个时段，例如：0100-0200,2200-2300。不传或传空时默认值为0000-2400，代表限速对所有时段生效。
+     * **参数解释：** 指明限速的时段 **约束限制：** - 按照每天24小时设置限速时段，格式为：HHMM-HHMM（HH为时，MM为分，时区为UTC+8） - 多个时段限速时用“,”分隔，例如：0100-0200,2200-2300 - 最多可配置10个时段  **取值范围：** 不涉及 **默认取值：** 0000-2400
      * @return limitTime
      */
     public String getLimitTime() {

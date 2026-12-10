@@ -121,6 +121,11 @@ public class SiteInfo {
 
     private NetworkConfig networkConfig;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "net_flag")
+
+    private Integer netFlag;
+
     public SiteInfo withSiteId(String siteId) {
         this.siteId = siteId;
         return this;
@@ -249,6 +254,23 @@ public class SiteInfo {
         this.networkConfig = networkConfig;
     }
 
+    public SiteInfo withNetFlag(Integer netFlag) {
+        this.netFlag = netFlag;
+        return this;
+    }
+
+    /**
+     * 站点接入方式。 - 0： 互联网接入 - 1： 互联网&专线接入 - 2： 专线接入
+     * @return netFlag
+     */
+    public Integer getNetFlag() {
+        return netFlag;
+    }
+
+    public void setNetFlag(Integer netFlag) {
+        this.netFlag = netFlag;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -261,12 +283,12 @@ public class SiteInfo {
         return Objects.equals(this.siteId, that.siteId) && Objects.equals(this.siteName, that.siteName)
             && Objects.equals(this.siteType, that.siteType) && Objects.equals(this.projectId, that.projectId)
             && Objects.equals(this.status, that.status) && Objects.equals(this.createTime, that.createTime)
-            && Objects.equals(this.networkConfig, that.networkConfig);
+            && Objects.equals(this.networkConfig, that.networkConfig) && Objects.equals(this.netFlag, that.netFlag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(siteId, siteName, siteType, projectId, status, createTime, networkConfig);
+        return Objects.hash(siteId, siteName, siteType, projectId, status, createTime, networkConfig, netFlag);
     }
 
     @Override
@@ -280,6 +302,7 @@ public class SiteInfo {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
         sb.append("    networkConfig: ").append(toIndentedString(networkConfig)).append("\n");
+        sb.append("    netFlag: ").append(toIndentedString(netFlag)).append("\n");
         sb.append("}");
         return sb.toString();
     }

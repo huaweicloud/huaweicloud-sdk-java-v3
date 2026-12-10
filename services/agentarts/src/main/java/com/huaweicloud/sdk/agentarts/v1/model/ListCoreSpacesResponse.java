@@ -51,7 +51,7 @@ public class ListCoreSpacesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记忆库列表。 **取值范围：** 0-100个。 
+     * **参数解释：** 记忆库列表，最多返回100个记忆库对象。 
      * @return spaces
      */
     public List<CoreSpaceSummary> getSpaces() {
@@ -68,7 +68,7 @@ public class ListCoreSpacesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 返回的记忆库数量（个）。 **取值范围：** 0-100。 **取值范围：** 不涉及。 
+     * **参数解释：** 返回的记忆库数量（个）。 **取值范围：** 0-100。 
      * minimum: 0
      * maximum: 100
      * @return size

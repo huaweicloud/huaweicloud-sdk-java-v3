@@ -128,7 +128,7 @@ public class ShowAccessDomainResponse extends SdkResponse {
     }
 
     /**
-     * 共享帐号名
+     * 共享账号名
      * @return accessDomain
      */
     public String getAccessDomain() {

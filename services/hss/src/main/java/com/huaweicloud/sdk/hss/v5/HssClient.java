@@ -5567,37 +5567,6 @@ public class HssClient {
     }
 
     /**
-     * 查询Serverless资产列表--接口已废弃
-     *
-     * 查询Serverless资产列表--接口已废弃
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListServerlessAssetRequest 请求对象
-     * @return ListServerlessAssetResponse
-     */
-    @Deprecated
-    public ListServerlessAssetResponse listServerlessAsset(ListServerlessAssetRequest request) {
-        return hcClient.syncInvokeHttp(request, HssMeta.listServerlessAsset);
-    }
-
-    /**
-     * 查询Serverless资产列表--接口已废弃
-     *
-     * 查询Serverless资产列表--接口已废弃
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListServerlessAssetRequest 请求对象
-     * @return SyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse>
-     */
-    @Deprecated
-    public SyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAssetInvoker(
-        ListServerlessAssetRequest request) {
-        return new SyncInvoker<>(request, HssMeta.listServerlessAsset, hcClient);
-    }
-
-    /**
      * 查询Serverless资产详细信息--接口已废弃
      *
      * 查询Serverless资产详细信息--接口已废弃
@@ -16714,6 +16683,35 @@ public class HssClient {
     public SyncInvoker<ListInstanceProtectionsRequest, ListInstanceProtectionsResponse> listInstanceProtectionsInvoker(
         ListInstanceProtectionsRequest request) {
         return new SyncInvoker<>(request, HssMeta.listInstanceProtections, hcClient);
+    }
+
+    /**
+     * 查询Serverless资产列表
+     *
+     * 查询Serverless资产列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServerlessAssetRequest 请求对象
+     * @return ListServerlessAssetResponse
+     */
+    public ListServerlessAssetResponse listServerlessAsset(ListServerlessAssetRequest request) {
+        return hcClient.syncInvokeHttp(request, HssMeta.listServerlessAsset);
+    }
+
+    /**
+     * 查询Serverless资产列表
+     *
+     * 查询Serverless资产列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServerlessAssetRequest 请求对象
+     * @return SyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse>
+     */
+    public SyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAssetInvoker(
+        ListServerlessAssetRequest request) {
+        return new SyncInvoker<>(request, HssMeta.listServerlessAsset, hcClient);
     }
 
     /**

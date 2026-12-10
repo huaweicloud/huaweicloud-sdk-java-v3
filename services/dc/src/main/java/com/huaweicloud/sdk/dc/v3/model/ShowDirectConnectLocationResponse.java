@@ -56,7 +56,7 @@ public class ShowDirectConnectLocationResponse extends SdkResponse {
     }
 
     /**
-     * 请求ID。
+     * **参数解释：** 请求ID。 **取值范围：** 长度不超过36个字符
      * @return requestId
      */
     public String getRequestId() {

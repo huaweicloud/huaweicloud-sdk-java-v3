@@ -25,7 +25,7 @@ public class ImportDataServiceExcelRequestBody implements SdkFormDataBody {
     }
 
     /**
-     * 导入包含api的excel文件，大小必须小于4MB。
+     * 导入包含API的EXCEL文件，大小必须小于4MB。
      * @return file
      */
     public FormDataFilePart getFile() {

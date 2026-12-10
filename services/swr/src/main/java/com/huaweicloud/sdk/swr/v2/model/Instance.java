@@ -5,10 +5,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Instance
@@ -140,7 +143,7 @@ public class Instance {
     private String expiresAt;
 
     /**
-     * 实例状态
+     * 实例状态 取值范围： - Initial：初始化 - Creating：创建中 - Running：运行中 - Unavailable：不可用 - Frozen：已冻结 - DeploymentAbnormal：部署异常 - PartiallyUnavailable：部分不可用 - CoreDialFailed：核心拨测失败
      */
     public static final class StatusEnum {
 
@@ -164,6 +167,26 @@ public class Instance {
          */
         public static final StatusEnum UNAVAILABLE = new StatusEnum("Unavailable");
 
+        /**
+         * Enum FROZEN for value: "Frozen"
+         */
+        public static final StatusEnum FROZEN = new StatusEnum("Frozen");
+
+        /**
+         * Enum DEPLOYMENTABNORMAL for value: "DeploymentAbnormal"
+         */
+        public static final StatusEnum DEPLOYMENTABNORMAL = new StatusEnum("DeploymentAbnormal");
+
+        /**
+         * Enum PARTIALLYUNAVAILABLE for value: "PartiallyUnavailable"
+         */
+        public static final StatusEnum PARTIALLYUNAVAILABLE = new StatusEnum("PartiallyUnavailable");
+
+        /**
+         * Enum COREDIALFAILED for value: "CoreDialFailed"
+         */
+        public static final StatusEnum COREDIALFAILED = new StatusEnum("CoreDialFailed");
+
         private static final Map<String, StatusEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, StatusEnum> createStaticFields() {
@@ -172,6 +195,10 @@ public class Instance {
             map.put("Creating", CREATING);
             map.put("Running", RUNNING);
             map.put("Unavailable", UNAVAILABLE);
+            map.put("Frozen", FROZEN);
+            map.put("DeploymentAbnormal", DEPLOYMENTABNORMAL);
+            map.put("PartiallyUnavailable", PARTIALLYUNAVAILABLE);
+            map.put("CoreDialFailed", COREDIALFAILED);
             return Collections.unmodifiableMap(map);
         }
 
@@ -280,6 +307,11 @@ public class Instance {
     @JsonProperty(value = "vpcep_service_id")
 
     private String vpcepServiceId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private List<ResourceTag> tags = null;
 
     public Instance withId(String id) {
         this.id = id;
@@ -491,7 +523,7 @@ public class Instance {
     }
 
     /**
-     * 实例状态
+     * 实例状态 取值范围： - Initial：初始化 - Creating：创建中 - Running：运行中 - Unavailable：不可用 - Frozen：已冻结 - DeploymentAbnormal：部署异常 - PartiallyUnavailable：部分不可用 - CoreDialFailed：核心拨测失败
      * @return status
      */
     public StatusEnum getStatus() {
@@ -689,6 +721,39 @@ public class Instance {
         this.vpcepServiceId = vpcepServiceId;
     }
 
+    public Instance withTags(List<ResourceTag> tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    public Instance addTagsItem(ResourceTag tagsItem) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        this.tags.add(tagsItem);
+        return this;
+    }
+
+    public Instance withTags(Consumer<List<ResourceTag>> tagsSetter) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        tagsSetter.accept(this.tags);
+        return this;
+    }
+
+    /**
+     * 标签列表
+     * @return tags
+     */
+    public List<ResourceTag> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<ResourceTag> tags) {
+        this.tags = tags;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -711,7 +776,7 @@ public class Instance {
             && Objects.equals(this.orderId, that.orderId) && Objects.equals(this.vpcName, that.vpcName)
             && Objects.equals(this.vpcCidr, that.vpcCidr) && Objects.equals(this.subnetName, that.subnetName)
             && Objects.equals(this.subnetCidr, that.subnetCidr)
-            && Objects.equals(this.vpcepServiceId, that.vpcepServiceId);
+            && Objects.equals(this.vpcepServiceId, that.vpcepServiceId) && Objects.equals(this.tags, that.tags);
     }
 
     @Override
@@ -739,7 +804,8 @@ public class Instance {
             vpcCidr,
             subnetName,
             subnetCidr,
-            vpcepServiceId);
+            vpcepServiceId,
+            tags);
     }
 
     @Override
@@ -770,6 +836,7 @@ public class Instance {
         sb.append("    subnetName: ").append(toIndentedString(subnetName)).append("\n");
         sb.append("    subnetCidr: ").append(toIndentedString(subnetCidr)).append("\n");
         sb.append("    vpcepServiceId: ").append(toIndentedString(vpcepServiceId)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();
     }

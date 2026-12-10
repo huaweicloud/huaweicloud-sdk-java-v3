@@ -140,6 +140,11 @@ public class PoliciesFileAndClipboard {
 
     private PoliciesFileAndClipboardClipboardRedirectionOptions clipboardRedirectionOptions;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "file_transfer_enable")
+
+    private String fileTransferEnable;
+
     public PoliciesFileAndClipboard withFileRedirection(PoliciesFileAndClipboardFileRedirection fileRedirection) {
         this.fileRedirection = fileRedirection;
         return this;
@@ -302,6 +307,23 @@ public class PoliciesFileAndClipboard {
         this.clipboardRedirectionOptions = clipboardRedirectionOptions;
     }
 
+    public PoliciesFileAndClipboard withFileTransferEnable(String fileTransferEnable) {
+        this.fileTransferEnable = fileTransferEnable;
+        return this;
+    }
+
+    /**
+     * 文件传输开关。取值为： 0：表示禁用。 1：表示单向（客户端到服务端）。 2：表示单向（服务端到客户端）。 3：表示双向。（默认）
+     * @return fileTransferEnable
+     */
+    public String getFileTransferEnable() {
+        return fileTransferEnable;
+    }
+
+    public void setFileTransferEnable(String fileTransferEnable) {
+        this.fileTransferEnable = fileTransferEnable;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -318,7 +340,8 @@ public class PoliciesFileAndClipboard {
             && Objects.equals(this.clipLengthLimitS2c, that.clipLengthLimitS2c)
             && Objects.equals(this.fdMobileClientRedirEnable, that.fdMobileClientRedirEnable)
             && Objects.equals(this.clipboardRedirection, that.clipboardRedirection)
-            && Objects.equals(this.clipboardRedirectionOptions, that.clipboardRedirectionOptions);
+            && Objects.equals(this.clipboardRedirectionOptions, that.clipboardRedirectionOptions)
+            && Objects.equals(this.fileTransferEnable, that.fileTransferEnable);
     }
 
     @Override
@@ -330,7 +353,8 @@ public class PoliciesFileAndClipboard {
             clipLengthLimitS2c,
             fdMobileClientRedirEnable,
             clipboardRedirection,
-            clipboardRedirectionOptions);
+            clipboardRedirectionOptions,
+            fileTransferEnable);
     }
 
     @Override
@@ -347,6 +371,7 @@ public class PoliciesFileAndClipboard {
         sb.append("    clipboardRedirectionOptions: ")
             .append(toIndentedString(clipboardRedirectionOptions))
             .append("\n");
+        sb.append("    fileTransferEnable: ").append(toIndentedString(fileTransferEnable)).append("\n");
         sb.append("}");
         return sb.toString();
     }

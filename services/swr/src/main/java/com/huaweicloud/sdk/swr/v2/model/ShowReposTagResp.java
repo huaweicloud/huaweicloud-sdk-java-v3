@@ -339,7 +339,7 @@ public class ShowReposTagResp {
     }
 
     /**
-     * 帐号ID
+     * 账号ID
      * @return domainId
      */
     public String getDomainId() {

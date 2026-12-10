@@ -76,6 +76,9 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStartServerResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStopServerRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStopServerResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateAppReq;
+import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateSidReq;
+import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateSidRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateSidResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateTsviRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateTsviResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpgradeHdaVersionReq;
@@ -100,6 +103,9 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.CheckQuotaRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CheckQuotaResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountImageSubJobsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountImageSubJobsResponse;
+import com.huaweicloud.sdk.workspaceapp.v1.model.CountServerByHdaVersionReq;
+import com.huaweicloud.sdk.workspaceapp.v1.model.CountServerByHdaVersionRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.CountServerByHdaVersionResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountSubJobsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountSubJobsResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CreateAppGroupReq;
@@ -195,6 +201,8 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.DisassociateAppGroupRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.DisassociateAppGroupResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportAppConnectionRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportAppConnectionResponse;
+import com.huaweicloud.sdk.workspaceapp.v1.model.ExportServerHdaDetailsRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.ExportServerHdaDetailsResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportSessionsReq;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportSessionsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportSessionsResponse;
@@ -4349,6 +4357,29 @@ public class WorkspaceAppMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchUpdateSidRequest, BatchUpdateSidResponse> batchUpdateSid =
+        genForBatchUpdateSid();
+
+    private static HttpRequestDef<BatchUpdateSidRequest, BatchUpdateSidResponse> genForBatchUpdateSid() {
+        // basic
+        HttpRequestDef.Builder<BatchUpdateSidRequest, BatchUpdateSidResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, BatchUpdateSidRequest.class, BatchUpdateSidResponse.class)
+                .withName("BatchUpdateSid")
+                .withUri("/v1/{project_id}/app-servers/actions/batch-update-sid")
+                .withContentType("application/json");
+
+        // requests
+        builder.<BatchUpdateSidReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchUpdateSidReq.class),
+            f -> f.withMarshaller(BatchUpdateSidRequest::getBody, BatchUpdateSidRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<BatchUpdateTsviRequest, BatchUpdateTsviResponse> batchUpdateTsvi =
         genForBatchUpdateTsvi();
 
@@ -4423,6 +4454,29 @@ public class WorkspaceAppMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CountServerByHdaVersionRequest, CountServerByHdaVersionResponse> countServerByHdaVersion =
+        genForCountServerByHdaVersion();
+
+    private static HttpRequestDef<CountServerByHdaVersionRequest, CountServerByHdaVersionResponse> genForCountServerByHdaVersion() {
+        // basic
+        HttpRequestDef.Builder<CountServerByHdaVersionRequest, CountServerByHdaVersionResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, CountServerByHdaVersionRequest.class, CountServerByHdaVersionResponse.class)
+            .withName("CountServerByHdaVersion")
+            .withUri("/v1/{project_id}/app-servers/statistics/by-version")
+            .withContentType("application/json");
+
+        // requests
+        builder.<CountServerByHdaVersionReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CountServerByHdaVersionReq.class),
+            f -> f.withMarshaller(CountServerByHdaVersionRequest::getBody, CountServerByHdaVersionRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateAppServersRequest, CreateAppServersResponse> createAppServers =
         genForCreateAppServers();
 
@@ -4479,6 +4533,59 @@ public class WorkspaceAppMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ExportServerHdaDetailsRequest, ExportServerHdaDetailsResponse> exportServerHdaDetails =
+        genForExportServerHdaDetails();
+
+    private static HttpRequestDef<ExportServerHdaDetailsRequest, ExportServerHdaDetailsResponse> genForExportServerHdaDetails() {
+        // basic
+        HttpRequestDef.Builder<ExportServerHdaDetailsRequest, ExportServerHdaDetailsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ExportServerHdaDetailsRequest.class, ExportServerHdaDetailsResponse.class)
+            .withName("ExportServerHdaDetails")
+            .withUri("/v1/{project_id}/app-servers/access-agent/list/export")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("server_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getServerId,
+                ExportServerHdaDetailsRequest::setServerId));
+        builder.<String>withRequestField("server_group_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getServerGroupId,
+                ExportServerHdaDetailsRequest::setServerGroupId));
+        builder.<String>withRequestField("server_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getServerName,
+                ExportServerHdaDetailsRequest::setServerName));
+        builder.<String>withRequestField("agent_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getAgentVersion,
+                ExportServerHdaDetailsRequest::setAgentVersion));
+        builder.<ExportServerHdaDetailsRequest.OsTypeEnum>withRequestField("os_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ExportServerHdaDetailsRequest.OsTypeEnum.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getOsType, ExportServerHdaDetailsRequest::setOsType));
+        builder.<ExportServerHdaDetailsRequest.LanguageEnum>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ExportServerHdaDetailsRequest.LanguageEnum.class),
+            f -> f.withMarshaller(ExportServerHdaDetailsRequest::getLanguage,
+                ExportServerHdaDetailsRequest::setLanguage));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListAccessAgentLatestVersionRequest, ListAccessAgentLatestVersionResponse> listAccessAgentLatestVersion =
         genForListAccessAgentLatestVersion();
 
@@ -4522,6 +4629,11 @@ public class WorkspaceAppMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListServerHdaDetailsRequest::getLimit, ListServerHdaDetailsRequest::setLimit));
+        builder.<String>withRequestField("server_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServerHdaDetailsRequest::getServerId, ListServerHdaDetailsRequest::setServerId));
         builder.<String>withRequestField("server_group_id",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -4534,6 +4646,17 @@ public class WorkspaceAppMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListServerHdaDetailsRequest::getServerName,
                 ListServerHdaDetailsRequest::setServerName));
+        builder.<String>withRequestField("agent_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServerHdaDetailsRequest::getAgentVersion,
+                ListServerHdaDetailsRequest::setAgentVersion));
+        builder.<ListServerHdaDetailsRequest.OsTypeEnum>withRequestField("os_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListServerHdaDetailsRequest.OsTypeEnum.class),
+            f -> f.withMarshaller(ListServerHdaDetailsRequest::getOsType, ListServerHdaDetailsRequest::setOsType));
 
         // response
 

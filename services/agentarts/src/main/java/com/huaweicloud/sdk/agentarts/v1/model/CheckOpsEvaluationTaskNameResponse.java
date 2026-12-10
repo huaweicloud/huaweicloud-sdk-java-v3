@@ -12,25 +12,25 @@ import java.util.Objects;
 public class CheckOpsEvaluationTaskNameResponse extends SdkResponse {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "body")
+    @JsonProperty(value = "data")
 
-    private Object body;
+    private Boolean data;
 
-    public CheckOpsEvaluationTaskNameResponse withBody(Object body) {
-        this.body = body;
+    public CheckOpsEvaluationTaskNameResponse withData(Boolean data) {
+        this.data = data;
         return this;
     }
 
     /**
-     * Get body
-     * @return body
+     * **参数解释：** 任务名称是否已存在。 **约束限制：** 不涉及。 **取值范围：** - true：任务名称已存在 - false：任务名称可用 **默认取值：** 不涉及。
+     * @return data
      */
-    public Object getBody() {
-        return body;
+    public Boolean getData() {
+        return data;
     }
 
-    public void setBody(Object body) {
-        this.body = body;
+    public void setData(Boolean data) {
+        this.data = data;
     }
 
     @Override
@@ -42,19 +42,19 @@ public class CheckOpsEvaluationTaskNameResponse extends SdkResponse {
             return false;
         }
         CheckOpsEvaluationTaskNameResponse that = (CheckOpsEvaluationTaskNameResponse) obj;
-        return Objects.equals(this.body, that.body);
+        return Objects.equals(this.data, that.data);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(body);
+        return Objects.hash(data);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class CheckOpsEvaluationTaskNameResponse {\n");
-        sb.append("    body: ").append(toIndentedString(body)).append("\n");
+        sb.append("    data: ").append(toIndentedString(data)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -51,7 +51,7 @@ public class ListCoreGatewayQuotasResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 配额列表。 **取值范围：** 数组长度为 1-2。 
+     * **参数解释：** 配额列表。 **取值范围：** 数组长度为 1-100。 
      * @return quotas
      */
     public List<CoreGatewayQuota> getQuotas() {
@@ -68,9 +68,9 @@ public class ListCoreGatewayQuotasResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 当前页返回的配额数量。 **取值范围：** 取值为 0-2个。 
+     * **参数解释：** 当前页返回的配额数量。 **取值范围：** 取值为 0~100。 
      * minimum: 0
-     * maximum: 2
+     * maximum: 100
      * @return size
      */
     public Integer getSize() {
@@ -87,9 +87,9 @@ public class ListCoreGatewayQuotasResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 配额总数。 **取值范围：** 取值为 0-2个。 
+     * **参数解释：** 配额总数。 **取值范围：** 取值为 0~1000000。 
      * minimum: 0
-     * maximum: 2
+     * maximum: 1000000
      * @return total
      */
     public Integer getTotal() {

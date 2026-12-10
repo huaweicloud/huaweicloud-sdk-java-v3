@@ -56,6 +56,31 @@ public class Partition {
 
     private StorageDescriptor storageDescriptor;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "catalog_id")
+
+    private String catalogId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "database_id")
+
+    private String databaseId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "partition_id")
+
+    private String partitionId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "table_id")
+
+    private String tableId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "update_time")
+
+    private OffsetDateTime updateTime;
+
     public Partition withCatalogName(String catalogName) {
         this.catalogName = catalogName;
         return this;
@@ -233,6 +258,91 @@ public class Partition {
         this.storageDescriptor = storageDescriptor;
     }
 
+    public Partition withCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+        return this;
+    }
+
+    /**
+     * catalogID。
+     * @return catalogId
+     */
+    public String getCatalogId() {
+        return catalogId;
+    }
+
+    public void setCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+    }
+
+    public Partition withDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+        return this;
+    }
+
+    /**
+     * 数据库ID。
+     * @return databaseId
+     */
+    public String getDatabaseId() {
+        return databaseId;
+    }
+
+    public void setDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+    }
+
+    public Partition withPartitionId(String partitionId) {
+        this.partitionId = partitionId;
+        return this;
+    }
+
+    /**
+     * 分区ID。
+     * @return partitionId
+     */
+    public String getPartitionId() {
+        return partitionId;
+    }
+
+    public void setPartitionId(String partitionId) {
+        this.partitionId = partitionId;
+    }
+
+    public Partition withTableId(String tableId) {
+        this.tableId = tableId;
+        return this;
+    }
+
+    /**
+     * 表ID。
+     * @return tableId
+     */
+    public String getTableId() {
+        return tableId;
+    }
+
+    public void setTableId(String tableId) {
+        this.tableId = tableId;
+    }
+
+    public Partition withUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+        return this;
+    }
+
+    /**
+     * 更新时间
+     * @return updateTime
+     */
+    public OffsetDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -248,7 +358,10 @@ public class Partition {
             && Objects.equals(this.createTime, that.createTime)
             && Objects.equals(this.lastAccessTime, that.lastAccessTime)
             && Objects.equals(this.parameters, that.parameters)
-            && Objects.equals(this.storageDescriptor, that.storageDescriptor);
+            && Objects.equals(this.storageDescriptor, that.storageDescriptor)
+            && Objects.equals(this.catalogId, that.catalogId) && Objects.equals(this.databaseId, that.databaseId)
+            && Objects.equals(this.partitionId, that.partitionId) && Objects.equals(this.tableId, that.tableId)
+            && Objects.equals(this.updateTime, that.updateTime);
     }
 
     @Override
@@ -260,7 +373,12 @@ public class Partition {
             createTime,
             lastAccessTime,
             parameters,
-            storageDescriptor);
+            storageDescriptor,
+            catalogId,
+            databaseId,
+            partitionId,
+            tableId,
+            updateTime);
     }
 
     @Override
@@ -275,6 +393,11 @@ public class Partition {
         sb.append("    lastAccessTime: ").append(toIndentedString(lastAccessTime)).append("\n");
         sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("    storageDescriptor: ").append(toIndentedString(storageDescriptor)).append("\n");
+        sb.append("    catalogId: ").append(toIndentedString(catalogId)).append("\n");
+        sb.append("    databaseId: ").append(toIndentedString(databaseId)).append("\n");
+        sb.append("    partitionId: ").append(toIndentedString(partitionId)).append("\n");
+        sb.append("    tableId: ").append(toIndentedString(tableId)).append("\n");
+        sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.dcos.v1;
 import com.huaweicloud.sdk.core.ClientBuilder;
 import com.huaweicloud.sdk.core.HcClient;
 import com.huaweicloud.sdk.core.invoker.SyncInvoker;
+import com.huaweicloud.sdk.dcos.v1.model.ListAssetsRecordsRequest;
+import com.huaweicloud.sdk.dcos.v1.model.ListAssetsRecordsResponse;
 import com.huaweicloud.sdk.dcos.v1.model.ListOrderRequest;
 import com.huaweicloud.sdk.dcos.v1.model.ListOrderResponse;
 import com.huaweicloud.sdk.dcos.v1.model.SaveOrderRequest;
@@ -32,6 +34,37 @@ public class DcosClient {
         ClientBuilder<DcosClient> clientBuilder =
             new ClientBuilder<>(DcosClient::new, "GlobalCredentials,BasicCredentials");
         return clientBuilder;
+    }
+
+    /**
+     * 资产变更记录
+     *
+     * - 功能介绍：查询当前租户的资产变更（替换）记录，按工单完成时间倒序分页返回。
+     * - 说明：仅支持查询近 6 个月的数据；start_completed_time 不传时默认取当前时间往前 6 个月，传入时不能早于当前时间往前 6 个月。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetsRecordsRequest 请求对象
+     * @return ListAssetsRecordsResponse
+     */
+    public ListAssetsRecordsResponse listAssetsRecords(ListAssetsRecordsRequest request) {
+        return hcClient.syncInvokeHttp(request, DcosMeta.listAssetsRecords);
+    }
+
+    /**
+     * 资产变更记录
+     *
+     * - 功能介绍：查询当前租户的资产变更（替换）记录，按工单完成时间倒序分页返回。
+     * - 说明：仅支持查询近 6 个月的数据；start_completed_time 不传时默认取当前时间往前 6 个月，传入时不能早于当前时间往前 6 个月。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetsRecordsRequest 请求对象
+     * @return SyncInvoker<ListAssetsRecordsRequest, ListAssetsRecordsResponse>
+     */
+    public SyncInvoker<ListAssetsRecordsRequest, ListAssetsRecordsResponse> listAssetsRecordsInvoker(
+        ListAssetsRecordsRequest request) {
+        return new SyncInvoker<>(request, DcosMeta.listAssetsRecords, hcClient);
     }
 
     /**

@@ -15,10 +15,10 @@ import java.util.stream.Collectors;
 public class CodeArtsModelingRegion {
 
     public static final Region CN_NORTH_4 =
-        new Region("cn-north-4", "https://codeartsmodeling.cn-north-4.myhuaweicloud.com");
+        new Region("cn-north-4", "https://codeartsmodeling-ext.cn-north-4.myhuaweicloud.com");
 
     public static final Region CN_SOUTH_1 =
-        new Region("cn-south-1", "https://codeartsmodeling.cn-south-1.myhuaweicloud.com");
+        new Region("cn-south-1", "https://codeartsmodeling-ext.cn-south-1.myhuaweicloud.com");
 
     private static final IRegionProvider PROVIDER =
         RegionProviderChain.getDefaultRegionProviderChain("CODEARTSMODELING");

@@ -146,7 +146,7 @@ public class CompareTaskMetricsStat {
     /**
      * 所有评估器得分的平均值（跨评估器、跨样本）。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return aveScore
      */
     public Float getAveScore() {
@@ -241,7 +241,7 @@ public class CompareTaskMetricsStat {
     /**
      * 所有评估的最大得分。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return maxScore
      */
     public Float getMaxScore() {
@@ -336,7 +336,7 @@ public class CompareTaskMetricsStat {
     /**
      * 所有评估的最小得分。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return minScore
      */
     public Float getMinScore() {
@@ -431,7 +431,7 @@ public class CompareTaskMetricsStat {
     /**
      * 所有评估的得分总和。
      * minimum: 0
-     * maximum: 1E+4
+     * maximum: 10000
      * @return sumScore
      */
     public Float getSumScore() {

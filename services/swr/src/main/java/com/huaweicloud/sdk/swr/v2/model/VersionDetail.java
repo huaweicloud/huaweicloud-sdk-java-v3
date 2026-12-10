@@ -141,7 +141,7 @@ public class VersionDetail {
     }
 
     /**
-     * 若该版本API 支持微版本，则填支持的最小微版本号， 如果不支持微版本，则填空。
+     * 若该版本API 支持微版本，则填支持的最小微版本号。当前版本为2.0。
      * @return minVersion
      */
     public String getMinVersion() {

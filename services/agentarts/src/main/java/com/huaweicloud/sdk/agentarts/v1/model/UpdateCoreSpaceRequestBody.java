@@ -38,6 +38,75 @@ public class UpdateCoreSpaceRequestBody {
 
     private Boolean memoryExtractEnabled;
 
+    /**
+     * **参数解释：** 认证方式。 **约束限制：** 只接受 auth_type 从 api_key 变为 iam（单向升级约束）,不支持 iam→api_key 回退。 当认证方式从api_key升级到iam时，宽限期由 api_key_expire_at 时间字段管理，默认7天宽限期。 **取值范围：** - iam: IAM 认证。 **默认取值：** 不涉及。 
+     */
+    public static final class AuthTypeEnum {
+
+        /**
+         * Enum IAM for value: "iam"
+         */
+        public static final AuthTypeEnum IAM = new AuthTypeEnum("iam");
+
+        private static final Map<String, AuthTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AuthTypeEnum> createStaticFields() {
+            Map<String, AuthTypeEnum> map = new HashMap<>();
+            map.put("iam", IAM);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AuthTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AuthTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AuthTypeEnum(value));
+        }
+
+        public static AuthTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AuthTypeEnum) {
+                return this.value.equals(((AuthTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "auth_type")
+
+    private AuthTypeEnum authType;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "memory_extract_idle_seconds")
 
@@ -59,7 +128,7 @@ public class UpdateCoreSpaceRequestBody {
     private List<CoreSpaceTag> tags = null;
 
     /**
-     * **参数解释：** 内置策略类型列表。 当前包含 4 种内置策略： - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection）   **约束限制：** 数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 内置策略类型列表。 当前包含 5 种内置策略： - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection - **procedural**：程序性记忆提取（extraction → consolidation） **约束限制：** 数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      */
     public static final class MemoryStrategiesBuiltinEnum {
 
@@ -84,6 +153,11 @@ public class UpdateCoreSpaceRequestBody {
          */
         public static final MemoryStrategiesBuiltinEnum EPISODIC = new MemoryStrategiesBuiltinEnum("episodic");
 
+        /**
+         * Enum PROCEDURAL for value: "procedural"
+         */
+        public static final MemoryStrategiesBuiltinEnum PROCEDURAL = new MemoryStrategiesBuiltinEnum("procedural");
+
         private static final Map<String, MemoryStrategiesBuiltinEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, MemoryStrategiesBuiltinEnum> createStaticFields() {
@@ -92,6 +166,7 @@ public class UpdateCoreSpaceRequestBody {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -147,6 +222,11 @@ public class UpdateCoreSpaceRequestBody {
 
     private List<MemoryStrategiesBuiltinEnum> memoryStrategiesBuiltin = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "model_configuration")
+
+    private UpdateSpaceModelConfiguration modelConfiguration;
+
     public UpdateCoreSpaceRequestBody withName(String name) {
         this.name = name;
         return this;
@@ -170,7 +250,7 @@ public class UpdateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：**  记忆库描述。 **约束限制：**  不涉及。 **取值范围：** 不超过1000长度的字符串。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库描述。 **约束限制：** 不涉及。 **取值范围：** 长度1-1000字符。 **默认取值：** 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -187,7 +267,7 @@ public class UpdateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：** Message过期时间（小时）。 **约束限制：** 最大8760个小时（365天）。 **取值范围：** 1-8760 **默认取值：** 不涉及。 
+     * **参数解释：** 消息过期时间（小时）。 **约束限制：** 不涉及。 **取值范围：** 1-8760 **默认取值：** 不涉及。 
      * minimum: 1
      * maximum: 8760
      * @return messageTtlHours
@@ -215,6 +295,23 @@ public class UpdateCoreSpaceRequestBody {
 
     public void setMemoryExtractEnabled(Boolean memoryExtractEnabled) {
         this.memoryExtractEnabled = memoryExtractEnabled;
+    }
+
+    public UpdateCoreSpaceRequestBody withAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 认证方式。 **约束限制：** 只接受 auth_type 从 api_key 变为 iam（单向升级约束）,不支持 iam→api_key 回退。 当认证方式从api_key升级到iam时，宽限期由 api_key_expire_at 时间字段管理，默认7天宽限期。 **取值范围：** - iam: IAM 认证。 **默认取值：** 不涉及。 
+     * @return authType
+     */
+    public AuthTypeEnum getAuthType() {
+        return authType;
+    }
+
+    public void setAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
     }
 
     public UpdateCoreSpaceRequestBody withMemoryExtractIdleSeconds(Integer memoryExtractIdleSeconds) {
@@ -261,7 +358,7 @@ public class UpdateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：**  触发记忆抽取最大累计 message 数。 **约束限制：**  不涉及。 **取值范围：** 3-10000 **默认取值：** 不涉及。 
+     * **参数解释：** 触发记忆抽取最大累计消息数。 **约束限制：** 不涉及。 **取值范围：** 3-10000 **默认取值：** 不涉及。 
      * minimum: 3
      * maximum: 10000
      * @return memoryExtractMaxMessages
@@ -296,7 +393,7 @@ public class UpdateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：** 库标签列表。 **约束限制：** 数组长度0-20个；键最大长度36字符，不允许为空；值最大长度43字符，可以为空。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库标签列表，用于对记忆库进行分类和标识，每个标签由key和value组成。 **约束限制：** 数组长度0-20个；键最大长度36字符，不允许为空；值最大长度43字符，可以为空。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      * @return tags
      */
     public List<CoreSpaceTag> getTags() {
@@ -343,6 +440,33 @@ public class UpdateCoreSpaceRequestBody {
         this.memoryStrategiesBuiltin = memoryStrategiesBuiltin;
     }
 
+    public UpdateCoreSpaceRequestBody withModelConfiguration(UpdateSpaceModelConfiguration modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+        return this;
+    }
+
+    public UpdateCoreSpaceRequestBody withModelConfiguration(
+        Consumer<UpdateSpaceModelConfiguration> modelConfigurationSetter) {
+        if (this.modelConfiguration == null) {
+            this.modelConfiguration = new UpdateSpaceModelConfiguration();
+            modelConfigurationSetter.accept(this.modelConfiguration);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get modelConfiguration
+     * @return modelConfiguration
+     */
+    public UpdateSpaceModelConfiguration getModelConfiguration() {
+        return modelConfiguration;
+    }
+
+    public void setModelConfiguration(UpdateSpaceModelConfiguration modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -355,11 +479,13 @@ public class UpdateCoreSpaceRequestBody {
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
             && Objects.equals(this.messageTtlHours, that.messageTtlHours)
             && Objects.equals(this.memoryExtractEnabled, that.memoryExtractEnabled)
+            && Objects.equals(this.authType, that.authType)
             && Objects.equals(this.memoryExtractIdleSeconds, that.memoryExtractIdleSeconds)
             && Objects.equals(this.memoryExtractMaxTokens, that.memoryExtractMaxTokens)
             && Objects.equals(this.memoryExtractMaxMessages, that.memoryExtractMaxMessages)
             && Objects.equals(this.tags, that.tags)
-            && Objects.equals(this.memoryStrategiesBuiltin, that.memoryStrategiesBuiltin);
+            && Objects.equals(this.memoryStrategiesBuiltin, that.memoryStrategiesBuiltin)
+            && Objects.equals(this.modelConfiguration, that.modelConfiguration);
     }
 
     @Override
@@ -368,11 +494,13 @@ public class UpdateCoreSpaceRequestBody {
             description,
             messageTtlHours,
             memoryExtractEnabled,
+            authType,
             memoryExtractIdleSeconds,
             memoryExtractMaxTokens,
             memoryExtractMaxMessages,
             tags,
-            memoryStrategiesBuiltin);
+            memoryStrategiesBuiltin,
+            modelConfiguration);
     }
 
     @Override
@@ -383,11 +511,13 @@ public class UpdateCoreSpaceRequestBody {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    messageTtlHours: ").append(toIndentedString(messageTtlHours)).append("\n");
         sb.append("    memoryExtractEnabled: ").append(toIndentedString(memoryExtractEnabled)).append("\n");
+        sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
         sb.append("    memoryExtractIdleSeconds: ").append(toIndentedString(memoryExtractIdleSeconds)).append("\n");
         sb.append("    memoryExtractMaxTokens: ").append(toIndentedString(memoryExtractMaxTokens)).append("\n");
         sb.append("    memoryExtractMaxMessages: ").append(toIndentedString(memoryExtractMaxMessages)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    memoryStrategiesBuiltin: ").append(toIndentedString(memoryStrategiesBuiltin)).append("\n");
+        sb.append("    modelConfiguration: ").append(toIndentedString(modelConfiguration)).append("\n");
         sb.append("}");
         return sb.toString();
     }

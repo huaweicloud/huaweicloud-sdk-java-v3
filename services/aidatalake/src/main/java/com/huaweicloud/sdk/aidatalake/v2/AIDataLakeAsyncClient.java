@@ -70,6 +70,8 @@ import com.huaweicloud.sdk.aidatalake.v2.model.DeleteV2WorkspaceRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.DeleteV2WorkspaceResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.DetachV2AgencyPolicyRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.DetachV2AgencyPolicyResponse;
+import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraDataframeJobMaintenanceQueryRequest;
+import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraDataframeJobMaintenanceQueryResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraSqlStatementRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraSqlStatementResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.ListAuraDataframeJobRequest;
@@ -1547,6 +1549,40 @@ public class AIDataLakeAsyncClient {
     public AsyncInvoker<CreateAuraDataframeJobRequest, CreateAuraDataframeJobResponse> createAuraDataframeJobAsyncInvoker(
         CreateAuraDataframeJobRequest request) {
         return new AsyncInvoker<>(request, AIDataLakeMeta.createAuraDataframeJob, hcClient);
+    }
+
+    /**
+     * 下发python job作业的运维SQL
+     *
+     * 下发python job作业的运维SQL。
+     * 用户通过此接口，带job_id和session_id下发运维查询，jobserver按(job_id, session_id)寻址到cn_instance_id，调用内核维护会话执行查询并同步返回结果。
+     * 此接口为同步接口，无配套使用接口和特殊场景。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExecuteAuraDataframeJobMaintenanceQueryRequest 请求对象
+     * @return CompletableFuture<ExecuteAuraDataframeJobMaintenanceQueryResponse>
+     */
+    public CompletableFuture<ExecuteAuraDataframeJobMaintenanceQueryResponse> executeAuraDataframeJobMaintenanceQueryAsync(
+        ExecuteAuraDataframeJobMaintenanceQueryRequest request) {
+        return hcClient.asyncInvokeHttp(request, AIDataLakeMeta.executeAuraDataframeJobMaintenanceQuery);
+    }
+
+    /**
+     * 下发python job作业的运维SQL
+     *
+     * 下发python job作业的运维SQL。
+     * 用户通过此接口，带job_id和session_id下发运维查询，jobserver按(job_id, session_id)寻址到cn_instance_id，调用内核维护会话执行查询并同步返回结果。
+     * 此接口为同步接口，无配套使用接口和特殊场景。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExecuteAuraDataframeJobMaintenanceQueryRequest 请求对象
+     * @return AsyncInvoker<ExecuteAuraDataframeJobMaintenanceQueryRequest, ExecuteAuraDataframeJobMaintenanceQueryResponse>
+     */
+    public AsyncInvoker<ExecuteAuraDataframeJobMaintenanceQueryRequest, ExecuteAuraDataframeJobMaintenanceQueryResponse> executeAuraDataframeJobMaintenanceQueryAsyncInvoker(
+        ExecuteAuraDataframeJobMaintenanceQueryRequest request) {
+        return new AsyncInvoker<>(request, AIDataLakeMeta.executeAuraDataframeJobMaintenanceQuery, hcClient);
     }
 
     /**

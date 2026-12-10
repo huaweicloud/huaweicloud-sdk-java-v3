@@ -30,7 +30,7 @@ public class CreateCoreCodeInterpreterRequestBody {
     private String description;
 
     /**
-     * **参数解释：** 工具认证方式。 **约束限制：** 不涉及。 **取值范围：** `API_KEY`: 使用 API 密钥认证。 `IAM`: 使用 IAM认证。 **默认取值：** IAM。
+     * **参数解释：** 工具认证方式。 **约束限制：** 不涉及。 **取值范围：** `API_KEY`: 使用 API 密钥认证。 `IAM`: 使用 IAM认证。 **默认取值：** 不涉及。
      */
     public static final class AuthTypeEnum {
 
@@ -105,6 +105,11 @@ public class CreateCoreCodeInterpreterRequestBody {
     private AuthTypeEnum authType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "api_key_name")
 
     private String apiKeyName;
@@ -133,6 +138,11 @@ public class CreateCoreCodeInterpreterRequestBody {
     @JsonProperty(value = "tags")
 
     private List<CoreToolsTag> tags = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "root_ca_certificates")
+
+    private List<RootCaCertificate> rootCaCertificates = null;
 
     public CreateCoreCodeInterpreterRequestBody withName(String name) {
         this.name = name;
@@ -174,7 +184,7 @@ public class CreateCoreCodeInterpreterRequestBody {
     }
 
     /**
-     * **参数解释：** 工具认证方式。 **约束限制：** 不涉及。 **取值范围：** `API_KEY`: 使用 API 密钥认证。 `IAM`: 使用 IAM认证。 **默认取值：** IAM。
+     * **参数解释：** 工具认证方式。 **约束限制：** 不涉及。 **取值范围：** `API_KEY`: 使用 API 密钥认证。 `IAM`: 使用 IAM认证。 **默认取值：** 不涉及。
      * @return authType
      */
     public AuthTypeEnum getAuthType() {
@@ -185,13 +195,30 @@ public class CreateCoreCodeInterpreterRequestBody {
         this.authType = authType;
     }
 
+    public CreateCoreCodeInterpreterRequestBody withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启IAM入站细粒度鉴权。 **约束限制：** 可选参数，默认false。仅在auth_type为IAM时允许设为true，若auth_type不为IAM时设为true，将返回400参数错误。 **取值范围：** true或false。 **默认取值：** false。
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
     public CreateCoreCodeInterpreterRequestBody withApiKeyName(String apiKeyName) {
         this.apiKeyName = apiKeyName;
         return this;
     }
 
     /**
-     * **参数解释：** API Key名称。 **约束限制：** 不涉及。 **取值范围：** 满足正则^[a-zA-Z0-9_-]{1,64}$，即只能包含数字、字母、下划线、中划线，且长度必须在1-64个字符之间。 **默认取值：** 不涉及。
+     * **参数解释：** API Key名称。 **约束限制：** 仅在auth_type为API_KEY时生效且为必填。 **取值范围：** 满足正则^[a-zA-Z0-9_-]{1,64}$，即只能包含数字、字母、下划线、中划线，且长度必须在1-64个字符之间。 **默认取值：** 不涉及。
      * @return apiKeyName
      */
     public String getApiKeyName() {
@@ -279,7 +306,7 @@ public class CreateCoreCodeInterpreterRequestBody {
     }
 
     /**
-     * **参数解释：** 代码解释器入口的AgentGateway的ID。 **约束限制：** 必须为已存在AgentGateway的ID，或者缺省为空，使用租户默认AgentGateway接入。 **取值范围：** 从AgentGateway实例获取，或默认不填。 **默认取值：** 不涉及。
+     * **参数解释：** 代码解释器入口的AgentGateway的ID。 **约束限制：** 必须为已存在AgentGateway的ID，或者缺省为空，使用租户默认AgentGateway接入。 **取值范围：** 符合UUID格式的36位字符串。 **默认取值：** 不涉及。
      * @return agentGatewayId
      */
     public UUID getAgentGatewayId() {
@@ -312,7 +339,7 @@ public class CreateCoreCodeInterpreterRequestBody {
     }
 
     /**
-     * **参数解释：** 资源标签。 **约束限制：** 同一个资源的标签key不能重复、标签列表最多支持20个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源标签，包含key和value字段的标签键值对列表。 **约束限制：** 同一个资源的标签key不能重复、标签列表最多支持20个。
      * @return tags
      */
     public List<CoreToolsTag> getTags() {
@@ -321,6 +348,40 @@ public class CreateCoreCodeInterpreterRequestBody {
 
     public void setTags(List<CoreToolsTag> tags) {
         this.tags = tags;
+    }
+
+    public CreateCoreCodeInterpreterRequestBody withRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
+        return this;
+    }
+
+    public CreateCoreCodeInterpreterRequestBody addRootCaCertificatesItem(RootCaCertificate rootCaCertificatesItem) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        this.rootCaCertificates.add(rootCaCertificatesItem);
+        return this;
+    }
+
+    public CreateCoreCodeInterpreterRequestBody withRootCaCertificates(
+        Consumer<List<RootCaCertificate>> rootCaCertificatesSetter) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        rootCaCertificatesSetter.accept(this.rootCaCertificates);
+        return this;
+    }
+
+    /**
+     * **参数解释：** CSMS 凭据（CA 证书）引用列表，元素为对象。 **约束限制：** 最多 10 个；name 需要满足正则表达式：^[a-zA-Z0-9_-]{1,64}$。 **取值范围：** name 需要满足正则表达式：^[a-zA-Z0-9_-]{1,64}$。 **默认取值：** 不传表示不配置企业 RootCA。
+     * @return rootCaCertificates
+     */
+    public List<RootCaCertificate> getRootCaCertificates() {
+        return rootCaCertificates;
+    }
+
+    public void setRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
     }
 
     @Override
@@ -333,11 +394,14 @@ public class CreateCoreCodeInterpreterRequestBody {
         }
         CreateCoreCodeInterpreterRequestBody that = (CreateCoreCodeInterpreterRequestBody) obj;
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
-            && Objects.equals(this.authType, that.authType) && Objects.equals(this.apiKeyName, that.apiKeyName)
+            && Objects.equals(this.authType, that.authType)
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission)
+            && Objects.equals(this.apiKeyName, that.apiKeyName)
             && Objects.equals(this.executionAgencyName, that.executionAgencyName)
             && Objects.equals(this.observability, that.observability)
             && Objects.equals(this.networkConfig, that.networkConfig)
-            && Objects.equals(this.agentGatewayId, that.agentGatewayId) && Objects.equals(this.tags, that.tags);
+            && Objects.equals(this.agentGatewayId, that.agentGatewayId) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.rootCaCertificates, that.rootCaCertificates);
     }
 
     @Override
@@ -345,12 +409,14 @@ public class CreateCoreCodeInterpreterRequestBody {
         return Objects.hash(name,
             description,
             authType,
+            isCheckPermission,
             apiKeyName,
             executionAgencyName,
             observability,
             networkConfig,
             agentGatewayId,
-            tags);
+            tags,
+            rootCaCertificates);
     }
 
     @Override
@@ -360,12 +426,14 @@ public class CreateCoreCodeInterpreterRequestBody {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
         sb.append("    apiKeyName: ").append(toIndentedString(apiKeyName)).append("\n");
         sb.append("    executionAgencyName: ").append(toIndentedString(executionAgencyName)).append("\n");
         sb.append("    observability: ").append(toIndentedString(observability)).append("\n");
         sb.append("    networkConfig: ").append(toIndentedString(networkConfig)).append("\n");
         sb.append("    agentGatewayId: ").append(toIndentedString(agentGatewayId)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    rootCaCertificates: ").append(toIndentedString(rootCaCertificates)).append("\n");
         sb.append("}");
         return sb.toString();
     }

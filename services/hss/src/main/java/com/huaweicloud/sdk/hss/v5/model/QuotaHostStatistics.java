@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 配额主机统计信息
+ * QuotaHostStatistics
  */
 public class QuotaHostStatistics {
 
@@ -41,7 +41,7 @@ public class QuotaHostStatistics {
     }
 
     /**
-     * **参数解释**: 配额版本 **取值范围**: - hss.version.basic：基础版 - hss.version.advanced：高级版 - hss.version.enterprise：企业版 - hss.version.premium：旗舰版 - hss.version.container：容器版 - hss.version.wtp：网页防篡改版 - hss.version.container_wtp：容器网页防篡改版 
+     * **参数解释**: 版本 **取值范围**: - basic：基础版 - advanced：专业版 - enterprise：企业版 - premium：旗舰版 - container：容器版 - wtp：网页防篡改版 - container_wtp：容器网页防篡改版 
      * @return version
      */
     public String getVersion() {
@@ -58,7 +58,9 @@ public class QuotaHostStatistics {
     }
 
     /**
-     * **参数解释**: 该版本配额总数 **取值范围**: 最小值0，最大值2147483647 
+     * **参数解释**: 总数 **取值范围**: 最小值0，最大值2147483647 
+     * minimum: 0
+     * maximum: 2147483647
      * @return totalNum
      */
     public Integer getTotalNum() {
@@ -75,7 +77,9 @@ public class QuotaHostStatistics {
     }
 
     /**
-     * **参数解释**: 即将过期的配额数量 **取值范围**: 最小值0，最大值2147483647 
+     * **参数解释**: 即将过期数量 **取值范围**: 最小值0，最大值2147483647 
+     * minimum: 0
+     * maximum: 2147483647
      * @return aboutToExpireNum
      */
     public Integer getAboutToExpireNum() {
@@ -92,7 +96,9 @@ public class QuotaHostStatistics {
     }
 
     /**
-     * **参数解释**: 空闲配额数量 **取值范围**: 最小值0，最大值2147483647 
+     * **参数解释**: 空闲数量 **取值范围**: 最小值0，最大值2147483647 
+     * minimum: 0
+     * maximum: 2147483647
      * @return idleNum
      */
     public Integer getIdleNum() {
@@ -109,7 +115,9 @@ public class QuotaHostStatistics {
     }
 
     /**
-     * **参数解释**: 已使用该版本配额的主机数量 **取值范围**: 最小值0，最大值2147483647 
+     * **参数解释**: 防护主机数量。 **取值范围**: 最小值1，最大值2000000 
+     * minimum: 0
+     * maximum: 2000000
      * @return hostNum
      */
     public Integer getHostNum() {

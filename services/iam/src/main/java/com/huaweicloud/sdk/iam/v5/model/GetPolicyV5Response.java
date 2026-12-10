@@ -15,16 +15,16 @@ public class GetPolicyV5Response extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "policy")
 
-    private Policy policy;
+    private PolicyWithTags policy;
 
-    public GetPolicyV5Response withPolicy(Policy policy) {
+    public GetPolicyV5Response withPolicy(PolicyWithTags policy) {
         this.policy = policy;
         return this;
     }
 
-    public GetPolicyV5Response withPolicy(Consumer<Policy> policySetter) {
+    public GetPolicyV5Response withPolicy(Consumer<PolicyWithTags> policySetter) {
         if (this.policy == null) {
-            this.policy = new Policy();
+            this.policy = new PolicyWithTags();
             policySetter.accept(this.policy);
         }
 
@@ -35,11 +35,11 @@ public class GetPolicyV5Response extends SdkResponse {
      * Get policy
      * @return policy
      */
-    public Policy getPolicy() {
+    public PolicyWithTags getPolicy() {
         return policy;
     }
 
-    public void setPolicy(Policy policy) {
+    public void setPolicy(PolicyWithTags policy) {
         this.policy = policy;
     }
 

@@ -26,7 +26,7 @@ public class CoreSpaceMemoryStrategyStepRequestBody {
     }
 
     /**
-     * **参数解释：** 步骤执行顺序，从 1 开始。 **约束限制：** 不涉及。 **取值范围：** 1-20 **默认取值：** 不涉及。 
+     * **参数解释：** 步骤执行顺序，从 1 开始。 **约束限制：** - steps 数组长度必须与所选 strategy_type 的内置模板步数一致：   semantic: 2步, summary: 1步, user_preference: 2步, episodic: 3步, procedural: 2步 - step_order 不可重复，且顺序须与模板一致。 - 每个 step 仅可自定义 instruction，其余属性继承自内置模板 **取值范围：** 1-20 **默认取值：** 不涉及。 
      * minimum: 1
      * maximum: 20
      * @return stepOrder
@@ -45,7 +45,7 @@ public class CoreSpaceMemoryStrategyStepRequestBody {
     }
 
     /**
-     * **参数解释：** 步骤指令（Prompt 模板）。 **约束限制：** 长度不超过50000字符。 **取值范围：** 长度0-50000字符。 **默认取值：** 不传使用默认模板。 
+     * **参数解释：** 步骤指令（Prompt 模板）。 **约束限制：** 不涉及。 **取值范围：** 支持中文字符、英文字母、数字及常用标点符号，长度0-50000字符。 **默认取值：** 不传使用默认模板，可通过获取内置记忆策略列表接口查看默认模板内容。 
      * @return instruction
      */
     public String getInstruction() {

@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.aidatalake.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -25,6 +27,11 @@ public class CreateDataframeJobRequestBody {
     @JsonProperty(value = "endpoint_name")
 
     private String endpointName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "worker_group_names")
+
+    private List<String> workerGroupNames = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "agency_name")
@@ -87,6 +94,39 @@ public class CreateDataframeJobRequestBody {
         this.endpointName = endpointName;
     }
 
+    public CreateDataframeJobRequestBody withWorkerGroupNames(List<String> workerGroupNames) {
+        this.workerGroupNames = workerGroupNames;
+        return this;
+    }
+
+    public CreateDataframeJobRequestBody addWorkerGroupNamesItem(String workerGroupNamesItem) {
+        if (this.workerGroupNames == null) {
+            this.workerGroupNames = new ArrayList<>();
+        }
+        this.workerGroupNames.add(workerGroupNamesItem);
+        return this;
+    }
+
+    public CreateDataframeJobRequestBody withWorkerGroupNames(Consumer<List<String>> workerGroupNamesSetter) {
+        if (this.workerGroupNames == null) {
+            this.workerGroupNames = new ArrayList<>();
+        }
+        workerGroupNamesSetter.accept(this.workerGroupNames);
+        return this;
+    }
+
+    /**
+     * **参数解释**：工作组名称。 **约束限制**：不涉及。 **取值范围**：长度为1~63个字符，支持字母、数字和中划线的组合。 **默认取值**：不涉及。
+     * @return workerGroupNames
+     */
+    public List<String> getWorkerGroupNames() {
+        return workerGroupNames;
+    }
+
+    public void setWorkerGroupNames(List<String> workerGroupNames) {
+        this.workerGroupNames = workerGroupNames;
+    }
+
     public CreateDataframeJobRequestBody withAgencyName(String agencyName) {
         this.agencyName = agencyName;
         return this;
@@ -140,13 +180,14 @@ public class CreateDataframeJobRequestBody {
         }
         CreateDataframeJobRequestBody that = (CreateDataframeJobRequestBody) obj;
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
-            && Objects.equals(this.endpointName, that.endpointName) && Objects.equals(this.agencyName, that.agencyName)
-            && Objects.equals(this.config, that.config);
+            && Objects.equals(this.endpointName, that.endpointName)
+            && Objects.equals(this.workerGroupNames, that.workerGroupNames)
+            && Objects.equals(this.agencyName, that.agencyName) && Objects.equals(this.config, that.config);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, endpointName, agencyName, config);
+        return Objects.hash(name, description, endpointName, workerGroupNames, agencyName, config);
     }
 
     @Override
@@ -156,6 +197,7 @@ public class CreateDataframeJobRequestBody {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    endpointName: ").append(toIndentedString(endpointName)).append("\n");
+        sb.append("    workerGroupNames: ").append(toIndentedString(workerGroupNames)).append("\n");
         sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
         sb.append("    config: ").append(toIndentedString(config)).append("\n");
         sb.append("}");

@@ -30,6 +30,16 @@ public class ListPropertyActiveControlsRequest {
 
     private String property;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "limit")
+
+    private Integer limit;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "offset")
+
+    private Integer offset;
+
     public ListPropertyActiveControlsRequest withEdgeNodeId(String edgeNodeId) {
         this.edgeNodeId = edgeNodeId;
         return this;
@@ -98,6 +108,44 @@ public class ListPropertyActiveControlsRequest {
         this.property = property;
     }
 
+    public ListPropertyActiveControlsRequest withLimit(Integer limit) {
+        this.limit = limit;
+        return this;
+    }
+
+    /**
+     * 每页记录数，默认值为10，取值区间为1-1000
+     * minimum: 1
+     * maximum: 1000
+     * @return limit
+     */
+    public Integer getLimit() {
+        return limit;
+    }
+
+    public void setLimit(Integer limit) {
+        this.limit = limit;
+    }
+
+    public ListPropertyActiveControlsRequest withOffset(Integer offset) {
+        this.offset = offset;
+        return this;
+    }
+
+    /**
+     * 查询的起始位置，取值范围为非负整数，默认为0
+     * minimum: 0
+     * maximum: 1000000
+     * @return offset
+     */
+    public Integer getOffset() {
+        return offset;
+    }
+
+    public void setOffset(Integer offset) {
+        this.offset = offset;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -108,12 +156,13 @@ public class ListPropertyActiveControlsRequest {
         }
         ListPropertyActiveControlsRequest that = (ListPropertyActiveControlsRequest) obj;
         return Objects.equals(this.edgeNodeId, that.edgeNodeId) && Objects.equals(this.deviceId, that.deviceId)
-            && Objects.equals(this.serviceId, that.serviceId) && Objects.equals(this.property, that.property);
+            && Objects.equals(this.serviceId, that.serviceId) && Objects.equals(this.property, that.property)
+            && Objects.equals(this.limit, that.limit) && Objects.equals(this.offset, that.offset);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(edgeNodeId, deviceId, serviceId, property);
+        return Objects.hash(edgeNodeId, deviceId, serviceId, property, limit, offset);
     }
 
     @Override
@@ -124,6 +173,8 @@ public class ListPropertyActiveControlsRequest {
         sb.append("    deviceId: ").append(toIndentedString(deviceId)).append("\n");
         sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
         sb.append("    property: ").append(toIndentedString(property)).append("\n");
+        sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+        sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("}");
         return sb.toString();
     }

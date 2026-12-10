@@ -579,8 +579,6 @@ import com.huaweicloud.sdk.gaussdb.v3.model.ShowLockWaitSessionRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLockWaitSessionResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLtsConfigsRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLtsConfigsResponse;
-import com.huaweicloud.sdk.gaussdb.v3.model.ShowMigrateInfoRequest;
-import com.huaweicloud.sdk.gaussdb.v3.model.ShowMigrateInfoResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowMultiTenantRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowMultiTenantResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowProxyConfigurationsRequest;
@@ -7269,34 +7267,6 @@ public class GaussDBMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowLtsConfigsRequest::getXLanguage, ShowLtsConfigsRequest::setXLanguage));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowMigrateInfoRequest, ShowMigrateInfoResponse> showMigrateInfo =
-        genForShowMigrateInfo();
-
-    private static HttpRequestDef<ShowMigrateInfoRequest, ShowMigrateInfoResponse> genForShowMigrateInfo() {
-        // basic
-        HttpRequestDef.Builder<ShowMigrateInfoRequest, ShowMigrateInfoResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ShowMigrateInfoRequest.class, ShowMigrateInfoResponse.class)
-                .withName("ShowMigrateInfo")
-                .withUri("/v3/{project_id}/migration/{instance_id}/info")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("instance_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowMigrateInfoRequest::getInstanceId, ShowMigrateInfoRequest::setInstanceId));
-        builder.<String>withRequestField("X-Language",
-            LocationType.Header,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowMigrateInfoRequest::getXLanguage, ShowMigrateInfoRequest::setXLanguage));
 
         // response
 

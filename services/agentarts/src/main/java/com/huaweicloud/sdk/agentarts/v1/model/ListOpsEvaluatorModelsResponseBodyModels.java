@@ -211,7 +211,7 @@ public class ListOpsEvaluatorModelsResponseBodyModels {
     }
 
     /**
-     * **参数解释：** 模型生成随机性（Temperature）的上限值。 **取值范围：** 符合浮点数格式的字符串。 
+     * **参数解释：** 模型生成随机性（Temperature）的上限值。 **取值范围：** 0~1 之间的浮点数。 
      * @return temperatureTop
      */
     public String getTemperatureTop() {
@@ -228,7 +228,7 @@ public class ListOpsEvaluatorModelsResponseBodyModels {
     }
 
     /**
-     * **参数解释：** 模型生成随机性（Temperature）的下限值。 **取值范围：** 符合浮点数格式的字符串。 
+     * **参数解释：** 模型生成随机性（Temperature）的下限值。 **取值范围：** 0~1 之间的浮点数。 
      * @return temperatureBottom
      */
     public String getTemperatureBottom() {
@@ -245,7 +245,7 @@ public class ListOpsEvaluatorModelsResponseBodyModels {
     }
 
     /**
-     * **参数解释：** 核采样（TopP）的概率上限值。  **取值范围：** 符合浮点数格式的字符串。 
+     * **参数解释：** 核采样（TopP）的概率上限值。  **取值范围：** 0~1 之间的浮点数。 
      * @return topPTop
      */
     public String getTopPTop() {
@@ -262,7 +262,7 @@ public class ListOpsEvaluatorModelsResponseBodyModels {
     }
 
     /**
-     * **参数解释：** 核采样（TopP）的概率下限值。 **取值范围：** 符合浮点数格式的字符串。 
+     * **参数解释：** 核采样（TopP）的概率下限值。 **取值范围：** 0~1 之间的浮点数。 
      * @return topPBottom
      */
     public String getTopPBottom() {

@@ -303,6 +303,36 @@ public class Function {
 
     private List<FunctionResourceUri> resourceUris = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "catalog_id")
+
+    private String catalogId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "database_id")
+
+    private String databaseId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "function_id")
+
+    private String functionId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parameters")
+
+    private Map<String, String> parameters = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "update_time")
+
+    private OffsetDateTime updateTime;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "version_id")
+
+    private String versionId;
+
     public Function withCatalogName(String catalogName) {
         this.catalogName = catalogName;
         return this;
@@ -489,6 +519,124 @@ public class Function {
         this.resourceUris = resourceUris;
     }
 
+    public Function withCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+        return this;
+    }
+
+    /**
+     * catalogID。
+     * @return catalogId
+     */
+    public String getCatalogId() {
+        return catalogId;
+    }
+
+    public void setCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+    }
+
+    public Function withDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+        return this;
+    }
+
+    /**
+     * 数据库ID。
+     * @return databaseId
+     */
+    public String getDatabaseId() {
+        return databaseId;
+    }
+
+    public void setDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+    }
+
+    public Function withFunctionId(String functionId) {
+        this.functionId = functionId;
+        return this;
+    }
+
+    /**
+     * 函数ID。
+     * @return functionId
+     */
+    public String getFunctionId() {
+        return functionId;
+    }
+
+    public void setFunctionId(String functionId) {
+        this.functionId = functionId;
+    }
+
+    public Function withParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+        return this;
+    }
+
+    public Function putParametersItem(String key, String parametersItem) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        this.parameters.put(key, parametersItem);
+        return this;
+    }
+
+    public Function withParameters(Consumer<Map<String, String>> parametersSetter) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        parametersSetter.accept(this.parameters);
+        return this;
+    }
+
+    /**
+     * 参数
+     * @return parameters
+     */
+    public Map<String, String> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+    }
+
+    public Function withUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+        return this;
+    }
+
+    /**
+     * 函数元数据最后一次修改时间。
+     * @return updateTime
+     */
+    public OffsetDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    public Function withVersionId(String versionId) {
+        this.versionId = versionId;
+        return this;
+    }
+
+    /**
+     * 版本ID
+     * @return versionId
+     */
+    public String getVersionId() {
+        return versionId;
+    }
+
+    public void setVersionId(String versionId) {
+        this.versionId = versionId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -505,7 +653,10 @@ public class Function {
             && Objects.equals(this.ownerType, that.ownerType)
             && Objects.equals(this.ownerAuthSourceType, that.ownerAuthSourceType)
             && Objects.equals(this.className, that.className) && Objects.equals(this.createTime, that.createTime)
-            && Objects.equals(this.resourceUris, that.resourceUris);
+            && Objects.equals(this.resourceUris, that.resourceUris) && Objects.equals(this.catalogId, that.catalogId)
+            && Objects.equals(this.databaseId, that.databaseId) && Objects.equals(this.functionId, that.functionId)
+            && Objects.equals(this.parameters, that.parameters) && Objects.equals(this.updateTime, that.updateTime)
+            && Objects.equals(this.versionId, that.versionId);
     }
 
     @Override
@@ -519,7 +670,13 @@ public class Function {
             ownerAuthSourceType,
             className,
             createTime,
-            resourceUris);
+            resourceUris,
+            catalogId,
+            databaseId,
+            functionId,
+            parameters,
+            updateTime,
+            versionId);
     }
 
     @Override
@@ -536,6 +693,12 @@ public class Function {
         sb.append("    className: ").append(toIndentedString(className)).append("\n");
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
         sb.append("    resourceUris: ").append(toIndentedString(resourceUris)).append("\n");
+        sb.append("    catalogId: ").append(toIndentedString(catalogId)).append("\n");
+        sb.append("    databaseId: ").append(toIndentedString(databaseId)).append("\n");
+        sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
+        sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
+        sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
+        sb.append("    versionId: ").append(toIndentedString(versionId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

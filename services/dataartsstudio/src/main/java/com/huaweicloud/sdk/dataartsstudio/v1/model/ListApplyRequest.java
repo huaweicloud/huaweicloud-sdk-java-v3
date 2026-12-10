@@ -155,7 +155,7 @@ public class ListApplyRequest {
     }
 
     /**
-     * 查询起始坐标, 即跳过前X条数据。仅支持0或limit的整数倍，不满足则向下取整。
+     * 查询起始坐标，即跳过前X条数据。仅支持0或limit的整数倍，不满足则向下取整。
      * @return offset
      */
     public Integer getOffset() {
@@ -172,7 +172,7 @@ public class ListApplyRequest {
     }
 
     /**
-     * 查询条数, 即查询Y条数据。
+     * 查询条数，即查询Y条数据。
      * @return limit
      */
     public Integer getLimit() {
@@ -189,7 +189,7 @@ public class ListApplyRequest {
     }
 
     /**
-     * api名称。
+     * API名称。
      * @return apiName
      */
     public String getApiName() {
@@ -206,7 +206,7 @@ public class ListApplyRequest {
     }
 
     /**
-     * 查询类型, 0:收到的申请(待审核), 1:收到的申请(已审核), 2:发出的申请(开发), 3:发出的申请(调用)。
+     * 查询类型，0:收到的申请（待审核），1:收到的申请（已审核），2:发出的申请（开发），3:发出的申请（调用）。
      * @return queryType
      */
     public Integer getQueryType() {

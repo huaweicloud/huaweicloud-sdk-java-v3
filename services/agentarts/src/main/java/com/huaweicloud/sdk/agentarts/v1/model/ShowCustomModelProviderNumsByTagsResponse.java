@@ -23,6 +23,8 @@ public class ShowCustomModelProviderNumsByTagsResponse extends SdkResponse {
 
     /**
      * **参数解释：** 总记录数。 **取值范围：** 非负整数。 
+     * minimum: 0
+     * maximum: 65535
      * @return totalCount
      */
     public Integer getTotalCount() {

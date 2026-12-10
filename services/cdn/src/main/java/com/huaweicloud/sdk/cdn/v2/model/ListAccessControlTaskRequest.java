@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ListAccessControlTaskRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "task_id")
+
+    private String taskId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "start_time")
 
     private Long startTime;
@@ -34,6 +39,23 @@ public class ListAccessControlTaskRequest {
     @JsonProperty(value = "status")
 
     private String status;
+
+    public ListAccessControlTaskRequest withTaskId(String taskId) {
+        this.taskId = taskId;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 封禁/解禁任务ID **约束限制：** 不涉及 **取值范围：** 不涉及 **默认取值：** 不涉及
+     * @return taskId
+     */
+    public String getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
 
     public ListAccessControlTaskRequest withStartTime(Long startTime) {
         this.startTime = startTime;
@@ -129,20 +151,21 @@ public class ListAccessControlTaskRequest {
             return false;
         }
         ListAccessControlTaskRequest that = (ListAccessControlTaskRequest) obj;
-        return Objects.equals(this.startTime, that.startTime) && Objects.equals(this.endTime, that.endTime)
-            && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit)
-            && Objects.equals(this.status, that.status);
+        return Objects.equals(this.taskId, that.taskId) && Objects.equals(this.startTime, that.startTime)
+            && Objects.equals(this.endTime, that.endTime) && Objects.equals(this.offset, that.offset)
+            && Objects.equals(this.limit, that.limit) && Objects.equals(this.status, that.status);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(startTime, endTime, offset, limit, status);
+        return Objects.hash(taskId, startTime, endTime, offset, limit, status);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListAccessControlTaskRequest {\n");
+        sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
         sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
         sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");

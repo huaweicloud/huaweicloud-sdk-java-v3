@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 授权器配置。
+ * **参数解释：** 授权器配置。 **约束限制：** - 当authorizer_type的值为CUSTOM_JWT时，须配置custom_jwt_authorizer。 - 当authorizer_type的值为API_KEY时，须配置key_auth。 - 当authorizer_type的值为IAM时，此字段可选或为空。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayAuthorizerConfiguration {
 

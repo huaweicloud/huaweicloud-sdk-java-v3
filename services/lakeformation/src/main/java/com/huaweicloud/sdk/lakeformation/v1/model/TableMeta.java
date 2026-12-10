@@ -222,6 +222,11 @@ public class TableMeta {
 
     private List<Column> partitionKeys = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "external_table_id")
+
+    private String externalTableId;
+
     public TableMeta withCatalogName(String catalogName) {
         this.catalogName = catalogName;
         return this;
@@ -390,6 +395,23 @@ public class TableMeta {
         this.partitionKeys = partitionKeys;
     }
 
+    public TableMeta withExternalTableId(String externalTableId) {
+        this.externalTableId = externalTableId;
+        return this;
+    }
+
+    /**
+     * 用户端表id，创建时指定，不可修改。
+     * @return externalTableId
+     */
+    public String getExternalTableId() {
+        return externalTableId;
+    }
+
+    public void setExternalTableId(String externalTableId) {
+        this.externalTableId = externalTableId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -403,13 +425,21 @@ public class TableMeta {
             && Objects.equals(this.databaseName, that.databaseName) && Objects.equals(this.tableName, that.tableName)
             && Objects.equals(this.tableType, that.tableType) && Objects.equals(this.comments, that.comments)
             && Objects.equals(this.tableFormat, that.tableFormat) && Objects.equals(this.columns, that.columns)
-            && Objects.equals(this.partitionKeys, that.partitionKeys);
+            && Objects.equals(this.partitionKeys, that.partitionKeys)
+            && Objects.equals(this.externalTableId, that.externalTableId);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(catalogName, databaseName, tableName, tableType, comments, tableFormat, columns, partitionKeys);
+        return Objects.hash(catalogName,
+            databaseName,
+            tableName,
+            tableType,
+            comments,
+            tableFormat,
+            columns,
+            partitionKeys,
+            externalTableId);
     }
 
     @Override
@@ -424,6 +454,7 @@ public class TableMeta {
         sb.append("    tableFormat: ").append(toIndentedString(tableFormat)).append("\n");
         sb.append("    columns: ").append(toIndentedString(columns)).append("\n");
         sb.append("    partitionKeys: ").append(toIndentedString(partitionKeys)).append("\n");
+        sb.append("    externalTableId: ").append(toIndentedString(externalTableId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

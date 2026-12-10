@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 认证类型。 OTP：OTP辅助认证 RADIUS: RADIUS认证
+ * 认证类型。 NONE：无辅助认证类型 OTP：OTP辅助认证 HMFA：硬件MFA辅助认证 RADIUS_GATEWAY：一步法RADIUS辅助认证 RADIUS：RADIUS辅助认证 SMS_MFA：短信MFA辅助认证
  */
 public class AuthAssistEnum {
 
@@ -27,6 +27,11 @@ public class AuthAssistEnum {
      */
     public static final AuthAssistEnum RADIUS = new AuthAssistEnum("RADIUS");
 
+    /**
+     * Enum SMS_MFA for value: "SMS_MFA"
+     */
+    public static final AuthAssistEnum SMS_MFA = new AuthAssistEnum("SMS_MFA");
+
     private static final Map<String, AuthAssistEnum> STATIC_FIELDS = createStaticFields();
 
     private static Map<String, AuthAssistEnum> createStaticFields() {
@@ -34,6 +39,7 @@ public class AuthAssistEnum {
         map.put("OTP", OTP);
         map.put("RADIUS_GATEWAY", RADIUS_GATEWAY);
         map.put("RADIUS", RADIUS);
+        map.put("SMS_MFA", SMS_MFA);
         return Collections.unmodifiableMap(map);
     }
 

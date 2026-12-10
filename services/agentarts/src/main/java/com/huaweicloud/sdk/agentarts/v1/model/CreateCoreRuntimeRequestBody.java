@@ -154,13 +154,23 @@ public class CreateCoreRuntimeRequestBody {
 
     private ArchEnum arch;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "lifecycle_config")
+
+    private CoreRunLifecycleConfig lifecycleConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "specs")
+
+    private CoreRuntimeSpecsReq specs;
+
     public CreateCoreRuntimeRequestBody withName(String name) {
         this.name = name;
         return this;
     }
 
     /**
-     * **参数解释**：  Agent运行时名称，用于在租户内部唯一标识一个Agent运行时。 **约束限制**: 同一账号下名称不可重复。 **取值范围**： 以小写字母开头，以小写字母或数字结尾，可以包含小写字母、数字和中划线，长度为2-48个字符。 **默认取值**: 不涉及。
+     * **参数解释**： Agent运行时名称，用于在租户内部唯一标识一个Agent运行时。 **约束限制**: 同一账号下名称不可重复。 **取值范围**： 以小写字母开头，以小写字母或数字结尾，可以包含小写字母、数字和中划线，长度为2-48个字符。 **默认取值**: 不涉及。
      * @return name
      */
     public String getName() {
@@ -177,7 +187,7 @@ public class CreateCoreRuntimeRequestBody {
     }
 
     /**
-     * **参数解释**：  描述信息，用于对Agent运行时的内容和用途进行简要说明。 **约束限制**: 不涉及。 **取值范围**： 长度为 0 - 4096 个字符。 **默认取值**: 不涉及。
+     * **参数解释**： 描述信息，用于对Agent运行时的内容和用途进行简要说明。 **约束限制**: 不涉及。 **取值范围**： 长度为 0 - 4096 个字符。 **默认取值**: 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -239,7 +249,7 @@ public class CreateCoreRuntimeRequestBody {
     }
 
     /**
-     * **参数解释**: 环境变量配置列表，用于配置运行时环境变量。 **约束限制**: 总大小约束2MB。 **取值范围**: 支持0 - 1024个元素。 **默认取值**: 不涉及。 
+     * **参数解释**: 环境变量配置列表，用于配置运行时环境变量。 **约束限制**: 总大小约束2MB。 **取值范围**: 支持0 - 500个元素。 **默认取值**: 不涉及。 
      * @return environmentVariables
      */
     public List<CoreRunEnvironmentVariable> getEnvironmentVariables() {
@@ -326,7 +336,7 @@ public class CreateCoreRuntimeRequestBody {
     }
 
     /**
-     * **参数解释**：  Agent网关的唯一ID，用户可以通过AgentGateway的查询网关实例列表接口来查询到对应的网关ID。 **约束限制**: 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值**: 不涉及。
+     * **参数解释**： Agent网关的唯一ID，用户可以通过AgentGateway的查询网关实例列表接口来查询到对应的网关ID。 **约束限制**: 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值**: 不涉及。
      * @return agentGatewayId
      */
     public UUID getAgentGatewayId() {
@@ -352,7 +362,7 @@ public class CreateCoreRuntimeRequestBody {
     }
 
     /**
-     * **参数解释**: 智能体调用相关配置。 **约束限制**: 不涉及。 **取值范围**: 不涉及。 **默认取值**: 不涉及。 
+     * Get invokeConfig
      * @return invokeConfig
      */
     public CoreRunInvokeConfig getInvokeConfig() {
@@ -465,6 +475,58 @@ public class CreateCoreRuntimeRequestBody {
         this.arch = arch;
     }
 
+    public CreateCoreRuntimeRequestBody withLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+        return this;
+    }
+
+    public CreateCoreRuntimeRequestBody withLifecycleConfig(Consumer<CoreRunLifecycleConfig> lifecycleConfigSetter) {
+        if (this.lifecycleConfig == null) {
+            this.lifecycleConfig = new CoreRunLifecycleConfig();
+            lifecycleConfigSetter.accept(this.lifecycleConfig);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get lifecycleConfig
+     * @return lifecycleConfig
+     */
+    public CoreRunLifecycleConfig getLifecycleConfig() {
+        return lifecycleConfig;
+    }
+
+    public void setLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+    }
+
+    public CreateCoreRuntimeRequestBody withSpecs(CoreRuntimeSpecsReq specs) {
+        this.specs = specs;
+        return this;
+    }
+
+    public CreateCoreRuntimeRequestBody withSpecs(Consumer<CoreRuntimeSpecsReq> specsSetter) {
+        if (this.specs == null) {
+            this.specs = new CoreRuntimeSpecsReq();
+            specsSetter.accept(this.specs);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get specs
+     * @return specs
+     */
+    public CoreRuntimeSpecsReq getSpecs() {
+        return specs;
+    }
+
+    public void setSpecs(CoreRuntimeSpecsReq specs) {
+        this.specs = specs;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -484,7 +546,8 @@ public class CreateCoreRuntimeRequestBody {
             && Objects.equals(this.invokeConfig, that.invokeConfig)
             && Objects.equals(this.observability, that.observability)
             && Objects.equals(this.storageConfig, that.storageConfig) && Objects.equals(this.tags, that.tags)
-            && Objects.equals(this.arch, that.arch);
+            && Objects.equals(this.arch, that.arch) && Objects.equals(this.lifecycleConfig, that.lifecycleConfig)
+            && Objects.equals(this.specs, that.specs);
     }
 
     @Override
@@ -501,7 +564,9 @@ public class CreateCoreRuntimeRequestBody {
             observability,
             storageConfig,
             tags,
-            arch);
+            arch,
+            lifecycleConfig,
+            specs);
     }
 
     @Override
@@ -521,6 +586,8 @@ public class CreateCoreRuntimeRequestBody {
         sb.append("    storageConfig: ").append(toIndentedString(storageConfig)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    arch: ").append(toIndentedString(arch)).append("\n");
+        sb.append("    lifecycleConfig: ").append(toIndentedString(lifecycleConfig)).append("\n");
+        sb.append("    specs: ").append(toIndentedString(specs)).append("\n");
         sb.append("}");
         return sb.toString();
     }

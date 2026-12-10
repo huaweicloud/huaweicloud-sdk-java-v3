@@ -11,12 +11,12 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * 搜索操作配置。
+ * **参数解释：** 搜索操作配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewaySearchConfiguration {
 
     /**
-     * 搜索类型。
+     * **参数解释：** 搜索类型，该字段用于指定网关如何处理搜索操作。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义检索 **默认取值：** 不涉及。 
      */
     public static final class SearchTypeEnum {
 
@@ -100,7 +100,7 @@ public class CoreGatewaySearchConfiguration {
     }
 
     /**
-     * 搜索类型。
+     * **参数解释：** 搜索类型，该字段用于指定网关如何处理搜索操作。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义检索 **默认取值：** 不涉及。 
      * @return searchType
      */
     public SearchTypeEnum getSearchType() {
@@ -117,7 +117,7 @@ public class CoreGatewaySearchConfiguration {
     }
 
     /**
-     * 语义检索返回的工具数量。
+     * **参数解释：** 当search_type为semantic时，该字段可选。用于指定语义检索场景返回的工具数量。 **约束限制：** 不涉及。 **取值范围：** 取值为1-100个。 **默认取值：** 不涉及。 
      * minimum: 1
      * maximum: 100
      * @return topN
@@ -136,7 +136,7 @@ public class CoreGatewaySearchConfiguration {
     }
 
     /**
-     * 语义检索相似得分阈值。
+     * **参数解释：** 当search_type为semantic时，该字段可选。语义检索场景，只有工具的相似得分不低于该值时才会返回。 **约束限制：** 不涉及。 **取值范围：** 取值为0~1，满足正则表达式^(0|1|0\\.[0-9]|1\\.0)$。 **默认取值：** 0.7。 
      * @return scoreThreshold
      */
     public String getScoreThreshold() {

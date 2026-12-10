@@ -3,7 +3,10 @@ package com.huaweicloud.sdk.workspace.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * ImageInfo
@@ -69,6 +72,11 @@ public class ImageInfo {
     @JsonProperty(value = "kms_id")
 
     private String kmsId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private List<String> tags = null;
 
     public ImageInfo withId(String id) {
         this.id = id;
@@ -278,6 +286,39 @@ public class ImageInfo {
         this.kmsId = kmsId;
     }
 
+    public ImageInfo withTags(List<String> tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    public ImageInfo addTagsItem(String tagsItem) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        this.tags.add(tagsItem);
+        return this;
+    }
+
+    public ImageInfo withTags(Consumer<List<String>> tagsSetter) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        tagsSetter.accept(this.tags);
+        return this;
+    }
+
+    /**
+     * 镜像标签列表。
+     * @return tags
+     */
+    public List<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<String> tags) {
+        this.tags = tags;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -292,7 +333,8 @@ public class ImageInfo {
             && Objects.equals(this.osVersion, that.osVersion) && Objects.equals(this.diskFormat, that.diskFormat)
             && Objects.equals(this.name, that.name) && Objects.equals(this.minRam, that.minRam)
             && Objects.equals(this.minDisk, that.minDisk) && Objects.equals(this.productCode, that.productCode)
-            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.kmsId, that.kmsId);
+            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.kmsId, that.kmsId)
+            && Objects.equals(this.tags, that.tags);
     }
 
     @Override
@@ -308,7 +350,8 @@ public class ImageInfo {
             minDisk,
             productCode,
             createdAt,
-            kmsId);
+            kmsId,
+            tags);
     }
 
     @Override
@@ -327,6 +370,7 @@ public class ImageInfo {
         sb.append("    productCode: ").append(toIndentedString(productCode)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    kmsId: ").append(toIndentedString(kmsId)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();
     }

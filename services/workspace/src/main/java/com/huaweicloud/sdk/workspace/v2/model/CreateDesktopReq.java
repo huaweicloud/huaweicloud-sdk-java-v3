@@ -164,9 +164,24 @@ public class CreateDesktopReq {
     private Boolean emailNotification;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "disable_scheduled_stop_vm")
+
+    private Boolean disableScheduledStopVm;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "enterprise_project_id")
 
     private String enterpriseProjectId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "backup_vault_id")
+
+    private String backupVaultId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "backup_id")
+
+    private String backupId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "ou_name")
@@ -304,7 +319,7 @@ public class CreateDesktopReq {
     }
 
     /**
-     * 镜像ID，用于私有镜像创建桌面场景，配合product_id使用。
+     * 镜像ID，用于私有镜像创建桌面场景，配合product_id使用。创建桌面时必传。
      * @return imageId
      */
     public String getImageId() {
@@ -559,6 +574,23 @@ public class CreateDesktopReq {
         this.emailNotification = emailNotification;
     }
 
+    public CreateDesktopReq withDisableScheduledStopVm(Boolean disableScheduledStopVm) {
+        this.disableScheduledStopVm = disableScheduledStopVm;
+        return this;
+    }
+
+    /**
+     * 是否禁用20分钟自动关机定时任务。当创建不分配用户的桌面时，默认会创建20分钟后自动关机的定时任务。 设置为true时跳过该定时任务创建。默认为false。
+     * @return disableScheduledStopVm
+     */
+    public Boolean getDisableScheduledStopVm() {
+        return disableScheduledStopVm;
+    }
+
+    public void setDisableScheduledStopVm(Boolean disableScheduledStopVm) {
+        this.disableScheduledStopVm = disableScheduledStopVm;
+    }
+
     public CreateDesktopReq withEnterpriseProjectId(String enterpriseProjectId) {
         this.enterpriseProjectId = enterpriseProjectId;
         return this;
@@ -574,6 +606,40 @@ public class CreateDesktopReq {
 
     public void setEnterpriseProjectId(String enterpriseProjectId) {
         this.enterpriseProjectId = enterpriseProjectId;
+    }
+
+    public CreateDesktopReq withBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+        return this;
+    }
+
+    /**
+     * CBR资源备份存储库ID，用于绑定备份云桌面。
+     * @return backupVaultId
+     */
+    public String getBackupVaultId() {
+        return backupVaultId;
+    }
+
+    public void setBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+    }
+
+    public CreateDesktopReq withBackupId(String backupId) {
+        this.backupId = backupId;
+        return this;
+    }
+
+    /**
+     * CBR资源备份ID，基于备份恢复云桌面。
+     * @return backupId
+     */
+    public String getBackupId() {
+        return backupId;
+    }
+
+    public void setBackupId(String backupId) {
+        this.backupId = backupId;
     }
 
     public CreateDesktopReq withOuName(String ouName) {
@@ -783,7 +849,9 @@ public class CreateDesktopReq {
             && Objects.equals(this.desktops, that.desktops) && Objects.equals(this.desktopName, that.desktopName)
             && Objects.equals(this.desktopIps, that.desktopIps) && Objects.equals(this.size, that.size)
             && Objects.equals(this.emailNotification, that.emailNotification)
+            && Objects.equals(this.disableScheduledStopVm, that.disableScheduledStopVm)
             && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
+            && Objects.equals(this.backupVaultId, that.backupVaultId) && Objects.equals(this.backupId, that.backupId)
             && Objects.equals(this.ouName, that.ouName) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.applySharedVpcDedicatedParam, that.applySharedVpcDedicatedParam)
             && Objects.equals(this.eip, that.eip) && Objects.equals(this.desktopNamePolicyId, that.desktopNamePolicyId)
@@ -810,7 +878,10 @@ public class CreateDesktopReq {
             desktopIps,
             size,
             emailNotification,
+            disableScheduledStopVm,
             enterpriseProjectId,
+            backupVaultId,
+            backupId,
             ouName,
             tags,
             applySharedVpcDedicatedParam,
@@ -841,7 +912,10 @@ public class CreateDesktopReq {
         sb.append("    desktopIps: ").append(toIndentedString(desktopIps)).append("\n");
         sb.append("    size: ").append(toIndentedString(size)).append("\n");
         sb.append("    emailNotification: ").append(toIndentedString(emailNotification)).append("\n");
+        sb.append("    disableScheduledStopVm: ").append(toIndentedString(disableScheduledStopVm)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
+        sb.append("    backupVaultId: ").append(toIndentedString(backupVaultId)).append("\n");
+        sb.append("    backupId: ").append(toIndentedString(backupId)).append("\n");
         sb.append("    ouName: ").append(toIndentedString(ouName)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    applySharedVpcDedicatedParam: ")

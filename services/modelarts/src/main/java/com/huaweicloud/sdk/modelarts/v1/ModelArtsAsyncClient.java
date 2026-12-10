@@ -75,6 +75,10 @@ import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmVersionToGalleryRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmVersionToGalleryResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetFileDownLoadPathRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetFileDownLoadPathResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthGrantRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthGrantResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthorizationRequest;
@@ -153,6 +157,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.CreateWorkspaceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateWorkspaceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAlgorithmRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAlgorithmResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.DeleteAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.DeleteAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAuthorizationsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAuthorizationsResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteDevServerJobsRequest;
@@ -249,6 +255,12 @@ import com.huaweicloud.sdk.modelarts.v1.model.ListAllHyperinstancesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllHyperinstancesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllNotebooksRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllNotebooksResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetFileRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetFileResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetOperationRecordsRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetOperationRecordsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAuthoringClustersRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAuthoringClustersResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListDevServerFlavorsRequest;
@@ -405,6 +417,16 @@ import com.huaweicloud.sdk.modelarts.v1.model.ScaleUpHyperinstanceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ScaleUpHyperinstanceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAlgorithmByUuidRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAlgorithmByUuidResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetByCodeAndVersionRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetByCodeAndVersionResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetExtendMessageRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetExtendMessageResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResourceRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResourceResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetTagsInfoRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetTagsInfoResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthGrantRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthGrantResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthmodeDetailRequest;
@@ -539,6 +561,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceQuotasRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceQuotasResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceUserRolesDetailRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceUserRolesDetailResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.StartDevServerRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.StartDevServerResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.StartHyperinstanceRequest;
@@ -571,6 +595,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.UnbindDevServerPublicIPRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindDevServerPublicIPResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindInferApiKeyRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindInferApiKeyResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateAuthModeRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateAuthModeResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateDevServerRequest;
@@ -1715,6 +1741,68 @@ public class ModelArtsAsyncClient {
     }
 
     /**
+     * 创建资产
+     *
+     * 创建资产接口用于在ModelArts平台上创建一个新的资产，支持创建独立资产或基于父资产派生新版本，并支持加入已有资产组进行版本管理。
+     * 该接口适用于以下场景：当用户需要将自定义模型、数据集、算子等资产上传至平台并进行统一管理时，可以通过此接口创建资产。使用该接口的前提条件是用户已具备项目访问权限，并已准备好资产的元数据信息及存储路径。平台将在校验资产类型、版本唯一性及数据合法性后，将资产添加到资产列表中并返回资产ID。若资产信息不完整、版本冲突或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssetRequest 请求对象
+     * @return CompletableFuture<CreateAssetResponse>
+     */
+    public CompletableFuture<CreateAssetResponse> createAssetAsync(CreateAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.createAsset);
+    }
+
+    /**
+     * 创建资产
+     *
+     * 创建资产接口用于在ModelArts平台上创建一个新的资产，支持创建独立资产或基于父资产派生新版本，并支持加入已有资产组进行版本管理。
+     * 该接口适用于以下场景：当用户需要将自定义模型、数据集、算子等资产上传至平台并进行统一管理时，可以通过此接口创建资产。使用该接口的前提条件是用户已具备项目访问权限，并已准备好资产的元数据信息及存储路径。平台将在校验资产类型、版本唯一性及数据合法性后，将资产添加到资产列表中并返回资产ID。若资产信息不完整、版本冲突或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssetRequest 请求对象
+     * @return AsyncInvoker<CreateAssetRequest, CreateAssetResponse>
+     */
+    public AsyncInvoker<CreateAssetRequest, CreateAssetResponse> createAssetAsyncInvoker(CreateAssetRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.createAsset, hcClient);
+    }
+
+    /**
+     * 获取资产文件临时下载路径
+     *
+     * 获取资产文件临时下载路径接口用于在ModelArts平台上为指定资产生成临时签名的文件下载路径。
+     * 该接口适用于以下场景：当用户需要下载资产关联的文件资源时，可以通过此接口获取临时有效的下载链接。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssetFileDownLoadPathRequest 请求对象
+     * @return CompletableFuture<CreateAssetFileDownLoadPathResponse>
+     */
+    public CompletableFuture<CreateAssetFileDownLoadPathResponse> createAssetFileDownLoadPathAsync(
+        CreateAssetFileDownLoadPathRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.createAssetFileDownLoadPath);
+    }
+
+    /**
+     * 获取资产文件临时下载路径
+     *
+     * 获取资产文件临时下载路径接口用于在ModelArts平台上为指定资产生成临时签名的文件下载路径。
+     * 该接口适用于以下场景：当用户需要下载资产关联的文件资源时，可以通过此接口获取临时有效的下载链接。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssetFileDownLoadPathRequest 请求对象
+     * @return AsyncInvoker<CreateAssetFileDownLoadPathRequest, CreateAssetFileDownLoadPathResponse>
+     */
+    public AsyncInvoker<CreateAssetFileDownLoadPathRequest, CreateAssetFileDownLoadPathResponse> createAssetFileDownLoadPathAsyncInvoker(
+        CreateAssetFileDownLoadPathRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.createAssetFileDownLoadPath, hcClient);
+    }
+
+    /**
      * 一键授权或重置授权
      *
      * 一键授权或重置授权接口用于一键创建ModelArts委托授权或重置已有委托。该接口适用于以下场景：当用户首次使用ModelArts服务需要开通委托授权时，或当现有委托授权出现异常、过期需要重新配置时，可通过此接口一键完成授权操作。使用该接口的前提条件是用户已登录系统且具有相应的操作权限。执行一键授权后，系统将自动创建委托授权关系；执行重置操作后，原有委托将被替换为新的授权。若用户无权限操作或服务异常，接口将返回相应的错误信息。
@@ -2493,6 +2581,36 @@ public class ModelArtsAsyncClient {
     public AsyncInvoker<DeleteAlgorithmRequest, DeleteAlgorithmResponse> deleteAlgorithmAsyncInvoker(
         DeleteAlgorithmRequest request) {
         return new AsyncInvoker<>(request, ModelArtsMeta.deleteAlgorithm, hcClient);
+    }
+
+    /**
+     * 删除资产
+     *
+     * 删除资产接口用于在ModelArts平台上删除指定的资产，支持通过forceDelete参数对数据集类型资产进行强制删除。
+     * 该接口适用于以下场景：当用户需要清理不再使用的资产或释放存储资源时，可以通过此接口进行删除。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将在校验资产存在性、归属权限及使用状态后执行禁用删除操作并返回资产ID。若资产不存在、为预置资产不可删除、模型资产仍在使用中或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteAssetRequest 请求对象
+     * @return CompletableFuture<DeleteAssetResponse>
+     */
+    public CompletableFuture<DeleteAssetResponse> deleteAssetAsync(DeleteAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.deleteAsset);
+    }
+
+    /**
+     * 删除资产
+     *
+     * 删除资产接口用于在ModelArts平台上删除指定的资产，支持通过forceDelete参数对数据集类型资产进行强制删除。
+     * 该接口适用于以下场景：当用户需要清理不再使用的资产或释放存储资源时，可以通过此接口进行删除。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将在校验资产存在性、归属权限及使用状态后执行禁用删除操作并返回资产ID。若资产不存在、为预置资产不可删除、模型资产仍在使用中或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteAssetRequest 请求对象
+     * @return AsyncInvoker<DeleteAssetRequest, DeleteAssetResponse>
+     */
+    public AsyncInvoker<DeleteAssetRequest, DeleteAssetResponse> deleteAssetAsyncInvoker(DeleteAssetRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.deleteAsset, hcClient);
     }
 
     /**
@@ -3681,6 +3799,99 @@ public class ModelArtsAsyncClient {
     public AsyncInvoker<ListAllHyperinstancesRequest, ListAllHyperinstancesResponse> listAllHyperinstancesAsyncInvoker(
         ListAllHyperinstancesRequest request) {
         return new AsyncInvoker<>(request, ModelArtsMeta.listAllHyperinstances, hcClient);
+    }
+
+    /**
+     * 查询资产列表
+     *
+     * 查询资产列表接口用于在ModelArts平台上查询指定项目下的资产列表。
+     * 该接口适用于以下场景：当用户需要在资产管理浏览、检索和管理资产时，可以通过此接口按需筛选所需资产。使用该接口的前提条件是用户已具备项目访问权限。平台将根据传入的查询条件返回符合条件的资产详情列表及总数。若请求参数格式错误或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetRequest 请求对象
+     * @return CompletableFuture<ListAssetResponse>
+     */
+    public CompletableFuture<ListAssetResponse> listAssetAsync(ListAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.listAsset);
+    }
+
+    /**
+     * 查询资产列表
+     *
+     * 查询资产列表接口用于在ModelArts平台上查询指定项目下的资产列表。
+     * 该接口适用于以下场景：当用户需要在资产管理浏览、检索和管理资产时，可以通过此接口按需筛选所需资产。使用该接口的前提条件是用户已具备项目访问权限。平台将根据传入的查询条件返回符合条件的资产详情列表及总数。若请求参数格式错误或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetRequest 请求对象
+     * @return AsyncInvoker<ListAssetRequest, ListAssetResponse>
+     */
+    public AsyncInvoker<ListAssetRequest, ListAssetResponse> listAssetAsyncInvoker(ListAssetRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.listAsset, hcClient);
+    }
+
+    /**
+     * 查询数据集文件列表
+     *
+     * 查询数据集文件列表接口用于在ModelArts平台上获取指定资产关联的文件列表信息。
+     * 该接口适用于以下场景：当用户需要浏览或检索某一资产下的文件资源时，可以通过此接口分页查询文件列表。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetFileRequest 请求对象
+     * @return CompletableFuture<ListAssetFileResponse>
+     */
+    public CompletableFuture<ListAssetFileResponse> listAssetFileAsync(ListAssetFileRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.listAssetFile);
+    }
+
+    /**
+     * 查询数据集文件列表
+     *
+     * 查询数据集文件列表接口用于在ModelArts平台上获取指定资产关联的文件列表信息。
+     * 该接口适用于以下场景：当用户需要浏览或检索某一资产下的文件资源时，可以通过此接口分页查询文件列表。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetFileRequest 请求对象
+     * @return AsyncInvoker<ListAssetFileRequest, ListAssetFileResponse>
+     */
+    public AsyncInvoker<ListAssetFileRequest, ListAssetFileResponse> listAssetFileAsyncInvoker(
+        ListAssetFileRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.listAssetFile, hcClient);
+    }
+
+    /**
+     * 查询资产操作记录列表
+     *
+     * 查询资产操作记录列表接口用于在ModelArts平台上分页查询资产的操作记录信息。
+     * 该接口适用于以下场景：当用户需要检索和审计资产的操作执行历史时，可以通过此接口按多种条件筛选并分页查询操作记录。使用该接口的前提条件是用户已具备项目访问权限。若用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetOperationRecordsRequest 请求对象
+     * @return CompletableFuture<ListAssetOperationRecordsResponse>
+     */
+    public CompletableFuture<ListAssetOperationRecordsResponse> listAssetOperationRecordsAsync(
+        ListAssetOperationRecordsRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.listAssetOperationRecords);
+    }
+
+    /**
+     * 查询资产操作记录列表
+     *
+     * 查询资产操作记录列表接口用于在ModelArts平台上分页查询资产的操作记录信息。
+     * 该接口适用于以下场景：当用户需要检索和审计资产的操作执行历史时，可以通过此接口按多种条件筛选并分页查询操作记录。使用该接口的前提条件是用户已具备项目访问权限。若用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssetOperationRecordsRequest 请求对象
+     * @return AsyncInvoker<ListAssetOperationRecordsRequest, ListAssetOperationRecordsResponse>
+     */
+    public AsyncInvoker<ListAssetOperationRecordsRequest, ListAssetOperationRecordsResponse> listAssetOperationRecordsAsyncInvoker(
+        ListAssetOperationRecordsRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.listAssetOperationRecords, hcClient);
     }
 
     /**
@@ -5694,6 +5905,162 @@ public class ModelArtsAsyncClient {
     }
 
     /**
+     * 查询资产详情
+     *
+     * 查询资产详情接口用于在ModelArts平台上获取指定资产的详细信息。
+     * 该接口适用于以下场景：当用户需要查看某个资产的完整元数据、存储位置、支持的操作及扩展信息时，可以通过此接口获取。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将根据资产ID查询并返回资产的详情信息。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetRequest 请求对象
+     * @return CompletableFuture<ShowAssetResponse>
+     */
+    public CompletableFuture<ShowAssetResponse> showAssetAsync(ShowAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showAsset);
+    }
+
+    /**
+     * 查询资产详情
+     *
+     * 查询资产详情接口用于在ModelArts平台上获取指定资产的详细信息。
+     * 该接口适用于以下场景：当用户需要查看某个资产的完整元数据、存储位置、支持的操作及扩展信息时，可以通过此接口获取。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将根据资产ID查询并返回资产的详情信息。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetRequest 请求对象
+     * @return AsyncInvoker<ShowAssetRequest, ShowAssetResponse>
+     */
+    public AsyncInvoker<ShowAssetRequest, ShowAssetResponse> showAssetAsyncInvoker(ShowAssetRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showAsset, hcClient);
+    }
+
+    /**
+     * 通过asset code 和asset version查询资产详情
+     *
+     * 通过资产编码和版本查询资产详情接口用于在ModelArts平台上根据asset_code和版本asset_version查询指定资产的详细信息。
+     * 该接口适用于以下场景：当用户已知资产编码和版本但无资产ID时，可以通过此接口获取资产的完整详情及可执行操作。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的编码和版本号。平台将根据资产编码和版本查询并返回资产的详情信息。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetByCodeAndVersionRequest 请求对象
+     * @return CompletableFuture<ShowAssetByCodeAndVersionResponse>
+     */
+    public CompletableFuture<ShowAssetByCodeAndVersionResponse> showAssetByCodeAndVersionAsync(
+        ShowAssetByCodeAndVersionRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showAssetByCodeAndVersion);
+    }
+
+    /**
+     * 通过asset code 和asset version查询资产详情
+     *
+     * 通过资产编码和版本查询资产详情接口用于在ModelArts平台上根据asset_code和版本asset_version查询指定资产的详细信息。
+     * 该接口适用于以下场景：当用户已知资产编码和版本但无资产ID时，可以通过此接口获取资产的完整详情及可执行操作。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的编码和版本号。平台将根据资产编码和版本查询并返回资产的详情信息。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetByCodeAndVersionRequest 请求对象
+     * @return AsyncInvoker<ShowAssetByCodeAndVersionRequest, ShowAssetByCodeAndVersionResponse>
+     */
+    public AsyncInvoker<ShowAssetByCodeAndVersionRequest, ShowAssetByCodeAndVersionResponse> showAssetByCodeAndVersionAsyncInvoker(
+        ShowAssetByCodeAndVersionRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showAssetByCodeAndVersion, hcClient);
+    }
+
+    /**
+     * 查询README中的yaml内容
+     *
+     * 查询资产扩展信息接口用于在ModelArts平台上获取指定资产README文件中的YAML内容。
+     * 该接口适用于以下场景：当用户需要查看预置资产的扩展元数据信息时，可以通过此接口解析README中的YAML片段并返回。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产ID。平台将根据资产ID读取对应README文件，解析其中的YAML内容后以JSON格式返回。若资产不存在、资产非预置资产、README文件未找到或用户无权限操作，接口将返回相应的错误信息或空数据。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetExtendMessageRequest 请求对象
+     * @return CompletableFuture<ShowAssetExtendMessageResponse>
+     */
+    public CompletableFuture<ShowAssetExtendMessageResponse> showAssetExtendMessageAsync(
+        ShowAssetExtendMessageRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showAssetExtendMessage);
+    }
+
+    /**
+     * 查询README中的yaml内容
+     *
+     * 查询资产扩展信息接口用于在ModelArts平台上获取指定资产README文件中的YAML内容。
+     * 该接口适用于以下场景：当用户需要查看预置资产的扩展元数据信息时，可以通过此接口解析README中的YAML片段并返回。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产ID。平台将根据资产ID读取对应README文件，解析其中的YAML内容后以JSON格式返回。若资产不存在、资产非预置资产、README文件未找到或用户无权限操作，接口将返回相应的错误信息或空数据。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetExtendMessageRequest 请求对象
+     * @return AsyncInvoker<ShowAssetExtendMessageRequest, ShowAssetExtendMessageResponse>
+     */
+    public AsyncInvoker<ShowAssetExtendMessageRequest, ShowAssetExtendMessageResponse> showAssetExtendMessageAsyncInvoker(
+        ShowAssetExtendMessageRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showAssetExtendMessage, hcClient);
+    }
+
+    /**
+     * 查询资产管理resource、doc目录下的内容
+     *
+     * 查询资产资源接口用于在ModelArts平台上获取指定资产中resource、doc等目录下的资源文件内容，如说明文档、芯片配置等。
+     * 该接口适用于以下场景：当用户需要查看资产的附加文档、配置文件或其他静态资源时，可以通过此接口按资源名称获取对应内容。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产ID及资源文件名称。平台将根据资产ID和资源名称读取对应文件，并按文件类型自动返回相应的内容格式。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetResourceRequest 请求对象
+     * @return CompletableFuture<ShowAssetResourceResponse>
+     */
+    public CompletableFuture<ShowAssetResourceResponse> showAssetResourceAsync(ShowAssetResourceRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showAssetResource);
+    }
+
+    /**
+     * 查询资产管理resource、doc目录下的内容
+     *
+     * 查询资产资源接口用于在ModelArts平台上获取指定资产中resource、doc等目录下的资源文件内容，如说明文档、芯片配置等。
+     * 该接口适用于以下场景：当用户需要查看资产的附加文档、配置文件或其他静态资源时，可以通过此接口按资源名称获取对应内容。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产ID及资源文件名称。平台将根据资产ID和资源名称读取对应文件，并按文件类型自动返回相应的内容格式。若资产不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetResourceRequest 请求对象
+     * @return AsyncInvoker<ShowAssetResourceRequest, ShowAssetResourceResponse>
+     */
+    public AsyncInvoker<ShowAssetResourceRequest, ShowAssetResourceResponse> showAssetResourceAsyncInvoker(
+        ShowAssetResourceRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showAssetResource, hcClient);
+    }
+
+    /**
+     * 查询tag列表信息
+     *
+     * 查询tag列表信息接口用于在ModelArts平台上查询tag列表信息。
+     * 该接口适用于以下场景：当用户需要获取某一标签分类下所有标签的层级结构及详细信息时，可以通过此接口查询完整的标签树数据。使用该接口的前提条件是用户已具备项目访问权限，并已知目标标签的类型名称。平台将根据标签类型从对象存储中查询并返回对应的标签树形结构信息，支持多语言展示。若标签资源不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetTagsInfoRequest 请求对象
+     * @return CompletableFuture<ShowAssetTagsInfoResponse>
+     */
+    public CompletableFuture<ShowAssetTagsInfoResponse> showAssetTagsInfoAsync(ShowAssetTagsInfoRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showAssetTagsInfo);
+    }
+
+    /**
+     * 查询tag列表信息
+     *
+     * 查询tag列表信息接口用于在ModelArts平台上查询tag列表信息。
+     * 该接口适用于以下场景：当用户需要获取某一标签分类下所有标签的层级结构及详细信息时，可以通过此接口查询完整的标签树数据。使用该接口的前提条件是用户已具备项目访问权限，并已知目标标签的类型名称。平台将根据标签类型从对象存储中查询并返回对应的标签树形结构信息，支持多语言展示。若标签资源不存在或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAssetTagsInfoRequest 请求对象
+     * @return AsyncInvoker<ShowAssetTagsInfoRequest, ShowAssetTagsInfoResponse>
+     */
+    public AsyncInvoker<ShowAssetTagsInfoRequest, ShowAssetTagsInfoResponse> showAssetTagsInfoAsyncInvoker(
+        ShowAssetTagsInfoRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showAssetTagsInfo, hcClient);
+    }
+
+    /**
      * 查询委托授权状态
      *
      * 查询委托授权状态接口用于查询ModelArts服务的委托授权是否已开通。该接口适用于以下场景：当用户需要确认是否已开通ModelArts委托授权以进行后续操作（如模型训练、部署等）时，可通过此接口查询当前授权状态。使用该接口的前提条件是用户已登录系统且具有相应的查询权限。查询结果将返回委托授权的当前状态（已开通或未开通），若用户无权限查询或服务异常，接口将返回相应的错误信息。
@@ -7209,6 +7576,36 @@ public class ModelArtsAsyncClient {
     }
 
     /**
+     * 查询用户角色信息
+     *
+     * 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowWorkspaceUserRolesDetailRequest 请求对象
+     * @return CompletableFuture<ShowWorkspaceUserRolesDetailResponse>
+     */
+    public CompletableFuture<ShowWorkspaceUserRolesDetailResponse> showWorkspaceUserRolesDetailAsync(
+        ShowWorkspaceUserRolesDetailRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.showWorkspaceUserRolesDetail);
+    }
+
+    /**
+     * 查询用户角色信息
+     *
+     * 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowWorkspaceUserRolesDetailRequest 请求对象
+     * @return AsyncInvoker<ShowWorkspaceUserRolesDetailRequest, ShowWorkspaceUserRolesDetailResponse>
+     */
+    public AsyncInvoker<ShowWorkspaceUserRolesDetailRequest, ShowWorkspaceUserRolesDetailResponse> showWorkspaceUserRolesDetailAsyncInvoker(
+        ShowWorkspaceUserRolesDetailRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.showWorkspaceUserRolesDetail, hcClient);
+    }
+
+    /**
      * 启动Lite Server实例
      *
      * 启动Lite Server实例接口用于启动已创建但未运行的Lite Server实例。该接口适用于以下场景：当用户需要开始使用Lite Server实例进行开发或测试时，可以通过此接口启动指定的Lite Server实例。使用该接口的前提条件是Lite Server实例已创建且处于停止状态，用户具有启动实例的权限。若Lite Server实例不存在、已处于运行状态或用户无权限操作，接口将返回相应的错误信息。
@@ -7614,6 +8011,36 @@ public class ModelArtsAsyncClient {
     public AsyncInvoker<UnbindInferApiKeyRequest, UnbindInferApiKeyResponse> unbindInferApiKeyAsyncInvoker(
         UnbindInferApiKeyRequest request) {
         return new AsyncInvoker<>(request, ModelArtsMeta.unbindInferApiKey, hcClient);
+    }
+
+    /**
+     * 更新资产
+     *
+     * 更新资产接口用于在ModelArts平台上修改指定资产的属性信息，包括资产名称、描述、系列、能力、启用状态、标签及自定义属性等。
+     * 该接口适用于以下场景：当用户需要修改已有资产的元数据信息或调整资产状态时，可以通过此接口进行更新。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将在校验资产存在性及归属权限后将更新应用到目标资产及其同组资产上。若资产不存在、为预置资产不可修改或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAssetRequest 请求对象
+     * @return CompletableFuture<UpdateAssetResponse>
+     */
+    public CompletableFuture<UpdateAssetResponse> updateAssetAsync(UpdateAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, ModelArtsMeta.updateAsset);
+    }
+
+    /**
+     * 更新资产
+     *
+     * 更新资产接口用于在ModelArts平台上修改指定资产的属性信息，包括资产名称、描述、系列、能力、启用状态、标签及自定义属性等。
+     * 该接口适用于以下场景：当用户需要修改已有资产的元数据信息或调整资产状态时，可以通过此接口进行更新。使用该接口的前提条件是用户已具备项目访问权限，并已知目标资产的ID。平台将在校验资产存在性及归属权限后将更新应用到目标资产及其同组资产上。若资产不存在、为预置资产不可修改或用户无权限操作，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAssetRequest 请求对象
+     * @return AsyncInvoker<UpdateAssetRequest, UpdateAssetResponse>
+     */
+    public AsyncInvoker<UpdateAssetRequest, UpdateAssetResponse> updateAssetAsyncInvoker(UpdateAssetRequest request) {
+        return new AsyncInvoker<>(request, ModelArtsMeta.updateAsset, hcClient);
     }
 
     /**

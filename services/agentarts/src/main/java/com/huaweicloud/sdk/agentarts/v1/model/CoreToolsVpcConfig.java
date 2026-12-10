@@ -51,7 +51,7 @@ public class CoreToolsVpcConfig {
     }
 
     /**
-     * **参数解释：** 工具使用的VPC子网的ID，获取方式请参见[创建VPC子网](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0013748726.html)。 **约束限制：** 不涉及。 **取值范围：** 只能由英文字母、数字及“-”组成，且长度为36个字符。 **默认取值：** 不涉及。
+     * **参数解释：** 工具使用的VPC子网的ID，获取方式请参见[创建VPC子网](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0013748726.html)。 **约束限制：** 不涉及。 **取值范围：** 只能由英文字母、数字及”-”组成，且长度为36个字符。 **默认取值：** 不涉及。
      * @return subnetId
      */
     public String getSubnetId() {
@@ -84,7 +84,7 @@ public class CoreToolsVpcConfig {
     }
 
     /**
-     * **参数解释：** 工具使用的安全组id列表，获取方式请参见[创建安全组](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0013748715.html)。 **约束限制：** 不涉及。 **取值范围：** 只能由英文字母、数字及\"-\"组成，且长度为36个字符。 **默认取值：** 不涉及。
+     * **参数解释：** 工具使用的安全组id列表，获取方式请参见[创建安全组](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0013748715.html)。数组内每个元素只能由英文字母、数字及\"-\"组成，且长度为36个字符。 **约束限制：** 不涉及。
      * @return securityGroupIds
      */
     public List<String> getSecurityGroupIds() {

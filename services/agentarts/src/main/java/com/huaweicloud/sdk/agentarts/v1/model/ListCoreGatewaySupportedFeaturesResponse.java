@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 public class ListCoreGatewaySupportedFeaturesResponse extends SdkResponse {
 
     /**
-     * **参数解释：** 网关支持的特性名称。 - 'inference_target': 支持创建推理目标 - 'session_management': 支持会话管理 - 'mcp_protocol_versions': 支持选择MCP协议版本 - 'targets_status_management': 支持目标状态管理 - 'semantic_search': 支持语义检索 - 'debug': 支持调测能力 **取值范围：** 长度为1-36个字符。 
+     * **参数解释：** 网关支持的特性名称。 - 'inference_target': 支持创建推理目标 - 'session_management': 支持会话管理 - 'mcp_protocol_versions': 支持选择MCP协议版本 - 'targets_status_management': 支持目标状态管理 - 'semantic_search': 支持语义检索 - 'debug': 支持调测能力 - 'policy_engine' 支持关联策略集 **取值范围：** 长度为1-36个字符。 
      */
     public static final class SupportedFeaturesEnum {
 
@@ -56,6 +56,11 @@ public class ListCoreGatewaySupportedFeaturesResponse extends SdkResponse {
          */
         public static final SupportedFeaturesEnum DEBUG = new SupportedFeaturesEnum("debug");
 
+        /**
+         * Enum POLICY_ENGINE for value: "policy_engine"
+         */
+        public static final SupportedFeaturesEnum POLICY_ENGINE = new SupportedFeaturesEnum("policy_engine");
+
         private static final Map<String, SupportedFeaturesEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, SupportedFeaturesEnum> createStaticFields() {
@@ -66,6 +71,7 @@ public class ListCoreGatewaySupportedFeaturesResponse extends SdkResponse {
             map.put("targets_status_management", TARGETS_STATUS_MANAGEMENT);
             map.put("semantic_search", SEMANTIC_SEARCH);
             map.put("debug", DEBUG);
+            map.put("policy_engine", POLICY_ENGINE);
             return Collections.unmodifiableMap(map);
         }
 

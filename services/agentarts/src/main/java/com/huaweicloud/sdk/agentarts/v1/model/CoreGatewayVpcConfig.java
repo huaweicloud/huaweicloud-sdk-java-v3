@@ -10,7 +10,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * VPC网络配置。
+ * **参数解释：** VPC网络配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayVpcConfig {
 
@@ -35,7 +35,7 @@ public class CoreGatewayVpcConfig {
     }
 
     /**
-     * VPC ID。
+     * **参数解释：** VPC ID，VPC网络的唯一标识。 VPC ID获取方式： 1. 进入虚拟私有云，在左侧导航栏选择“我的VPC”。 2. 在虚拟私有云VPC列表中“名称/ID”处复制VPC ID即可。 **约束限制：** 不涉及。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值：** 不涉及。 
      * @return vpcId
      */
     public UUID getVpcId() {
@@ -52,7 +52,7 @@ public class CoreGatewayVpcConfig {
     }
 
     /**
-     * 子网ID。
+     * **参数解释：** 子网ID，VPC子网的唯一标识。 子网ID获取方式： 1. 进入虚拟私有云，在左侧导航栏选择“子网”。 2. 在子网列表中“名称/ID”处复制子网ID即可。 **约束限制：** 不涉及。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值：** 不涉及。 
      * @return subnetId
      */
     public UUID getSubnetId() {
@@ -85,7 +85,7 @@ public class CoreGatewayVpcConfig {
     }
 
     /**
-     * 安全组ID列表。
+     * **参数解释：** 安全组ID列表。 **约束限制：** 不涉及。 **取值范围：** 数组长度为0-10。 **默认取值：** 不涉及。 
      * @return securityGroupIds
      */
     public List<UUID> getSecurityGroupIds() {

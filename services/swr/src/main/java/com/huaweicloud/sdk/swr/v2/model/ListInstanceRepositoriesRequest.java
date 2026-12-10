@@ -185,6 +185,26 @@ public class ListInstanceRepositoriesRequest {
 
     private Integer namespaceId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "name")
+
+    private String name;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "with_tag")
+
+    private Boolean withTag;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private String tags;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "namespace_ids")
+
+    private String namespaceIds;
+
     public ListInstanceRepositoriesRequest withInstanceId(String instanceId) {
         this.instanceId = instanceId;
         return this;
@@ -289,6 +309,74 @@ public class ListInstanceRepositoriesRequest {
         this.namespaceId = namespaceId;
     }
 
+    public ListInstanceRepositoriesRequest withName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    /**
+     * 根据仓库名称或命名空间名称进行模糊查询
+     * @return name
+     */
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public ListInstanceRepositoriesRequest withWithTag(Boolean withTag) {
+        this.withTag = withTag;
+        return this;
+    }
+
+    /**
+     * 是否返回仓库的标签
+     * @return withTag
+     */
+    public Boolean getWithTag() {
+        return withTag;
+    }
+
+    public void setWithTag(Boolean withTag) {
+        this.withTag = withTag;
+    }
+
+    public ListInstanceRepositoriesRequest withTags(String tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    /**
+     * 根据标签过滤，多个标签以英文逗号隔开，最多支持20个标签同时过滤查询。格式为key1=value1,key2=value2。如果标签的key/value值中有特殊字符=，请先把 = 替换成 %3D 再进行请求。注意：使用curl命令请求，需要把 = 替换成 %253D(即 %3D 的 %25 被编码为 %25)再次请求。
+     * @return tags
+     */
+    public String getTags() {
+        return tags;
+    }
+
+    public void setTags(String tags) {
+        this.tags = tags;
+    }
+
+    public ListInstanceRepositoriesRequest withNamespaceIds(String namespaceIds) {
+        this.namespaceIds = namespaceIds;
+        return this;
+    }
+
+    /**
+     * 支持按多个所属命名空间ID过滤，多个ID之间用英文逗号分隔。注意：namespace_id与namespace_ids不支持同时传参。
+     * @return namespaceIds
+     */
+    public String getNamespaceIds() {
+        return namespaceIds;
+    }
+
+    public void setNamespaceIds(String namespaceIds) {
+        this.namespaceIds = namespaceIds;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -300,12 +388,15 @@ public class ListInstanceRepositoriesRequest {
         ListInstanceRepositoriesRequest that = (ListInstanceRepositoriesRequest) obj;
         return Objects.equals(this.instanceId, that.instanceId) && Objects.equals(this.offset, that.offset)
             && Objects.equals(this.limit, that.limit) && Objects.equals(this.orderColumn, that.orderColumn)
-            && Objects.equals(this.orderType, that.orderType) && Objects.equals(this.namespaceId, that.namespaceId);
+            && Objects.equals(this.orderType, that.orderType) && Objects.equals(this.namespaceId, that.namespaceId)
+            && Objects.equals(this.name, that.name) && Objects.equals(this.withTag, that.withTag)
+            && Objects.equals(this.tags, that.tags) && Objects.equals(this.namespaceIds, that.namespaceIds);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(instanceId, offset, limit, orderColumn, orderType, namespaceId);
+        return Objects
+            .hash(instanceId, offset, limit, orderColumn, orderType, namespaceId, name, withTag, tags, namespaceIds);
     }
 
     @Override
@@ -318,6 +409,10 @@ public class ListInstanceRepositoriesRequest {
         sb.append("    orderColumn: ").append(toIndentedString(orderColumn)).append("\n");
         sb.append("    orderType: ").append(toIndentedString(orderType)).append("\n");
         sb.append("    namespaceId: ").append(toIndentedString(namespaceId)).append("\n");
+        sb.append("    name: ").append(toIndentedString(name)).append("\n");
+        sb.append("    withTag: ").append(toIndentedString(withTag)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    namespaceIds: ").append(toIndentedString(namespaceIds)).append("\n");
         sb.append("}");
         return sb.toString();
     }

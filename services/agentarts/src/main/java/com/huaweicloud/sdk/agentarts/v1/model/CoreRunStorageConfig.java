@@ -18,6 +18,16 @@ public class CoreRunStorageConfig {
 
     private List<CoreRunSfsTurboStorageConfig> sfsTurbo = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "obs_bucket")
+
+    private List<CoreRunObsBucketStorageConfig> obsBucket = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "session_storage")
+
+    private CoreRunSessionStorageConfig sessionStorage;
+
     public CoreRunStorageConfig withSfsTurbo(List<CoreRunSfsTurboStorageConfig> sfsTurbo) {
         this.sfsTurbo = sfsTurbo;
         return this;
@@ -51,6 +61,65 @@ public class CoreRunStorageConfig {
         this.sfsTurbo = sfsTurbo;
     }
 
+    public CoreRunStorageConfig withObsBucket(List<CoreRunObsBucketStorageConfig> obsBucket) {
+        this.obsBucket = obsBucket;
+        return this;
+    }
+
+    public CoreRunStorageConfig addObsBucketItem(CoreRunObsBucketStorageConfig obsBucketItem) {
+        if (this.obsBucket == null) {
+            this.obsBucket = new ArrayList<>();
+        }
+        this.obsBucket.add(obsBucketItem);
+        return this;
+    }
+
+    public CoreRunStorageConfig withObsBucket(Consumer<List<CoreRunObsBucketStorageConfig>> obsBucketSetter) {
+        if (this.obsBucket == null) {
+            this.obsBucket = new ArrayList<>();
+        }
+        obsBucketSetter.accept(this.obsBucket);
+        return this;
+    }
+
+    /**
+     * **参数解释**: OBS桶存储挂载配置列表。 **约束限制**: 最多支持5个OBS桶，10个挂载配置（每个桶可挂载多次）。 **取值范围**: 不涉及。 **默认取值**: 不涉及。
+     * @return obsBucket
+     */
+    public List<CoreRunObsBucketStorageConfig> getObsBucket() {
+        return obsBucket;
+    }
+
+    public void setObsBucket(List<CoreRunObsBucketStorageConfig> obsBucket) {
+        this.obsBucket = obsBucket;
+    }
+
+    public CoreRunStorageConfig withSessionStorage(CoreRunSessionStorageConfig sessionStorage) {
+        this.sessionStorage = sessionStorage;
+        return this;
+    }
+
+    public CoreRunStorageConfig withSessionStorage(Consumer<CoreRunSessionStorageConfig> sessionStorageSetter) {
+        if (this.sessionStorage == null) {
+            this.sessionStorage = new CoreRunSessionStorageConfig();
+            sessionStorageSetter.accept(this.sessionStorage);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get sessionStorage
+     * @return sessionStorage
+     */
+    public CoreRunSessionStorageConfig getSessionStorage() {
+        return sessionStorage;
+    }
+
+    public void setSessionStorage(CoreRunSessionStorageConfig sessionStorage) {
+        this.sessionStorage = sessionStorage;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -60,12 +129,13 @@ public class CoreRunStorageConfig {
             return false;
         }
         CoreRunStorageConfig that = (CoreRunStorageConfig) obj;
-        return Objects.equals(this.sfsTurbo, that.sfsTurbo);
+        return Objects.equals(this.sfsTurbo, that.sfsTurbo) && Objects.equals(this.obsBucket, that.obsBucket)
+            && Objects.equals(this.sessionStorage, that.sessionStorage);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sfsTurbo);
+        return Objects.hash(sfsTurbo, obsBucket, sessionStorage);
     }
 
     @Override
@@ -73,6 +143,8 @@ public class CoreRunStorageConfig {
         StringBuilder sb = new StringBuilder();
         sb.append("class CoreRunStorageConfig {\n");
         sb.append("    sfsTurbo: ").append(toIndentedString(sfsTurbo)).append("\n");
+        sb.append("    obsBucket: ").append(toIndentedString(obsBucket)).append("\n");
+        sb.append("    sessionStorage: ").append(toIndentedString(sessionStorage)).append("\n");
         sb.append("}");
         return sb.toString();
     }

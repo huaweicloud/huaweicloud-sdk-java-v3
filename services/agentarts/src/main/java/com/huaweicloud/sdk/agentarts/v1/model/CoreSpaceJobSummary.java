@@ -118,6 +118,21 @@ public class CoreSpaceJobSummary {
 
     private OffsetDateTime updatedAt;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "space_id")
+
+    private UUID spaceId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "error_code")
+
+    private String errorCode;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "error_msg")
+
+    private String errorMsg;
+
     public CoreSpaceJobSummary withId(UUID id) {
         this.id = id;
         return this;
@@ -141,7 +156,7 @@ public class CoreSpaceJobSummary {
     }
 
     /**
-     * **参数解释：** 异步任务名称，标识任务的类型。 **取值范围：** - create_space: 创建记忆库 - update_network: 更新网络配置 - [待补充]: 其他任务类型 
+     * **参数解释：** 异步任务名称，标识任务的类型。 **取值范围：** - create_space: 创建记忆库 - update_network: 更新网络配置 - import_memories: 记忆导入任务 - export_memories: 记忆导出任务 
      * @return jobName
      */
     public String getJobName() {
@@ -203,6 +218,57 @@ public class CoreSpaceJobSummary {
         this.updatedAt = updatedAt;
     }
 
+    public CoreSpaceJobSummary withSpaceId(UUID spaceId) {
+        this.spaceId = spaceId;
+        return this;
+    }
+
+    /**
+     * **参数解释：**  所属 Space ID，标识该记录所属的记忆库。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * @return spaceId
+     */
+    public UUID getSpaceId() {
+        return spaceId;
+    }
+
+    public void setSpaceId(UUID spaceId) {
+        this.spaceId = spaceId;
+    }
+
+    public CoreSpaceJobSummary withErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+        return this;
+    }
+
+    /**
+     * **参数解释：**  错误码。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * @return errorCode
+     */
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public CoreSpaceJobSummary withErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
+        return this;
+    }
+
+    /**
+     * **参数解释：**  错误信息。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * @return errorMsg
+     */
+    public String getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -214,12 +280,13 @@ public class CoreSpaceJobSummary {
         CoreSpaceJobSummary that = (CoreSpaceJobSummary) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.jobName, that.jobName)
             && Objects.equals(this.status, that.status) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.updatedAt, that.updatedAt) && Objects.equals(this.spaceId, that.spaceId)
+            && Objects.equals(this.errorCode, that.errorCode) && Objects.equals(this.errorMsg, that.errorMsg);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, jobName, status, createdAt, updatedAt);
+        return Objects.hash(id, jobName, status, createdAt, updatedAt, spaceId, errorCode, errorMsg);
     }
 
     @Override
@@ -231,6 +298,9 @@ public class CoreSpaceJobSummary {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+        sb.append("    spaceId: ").append(toIndentedString(spaceId)).append("\n");
+        sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
+        sb.append("    errorMsg: ").append(toIndentedString(errorMsg)).append("\n");
         sb.append("}");
         return sb.toString();
     }

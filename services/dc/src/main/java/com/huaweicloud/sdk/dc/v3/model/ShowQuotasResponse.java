@@ -13,9 +13,31 @@ import java.util.function.Consumer;
 public class ShowQuotasResponse extends SdkResponse {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "request_id")
+
+    private String requestId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "quotas")
 
     private ShowQuotasResponseBodyQuotas quotas;
+
+    public ShowQuotasResponse withRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 操作请求ID **取值范围：** 不涉及
+     * @return requestId
+     */
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
 
     public ShowQuotasResponse withQuotas(ShowQuotasResponseBodyQuotas quotas) {
         this.quotas = quotas;
@@ -52,18 +74,19 @@ public class ShowQuotasResponse extends SdkResponse {
             return false;
         }
         ShowQuotasResponse that = (ShowQuotasResponse) obj;
-        return Objects.equals(this.quotas, that.quotas);
+        return Objects.equals(this.requestId, that.requestId) && Objects.equals(this.quotas, that.quotas);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(quotas);
+        return Objects.hash(requestId, quotas);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowQuotasResponse {\n");
+        sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
         sb.append("    quotas: ").append(toIndentedString(quotas)).append("\n");
         sb.append("}");
         return sb.toString();

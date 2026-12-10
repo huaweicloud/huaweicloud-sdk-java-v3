@@ -43,6 +43,11 @@ public class ExecuteTriggerUpgradeRequestBody {
 
     private List<String> desktopSids = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "image_ids")
+
+    private List<String> imageIds = null;
+
     public ExecuteTriggerUpgradeRequestBody withIsForceExecute(Integer isForceExecute) {
         this.isForceExecute = isForceExecute;
         return this;
@@ -165,6 +170,39 @@ public class ExecuteTriggerUpgradeRequestBody {
         this.desktopSids = desktopSids;
     }
 
+    public ExecuteTriggerUpgradeRequestBody withImageIds(List<String> imageIds) {
+        this.imageIds = imageIds;
+        return this;
+    }
+
+    public ExecuteTriggerUpgradeRequestBody addImageIdsItem(String imageIdsItem) {
+        if (this.imageIds == null) {
+            this.imageIds = new ArrayList<>();
+        }
+        this.imageIds.add(imageIdsItem);
+        return this;
+    }
+
+    public ExecuteTriggerUpgradeRequestBody withImageIds(Consumer<List<String>> imageIdsSetter) {
+        if (this.imageIds == null) {
+            this.imageIds = new ArrayList<>();
+        }
+        imageIdsSetter.accept(this.imageIds);
+        return this;
+    }
+
+    /**
+     * 镜像ids列表
+     * @return imageIds
+     */
+    public List<String> getImageIds() {
+        return imageIds;
+    }
+
+    public void setImageIds(List<String> imageIds) {
+        this.imageIds = imageIds;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -177,12 +215,13 @@ public class ExecuteTriggerUpgradeRequestBody {
         return Objects.equals(this.isForceExecute, that.isForceExecute)
             && Objects.equals(this.targetVersion, that.targetVersion)
             && Objects.equals(this.description, that.description) && Objects.equals(this.isNotify, that.isNotify)
-            && Objects.equals(this.extraParams, that.extraParams) && Objects.equals(this.desktopSids, that.desktopSids);
+            && Objects.equals(this.extraParams, that.extraParams) && Objects.equals(this.desktopSids, that.desktopSids)
+            && Objects.equals(this.imageIds, that.imageIds);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(isForceExecute, targetVersion, description, isNotify, extraParams, desktopSids);
+        return Objects.hash(isForceExecute, targetVersion, description, isNotify, extraParams, desktopSids, imageIds);
     }
 
     @Override
@@ -195,6 +234,7 @@ public class ExecuteTriggerUpgradeRequestBody {
         sb.append("    isNotify: ").append(toIndentedString(isNotify)).append("\n");
         sb.append("    extraParams: ").append(toIndentedString(extraParams)).append("\n");
         sb.append("    desktopSids: ").append(toIndentedString(desktopSids)).append("\n");
+        sb.append("    imageIds: ").append(toIndentedString(imageIds)).append("\n");
         sb.append("}");
         return sb.toString();
     }

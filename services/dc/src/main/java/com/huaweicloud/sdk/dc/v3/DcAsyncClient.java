@@ -136,9 +136,9 @@ public class DcAsyncClient {
     }
 
     /**
-     * 绑定GEIP操作
+     * 绑定GEIP
      *
-     * 绑定GEIP操作
+     * 绑定GEIP
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -150,9 +150,9 @@ public class DcAsyncClient {
     }
 
     /**
-     * 绑定GEIP操作
+     * 绑定GEIP
      *
-     * 绑定GEIP操作
+     * 绑定GEIP
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -373,8 +373,8 @@ public class DcAsyncClient {
     /**
      * 创建托管专线连接
      *
-     * 用于合作伙伴用户最终租户创建托管专线
-     * 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线
+     * 用于合作伙伴用户最终租户创建托管专线。
+     * 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -389,8 +389,8 @@ public class DcAsyncClient {
     /**
      * 创建托管专线连接
      *
-     * 用于合作伙伴用户最终租户创建托管专线
-     * 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线
+     * 用于合作伙伴用户最终租户创建托管专线。
+     * 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -493,7 +493,7 @@ public class DcAsyncClient {
     /**
      * 查询租户的托管专线列表
      *
-     * 查询合作伙伴创建的托管专线连接列表.
+     * 查询合作伙伴创建的托管专线连接列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -508,7 +508,7 @@ public class DcAsyncClient {
     /**
      * 查询租户的托管专线列表
      *
-     * 查询合作伙伴创建的托管专线连接列表.
+     * 查询合作伙伴创建的托管专线连接列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -552,7 +552,7 @@ public class DcAsyncClient {
     /**
      * 查询租户的托管专线详情
      *
-     * 查询合法作伙伴的Hosted专线类型.
+     * 查询合作伙伴的托管（Hosted）专线信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -567,7 +567,7 @@ public class DcAsyncClient {
     /**
      * 查询租户的托管专线详情
      *
-     * 查询合法作伙伴的Hosted专线类型.
+     * 查询合作伙伴的托管（Hosted）专线信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -879,7 +879,7 @@ public class DcAsyncClient {
     /**
      * 更新专线全域接入网关
      *
-     * 更新专线全域接入网关global-dc-gateway的名字，描述等信息
+     * 更新专线全域接入网关的名称、描述等信息
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -894,7 +894,7 @@ public class DcAsyncClient {
     /**
      * 更新专线全域接入网关
      *
-     * 更新专线全域接入网关global-dc-gateway的名字，描述等信息
+     * 更新专线全域接入网关的名称、描述等信息
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -996,7 +996,7 @@ public class DcAsyncClient {
     /**
      * 查询专线关联连接详情
      *
-     * 查询指定接入网关的指定的关联连接(peer link)详情
+     * 查询指定全域接入网关的指定的关联连接(peer link)详情
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1010,7 +1010,7 @@ public class DcAsyncClient {
     /**
      * 查询专线关联连接详情
      *
-     * 查询指定接入网关的指定的关联连接(peer link)详情
+     * 查询指定全域接入网关的指定的关联连接(peer link)详情
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1025,7 +1025,7 @@ public class DcAsyncClient {
     /**
      * 更新专线关联连接
      *
-     * 更新接入网关与ER对接的关联连接peer-link
+     * 更新全域接入网关与ER对接的关联连接peer-link
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1039,7 +1039,7 @@ public class DcAsyncClient {
     /**
      * 更新专线关联连接
      *
-     * 更新接入网关与ER对接的关联连接peer-link
+     * 更新全域接入网关与ER对接的关联连接peer-link
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1054,7 +1054,7 @@ public class DcAsyncClient {
     /**
      * 查询配额
      *
-     * 查询租户各类资源的使用情况，如Directconnect的使用量，虚拟接口的使用量等。
+     * 查询租户各类资源的使用情况，如物理连接、虚拟接口等资源的使用量。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1068,7 +1068,7 @@ public class DcAsyncClient {
     /**
      * 查询配额
      *
-     * 查询租户各类资源的使用情况，如Directconnect的使用量，虚拟接口的使用量等。
+     * 查询租户各类资源的使用情况，如物理连接、虚拟接口等资源的使用量。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1179,7 +1179,7 @@ public class DcAsyncClient {
      * 查询项目标签
      *
      * - 查询租户在指定Project中实例类型的所有资源标签集合。
-     * - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务打资源标签和过滤实例时提供标签联想功能。
+     * - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务配置资源标签和过滤实例时提供标签联想功能。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1194,7 +1194,7 @@ public class DcAsyncClient {
      * 查询项目标签
      *
      * - 查询租户在指定Project中实例类型的所有资源标签集合。
-     * - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务打资源标签和过滤实例时提供标签联想功能。
+     * - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务配置资源标签和过滤实例时提供标签联想功能。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1388,7 +1388,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟网关
      *
-     * 创建虚拟网关
+     * 创建虚拟网关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1403,7 +1403,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟网关
      *
-     * 创建虚拟网关
+     * 创建虚拟网关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1418,7 +1418,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟网关
      *
-     * 删除指定的虚拟网关
+     * 删除指定的虚拟网关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1433,7 +1433,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟网关
      *
-     * 删除指定的虚拟网关
+     * 删除指定的虚拟网关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1448,7 +1448,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟网关列表
      *
-     * 查询虚拟网关列表
+     * 查询虚拟网关列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1462,7 +1462,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟网关列表
      *
-     * 查询虚拟网关列表
+     * 查询虚拟网关列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1477,7 +1477,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟网关详情
      *
-     * 查询指定虚拟网关的详细信息
+     * 查询指定虚拟网关的详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1491,7 +1491,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟网关详情
      *
-     * 查询指定虚拟网关的详细信息
+     * 查询指定虚拟网关的详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1506,7 +1506,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟网关信息
      *
-     * 更新虚拟网关的信息
+     * 更新虚拟网关的信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1521,7 +1521,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟网关信息
      *
-     * 更新虚拟网关的信息
+     * 更新虚拟网关的信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1536,7 +1536,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟接口对等体
      *
-     * 每个虚拟接口可支持两个对等体，IPv4和IPv6对等体，在创建虚拟接口时默认创建IPv4对等体， 本接口一般用于增加ipv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 每个虚拟接口支持配置两个对等体：IPv4和IPv6对等体。 在创建虚拟接口时默认创建IPv4对等体，本接口一般用于增加IPv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1550,7 +1550,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟接口对等体
      *
-     * 每个虚拟接口可支持两个对等体，IPv4和IPv6对等体，在创建虚拟接口时默认创建IPv4对等体， 本接口一般用于增加ipv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 每个虚拟接口支持配置两个对等体：IPv4和IPv6对等体。 在创建虚拟接口时默认创建IPv4对等体，本接口一般用于增加IPv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1565,7 +1565,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟接口
      *
-     * 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息
+     * 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1580,7 +1580,7 @@ public class DcAsyncClient {
     /**
      * 创建虚拟接口
      *
-     * 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息
+     * 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1595,7 +1595,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟接口对应的对等体
      *
-     * 删除虚拟接口对等体信息,虚拟接口至少要含一个对等体，最后一个对等体不能删除 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 删除虚拟接口对等体信息，虚拟接口至少要含一个对等体，最后一个对等体不能删除。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1609,7 +1609,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟接口对应的对等体
      *
-     * 删除虚拟接口对等体信息,虚拟接口至少要含一个对等体，最后一个对等体不能删除 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 删除虚拟接口对等体信息，虚拟接口至少要含一个对等体，最后一个对等体不能删除。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1624,7 +1624,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟接口
      *
-     * 删除虚拟接口
+     * 删除虚拟接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1639,7 +1639,7 @@ public class DcAsyncClient {
     /**
      * 删除虚拟接口
      *
-     * 删除虚拟接口
+     * 删除虚拟接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1654,7 +1654,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口倒换测试记录列表
      *
-     * 查询倒换测试记录列表，只展示operate_status为COMPELTE的记录。
+     * 查询倒换测试记录列表，只展示倒换测试操作状态（operate_status）为配置下发完成（COMPLETE）的记录。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1669,7 +1669,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口倒换测试记录列表
      *
-     * 查询倒换测试记录列表，只展示operate_status为COMPELTE的记录。
+     * 查询倒换测试记录列表，只展示倒换测试操作状态（operate_status）为配置下发完成（COMPLETE）的记录。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1684,7 +1684,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口列表
      *
-     * 查询租户所有的虚拟接口列表
+     * 查询租户所有的虚拟接口列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1699,7 +1699,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口列表
      *
-     * 查询租户所有的虚拟接口列表
+     * 查询租户所有的虚拟接口列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1714,7 +1714,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口详情
      *
-     * 查询虚拟接口详细信息
+     * 查询虚拟接口详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1729,7 +1729,7 @@ public class DcAsyncClient {
     /**
      * 查询虚拟接口详情
      *
-     * 查询虚拟接口详细信息
+     * 查询虚拟接口详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1803,7 +1803,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟接口对等体
      *
-     * 更新虚拟接口对等体信息,包括远端子网，名字和描述等。 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 更新虚拟接口对等体信息，包括远端子网、名称和描述等。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1817,7 +1817,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟接口对等体
      *
-     * 更新虚拟接口对等体信息,包括远端子网，名字和描述等。 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+     * 更新虚拟接口对等体信息，包括远端子网、名称和描述等。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1832,7 +1832,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟接口
      *
-     * 更新虚拟接口的详细信息
+     * 更新虚拟接口的详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1847,7 +1847,7 @@ public class DcAsyncClient {
     /**
      * 更新虚拟接口
      *
-     * 更新虚拟接口的详细信息
+     * 更新虚拟接口的详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *

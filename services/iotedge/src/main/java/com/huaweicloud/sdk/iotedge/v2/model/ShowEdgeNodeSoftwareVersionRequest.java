@@ -15,6 +15,16 @@ public class ShowEdgeNodeSoftwareVersionRequest {
 
     private String edgeNodeId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "limit")
+
+    private Integer limit;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "offset")
+
+    private Integer offset;
+
     public ShowEdgeNodeSoftwareVersionRequest withEdgeNodeId(String edgeNodeId) {
         this.edgeNodeId = edgeNodeId;
         return this;
@@ -32,6 +42,44 @@ public class ShowEdgeNodeSoftwareVersionRequest {
         this.edgeNodeId = edgeNodeId;
     }
 
+    public ShowEdgeNodeSoftwareVersionRequest withLimit(Integer limit) {
+        this.limit = limit;
+        return this;
+    }
+
+    /**
+     * 每页记录数，默认值为10，取值区间为1-1000
+     * minimum: 1
+     * maximum: 1000
+     * @return limit
+     */
+    public Integer getLimit() {
+        return limit;
+    }
+
+    public void setLimit(Integer limit) {
+        this.limit = limit;
+    }
+
+    public ShowEdgeNodeSoftwareVersionRequest withOffset(Integer offset) {
+        this.offset = offset;
+        return this;
+    }
+
+    /**
+     * 查询的起始位置，取值范围为非负整数，默认为0
+     * minimum: 0
+     * maximum: 1000000
+     * @return offset
+     */
+    public Integer getOffset() {
+        return offset;
+    }
+
+    public void setOffset(Integer offset) {
+        this.offset = offset;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +89,13 @@ public class ShowEdgeNodeSoftwareVersionRequest {
             return false;
         }
         ShowEdgeNodeSoftwareVersionRequest that = (ShowEdgeNodeSoftwareVersionRequest) obj;
-        return Objects.equals(this.edgeNodeId, that.edgeNodeId);
+        return Objects.equals(this.edgeNodeId, that.edgeNodeId) && Objects.equals(this.limit, that.limit)
+            && Objects.equals(this.offset, that.offset);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(edgeNodeId);
+        return Objects.hash(edgeNodeId, limit, offset);
     }
 
     @Override
@@ -54,6 +103,8 @@ public class ShowEdgeNodeSoftwareVersionRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowEdgeNodeSoftwareVersionRequest {\n");
         sb.append("    edgeNodeId: ").append(toIndentedString(edgeNodeId)).append("\n");
+        sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+        sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("}");
         return sb.toString();
     }

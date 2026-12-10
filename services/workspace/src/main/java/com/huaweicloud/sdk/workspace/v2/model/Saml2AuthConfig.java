@@ -31,6 +31,11 @@ public class Saml2AuthConfig {
 
     private IdpMetadataInfo idpMetadataInfo;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "platform_auth_enabled")
+
+    private Boolean platformAuthEnabled;
+
     public Saml2AuthConfig withIdentityProvider(String identityProvider) {
         this.identityProvider = identityProvider;
         return this;
@@ -108,6 +113,23 @@ public class Saml2AuthConfig {
         this.idpMetadataInfo = idpMetadataInfo;
     }
 
+    public Saml2AuthConfig withPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
+        return this;
+    }
+
+    /**
+     * 是否启用平台认证。
+     * @return platformAuthEnabled
+     */
+    public Boolean getPlatformAuthEnabled() {
+        return platformAuthEnabled;
+    }
+
+    public void setPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -120,12 +142,14 @@ public class Saml2AuthConfig {
         return Objects.equals(this.identityProvider, that.identityProvider)
             && Objects.equals(this.accessServerAddress, that.accessServerAddress)
             && Objects.equals(this.uniqueUserIdentifier, that.uniqueUserIdentifier)
-            && Objects.equals(this.idpMetadataInfo, that.idpMetadataInfo);
+            && Objects.equals(this.idpMetadataInfo, that.idpMetadataInfo)
+            && Objects.equals(this.platformAuthEnabled, that.platformAuthEnabled);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(identityProvider, accessServerAddress, uniqueUserIdentifier, idpMetadataInfo);
+        return Objects
+            .hash(identityProvider, accessServerAddress, uniqueUserIdentifier, idpMetadataInfo, platformAuthEnabled);
     }
 
     @Override
@@ -136,6 +160,7 @@ public class Saml2AuthConfig {
         sb.append("    accessServerAddress: ").append(toIndentedString(accessServerAddress)).append("\n");
         sb.append("    uniqueUserIdentifier: ").append(toIndentedString(uniqueUserIdentifier)).append("\n");
         sb.append("    idpMetadataInfo: ").append(toIndentedString(idpMetadataInfo)).append("\n");
+        sb.append("    platformAuthEnabled: ").append(toIndentedString(platformAuthEnabled)).append("\n");
         sb.append("}");
         return sb.toString();
     }

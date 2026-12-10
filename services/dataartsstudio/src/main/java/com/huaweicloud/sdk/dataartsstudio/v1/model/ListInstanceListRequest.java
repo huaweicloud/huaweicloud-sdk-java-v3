@@ -101,7 +101,7 @@ public class ListInstanceListRequest {
     private String apiId;
 
     /**
-     * api操作。
+     * API操作。
      */
     public static final class ActionEnum {
 
@@ -269,7 +269,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * api编号。
+     * API编号。
      * @return apiId
      */
     public String getApiId() {
@@ -286,7 +286,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * api操作。
+     * API操作。
      * @return action
      */
     public ActionEnum getAction() {
@@ -303,7 +303,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * 全部展示(包括不可执行当前操作的实例)。
+     * 全部展示（包括不可执行当前操作的实例）。
      * @return showAll
      */
     public Boolean getShowAll() {
@@ -320,7 +320,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * 校验api状态。
+     * 校验API状态。
      * @return checkStatus
      */
     public Boolean getCheckStatus() {
@@ -337,7 +337,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * 校验api调试状态。
+     * 校验API调试状态。
      * @return checkDebug
      */
     public Boolean getCheckDebug() {
@@ -354,7 +354,7 @@ public class ListInstanceListRequest {
     }
 
     /**
-     * app编号(用于判断授权操作app可选的实例)。
+     * APP编号（用于判断授权操作APP可选的实例）。
      * @return appId
      */
     public String getAppId() {

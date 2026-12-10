@@ -150,6 +150,11 @@ public class ThirdPartyAuthConfig {
 
     private String thirdPasswordName;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "platform_auth_enabled")
+
+    private Boolean platformAuthEnabled;
+
     public ThirdPartyAuthConfig withUpdateType(String updateType) {
         this.updateType = updateType;
         return this;
@@ -310,7 +315,7 @@ public class ThirdPartyAuthConfig {
     }
 
     /**
-     * oauth2配置。
+     * oauth2配置，JSON格式字符串，包含platform_auth_enabled字段（是否启用平台认证，默认false）。
      * @return oauthConfigs
      */
     public String getOauthConfigs() {
@@ -371,6 +376,23 @@ public class ThirdPartyAuthConfig {
         this.thirdPasswordName = thirdPasswordName;
     }
 
+    public ThirdPartyAuthConfig withPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
+        return this;
+    }
+
+    /**
+     * 是否启用平台认证。
+     * @return platformAuthEnabled
+     */
+    public Boolean getPlatformAuthEnabled() {
+        return platformAuthEnabled;
+    }
+
+    public void setPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -388,7 +410,8 @@ public class ThirdPartyAuthConfig {
             && Objects.equals(this.customDefinition, that.customDefinition)
             && Objects.equals(this.oauthConfigs, that.oauthConfigs)
             && Objects.equals(this.ldapConfigs, that.ldapConfigs)
-            && Objects.equals(this.thirdPasswordName, that.thirdPasswordName);
+            && Objects.equals(this.thirdPasswordName, that.thirdPasswordName)
+            && Objects.equals(this.platformAuthEnabled, that.platformAuthEnabled);
     }
 
     @Override
@@ -403,7 +426,8 @@ public class ThirdPartyAuthConfig {
             customDefinition,
             oauthConfigs,
             ldapConfigs,
-            thirdPasswordName);
+            thirdPasswordName,
+            platformAuthEnabled);
     }
 
     @Override
@@ -421,6 +445,7 @@ public class ThirdPartyAuthConfig {
         sb.append("    oauthConfigs: ").append(toIndentedString(oauthConfigs)).append("\n");
         sb.append("    ldapConfigs: ").append(toIndentedString(ldapConfigs)).append("\n");
         sb.append("    thirdPasswordName: ").append(toIndentedString(thirdPasswordName)).append("\n");
+        sb.append("    platformAuthEnabled: ").append(toIndentedString(platformAuthEnabled)).append("\n");
         sb.append("}");
         return sb.toString();
     }

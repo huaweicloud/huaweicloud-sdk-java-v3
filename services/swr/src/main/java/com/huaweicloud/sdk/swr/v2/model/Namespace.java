@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.swr.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -45,6 +47,11 @@ public class Namespace {
     @JsonProperty(value = "cve_allowlist")
 
     private CVEAllowlist cveAllowlist;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private List<ResourceTag> tags = null;
 
     public Namespace withName(String name) {
         this.name = name;
@@ -183,6 +190,39 @@ public class Namespace {
         this.cveAllowlist = cveAllowlist;
     }
 
+    public Namespace withTags(List<ResourceTag> tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    public Namespace addTagsItem(ResourceTag tagsItem) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        this.tags.add(tagsItem);
+        return this;
+    }
+
+    public Namespace withTags(Consumer<List<ResourceTag>> tagsSetter) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        tagsSetter.accept(this.tags);
+        return this;
+    }
+
+    /**
+     * 标签列表
+     * @return tags
+     */
+    public List<ResourceTag> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<ResourceTag> tags) {
+        this.tags = tags;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -195,12 +235,12 @@ public class Namespace {
         return Objects.equals(this.name, that.name) && Objects.equals(this.metadata, that.metadata)
             && Objects.equals(this.namespaceId, that.namespaceId) && Objects.equals(this.createdAt, that.createdAt)
             && Objects.equals(this.updatedAt, that.updatedAt) && Objects.equals(this.repoCount, that.repoCount)
-            && Objects.equals(this.cveAllowlist, that.cveAllowlist);
+            && Objects.equals(this.cveAllowlist, that.cveAllowlist) && Objects.equals(this.tags, that.tags);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, metadata, namespaceId, createdAt, updatedAt, repoCount, cveAllowlist);
+        return Objects.hash(name, metadata, namespaceId, createdAt, updatedAt, repoCount, cveAllowlist, tags);
     }
 
     @Override
@@ -214,6 +254,7 @@ public class Namespace {
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    repoCount: ").append(toIndentedString(repoCount)).append("\n");
         sb.append("    cveAllowlist: ").append(toIndentedString(cveAllowlist)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();
     }

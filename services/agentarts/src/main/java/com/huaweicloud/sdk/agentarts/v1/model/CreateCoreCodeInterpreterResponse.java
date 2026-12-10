@@ -37,6 +37,11 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
     private String description;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "created_at")
 
     private OffsetDateTime createdAt;
@@ -217,13 +222,30 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
         this.description = description;
     }
 
+    public CreateCoreCodeInterpreterResponse withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启IAM入站细粒度鉴权。 **取值范围：** true或false。  
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
     public CreateCoreCodeInterpreterResponse withCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
         return this;
     }
 
     /**
-     * **参数解释：** 创建时间。 **取值范围：** ISO 8601格式的时间字符串，例如：2026-04-09T08:29:59.922+00:00。
+     * **参数解释：** 创建时间。使用ISO 8601格式，例如：2026-04-09T08:29:59.922+00:00。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -240,7 +262,7 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 更新时间。 **取值范围：** ISO 8601格式的时间字符串，例如：2026-04-09T08:29:59.922+00:00。
+     * **参数解释：** 更新时间。使用ISO 8601格式，例如：2026-04-09T08:29:59.922+00:00。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {
@@ -475,8 +497,9 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
         }
         CreateCoreCodeInterpreterResponse that = (CreateCoreCodeInterpreterResponse) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
-            && Objects.equals(this.description, that.description) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt)
+            && Objects.equals(this.description, that.description)
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission)
+            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt)
             && Objects.equals(this.executionAgencyName, that.executionAgencyName)
             && Objects.equals(this.agentGatewayId, that.agentGatewayId)
             && Objects.equals(this.workloadIdentity, that.workloadIdentity)
@@ -491,6 +514,7 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
         return Objects.hash(id,
             name,
             description,
+            isCheckPermission,
             createdAt,
             updatedAt,
             executionAgencyName,
@@ -512,6 +536,7 @@ public class CreateCoreCodeInterpreterResponse extends SdkResponse {
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    executionAgencyName: ").append(toIndentedString(executionAgencyName)).append("\n");

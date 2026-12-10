@@ -34,6 +34,11 @@ public class ListNatMappingConfigsResponse extends SdkResponse {
 
     private List<NatMappingConfig> natVagMaps = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "internet_port_enabled")
+
+    private Boolean internetPortEnabled;
+
     public ListNatMappingConfigsResponse withSiteId(String siteId) {
         this.siteId = siteId;
         return this;
@@ -134,6 +139,23 @@ public class ListNatMappingConfigsResponse extends SdkResponse {
         this.natVagMaps = natVagMaps;
     }
 
+    public ListNatMappingConfigsResponse withInternetPortEnabled(Boolean internetPortEnabled) {
+        this.internetPortEnabled = internetPortEnabled;
+        return this;
+    }
+
+    /**
+     * 根据部署形态在对应网络组件上放通9445端口
+     * @return internetPortEnabled
+     */
+    public Boolean getInternetPortEnabled() {
+        return internetPortEnabled;
+    }
+
+    public void setInternetPortEnabled(Boolean internetPortEnabled) {
+        this.internetPortEnabled = internetPortEnabled;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -144,12 +166,13 @@ public class ListNatMappingConfigsResponse extends SdkResponse {
         }
         ListNatMappingConfigsResponse that = (ListNatMappingConfigsResponse) obj;
         return Objects.equals(this.siteId, that.siteId) && Objects.equals(this.natOn, that.natOn)
-            && Objects.equals(this.vagIps, that.vagIps) && Objects.equals(this.natVagMaps, that.natVagMaps);
+            && Objects.equals(this.vagIps, that.vagIps) && Objects.equals(this.natVagMaps, that.natVagMaps)
+            && Objects.equals(this.internetPortEnabled, that.internetPortEnabled);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(siteId, natOn, vagIps, natVagMaps);
+        return Objects.hash(siteId, natOn, vagIps, natVagMaps, internetPortEnabled);
     }
 
     @Override
@@ -160,6 +183,7 @@ public class ListNatMappingConfigsResponse extends SdkResponse {
         sb.append("    natOn: ").append(toIndentedString(natOn)).append("\n");
         sb.append("    vagIps: ").append(toIndentedString(vagIps)).append("\n");
         sb.append("    natVagMaps: ").append(toIndentedString(natVagMaps)).append("\n");
+        sb.append("    internetPortEnabled: ").append(toIndentedString(internetPortEnabled)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -118,6 +118,8 @@ public class IdpMetadataInfo {
 
     /**
      * 创建时间戳。
+     * minimum: 0
+     * maximum: 9000000000000000
      * @return createTime
      */
     public Long getCreateTime() {
@@ -135,6 +137,8 @@ public class IdpMetadataInfo {
 
     /**
      * 更新时间戳。
+     * minimum: 0
+     * maximum: 9000000000000000
      * @return updateTime
      */
     public Long getUpdateTime() {

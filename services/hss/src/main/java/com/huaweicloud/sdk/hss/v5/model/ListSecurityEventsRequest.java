@@ -313,9 +313,9 @@ public class ListSecurityEventsRequest {
     }
 
     /**
-     * **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 最小值10，最大值1000 **默认取值**: 10 
+     * **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 最小值10，最大值200 **默认取值**: 10 
      * minimum: 10
-     * maximum: 1000
+     * maximum: 200
      * @return limit
      */
     public Integer getLimit() {

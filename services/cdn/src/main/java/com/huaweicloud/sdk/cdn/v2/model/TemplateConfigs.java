@@ -58,6 +58,46 @@ public class TemplateConfigs {
 
     private List<FlowLimitStrategy> flowLimitStrategy = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "origin_request_header")
+
+    private List<OriginRequestHeader> originRequestHeader = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "https")
+
+    private HttpTemplateBody https;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "quic")
+
+    private Quic quic;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "force_redirect")
+
+    private ForceRedirectConfig forceRedirect;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "https_tls_version")
+
+    private HttpsTlsVersion httpsTlsVersion;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "access_area_filter")
+
+    private List<AccessAreaFilter> accessAreaFilter = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "url_auth")
+
+    private UrlAuth urlAuth;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "rules")
+
+    private List<RuleResponse> rules = null;
+
     public TemplateConfigs withHttpResponseHeader(List<HttpResponseHeader> httpResponseHeader) {
         this.httpResponseHeader = httpResponseHeader;
         return this;
@@ -80,7 +120,7 @@ public class TemplateConfigs {
     }
 
     /**
-     * Get httpResponseHeader
+     * **参数解释：** HTTP响应头，CDN节点响应客户端时，根据HTTP响应头配置操作响应的HTTP头部信息 **约束限制：** - 调用接口修改响应头时，将覆盖原先已配置的响应头，因此，在使用此接口时，请上传全量头部信息
      * @return httpResponseHeader
      */
     public List<HttpResponseHeader> getHttpResponseHeader() {
@@ -113,7 +153,7 @@ public class TemplateConfigs {
     }
 
     /**
-     * Get cacheRules
+     * **参数解释：** 设置源站资源在CDN节点的缓存时长 **约束限制：** 必须存在一条所有文件类型的规则
      * @return cacheRules
      */
     public List<CacheRules> getCacheRules() {
@@ -295,6 +335,235 @@ public class TemplateConfigs {
         this.flowLimitStrategy = flowLimitStrategy;
     }
 
+    public TemplateConfigs withOriginRequestHeader(List<OriginRequestHeader> originRequestHeader) {
+        this.originRequestHeader = originRequestHeader;
+        return this;
+    }
+
+    public TemplateConfigs addOriginRequestHeaderItem(OriginRequestHeader originRequestHeaderItem) {
+        if (this.originRequestHeader == null) {
+            this.originRequestHeader = new ArrayList<>();
+        }
+        this.originRequestHeader.add(originRequestHeaderItem);
+        return this;
+    }
+
+    public TemplateConfigs withOriginRequestHeader(Consumer<List<OriginRequestHeader>> originRequestHeaderSetter) {
+        if (this.originRequestHeader == null) {
+            this.originRequestHeader = new ArrayList<>();
+        }
+        originRequestHeaderSetter.accept(this.originRequestHeader);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 回源请求头，CDN节点回源时，在请求源站时添加指定的HTTP请求头信息 **约束限制：** - 调用接口修改回源请求头时，将覆盖原先已配置的回源请求头
+     * @return originRequestHeader
+     */
+    public List<OriginRequestHeader> getOriginRequestHeader() {
+        return originRequestHeader;
+    }
+
+    public void setOriginRequestHeader(List<OriginRequestHeader> originRequestHeader) {
+        this.originRequestHeader = originRequestHeader;
+    }
+
+    public TemplateConfigs withHttps(HttpTemplateBody https) {
+        this.https = https;
+        return this;
+    }
+
+    public TemplateConfigs withHttps(Consumer<HttpTemplateBody> httpsSetter) {
+        if (this.https == null) {
+            this.https = new HttpTemplateBody();
+            httpsSetter.accept(this.https);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get https
+     * @return https
+     */
+    public HttpTemplateBody getHttps() {
+        return https;
+    }
+
+    public void setHttps(HttpTemplateBody https) {
+        this.https = https;
+    }
+
+    public TemplateConfigs withQuic(Quic quic) {
+        this.quic = quic;
+        return this;
+    }
+
+    public TemplateConfigs withQuic(Consumer<Quic> quicSetter) {
+        if (this.quic == null) {
+            this.quic = new Quic();
+            quicSetter.accept(this.quic);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get quic
+     * @return quic
+     */
+    public Quic getQuic() {
+        return quic;
+    }
+
+    public void setQuic(Quic quic) {
+        this.quic = quic;
+    }
+
+    public TemplateConfigs withForceRedirect(ForceRedirectConfig forceRedirect) {
+        this.forceRedirect = forceRedirect;
+        return this;
+    }
+
+    public TemplateConfigs withForceRedirect(Consumer<ForceRedirectConfig> forceRedirectSetter) {
+        if (this.forceRedirect == null) {
+            this.forceRedirect = new ForceRedirectConfig();
+            forceRedirectSetter.accept(this.forceRedirect);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get forceRedirect
+     * @return forceRedirect
+     */
+    public ForceRedirectConfig getForceRedirect() {
+        return forceRedirect;
+    }
+
+    public void setForceRedirect(ForceRedirectConfig forceRedirect) {
+        this.forceRedirect = forceRedirect;
+    }
+
+    public TemplateConfigs withHttpsTlsVersion(HttpsTlsVersion httpsTlsVersion) {
+        this.httpsTlsVersion = httpsTlsVersion;
+        return this;
+    }
+
+    public TemplateConfigs withHttpsTlsVersion(Consumer<HttpsTlsVersion> httpsTlsVersionSetter) {
+        if (this.httpsTlsVersion == null) {
+            this.httpsTlsVersion = new HttpsTlsVersion();
+            httpsTlsVersionSetter.accept(this.httpsTlsVersion);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get httpsTlsVersion
+     * @return httpsTlsVersion
+     */
+    public HttpsTlsVersion getHttpsTlsVersion() {
+        return httpsTlsVersion;
+    }
+
+    public void setHttpsTlsVersion(HttpsTlsVersion httpsTlsVersion) {
+        this.httpsTlsVersion = httpsTlsVersion;
+    }
+
+    public TemplateConfigs withAccessAreaFilter(List<AccessAreaFilter> accessAreaFilter) {
+        this.accessAreaFilter = accessAreaFilter;
+        return this;
+    }
+
+    public TemplateConfigs addAccessAreaFilterItem(AccessAreaFilter accessAreaFilterItem) {
+        if (this.accessAreaFilter == null) {
+            this.accessAreaFilter = new ArrayList<>();
+        }
+        this.accessAreaFilter.add(accessAreaFilterItem);
+        return this;
+    }
+
+    public TemplateConfigs withAccessAreaFilter(Consumer<List<AccessAreaFilter>> accessAreaFilterSetter) {
+        if (this.accessAreaFilter == null) {
+            this.accessAreaFilter = new ArrayList<>();
+        }
+        accessAreaFilterSetter.accept(this.accessAreaFilter);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 区域访问控制，通过配置访问控制规则限制客户端所在地区，实现只允许或只禁止特定地区的用户访问资源 **约束限制：** - 不涉及
+     * @return accessAreaFilter
+     */
+    public List<AccessAreaFilter> getAccessAreaFilter() {
+        return accessAreaFilter;
+    }
+
+    public void setAccessAreaFilter(List<AccessAreaFilter> accessAreaFilter) {
+        this.accessAreaFilter = accessAreaFilter;
+    }
+
+    public TemplateConfigs withUrlAuth(UrlAuth urlAuth) {
+        this.urlAuth = urlAuth;
+        return this;
+    }
+
+    public TemplateConfigs withUrlAuth(Consumer<UrlAuth> urlAuthSetter) {
+        if (this.urlAuth == null) {
+            this.urlAuth = new UrlAuth();
+            urlAuthSetter.accept(this.urlAuth);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get urlAuth
+     * @return urlAuth
+     */
+    public UrlAuth getUrlAuth() {
+        return urlAuth;
+    }
+
+    public void setUrlAuth(UrlAuth urlAuth) {
+        this.urlAuth = urlAuth;
+    }
+
+    public TemplateConfigs withRules(List<RuleResponse> rules) {
+        this.rules = rules;
+        return this;
+    }
+
+    public TemplateConfigs addRulesItem(RuleResponse rulesItem) {
+        if (this.rules == null) {
+            this.rules = new ArrayList<>();
+        }
+        this.rules.add(rulesItem);
+        return this;
+    }
+
+    public TemplateConfigs withRules(Consumer<List<RuleResponse>> rulesSetter) {
+        if (this.rules == null) {
+            this.rules = new ArrayList<>();
+        }
+        rulesSetter.accept(this.rules);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 规则引擎，通过配置规则来对请求和响应进行自定义控制 **约束限制：** 不涉及
+     * @return rules
+     */
+    public List<RuleResponse> getRules() {
+        return rules;
+    }
+
+    public void setRules(List<RuleResponse> rules) {
+        this.rules = rules;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -311,7 +580,13 @@ public class TemplateConfigs {
             && Objects.equals(this.originRangeStatus, that.originRangeStatus)
             && Objects.equals(this.ipFilter, that.ipFilter) && Objects.equals(this.referer, that.referer)
             && Objects.equals(this.userAgentFilter, that.userAgentFilter)
-            && Objects.equals(this.flowLimitStrategy, that.flowLimitStrategy);
+            && Objects.equals(this.flowLimitStrategy, that.flowLimitStrategy)
+            && Objects.equals(this.originRequestHeader, that.originRequestHeader)
+            && Objects.equals(this.https, that.https) && Objects.equals(this.quic, that.quic)
+            && Objects.equals(this.forceRedirect, that.forceRedirect)
+            && Objects.equals(this.httpsTlsVersion, that.httpsTlsVersion)
+            && Objects.equals(this.accessAreaFilter, that.accessAreaFilter)
+            && Objects.equals(this.urlAuth, that.urlAuth) && Objects.equals(this.rules, that.rules);
     }
 
     @Override
@@ -324,7 +599,15 @@ public class TemplateConfigs {
             ipFilter,
             referer,
             userAgentFilter,
-            flowLimitStrategy);
+            flowLimitStrategy,
+            originRequestHeader,
+            https,
+            quic,
+            forceRedirect,
+            httpsTlsVersion,
+            accessAreaFilter,
+            urlAuth,
+            rules);
     }
 
     @Override
@@ -340,6 +623,14 @@ public class TemplateConfigs {
         sb.append("    referer: ").append(toIndentedString(referer)).append("\n");
         sb.append("    userAgentFilter: ").append(toIndentedString(userAgentFilter)).append("\n");
         sb.append("    flowLimitStrategy: ").append(toIndentedString(flowLimitStrategy)).append("\n");
+        sb.append("    originRequestHeader: ").append(toIndentedString(originRequestHeader)).append("\n");
+        sb.append("    https: ").append(toIndentedString(https)).append("\n");
+        sb.append("    quic: ").append(toIndentedString(quic)).append("\n");
+        sb.append("    forceRedirect: ").append(toIndentedString(forceRedirect)).append("\n");
+        sb.append("    httpsTlsVersion: ").append(toIndentedString(httpsTlsVersion)).append("\n");
+        sb.append("    accessAreaFilter: ").append(toIndentedString(accessAreaFilter)).append("\n");
+        sb.append("    urlAuth: ").append(toIndentedString(urlAuth)).append("\n");
+        sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
         sb.append("}");
         return sb.toString();
     }

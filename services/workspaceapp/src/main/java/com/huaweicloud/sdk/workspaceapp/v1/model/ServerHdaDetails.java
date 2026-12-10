@@ -1,8 +1,13 @@
 package com.huaweicloud.sdk.workspaceapp.v1.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -59,6 +64,81 @@ public class ServerHdaDetails {
     @JsonProperty(value = "current_version")
 
     private String currentVersion;
+
+    /**
+     * 操作系统类型： * `Windows` - Windows操作系统 * `Linux` - Linux操作系统
+     */
+    public static final class OsTypeEnum {
+
+        /**
+         * Enum WINDOWS for value: "Windows"
+         */
+        public static final OsTypeEnum WINDOWS = new OsTypeEnum("Windows");
+
+        /**
+         * Enum LINUX for value: "Linux"
+         */
+        public static final OsTypeEnum LINUX = new OsTypeEnum("Linux");
+
+        private static final Map<String, OsTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, OsTypeEnum> createStaticFields() {
+            Map<String, OsTypeEnum> map = new HashMap<>();
+            map.put("Windows", WINDOWS);
+            map.put("Linux", LINUX);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        OsTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static OsTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new OsTypeEnum(value));
+        }
+
+        public static OsTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof OsTypeEnum) {
+                return this.value.equals(((OsTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os_type")
+
+    private OsTypeEnum osType;
 
     public ServerHdaDetails withServerId(String serverId) {
         this.serverId = serverId;
@@ -230,6 +310,23 @@ public class ServerHdaDetails {
         this.currentVersion = currentVersion;
     }
 
+    public ServerHdaDetails withOsType(OsTypeEnum osType) {
+        this.osType = osType;
+        return this;
+    }
+
+    /**
+     * 操作系统类型： * `Windows` - Windows操作系统 * `Linux` - Linux操作系统
+     * @return osType
+     */
+    public OsTypeEnum getOsType() {
+        return osType;
+    }
+
+    public void setOsType(OsTypeEnum osType) {
+        this.osType = osType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -245,7 +342,7 @@ public class ServerHdaDetails {
             && Objects.equals(this.serverGroupId, that.serverGroupId)
             && Objects.equals(this.serverGroupName, that.serverGroupName) && Objects.equals(this.sid, that.sid)
             && Objects.equals(this.sessionCount, that.sessionCount) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.currentVersion, that.currentVersion);
+            && Objects.equals(this.currentVersion, that.currentVersion) && Objects.equals(this.osType, that.osType);
     }
 
     @Override
@@ -259,7 +356,8 @@ public class ServerHdaDetails {
             sid,
             sessionCount,
             status,
-            currentVersion);
+            currentVersion,
+            osType);
     }
 
     @Override
@@ -276,6 +374,7 @@ public class ServerHdaDetails {
         sb.append("    sessionCount: ").append(toIndentedString(sessionCount)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    currentVersion: ").append(toIndentedString(currentVersion)).append("\n");
+        sb.append("    osType: ").append(toIndentedString(osType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

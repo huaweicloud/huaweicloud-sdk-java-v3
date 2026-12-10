@@ -49,7 +49,7 @@ public class RuleResponse {
     }
 
     /**
-     * 规则id
+     * **参数解释：** 规则id **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return ruleId
      */
     public String getRuleId() {
@@ -66,7 +66,7 @@ public class RuleResponse {
     }
 
     /**
-     * 规则名称
+     * **参数解释：** 规则名称 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return name
      */
     public String getName() {
@@ -100,7 +100,7 @@ public class RuleResponse {
     }
 
     /**
-     * 此条规则的优先级，数值越大，优先级越高。
+     * **参数解释：** 此条规则的优先级，数值越大，优先级越高。 **约束限制：** 不涉及 **取值范围：** 1-1000
      * @return priority
      */
     public Integer getPriority() {

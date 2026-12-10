@@ -155,6 +155,16 @@ public class ListAuraStatementRecordsRequest {
     private Integer endTime;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "start_time_before")
+
+    private Integer startTimeBefore;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "start_time_after")
+
+    private Integer startTimeAfter;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "marker")
 
     private String marker;
@@ -163,6 +173,81 @@ public class ListAuraStatementRecordsRequest {
     @JsonProperty(value = "limit")
 
     private Integer limit;
+
+    /**
+     * **参数解释**：作业类型过滤（SQL/JOB），不传时返回所有类型。 **约束限制**：不涉及。 **取值范围**：SQL、JOB。 **默认取值**：不涉及。
+     */
+    public static final class StatementTypeEnum {
+
+        /**
+         * Enum SQL for value: "SQL"
+         */
+        public static final StatementTypeEnum SQL = new StatementTypeEnum("SQL");
+
+        /**
+         * Enum JOB for value: "JOB"
+         */
+        public static final StatementTypeEnum JOB = new StatementTypeEnum("JOB");
+
+        private static final Map<String, StatementTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, StatementTypeEnum> createStaticFields() {
+            Map<String, StatementTypeEnum> map = new HashMap<>();
+            map.put("SQL", SQL);
+            map.put("JOB", JOB);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        StatementTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static StatementTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new StatementTypeEnum(value));
+        }
+
+        public static StatementTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof StatementTypeEnum) {
+                return this.value.equals(((StatementTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "statement_type")
+
+    private StatementTypeEnum statementType;
 
     public ListAuraStatementRecordsRequest withWorkspaceId(String workspaceId) {
         this.workspaceId = workspaceId;
@@ -255,9 +340,9 @@ public class ListAuraStatementRecordsRequest {
     }
 
     /**
-     * **参数解释**：执行sql来源。 **约束限制**：不涉及。 **取值范围**：   - 0：API。   - 1：Console。 **默认取值**：不涉及。
+     * **参数解释**：执行sql来源。 **约束限制**：不涉及。 **取值范围**：   - 0：API。   - 1：Console。   - 2：运维通道。 **默认取值**：不涉及。
      * minimum: 0
-     * maximum: 1
+     * maximum: 2
      * @return source
      */
     public Integer getSource() {
@@ -323,6 +408,44 @@ public class ListAuraStatementRecordsRequest {
         this.endTime = endTime;
     }
 
+    public ListAuraStatementRecordsRequest withStartTimeBefore(Integer startTimeBefore) {
+        this.startTimeBefore = startTimeBefore;
+        return this;
+    }
+
+    /**
+     * **参数解释**：查询start_time早于该时间点的记录（含该时间点），时间戳，单位：秒。 **约束限制**：不涉及。 **取值范围**：1~2147483647。 **默认取值**：不涉及。 
+     * minimum: 1
+     * maximum: 2147483647
+     * @return startTimeBefore
+     */
+    public Integer getStartTimeBefore() {
+        return startTimeBefore;
+    }
+
+    public void setStartTimeBefore(Integer startTimeBefore) {
+        this.startTimeBefore = startTimeBefore;
+    }
+
+    public ListAuraStatementRecordsRequest withStartTimeAfter(Integer startTimeAfter) {
+        this.startTimeAfter = startTimeAfter;
+        return this;
+    }
+
+    /**
+     * **参数解释**：查询start_time晚于该时间点的记录（含该时间点），时间戳，单位：秒。 **约束限制**：不涉及。 **取值范围**：1~2147483647。 **默认取值**：不涉及。
+     * minimum: 1
+     * maximum: 2147483647
+     * @return startTimeAfter
+     */
+    public Integer getStartTimeAfter() {
+        return startTimeAfter;
+    }
+
+    public void setStartTimeAfter(Integer startTimeAfter) {
+        this.startTimeAfter = startTimeAfter;
+    }
+
     public ListAuraStatementRecordsRequest withMarker(String marker) {
         this.marker = marker;
         return this;
@@ -359,6 +482,23 @@ public class ListAuraStatementRecordsRequest {
         this.limit = limit;
     }
 
+    public ListAuraStatementRecordsRequest withStatementType(StatementTypeEnum statementType) {
+        this.statementType = statementType;
+        return this;
+    }
+
+    /**
+     * **参数解释**：作业类型过滤（SQL/JOB），不传时返回所有类型。 **约束限制**：不涉及。 **取值范围**：SQL、JOB。 **默认取值**：不涉及。
+     * @return statementType
+     */
+    public StatementTypeEnum getStatementType() {
+        return statementType;
+    }
+
+    public void setStatementType(StatementTypeEnum statementType) {
+        this.statementType = statementType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -372,8 +512,9 @@ public class ListAuraStatementRecordsRequest {
             && Objects.equals(this.endpointName, that.endpointName) && Objects.equals(this.sessionId, that.sessionId)
             && Objects.equals(this.statementId, that.statementId) && Objects.equals(this.source, that.source)
             && Objects.equals(this.status, that.status) && Objects.equals(this.startTime, that.startTime)
-            && Objects.equals(this.endTime, that.endTime) && Objects.equals(this.marker, that.marker)
-            && Objects.equals(this.limit, that.limit);
+            && Objects.equals(this.endTime, that.endTime) && Objects.equals(this.startTimeBefore, that.startTimeBefore)
+            && Objects.equals(this.startTimeAfter, that.startTimeAfter) && Objects.equals(this.marker, that.marker)
+            && Objects.equals(this.limit, that.limit) && Objects.equals(this.statementType, that.statementType);
     }
 
     @Override
@@ -387,8 +528,11 @@ public class ListAuraStatementRecordsRequest {
             status,
             startTime,
             endTime,
+            startTimeBefore,
+            startTimeAfter,
             marker,
-            limit);
+            limit,
+            statementType);
     }
 
     @Override
@@ -404,8 +548,11 @@ public class ListAuraStatementRecordsRequest {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
         sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+        sb.append("    startTimeBefore: ").append(toIndentedString(startTimeBefore)).append("\n");
+        sb.append("    startTimeAfter: ").append(toIndentedString(startTimeAfter)).append("\n");
         sb.append("    marker: ").append(toIndentedString(marker)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+        sb.append("    statementType: ").append(toIndentedString(statementType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

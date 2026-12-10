@@ -225,6 +225,8 @@ import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagRequest;
 import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagsRequest;
 import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagsResponse;
+import com.huaweicloud.sdk.swr.v2.model.ListResourcesTagsByProjectIdRequest;
+import com.huaweicloud.sdk.swr.v2.model.ListResourcesTagsByProjectIdResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionHistoriesRequest;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionHistoriesResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionsRequest;
@@ -255,6 +257,8 @@ import com.huaweicloud.sdk.swr.v2.model.ShowGcTaskRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowGcTaskResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactAdditionRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactAdditionResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactManifestRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactManifestResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceConfigurationRequest;
@@ -281,12 +285,16 @@ import com.huaweicloud.sdk.swr.v2.model.ShowInstanceRetentionPolicyRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceRetentionPolicyResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceSignPolicyRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceSignPolicyResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceTagRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceWebhookRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceWebhookResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceAuthRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceAuthResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagConfigRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagConfigResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepositoryRequest;
@@ -595,9 +603,9 @@ public class SwrClient {
     }
 
     /**
-     * 创建共享帐号
+     * 创建共享账号
      *
-     * 创建共享帐号。镜像上传后，您可以共享私有镜像给其他帐号，并授予下载该镜像的权限。
+     * 创建共享账号。镜像上传后，您可以共享私有镜像给其他账号，并授予下载该镜像的权限。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -609,9 +617,9 @@ public class SwrClient {
     }
 
     /**
-     * 创建共享帐号
+     * 创建共享账号
      *
-     * 创建共享帐号。镜像上传后，您可以共享私有镜像给其他帐号，并授予下载该镜像的权限。
+     * 创建共享账号。镜像上传后，您可以共享私有镜像给其他账号，并授予下载该镜像的权限。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -881,9 +889,9 @@ public class SwrClient {
     }
 
     /**
-     * 删除共享帐号
+     * 删除共享账号
      *
-     * 删除共享帐号
+     * 删除共享账号
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -895,9 +903,9 @@ public class SwrClient {
     }
 
     /**
-     * 删除共享帐号
+     * 删除共享账号
      *
-     * 删除共享帐号
+     * 删除共享账号
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1198,9 +1206,9 @@ public class SwrClient {
     }
 
     /**
-     * 获取共享帐号列表
+     * 获取共享账号列表
      *
-     * 获取共享帐号列表
+     * 获取共享账号列表
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1212,9 +1220,9 @@ public class SwrClient {
     }
 
     /**
-     * 获取共享帐号列表
+     * 获取共享账号列表
      *
-     * 获取共享帐号列表
+     * 获取共享账号列表
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1488,7 +1496,7 @@ public class SwrClient {
     }
 
     /**
-     * 判断共享帐号是否存在
+     * 判断共享账号是否存在
      *
      * 判断共享租户是否存在
      * 
@@ -1502,7 +1510,7 @@ public class SwrClient {
     }
 
     /**
-     * 判断共享帐号是否存在
+     * 判断共享账号是否存在
      *
      * 判断共享租户是否存在
      * 
@@ -1657,6 +1665,35 @@ public class SwrClient {
      */
     public SyncInvoker<ShowRepoTagRequest, ShowRepoTagResponse> showRepoTagInvoker(ShowRepoTagRequest request) {
         return new SyncInvoker<>(request, SwrMeta.showRepoTag, hcClient);
+    }
+
+    /**
+     * 获取镜像的Config信息
+     *
+     * 获取镜像的Config信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowRepoTagConfigRequest 请求对象
+     * @return ShowRepoTagConfigResponse
+     */
+    public ShowRepoTagConfigResponse showRepoTagConfig(ShowRepoTagConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, SwrMeta.showRepoTagConfig);
+    }
+
+    /**
+     * 获取镜像的Config信息
+     *
+     * 获取镜像的Config信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowRepoTagConfigRequest 请求对象
+     * @return SyncInvoker<ShowRepoTagConfigRequest, ShowRepoTagConfigResponse>
+     */
+    public SyncInvoker<ShowRepoTagConfigRequest, ShowRepoTagConfigResponse> showRepoTagConfigInvoker(
+        ShowRepoTagConfigRequest request) {
+        return new SyncInvoker<>(request, SwrMeta.showRepoTagConfig, hcClient);
     }
 
     /**
@@ -1888,9 +1925,9 @@ public class SwrClient {
     }
 
     /**
-     * 更新共享帐号
+     * 更新共享账号
      *
-     * 更新共享帐号
+     * 更新共享账号
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1902,9 +1939,9 @@ public class SwrClient {
     }
 
     /**
-     * 更新共享帐号
+     * 更新共享账号
      *
-     * 更新共享帐号
+     * 更新共享账号
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -4316,6 +4353,36 @@ public class SwrClient {
     }
 
     /**
+     * 查询某种资源类型的标签列表
+     *
+     * 查询某种资源类型的标签列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListResourcesTagsByProjectIdRequest 请求对象
+     * @return ListResourcesTagsByProjectIdResponse
+     */
+    public ListResourcesTagsByProjectIdResponse listResourcesTagsByProjectId(
+        ListResourcesTagsByProjectIdRequest request) {
+        return hcClient.syncInvokeHttp(request, SwrMeta.listResourcesTagsByProjectId);
+    }
+
+    /**
+     * 查询某种资源类型的标签列表
+     *
+     * 查询某种资源类型的标签列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListResourcesTagsByProjectIdRequest 请求对象
+     * @return SyncInvoker<ListResourcesTagsByProjectIdRequest, ListResourcesTagsByProjectIdResponse>
+     */
+    public SyncInvoker<ListResourcesTagsByProjectIdRequest, ListResourcesTagsByProjectIdResponse> listResourcesTagsByProjectIdInvoker(
+        ListResourcesTagsByProjectIdRequest request) {
+        return new SyncInvoker<>(request, SwrMeta.listResourcesTagsByProjectId, hcClient);
+    }
+
+    /**
      * 按照标签检索子资源列表
      *
      * 按照标签检索子资源列表
@@ -4515,6 +4582,36 @@ public class SwrClient {
     public SyncInvoker<ShowInstanceArtifactAdditionRequest, ShowInstanceArtifactAdditionResponse> showInstanceArtifactAdditionInvoker(
         ShowInstanceArtifactAdditionRequest request) {
         return new SyncInvoker<>(request, SwrMeta.showInstanceArtifactAddition, hcClient);
+    }
+
+    /**
+     * 获取制品Manifest信息
+     *
+     * 获取制品的Manifest信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowInstanceArtifactManifestRequest 请求对象
+     * @return ShowInstanceArtifactManifestResponse
+     */
+    public ShowInstanceArtifactManifestResponse showInstanceArtifactManifest(
+        ShowInstanceArtifactManifestRequest request) {
+        return hcClient.syncInvokeHttp(request, SwrMeta.showInstanceArtifactManifest);
+    }
+
+    /**
+     * 获取制品Manifest信息
+     *
+     * 获取制品的Manifest信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowInstanceArtifactManifestRequest 请求对象
+     * @return SyncInvoker<ShowInstanceArtifactManifestRequest, ShowInstanceArtifactManifestResponse>
+     */
+    public SyncInvoker<ShowInstanceArtifactManifestRequest, ShowInstanceArtifactManifestResponse> showInstanceArtifactManifestInvoker(
+        ShowInstanceArtifactManifestRequest request) {
+        return new SyncInvoker<>(request, SwrMeta.showInstanceArtifactManifest, hcClient);
     }
 
     /**
@@ -4837,6 +4934,35 @@ public class SwrClient {
     public SyncInvoker<ShowInstanceSignPolicyRequest, ShowInstanceSignPolicyResponse> showInstanceSignPolicyInvoker(
         ShowInstanceSignPolicyRequest request) {
         return new SyncInvoker<>(request, SwrMeta.showInstanceSignPolicy, hcClient);
+    }
+
+    /**
+     * 获取制品的Tag信息
+     *
+     * 获取制品的Tag信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowInstanceTagRequest 请求对象
+     * @return ShowInstanceTagResponse
+     */
+    public ShowInstanceTagResponse showInstanceTag(ShowInstanceTagRequest request) {
+        return hcClient.syncInvokeHttp(request, SwrMeta.showInstanceTag);
+    }
+
+    /**
+     * 获取制品的Tag信息
+     *
+     * 获取制品的Tag信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowInstanceTagRequest 请求对象
+     * @return SyncInvoker<ShowInstanceTagRequest, ShowInstanceTagResponse>
+     */
+    public SyncInvoker<ShowInstanceTagRequest, ShowInstanceTagResponse> showInstanceTagInvoker(
+        ShowInstanceTagRequest request) {
+        return new SyncInvoker<>(request, SwrMeta.showInstanceTag, hcClient);
     }
 
     /**

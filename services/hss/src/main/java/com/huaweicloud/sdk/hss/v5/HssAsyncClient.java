@@ -5644,37 +5644,6 @@ public class HssAsyncClient {
     }
 
     /**
-     * 查询Serverless资产列表--接口已废弃
-     *
-     * 查询Serverless资产列表--接口已废弃
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListServerlessAssetRequest 请求对象
-     * @return CompletableFuture<ListServerlessAssetResponse>
-     */
-    @Deprecated
-    public CompletableFuture<ListServerlessAssetResponse> listServerlessAssetAsync(ListServerlessAssetRequest request) {
-        return hcClient.asyncInvokeHttp(request, HssMeta.listServerlessAsset);
-    }
-
-    /**
-     * 查询Serverless资产列表--接口已废弃
-     *
-     * 查询Serverless资产列表--接口已废弃
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListServerlessAssetRequest 请求对象
-     * @return AsyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse>
-     */
-    @Deprecated
-    public AsyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAssetAsyncInvoker(
-        ListServerlessAssetRequest request) {
-        return new AsyncInvoker<>(request, HssMeta.listServerlessAsset, hcClient);
-    }
-
-    /**
      * 查询Serverless资产详细信息--接口已废弃
      *
      * 查询Serverless资产详细信息--接口已废弃
@@ -16991,6 +16960,35 @@ public class HssAsyncClient {
     public AsyncInvoker<ListInstanceProtectionsRequest, ListInstanceProtectionsResponse> listInstanceProtectionsAsyncInvoker(
         ListInstanceProtectionsRequest request) {
         return new AsyncInvoker<>(request, HssMeta.listInstanceProtections, hcClient);
+    }
+
+    /**
+     * 查询Serverless资产列表
+     *
+     * 查询Serverless资产列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServerlessAssetRequest 请求对象
+     * @return CompletableFuture<ListServerlessAssetResponse>
+     */
+    public CompletableFuture<ListServerlessAssetResponse> listServerlessAssetAsync(ListServerlessAssetRequest request) {
+        return hcClient.asyncInvokeHttp(request, HssMeta.listServerlessAsset);
+    }
+
+    /**
+     * 查询Serverless资产列表
+     *
+     * 查询Serverless资产列表
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServerlessAssetRequest 请求对象
+     * @return AsyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse>
+     */
+    public AsyncInvoker<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAssetAsyncInvoker(
+        ListServerlessAssetRequest request) {
+        return new AsyncInvoker<>(request, HssMeta.listServerlessAsset, hcClient);
     }
 
     /**

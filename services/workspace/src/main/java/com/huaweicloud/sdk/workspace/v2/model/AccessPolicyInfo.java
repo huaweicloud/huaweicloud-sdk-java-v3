@@ -24,7 +24,7 @@ public class AccessPolicyInfo {
     private String policyName;
 
     /**
-     * 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网
+     * 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网 * DEDICATED： 专线
      */
     public static final class BlacklistTypeEnum {
 
@@ -33,11 +33,17 @@ public class AccessPolicyInfo {
          */
         public static final BlacklistTypeEnum INTERNET = new BlacklistTypeEnum("INTERNET");
 
+        /**
+         * Enum DEDICATED for value: "DEDICATED"
+         */
+        public static final BlacklistTypeEnum DEDICATED = new BlacklistTypeEnum("DEDICATED");
+
         private static final Map<String, BlacklistTypeEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, BlacklistTypeEnum> createStaticFields() {
             Map<String, BlacklistTypeEnum> map = new HashMap<>();
             map.put("INTERNET", INTERNET);
+            map.put("DEDICATED", DEDICATED);
             return Collections.unmodifiableMap(map);
         }
 
@@ -93,7 +99,7 @@ public class AccessPolicyInfo {
     private BlacklistTypeEnum blacklistType;
 
     /**
-     * 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型 * IP_WHITE_LIST： IP白名单
+     * 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型（含专线和互联网接入） * IP_WHITE_LIST： IP白名单
      */
     public static final class AccessControlTypeEnum {
 
@@ -210,7 +216,7 @@ public class AccessPolicyInfo {
     }
 
     /**
-     * 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网
+     * 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网 * DEDICATED： 专线
      * @return blacklistType
      */
     public BlacklistTypeEnum getBlacklistType() {
@@ -227,7 +233,7 @@ public class AccessPolicyInfo {
     }
 
     /**
-     * 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型 * IP_WHITE_LIST： IP白名单
+     * 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型（含专线和互联网接入） * IP_WHITE_LIST： IP白名单
      * @return accessControlType
      */
     public AccessControlTypeEnum getAccessControlType() {

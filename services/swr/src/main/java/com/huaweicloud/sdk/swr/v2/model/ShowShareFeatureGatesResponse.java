@@ -71,6 +71,26 @@ public class ShowShareFeatureGatesResponse extends SdkResponse {
 
     private Boolean enableImageQuota;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enable_cosign_signature")
+
+    private Boolean enableCosignSignature;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enable_enterprise_edition_link")
+
+    private Boolean enableEnterpriseEditionLink;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enable_customize_validity_period")
+
+    private Boolean enableCustomizeValidityPeriod;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "swr_util_download_url")
+
+    private String swrUtilDownloadUrl;
+
     public ShowShareFeatureGatesResponse withEnableExperience(Boolean enableExperience) {
         this.enableExperience = enableExperience;
         return this;
@@ -275,6 +295,74 @@ public class ShowShareFeatureGatesResponse extends SdkResponse {
         this.enableImageQuota = enableImageQuota;
     }
 
+    public ShowShareFeatureGatesResponse withEnableCosignSignature(Boolean enableCosignSignature) {
+        this.enableCosignSignature = enableCosignSignature;
+        return this;
+    }
+
+    /**
+     * 是否支持展示镜像签名关系
+     * @return enableCosignSignature
+     */
+    public Boolean getEnableCosignSignature() {
+        return enableCosignSignature;
+    }
+
+    public void setEnableCosignSignature(Boolean enableCosignSignature) {
+        this.enableCosignSignature = enableCosignSignature;
+    }
+
+    public ShowShareFeatureGatesResponse withEnableEnterpriseEditionLink(Boolean enableEnterpriseEditionLink) {
+        this.enableEnterpriseEditionLink = enableEnterpriseEditionLink;
+        return this;
+    }
+
+    /**
+     * 是否支持展示跳转到企业版的链接
+     * @return enableEnterpriseEditionLink
+     */
+    public Boolean getEnableEnterpriseEditionLink() {
+        return enableEnterpriseEditionLink;
+    }
+
+    public void setEnableEnterpriseEditionLink(Boolean enableEnterpriseEditionLink) {
+        this.enableEnterpriseEditionLink = enableEnterpriseEditionLink;
+    }
+
+    public ShowShareFeatureGatesResponse withEnableCustomizeValidityPeriod(Boolean enableCustomizeValidityPeriod) {
+        this.enableCustomizeValidityPeriod = enableCustomizeValidityPeriod;
+        return this;
+    }
+
+    /**
+     * 是否支持自定义有效期
+     * @return enableCustomizeValidityPeriod
+     */
+    public Boolean getEnableCustomizeValidityPeriod() {
+        return enableCustomizeValidityPeriod;
+    }
+
+    public void setEnableCustomizeValidityPeriod(Boolean enableCustomizeValidityPeriod) {
+        this.enableCustomizeValidityPeriod = enableCustomizeValidityPeriod;
+    }
+
+    public ShowShareFeatureGatesResponse withSwrUtilDownloadUrl(String swrUtilDownloadUrl) {
+        this.swrUtilDownloadUrl = swrUtilDownloadUrl;
+        return this;
+    }
+
+    /**
+     * swr-utils工具下载链接地址
+     * @return swrUtilDownloadUrl
+     */
+    public String getSwrUtilDownloadUrl() {
+        return swrUtilDownloadUrl;
+    }
+
+    public void setSwrUtilDownloadUrl(String swrUtilDownloadUrl) {
+        this.swrUtilDownloadUrl = swrUtilDownloadUrl;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -295,7 +383,11 @@ public class ShowShareFeatureGatesResponse extends SdkResponse {
             && Objects.equals(this.enableAuthorizationToken, that.enableAuthorizationToken)
             && Objects.equals(this.enableResource, that.enableResource)
             && Objects.equals(this.enableListV3, that.enableListV3)
-            && Objects.equals(this.enableImageQuota, that.enableImageQuota);
+            && Objects.equals(this.enableImageQuota, that.enableImageQuota)
+            && Objects.equals(this.enableCosignSignature, that.enableCosignSignature)
+            && Objects.equals(this.enableEnterpriseEditionLink, that.enableEnterpriseEditionLink)
+            && Objects.equals(this.enableCustomizeValidityPeriod, that.enableCustomizeValidityPeriod)
+            && Objects.equals(this.swrUtilDownloadUrl, that.swrUtilDownloadUrl);
     }
 
     @Override
@@ -311,7 +403,11 @@ public class ShowShareFeatureGatesResponse extends SdkResponse {
             enableAuthorizationToken,
             enableResource,
             enableListV3,
-            enableImageQuota);
+            enableImageQuota,
+            enableCosignSignature,
+            enableEnterpriseEditionLink,
+            enableCustomizeValidityPeriod,
+            swrUtilDownloadUrl);
     }
 
     @Override
@@ -330,6 +426,14 @@ public class ShowShareFeatureGatesResponse extends SdkResponse {
         sb.append("    enableResource: ").append(toIndentedString(enableResource)).append("\n");
         sb.append("    enableListV3: ").append(toIndentedString(enableListV3)).append("\n");
         sb.append("    enableImageQuota: ").append(toIndentedString(enableImageQuota)).append("\n");
+        sb.append("    enableCosignSignature: ").append(toIndentedString(enableCosignSignature)).append("\n");
+        sb.append("    enableEnterpriseEditionLink: ")
+            .append(toIndentedString(enableEnterpriseEditionLink))
+            .append("\n");
+        sb.append("    enableCustomizeValidityPeriod: ")
+            .append(toIndentedString(enableCustomizeValidityPeriod))
+            .append("\n");
+        sb.append("    swrUtilDownloadUrl: ").append(toIndentedString(swrUtilDownloadUrl)).append("\n");
         sb.append("}");
         return sb.toString();
     }

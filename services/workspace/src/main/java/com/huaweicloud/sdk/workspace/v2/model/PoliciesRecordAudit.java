@@ -32,6 +32,11 @@ public class PoliciesRecordAudit {
     private String obsBucketSource;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "obs_location")
+
+    private String obsLocation;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "obs_bucket_name")
 
     private String obsBucketName;
@@ -123,6 +128,23 @@ public class PoliciesRecordAudit {
         this.obsBucketSource = obsBucketSource;
     }
 
+    public PoliciesRecordAudit withObsLocation(String obsLocation) {
+        this.obsLocation = obsLocation;
+        return this;
+    }
+
+    /**
+     * obs 桶位置。
+     * @return obsLocation
+     */
+    public String getObsLocation() {
+        return obsLocation;
+    }
+
+    public void setObsLocation(String obsLocation) {
+        this.obsLocation = obsLocation;
+    }
+
     public PoliciesRecordAudit withObsBucketName(String obsBucketName) {
         this.obsBucketName = obsBucketName;
         return this;
@@ -190,6 +212,7 @@ public class PoliciesRecordAudit {
         return Objects.equals(this.enable, that.enable) && Objects.equals(this.rules, that.rules)
             && Objects.equals(this.storageType, that.storageType)
             && Objects.equals(this.obsBucketSource, that.obsBucketSource)
+            && Objects.equals(this.obsLocation, that.obsLocation)
             && Objects.equals(this.obsBucketName, that.obsBucketName)
             && Objects.equals(this.retentionDuration, that.retentionDuration)
             && Objects.equals(this.reminderFrequency, that.reminderFrequency);
@@ -197,8 +220,14 @@ public class PoliciesRecordAudit {
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(enable, rules, storageType, obsBucketSource, obsBucketName, retentionDuration, reminderFrequency);
+        return Objects.hash(enable,
+            rules,
+            storageType,
+            obsBucketSource,
+            obsLocation,
+            obsBucketName,
+            retentionDuration,
+            reminderFrequency);
     }
 
     @Override
@@ -209,6 +238,7 @@ public class PoliciesRecordAudit {
         sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
         sb.append("    storageType: ").append(toIndentedString(storageType)).append("\n");
         sb.append("    obsBucketSource: ").append(toIndentedString(obsBucketSource)).append("\n");
+        sb.append("    obsLocation: ").append(toIndentedString(obsLocation)).append("\n");
         sb.append("    obsBucketName: ").append(toIndentedString(obsBucketName)).append("\n");
         sb.append("    retentionDuration: ").append(toIndentedString(retentionDuration)).append("\n");
         sb.append("    reminderFrequency: ").append(toIndentedString(reminderFrequency)).append("\n");

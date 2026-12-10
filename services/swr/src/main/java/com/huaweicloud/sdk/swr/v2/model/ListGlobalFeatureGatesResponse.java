@@ -31,6 +31,21 @@ public class ListGlobalFeatureGatesResponse extends SdkResponse {
 
     private Boolean enableIntranetAccessSwitch;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enableConsoleAgency")
+
+    private Boolean enableConsoleAgency;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enableV5CustomAgency")
+
+    private Boolean enableV5CustomAgency;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "agencyName")
+
+    private String agencyName;
+
     public ListGlobalFeatureGatesResponse withEnableUserDefObs(Boolean enableUserDefObs) {
         this.enableUserDefObs = enableUserDefObs;
         return this;
@@ -99,6 +114,57 @@ public class ListGlobalFeatureGatesResponse extends SdkResponse {
         this.enableIntranetAccessSwitch = enableIntranetAccessSwitch;
     }
 
+    public ListGlobalFeatureGatesResponse withEnableConsoleAgency(Boolean enableConsoleAgency) {
+        this.enableConsoleAgency = enableConsoleAgency;
+        return this;
+    }
+
+    /**
+     * 是否支持Console侧的一键委托
+     * @return enableConsoleAgency
+     */
+    public Boolean getEnableConsoleAgency() {
+        return enableConsoleAgency;
+    }
+
+    public void setEnableConsoleAgency(Boolean enableConsoleAgency) {
+        this.enableConsoleAgency = enableConsoleAgency;
+    }
+
+    public ListGlobalFeatureGatesResponse withEnableV5CustomAgency(Boolean enableV5CustomAgency) {
+        this.enableV5CustomAgency = enableV5CustomAgency;
+        return this;
+    }
+
+    /**
+     * 是否支持IAM新平面的信任委托
+     * @return enableV5CustomAgency
+     */
+    public Boolean getEnableV5CustomAgency() {
+        return enableV5CustomAgency;
+    }
+
+    public void setEnableV5CustomAgency(Boolean enableV5CustomAgency) {
+        this.enableV5CustomAgency = enableV5CustomAgency;
+    }
+
+    public ListGlobalFeatureGatesResponse withAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+        return this;
+    }
+
+    /**
+     * 委托名称
+     * @return agencyName
+     */
+    public String getAgencyName() {
+        return agencyName;
+    }
+
+    public void setAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -111,12 +177,21 @@ public class ListGlobalFeatureGatesResponse extends SdkResponse {
         return Objects.equals(this.enableUserDefObs, that.enableUserDefObs)
             && Objects.equals(this.enableEnterprise, that.enableEnterprise)
             && Objects.equals(this.cerAvailable, that.cerAvailable)
-            && Objects.equals(this.enableIntranetAccessSwitch, that.enableIntranetAccessSwitch);
+            && Objects.equals(this.enableIntranetAccessSwitch, that.enableIntranetAccessSwitch)
+            && Objects.equals(this.enableConsoleAgency, that.enableConsoleAgency)
+            && Objects.equals(this.enableV5CustomAgency, that.enableV5CustomAgency)
+            && Objects.equals(this.agencyName, that.agencyName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(enableUserDefObs, enableEnterprise, cerAvailable, enableIntranetAccessSwitch);
+        return Objects.hash(enableUserDefObs,
+            enableEnterprise,
+            cerAvailable,
+            enableIntranetAccessSwitch,
+            enableConsoleAgency,
+            enableV5CustomAgency,
+            agencyName);
     }
 
     @Override
@@ -127,6 +202,9 @@ public class ListGlobalFeatureGatesResponse extends SdkResponse {
         sb.append("    enableEnterprise: ").append(toIndentedString(enableEnterprise)).append("\n");
         sb.append("    cerAvailable: ").append(toIndentedString(cerAvailable)).append("\n");
         sb.append("    enableIntranetAccessSwitch: ").append(toIndentedString(enableIntranetAccessSwitch)).append("\n");
+        sb.append("    enableConsoleAgency: ").append(toIndentedString(enableConsoleAgency)).append("\n");
+        sb.append("    enableV5CustomAgency: ").append(toIndentedString(enableV5CustomAgency)).append("\n");
+        sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

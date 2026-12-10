@@ -95,10 +95,95 @@ public class CoreSpace {
 
     private ShowCoreSpaceApiKeyResponseBody apiKey;
 
+    /**
+     * **参数解释：** 认证类型。 **取值范围：** - iam: IAM认证。 - api_key: API Key 认证。 
+     */
+    public static final class AuthTypeEnum {
+
+        /**
+         * Enum IAM for value: "iam"
+         */
+        public static final AuthTypeEnum IAM = new AuthTypeEnum("iam");
+
+        /**
+         * Enum API_KEY for value: "api_key"
+         */
+        public static final AuthTypeEnum API_KEY = new AuthTypeEnum("api_key");
+
+        private static final Map<String, AuthTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AuthTypeEnum> createStaticFields() {
+            Map<String, AuthTypeEnum> map = new HashMap<>();
+            map.put("iam", IAM);
+            map.put("api_key", API_KEY);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AuthTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AuthTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AuthTypeEnum(value));
+        }
+
+        public static AuthTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AuthTypeEnum) {
+                return this.value.equals(((AuthTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "auth_type")
+
+    private AuthTypeEnum authType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "api_key_expire_at")
+
+    private OffsetDateTime apiKeyExpireAt;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "encryption_config")
 
     private EncryptionConfig encryptionConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "model_configuration")
+
+    private SpaceModelConfigurationResponse modelConfiguration;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
@@ -208,7 +293,7 @@ public class CoreSpace {
     }
 
     /**
-     * **参数解释：** 记忆库 ID，唯一标识一个记忆库，可通过\"创建Space\"接口获取。 **取值范围：** 不涉及。 
+     * **参数解释：** 记忆库 ID，唯一标识一个记忆库，可通过“创建Space”接口获取。 **取值范围：** 不涉及。 
      * @return id
      */
     public UUID getId() {
@@ -526,6 +611,40 @@ public class CoreSpace {
         this.apiKey = apiKey;
     }
 
+    public CoreSpace withAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 认证类型。 **取值范围：** - iam: IAM认证。 - api_key: API Key 认证。 
+     * @return authType
+     */
+    public AuthTypeEnum getAuthType() {
+        return authType;
+    }
+
+    public void setAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
+    }
+
+    public CoreSpace withApiKeyExpireAt(OffsetDateTime apiKeyExpireAt) {
+        this.apiKeyExpireAt = apiKeyExpireAt;
+        return this;
+    }
+
+    /**
+     * **参数解释：** API Key 宽限期过期时间。auth_type=IAM但 api_key_expire_at 未过期时，API Key 仍可用。 **取值范围：** 不涉及。 
+     * @return apiKeyExpireAt
+     */
+    public OffsetDateTime getApiKeyExpireAt() {
+        return apiKeyExpireAt;
+    }
+
+    public void setApiKeyExpireAt(OffsetDateTime apiKeyExpireAt) {
+        this.apiKeyExpireAt = apiKeyExpireAt;
+    }
+
     public CoreSpace withEncryptionConfig(EncryptionConfig encryptionConfig) {
         this.encryptionConfig = encryptionConfig;
         return this;
@@ -552,6 +671,32 @@ public class CoreSpace {
         this.encryptionConfig = encryptionConfig;
     }
 
+    public CoreSpace withModelConfiguration(SpaceModelConfigurationResponse modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+        return this;
+    }
+
+    public CoreSpace withModelConfiguration(Consumer<SpaceModelConfigurationResponse> modelConfigurationSetter) {
+        if (this.modelConfiguration == null) {
+            this.modelConfiguration = new SpaceModelConfigurationResponse();
+            modelConfigurationSetter.accept(this.modelConfiguration);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get modelConfiguration
+     * @return modelConfiguration
+     */
+    public SpaceModelConfigurationResponse getModelConfiguration() {
+        return modelConfiguration;
+    }
+
+    public void setModelConfiguration(SpaceModelConfigurationResponse modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+    }
+
     public CoreSpace withTags(List<CoreSpaceTag> tags) {
         this.tags = tags;
         return this;
@@ -574,7 +719,7 @@ public class CoreSpace {
     }
 
     /**
-     * **参数解释：** 库标签列表。 **取值范围：** 不涉及。 
+     * **参数解释：** 记忆库标签列表。 **取值范围：** 不涉及。 
      * @return tags
      */
     public List<CoreSpaceTag> getTags() {
@@ -657,7 +802,9 @@ public class CoreSpace {
             && Objects.equals(this.vpcId, that.vpcId) && Objects.equals(this.subnetId, that.subnetId)
             && Objects.equals(this.privateAccess, that.privateAccess)
             && Objects.equals(this.publicAccess, that.publicAccess) && Objects.equals(this.apiKey, that.apiKey)
-            && Objects.equals(this.encryptionConfig, that.encryptionConfig) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.authType, that.authType) && Objects.equals(this.apiKeyExpireAt, that.apiKeyExpireAt)
+            && Objects.equals(this.encryptionConfig, that.encryptionConfig)
+            && Objects.equals(this.modelConfiguration, that.modelConfiguration) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.status, that.status) && Objects.equals(this.createdAt, that.createdAt)
             && Objects.equals(this.updatedAt, that.updatedAt);
     }
@@ -679,7 +826,10 @@ public class CoreSpace {
             privateAccess,
             publicAccess,
             apiKey,
+            authType,
+            apiKeyExpireAt,
             encryptionConfig,
+            modelConfiguration,
             tags,
             status,
             createdAt,
@@ -705,7 +855,10 @@ public class CoreSpace {
         sb.append("    privateAccess: ").append(toIndentedString(privateAccess)).append("\n");
         sb.append("    publicAccess: ").append(toIndentedString(publicAccess)).append("\n");
         sb.append("    apiKey: ").append(toIndentedString(apiKey)).append("\n");
+        sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
+        sb.append("    apiKeyExpireAt: ").append(toIndentedString(apiKeyExpireAt)).append("\n");
         sb.append("    encryptionConfig: ").append(toIndentedString(encryptionConfig)).append("\n");
+        sb.append("    modelConfiguration: ").append(toIndentedString(modelConfiguration)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

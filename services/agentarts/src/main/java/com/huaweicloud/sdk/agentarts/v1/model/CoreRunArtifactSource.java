@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -23,11 +22,6 @@ public class CoreRunArtifactSource {
     @JsonProperty(value = "commands")
 
     private List<String> commands = null;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "swr_instance_id")
-
-    private UUID swrInstanceId;
 
     public CoreRunArtifactSource withUrl(String url) {
         this.url = url;
@@ -79,23 +73,6 @@ public class CoreRunArtifactSource {
         this.commands = commands;
     }
 
-    public CoreRunArtifactSource withSwrInstanceId(UUID swrInstanceId) {
-        this.swrInstanceId = swrInstanceId;
-        return this;
-    }
-
-    /**
-     * **参数解释**: SWR企业版实例ID。 **约束限制**: 不涉及。 **取值范围**: 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值**: 不涉及。
-     * @return swrInstanceId
-     */
-    public UUID getSwrInstanceId() {
-        return swrInstanceId;
-    }
-
-    public void setSwrInstanceId(UUID swrInstanceId) {
-        this.swrInstanceId = swrInstanceId;
-    }
-
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -105,13 +82,12 @@ public class CoreRunArtifactSource {
             return false;
         }
         CoreRunArtifactSource that = (CoreRunArtifactSource) obj;
-        return Objects.equals(this.url, that.url) && Objects.equals(this.commands, that.commands)
-            && Objects.equals(this.swrInstanceId, that.swrInstanceId);
+        return Objects.equals(this.url, that.url) && Objects.equals(this.commands, that.commands);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(url, commands, swrInstanceId);
+        return Objects.hash(url, commands);
     }
 
     @Override
@@ -120,7 +96,6 @@ public class CoreRunArtifactSource {
         sb.append("class CoreRunArtifactSource {\n");
         sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    commands: ").append(toIndentedString(commands)).append("\n");
-        sb.append("    swrInstanceId: ").append(toIndentedString(swrInstanceId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

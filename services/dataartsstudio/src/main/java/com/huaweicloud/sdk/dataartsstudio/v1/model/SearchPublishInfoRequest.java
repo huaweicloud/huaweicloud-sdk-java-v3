@@ -150,7 +150,7 @@ public class SearchPublishInfoRequest {
     }
 
     /**
-     * api编号。
+     * API编号。
      * @return apiId
      */
     public String getApiId() {

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 日志上报配置。
+ * **参数解释：** 日志上报配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayLogDeliveryConfigurationRequestBody {
 
@@ -21,7 +21,7 @@ public class CoreGatewayLogDeliveryConfigurationRequestBody {
     }
 
     /**
-     * 是否启用日志上报。
+     * **参数解释：** 是否启用日志上报。 **约束限制：** 不涉及。 **取值范围：** 当取值为true时，表示启用日志上报。当取值为false时，表示不启用日志上报。 **默认取值：** 不涉及。 
      * @return enabled
      */
     public Boolean getEnabled() {

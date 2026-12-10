@@ -209,6 +209,8 @@ import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyResponse;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrRequest;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupsRequest;
@@ -2298,6 +2300,36 @@ public class RdsClient {
     public SyncInvoker<ListAutoScalingPolicyRequest, ListAutoScalingPolicyResponse> listAutoScalingPolicyInvoker(
         ListAutoScalingPolicyRequest request) {
         return new SyncInvoker<>(request, RdsMeta.listAutoScalingPolicy, hcClient);
+    }
+
+    /**
+     * 查询可用管理IP网段
+     *
+     * 查询可用管理IP网段
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAvailableManagementIpCidrRequest 请求对象
+     * @return ListAvailableManagementIpCidrResponse
+     */
+    public ListAvailableManagementIpCidrResponse listAvailableManagementIpCidr(
+        ListAvailableManagementIpCidrRequest request) {
+        return hcClient.syncInvokeHttp(request, RdsMeta.listAvailableManagementIpCidr);
+    }
+
+    /**
+     * 查询可用管理IP网段
+     *
+     * 查询可用管理IP网段
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAvailableManagementIpCidrRequest 请求对象
+     * @return SyncInvoker<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse>
+     */
+    public SyncInvoker<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse> listAvailableManagementIpCidrInvoker(
+        ListAvailableManagementIpCidrRequest request) {
+        return new SyncInvoker<>(request, RdsMeta.listAvailableManagementIpCidr, hcClient);
     }
 
     /**

@@ -5,10 +5,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Request Object
@@ -102,6 +105,16 @@ public class ShowAssistAuthConfigApplyObjectsRequest {
     private String objectName;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "config_id")
+
+    private List<String> configId = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "keyword")
+
+    private String keyword;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "offset")
 
     private Integer offset;
@@ -143,6 +156,56 @@ public class ShowAssistAuthConfigApplyObjectsRequest {
 
     public void setObjectName(String objectName) {
         this.objectName = objectName;
+    }
+
+    public ShowAssistAuthConfigApplyObjectsRequest withConfigId(List<String> configId) {
+        this.configId = configId;
+        return this;
+    }
+
+    public ShowAssistAuthConfigApplyObjectsRequest addConfigIdItem(String configIdItem) {
+        if (this.configId == null) {
+            this.configId = new ArrayList<>();
+        }
+        this.configId.add(configIdItem);
+        return this;
+    }
+
+    public ShowAssistAuthConfigApplyObjectsRequest withConfigId(Consumer<List<String>> configIdSetter) {
+        if (this.configId == null) {
+            this.configId = new ArrayList<>();
+        }
+        configIdSetter.accept(this.configId);
+        return this;
+    }
+
+    /**
+     * 策略 ID 列表，支持基于策略 ID 批量查询应用对象。
+     * @return configId
+     */
+    public List<String> getConfigId() {
+        return configId;
+    }
+
+    public void setConfigId(List<String> configId) {
+        this.configId = configId;
+    }
+
+    public ShowAssistAuthConfigApplyObjectsRequest withKeyword(String keyword) {
+        this.keyword = keyword;
+        return this;
+    }
+
+    /**
+     * 模糊查询关键词。
+     * @return keyword
+     */
+    public String getKeyword() {
+        return keyword;
+    }
+
+    public void setKeyword(String keyword) {
+        this.keyword = keyword;
     }
 
     public ShowAssistAuthConfigApplyObjectsRequest withOffset(Integer offset) {
@@ -193,12 +256,13 @@ public class ShowAssistAuthConfigApplyObjectsRequest {
         }
         ShowAssistAuthConfigApplyObjectsRequest that = (ShowAssistAuthConfigApplyObjectsRequest) obj;
         return Objects.equals(this.objectType, that.objectType) && Objects.equals(this.objectName, that.objectName)
+            && Objects.equals(this.configId, that.configId) && Objects.equals(this.keyword, that.keyword)
             && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(objectType, objectName, offset, limit);
+        return Objects.hash(objectType, objectName, configId, keyword, offset, limit);
     }
 
     @Override
@@ -207,6 +271,8 @@ public class ShowAssistAuthConfigApplyObjectsRequest {
         sb.append("class ShowAssistAuthConfigApplyObjectsRequest {\n");
         sb.append("    objectType: ").append(toIndentedString(objectType)).append("\n");
         sb.append("    objectName: ").append(toIndentedString(objectName)).append("\n");
+        sb.append("    configId: ").append(toIndentedString(configId)).append("\n");
+        sb.append("    keyword: ").append(toIndentedString(keyword)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("}");

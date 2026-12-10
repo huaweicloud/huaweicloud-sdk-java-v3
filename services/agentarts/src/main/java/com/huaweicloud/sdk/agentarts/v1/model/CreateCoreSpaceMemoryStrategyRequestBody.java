@@ -24,7 +24,7 @@ public class CreateCoreSpaceMemoryStrategyRequestBody {
     private String name;
 
     /**
-     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** *semantic*: 语义记忆 *summary*: 摘要记忆 *user_preference*: 用户偏好 *episodic*: 情景记忆 **默认取值：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** *semantic*: 语义记忆 *summary*: 摘要记忆 *user_preference*: 用户偏好 *episodic*: 情景记忆 *procedural*: 程序性记忆 **默认取值：** 不涉及。 
      */
     public static final class TypeEnum {
 
@@ -121,7 +121,7 @@ public class CreateCoreSpaceMemoryStrategyRequestBody {
     }
 
     /**
-     * **参数解释：**  策略名。 **约束限制：**  仅支持字母、数字和中划线。 **取值范围：**  长度1-48字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 策略名。 **约束限制：** 不涉及。 **取值范围：** 只能由字母、数字和中划线组成，长度1-48字符。 **默认取值：** 不涉及。 
      * @return name
      */
     public String getName() {
@@ -138,7 +138,7 @@ public class CreateCoreSpaceMemoryStrategyRequestBody {
     }
 
     /**
-     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** *semantic*: 语义记忆 *summary*: 摘要记忆 *user_preference*: 用户偏好 *episodic*: 情景记忆 **默认取值：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** *semantic*: 语义记忆 *summary*: 摘要记忆 *user_preference*: 用户偏好 *episodic*: 情景记忆 *procedural*: 程序性记忆 **默认取值：** 不涉及。 
      * @return type
      */
     public TypeEnum getType() {
@@ -172,7 +172,7 @@ public class CreateCoreSpaceMemoryStrategyRequestBody {
     }
 
     /**
-     * **参数解释：** 策略步骤列表，按 step_order 顺序执行。 **约束限制：** 数组长度0-20个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 策略步骤列表，每个元素包含步骤执行顺序和步骤指令，按 step_order 顺序执行。 **约束限制：** 数组长度0-20个。 
      * @return steps
      */
     public List<CoreSpaceMemoryStrategyStepRequestBody> getSteps() {

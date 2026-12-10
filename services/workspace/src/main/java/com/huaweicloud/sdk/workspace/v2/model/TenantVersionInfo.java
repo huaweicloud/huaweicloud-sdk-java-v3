@@ -46,6 +46,11 @@ public class TenantVersionInfo {
     private String versionDownloadUrl;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "origin_version_download_url")
+
+    private String originVersionDownloadUrl;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "description")
 
     private String description;
@@ -188,6 +193,23 @@ public class TenantVersionInfo {
         this.versionDownloadUrl = versionDownloadUrl;
     }
 
+    public TenantVersionInfo withOriginVersionDownloadUrl(String originVersionDownloadUrl) {
+        this.originVersionDownloadUrl = originVersionDownloadUrl;
+        return this;
+    }
+
+    /**
+     * 版本下载地址
+     * @return originVersionDownloadUrl
+     */
+    public String getOriginVersionDownloadUrl() {
+        return originVersionDownloadUrl;
+    }
+
+    public void setOriginVersionDownloadUrl(String originVersionDownloadUrl) {
+        this.originVersionDownloadUrl = originVersionDownloadUrl;
+    }
+
     public TenantVersionInfo withDescription(String description) {
         this.description = description;
         return this;
@@ -270,6 +292,7 @@ public class TenantVersionInfo {
             && Objects.equals(this.releaseNote, that.releaseNote)
             && Objects.equals(this.customReleaseNote, that.customReleaseNote)
             && Objects.equals(this.versionDownloadUrl, that.versionDownloadUrl)
+            && Objects.equals(this.originVersionDownloadUrl, that.originVersionDownloadUrl)
             && Objects.equals(this.description, that.description)
             && Objects.equals(this.versionStatus, that.versionStatus)
             && Objects.equals(this.publishTime, that.publishTime) && Objects.equals(this.stopTime, that.stopTime);
@@ -284,6 +307,7 @@ public class TenantVersionInfo {
             releaseNote,
             customReleaseNote,
             versionDownloadUrl,
+            originVersionDownloadUrl,
             description,
             versionStatus,
             publishTime,
@@ -301,6 +325,7 @@ public class TenantVersionInfo {
         sb.append("    releaseNote: ").append(toIndentedString(releaseNote)).append("\n");
         sb.append("    customReleaseNote: ").append(toIndentedString(customReleaseNote)).append("\n");
         sb.append("    versionDownloadUrl: ").append(toIndentedString(versionDownloadUrl)).append("\n");
+        sb.append("    originVersionDownloadUrl: ").append(toIndentedString(originVersionDownloadUrl)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    versionStatus: ").append(toIndentedString(versionStatus)).append("\n");
         sb.append("    publishTime: ").append(toIndentedString(publishTime)).append("\n");

@@ -96,6 +96,11 @@ import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmVersionToGalleryBod
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmVersionToGalleryRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAlgorithmVersionToGalleryResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateApiKeyReq;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetFileDownLoadPathRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetFileDownLoadPathResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetReq;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.CreateAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthGrantRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthGrantResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.CreateAuthorizationRequest;
@@ -186,6 +191,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.CreateWorkspaceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DataVolumesReq;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAlgorithmRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAlgorithmResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.DeleteAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.DeleteAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAuthorizationsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteAuthorizationsResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteDevServerJobsRequest;
@@ -258,6 +265,7 @@ import com.huaweicloud.sdk.modelarts.v1.model.DetachDynamicStorageRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DetachDynamicStorageResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DevServerBatchRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DevServerJobCreateRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.DownLoadPathReq;
 import com.huaweicloud.sdk.modelarts.v1.model.EventUpdate;
 import com.huaweicloud.sdk.modelarts.v1.model.ExecutionAction;
 import com.huaweicloud.sdk.modelarts.v1.model.GetAuthorizationsRequest;
@@ -309,6 +317,12 @@ import com.huaweicloud.sdk.modelarts.v1.model.ListAllHyperinstancesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllHyperinstancesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllNotebooksRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAllNotebooksResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetFileRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetFileResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetOperationRecordsRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetOperationRecordsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ListAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAuthoringClustersRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ListAuthoringClustersResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ListDevServerFlavorsRequest;
@@ -494,6 +508,16 @@ import com.huaweicloud.sdk.modelarts.v1.model.ServicePodEventResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ServiceUpdateRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAlgorithmByUuidRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAlgorithmByUuidResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetByCodeAndVersionRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetByCodeAndVersionResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetExtendMessageRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetExtendMessageResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResourceRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResourceResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetTagsInfoRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowAssetTagsInfoResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthGrantRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthGrantResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowAuthmodeDetailRequest;
@@ -628,6 +652,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceQuotasRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceQuotasResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceUserRolesDetailRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowWorkspaceUserRolesDetailResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.StartDevServerRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.StartDevServerResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.StartHyperinstanceRequest;
@@ -665,6 +691,9 @@ import com.huaweicloud.sdk.modelarts.v1.model.UnbindDevServerPublicIPRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindDevServerPublicIPResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindInferApiKeyRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UnbindInferApiKeyResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateAssetReq;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateAssetRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateAssetResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateAuthModeRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateAuthModeRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateAuthModeResponse;
@@ -723,6 +752,7 @@ import com.huaweicloud.sdk.modelarts.v1.model.WorkflowStepMetric;
 import com.huaweicloud.sdk.modelarts.v1.model.WorkflowUpdate;
 
 import java.util.List;
+import java.util.Map;
 
 @SuppressWarnings("unchecked")
 public class ModelArtsMeta {
@@ -1788,6 +1818,77 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CreateAssetRequest, CreateAssetResponse> createAsset = genForCreateAsset();
+
+    private static HttpRequestDef<CreateAssetRequest, CreateAssetResponse> genForCreateAsset() {
+        // basic
+        HttpRequestDef.Builder<CreateAssetRequest, CreateAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, CreateAssetRequest.class, CreateAssetResponse.class)
+                .withName("CreateAsset")
+                .withUri("/v2/{project_id}/assets")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateAssetRequest::getWorkspaceId, CreateAssetRequest::setWorkspaceId));
+        builder.<String>withRequestField("X-Storage-Token",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateAssetRequest::getXStorageToken, CreateAssetRequest::setXStorageToken));
+        builder.<CreateAssetReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateAssetReq.class),
+            f -> f.withMarshaller(CreateAssetRequest::getBody, CreateAssetRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateAssetFileDownLoadPathRequest, CreateAssetFileDownLoadPathResponse> createAssetFileDownLoadPath =
+        genForCreateAssetFileDownLoadPath();
+
+    private static HttpRequestDef<CreateAssetFileDownLoadPathRequest, CreateAssetFileDownLoadPathResponse> genForCreateAssetFileDownLoadPath() {
+        // basic
+        HttpRequestDef.Builder<CreateAssetFileDownLoadPathRequest, CreateAssetFileDownLoadPathResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateAssetFileDownLoadPathRequest.class,
+                    CreateAssetFileDownLoadPathResponse.class)
+                .withName("CreateAssetFileDownLoadPath")
+                .withUri("/v2/{project_id}/assets/{asset_id}/resources/file-path/sign")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateAssetFileDownLoadPathRequest::getAssetId,
+                CreateAssetFileDownLoadPathRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateAssetFileDownLoadPathRequest::getWorkspaceId,
+                CreateAssetFileDownLoadPathRequest::setWorkspaceId));
+        builder.<DownLoadPathReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(DownLoadPathReq.class),
+            f -> f.withMarshaller(CreateAssetFileDownLoadPathRequest::getBody,
+                CreateAssetFileDownLoadPathRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateAuthGrantRequest, CreateAuthGrantResponse> createAuthGrant =
         genForCreateAuthGrant();
 
@@ -2462,6 +2563,38 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(DeleteAlgorithmRequest::getAlgorithmId, DeleteAlgorithmRequest::setAlgorithmId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteAssetRequest, DeleteAssetResponse> deleteAsset = genForDeleteAsset();
+
+    private static HttpRequestDef<DeleteAssetRequest, DeleteAssetResponse> genForDeleteAsset() {
+        // basic
+        HttpRequestDef.Builder<DeleteAssetRequest, DeleteAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeleteAssetRequest.class, DeleteAssetResponse.class)
+                .withName("DeleteAsset")
+                .withUri("/v2/{project_id}/assets/{asset_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteAssetRequest::getAssetId, DeleteAssetRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteAssetRequest::getWorkspaceId, DeleteAssetRequest::setWorkspaceId));
+        builder.<Boolean>withRequestField("force_delete",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(DeleteAssetRequest::getForceDelete, DeleteAssetRequest::setForceDelete));
 
         // response
 
@@ -3629,6 +3762,337 @@ public class ModelArtsMeta {
             .withContentType("application/json");
 
         // requests
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAssetRequest, ListAssetResponse> listAsset = genForListAsset();
+
+    private static HttpRequestDef<ListAssetRequest, ListAssetResponse> genForListAsset() {
+        // basic
+        HttpRequestDef.Builder<ListAssetRequest, ListAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListAssetRequest.class, ListAssetResponse.class)
+                .withName("ListAsset")
+                .withUri("/v2/{project_id}/assets")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getSortDir, ListAssetRequest::setSortDir));
+        builder.<String>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getSortKey, ListAssetRequest::setSortKey));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetRequest::getLimit, ListAssetRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetRequest::getOffset, ListAssetRequest::setOffset));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getWorkspaceId, ListAssetRequest::setWorkspaceId));
+        builder.<String>withRequestField("asset_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetName, ListAssetRequest::setAssetName));
+        builder.<List<String>>withRequestField("asset_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetType, ListAssetRequest::setAssetType));
+        builder.<String>withRequestField("asset_source",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetSource, ListAssetRequest::setAssetSource));
+        builder.<String>withRequestField("asset_source_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetSourceType, ListAssetRequest::setAssetSourceType));
+        builder.<String>withRequestField("asset_code",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetCode, ListAssetRequest::setAssetCode));
+        builder.<String>withRequestField("asset_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetVersion, ListAssetRequest::setAssetVersion));
+        builder.<String>withRequestField("asset_group_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetGroupId, ListAssetRequest::setAssetGroupId));
+        builder.<Boolean>withRequestField("filter_all_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssetRequest::getFilterAllVersion, ListAssetRequest::setFilterAllVersion));
+        builder.<List<String>>withRequestField("support_actions",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getSupportActions, ListAssetRequest::setSupportActions));
+        builder.<List<String>>withRequestField("tag",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getTag, ListAssetRequest::setTag));
+        builder.<Boolean>withRequestField("is_mine",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssetRequest::getIsMine, ListAssetRequest::setIsMine));
+        builder.<Boolean>withRequestField("with_actions",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssetRequest::getWithActions, ListAssetRequest::setWithActions));
+        builder.<String>withRequestField("asset_series",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetSeries, ListAssetRequest::setAssetSeries));
+        builder.<List<String>>withRequestField("asset_capabilities",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetCapabilities, ListAssetRequest::setAssetCapabilities));
+        builder.<List<String>>withRequestField("asset_scenes",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetScenes, ListAssetRequest::setAssetScenes));
+        builder.<String>withRequestField("root_asset_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getRootAssetId, ListAssetRequest::setRootAssetId));
+        builder.<String>withRequestField("parent_asset_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getParentAssetId, ListAssetRequest::setParentAssetId));
+        builder.<Boolean>withRequestField("is_deleted",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssetRequest::getIsDeleted, ListAssetRequest::setIsDeleted));
+        builder.<List<String>>withRequestField("asset_ids",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getAssetIds, ListAssetRequest::setAssetIds));
+        builder.<String>withRequestField("tag_mode",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getTagMode, ListAssetRequest::setTagMode));
+        builder.<String>withRequestField("dataset_usage",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getDatasetUsage, ListAssetRequest::setDatasetUsage));
+        builder.<String>withRequestField("status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getStatus, ListAssetRequest::setStatus));
+        builder.<List<String>>withRequestField("dataset_file_formats",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListAssetRequest::getDatasetFileFormats, ListAssetRequest::setDatasetFileFormats));
+        builder.<String>withRequestField("dataset_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getDatasetType, ListAssetRequest::setDatasetType));
+        builder.<String>withRequestField("dataset_sub_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getDatasetSubType, ListAssetRequest::setDatasetSubType));
+        builder.<String>withRequestField("dataset_schema_format",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getDatasetSchemaFormat, ListAssetRequest::setDatasetSchemaFormat));
+        builder.<String>withRequestField("creator",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getCreator, ListAssetRequest::setCreator));
+        builder.<String>withRequestField("data_source_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetRequest::getDataSourceId, ListAssetRequest::setDataSourceId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAssetFileRequest, ListAssetFileResponse> listAssetFile =
+        genForListAssetFile();
+
+    private static HttpRequestDef<ListAssetFileRequest, ListAssetFileResponse> genForListAssetFile() {
+        // basic
+        HttpRequestDef.Builder<ListAssetFileRequest, ListAssetFileResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListAssetFileRequest.class, ListAssetFileResponse.class)
+                .withName("ListAssetFile")
+                .withUri("/v2/{project_id}/assets/{asset_id}/resources/file-path")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetFileRequest::getAssetId, ListAssetFileRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetFileRequest::getWorkspaceId, ListAssetFileRequest::setWorkspaceId));
+        builder.<String>withRequestField("prefix",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetFileRequest::getPrefix, ListAssetFileRequest::setPrefix));
+        builder.<Integer>withRequestField("max_keys",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetFileRequest::getMaxKeys, ListAssetFileRequest::setMaxKeys));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAssetOperationRecordsRequest, ListAssetOperationRecordsResponse> listAssetOperationRecords =
+        genForListAssetOperationRecords();
+
+    private static HttpRequestDef<ListAssetOperationRecordsRequest, ListAssetOperationRecordsResponse> genForListAssetOperationRecords() {
+        // basic
+        HttpRequestDef.Builder<ListAssetOperationRecordsRequest, ListAssetOperationRecordsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAssetOperationRecordsRequest.class,
+                    ListAssetOperationRecordsResponse.class)
+                .withName("ListAssetOperationRecords")
+                .withUri("/v2/{project_id}/assets/operation-records")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getWorkspaceId,
+                ListAssetOperationRecordsRequest::setWorkspaceId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getLimit,
+                ListAssetOperationRecordsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getOffset,
+                ListAssetOperationRecordsRequest::setOffset));
+        builder.<String>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getSortDir,
+                ListAssetOperationRecordsRequest::setSortDir));
+        builder.<String>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getSortKey,
+                ListAssetOperationRecordsRequest::setSortKey));
+        builder.<String>withRequestField("record_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getRecordId,
+                ListAssetOperationRecordsRequest::setRecordId));
+        builder.<String>withRequestField("job_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getJobType,
+                ListAssetOperationRecordsRequest::setJobType));
+        builder.<String>withRequestField("job_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getJobId,
+                ListAssetOperationRecordsRequest::setJobId));
+        builder.<String>withRequestField("job_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getJobName,
+                ListAssetOperationRecordsRequest::setJobName));
+        builder.<String>withRequestField("job_status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getJobStatus,
+                ListAssetOperationRecordsRequest::setJobStatus));
+        builder.<String>withRequestField("user_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getUserId,
+                ListAssetOperationRecordsRequest::setUserId));
+        builder.<String>withRequestField("user_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getUserName,
+                ListAssetOperationRecordsRequest::setUserName));
+        builder.<String>withRequestField("asset_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getAssetId,
+                ListAssetOperationRecordsRequest::setAssetId));
+        builder.<String>withRequestField("asset_code",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getAssetCode,
+                ListAssetOperationRecordsRequest::setAssetCode));
+        builder.<Boolean>withRequestField("is_deleted",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssetOperationRecordsRequest::getIsDeleted,
+                ListAssetOperationRecordsRequest::setIsDeleted));
 
         // response
 
@@ -6465,6 +6929,186 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowAssetRequest, ShowAssetResponse> showAsset = genForShowAsset();
+
+    private static HttpRequestDef<ShowAssetRequest, ShowAssetResponse> genForShowAsset() {
+        // basic
+        HttpRequestDef.Builder<ShowAssetRequest, ShowAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowAssetRequest.class, ShowAssetResponse.class)
+                .withName("ShowAsset")
+                .withUri("/v2/{project_id}/assets/{asset_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetRequest::getAssetId, ShowAssetRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetRequest::getWorkspaceId, ShowAssetRequest::setWorkspaceId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowAssetByCodeAndVersionRequest, ShowAssetByCodeAndVersionResponse> showAssetByCodeAndVersion =
+        genForShowAssetByCodeAndVersion();
+
+    private static HttpRequestDef<ShowAssetByCodeAndVersionRequest, ShowAssetByCodeAndVersionResponse> genForShowAssetByCodeAndVersion() {
+        // basic
+        HttpRequestDef.Builder<ShowAssetByCodeAndVersionRequest, ShowAssetByCodeAndVersionResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ShowAssetByCodeAndVersionRequest.class,
+                    ShowAssetByCodeAndVersionResponse.class)
+                .withName("ShowAssetByCodeAndVersion")
+                .withUri("/v2/{project_id}/assets/{asset_code}/{asset_version}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_code",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetByCodeAndVersionRequest::getAssetCode,
+                ShowAssetByCodeAndVersionRequest::setAssetCode));
+        builder.<String>withRequestField("asset_version",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetByCodeAndVersionRequest::getAssetVersion,
+                ShowAssetByCodeAndVersionRequest::setAssetVersion));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetByCodeAndVersionRequest::getWorkspaceId,
+                ShowAssetByCodeAndVersionRequest::setWorkspaceId));
+        builder.<String>withRequestField("asset_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetByCodeAndVersionRequest::getAssetType,
+                ShowAssetByCodeAndVersionRequest::setAssetType));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowAssetExtendMessageRequest, ShowAssetExtendMessageResponse> showAssetExtendMessage =
+        genForShowAssetExtendMessage();
+
+    private static HttpRequestDef<ShowAssetExtendMessageRequest, ShowAssetExtendMessageResponse> genForShowAssetExtendMessage() {
+        // basic
+        HttpRequestDef.Builder<ShowAssetExtendMessageRequest, ShowAssetExtendMessageResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowAssetExtendMessageRequest.class, ShowAssetExtendMessageResponse.class)
+            .withName("ShowAssetExtendMessage")
+            .withUri("/v2/{project_id}/assets/{asset_id}/extend-message")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetExtendMessageRequest::getAssetId,
+                ShowAssetExtendMessageRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetExtendMessageRequest::getWorkspaceId,
+                ShowAssetExtendMessageRequest::setWorkspaceId));
+
+        // response
+        builder.<Map<String, Object>>withResponseField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Map.class),
+            f -> f.withMarshaller(ShowAssetExtendMessageResponse::getBody, ShowAssetExtendMessageResponse::setBody)
+                .withInnerContainerType(Object.class));
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowAssetResourceRequest, ShowAssetResourceResponse> showAssetResource =
+        genForShowAssetResource();
+
+    private static HttpRequestDef<ShowAssetResourceRequest, ShowAssetResourceResponse> genForShowAssetResource() {
+        // basic
+        HttpRequestDef.Builder<ShowAssetResourceRequest, ShowAssetResourceResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowAssetResourceRequest.class, ShowAssetResourceResponse.class)
+                .withName("ShowAssetResource")
+                .withUri("/v2/{project_id}/assets/{asset_id}/resources")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetResourceRequest::getAssetId, ShowAssetResourceRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetResourceRequest::getWorkspaceId, ShowAssetResourceRequest::setWorkspaceId));
+        builder.<String>withRequestField("resource_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetResourceRequest::getResourceName,
+                ShowAssetResourceRequest::setResourceName));
+        builder.<Boolean>withRequestField("check_locale",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ShowAssetResourceRequest::getCheckLocale, ShowAssetResourceRequest::setCheckLocale));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowAssetTagsInfoRequest, ShowAssetTagsInfoResponse> showAssetTagsInfo =
+        genForShowAssetTagsInfo();
+
+    private static HttpRequestDef<ShowAssetTagsInfoRequest, ShowAssetTagsInfoResponse> genForShowAssetTagsInfo() {
+        // basic
+        HttpRequestDef.Builder<ShowAssetTagsInfoRequest, ShowAssetTagsInfoResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowAssetTagsInfoRequest.class, ShowAssetTagsInfoResponse.class)
+                .withName("ShowAssetTagsInfo")
+                .withUri("/v2/{project_id}/assets/tags/{tag_category}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("tag_category",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetTagsInfoRequest::getTagCategory, ShowAssetTagsInfoRequest::setTagCategory));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetTagsInfoRequest::getWorkspaceId, ShowAssetTagsInfoRequest::setWorkspaceId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssetTagsInfoRequest::getXLanguage, ShowAssetTagsInfoRequest::setXLanguage));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowAuthGrantRequest, ShowAuthGrantResponse> showAuthGrant =
         genForShowAuthGrant();
 
@@ -7826,6 +8470,27 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowWorkspaceUserRolesDetailRequest, ShowWorkspaceUserRolesDetailResponse> showWorkspaceUserRolesDetail =
+        genForShowWorkspaceUserRolesDetail();
+
+    private static HttpRequestDef<ShowWorkspaceUserRolesDetailRequest, ShowWorkspaceUserRolesDetailResponse> genForShowWorkspaceUserRolesDetail() {
+        // basic
+        HttpRequestDef.Builder<ShowWorkspaceUserRolesDetailRequest, ShowWorkspaceUserRolesDetailResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ShowWorkspaceUserRolesDetailRequest.class,
+                    ShowWorkspaceUserRolesDetailResponse.class)
+                .withName("ShowWorkspaceUserRolesDetail")
+                .withUri("/v1/{project_id}/workspaces/users/roles")
+                .withContentType("application/json");
+
+        // requests
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<StartDevServerRequest, StartDevServerResponse> startDevServer =
         genForStartDevServer();
 
@@ -8233,6 +8898,38 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UnbindInferApiKeyRequest::getKeyId, UnbindInferApiKeyRequest::setKeyId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateAssetRequest, UpdateAssetResponse> updateAsset = genForUpdateAsset();
+
+    private static HttpRequestDef<UpdateAssetRequest, UpdateAssetResponse> genForUpdateAsset() {
+        // basic
+        HttpRequestDef.Builder<UpdateAssetRequest, UpdateAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, UpdateAssetRequest.class, UpdateAssetResponse.class)
+                .withName("UpdateAsset")
+                .withUri("/v2/{project_id}/assets/{asset_id}")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("asset_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateAssetRequest::getAssetId, UpdateAssetRequest::setAssetId));
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateAssetRequest::getWorkspaceId, UpdateAssetRequest::setWorkspaceId));
+        builder.<UpdateAssetReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateAssetReq.class),
+            f -> f.withMarshaller(UpdateAssetRequest::getBody, UpdateAssetRequest::setBody));
 
         // response
 

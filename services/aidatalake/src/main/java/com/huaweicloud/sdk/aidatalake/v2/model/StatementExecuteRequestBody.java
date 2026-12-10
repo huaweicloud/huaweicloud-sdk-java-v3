@@ -250,7 +250,7 @@ public class StatementExecuteRequestBody {
     }
 
     /**
-     * **参数解释**：是否来自运维通道。 **约束限制**：不涉及。 **取值范围**：  - true：运维通道语句。  - false：不是运维通道语句。 **默认取值**：false
+     * **参数解释**：是否通过运维通道执行该SQL语句。 **约束限制**：仅支持查询/诊断类SQL；true时只支持同步执行。 **取值范围**：  - true：通过运维通道执行。  - false：普通执行。 **默认取值**：false
      * @return isMaintainStatement
      */
     public Boolean getIsMaintainStatement() {
@@ -305,6 +305,7 @@ public class StatementExecuteRequestBody {
     /**
      * **参数解释**：资源不足时重试次数。 **约束限制**：不涉及。 **取值范围**：1~6000。 **默认取值**：不涉及。
      * minimum: 1
+     * maximum: 6000
      * @return maxRetryTimes
      */
     public Integer getMaxRetryTimes() {

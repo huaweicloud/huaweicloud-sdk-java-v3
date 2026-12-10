@@ -169,6 +169,11 @@ public class ResourceInput {
 
     private String dataset;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "model")
+
+    private String model;
+
     public ResourceInput withResourceType(ResourceTypeEnum resourceType) {
         this.resourceType = resourceType;
         return this;
@@ -338,6 +343,23 @@ public class ResourceInput {
         this.dataset = dataset;
     }
 
+    public ResourceInput withModel(String model) {
+        this.model = model;
+        return this;
+    }
+
+    /**
+     * 模型名称。
+     * @return model
+     */
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -351,12 +373,12 @@ public class ResourceInput {
             && Objects.equals(this.database, that.database) && Objects.equals(this.function, that.function)
             && Objects.equals(this.table, that.table) && Objects.equals(this.column, that.column)
             && Objects.equals(this.uri, that.uri) && Objects.equals(this.columns, that.columns)
-            && Objects.equals(this.dataset, that.dataset);
+            && Objects.equals(this.dataset, that.dataset) && Objects.equals(this.model, that.model);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(resourceType, catalog, database, function, table, column, uri, columns, dataset);
+        return Objects.hash(resourceType, catalog, database, function, table, column, uri, columns, dataset, model);
     }
 
     @Override
@@ -372,6 +394,7 @@ public class ResourceInput {
         sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
         sb.append("    columns: ").append(toIndentedString(columns)).append("\n");
         sb.append("    dataset: ").append(toIndentedString(dataset)).append("\n");
+        sb.append("    model: ").append(toIndentedString(model)).append("\n");
         sb.append("}");
         return sb.toString();
     }

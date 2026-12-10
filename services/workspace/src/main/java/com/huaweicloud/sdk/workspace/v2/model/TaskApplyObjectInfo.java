@@ -16,7 +16,7 @@ import java.util.Objects;
 public class TaskApplyObjectInfo {
 
     /**
-     * 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
+     * 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、IMAGE（镜像）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
      */
     public static final class ObjectTypeEnum {
 
@@ -41,6 +41,11 @@ public class TaskApplyObjectInfo {
         public static final ObjectTypeEnum DESKTOP_TAG = new ObjectTypeEnum("DESKTOP_TAG");
 
         /**
+         * Enum IMAGE for value: "IMAGE"
+         */
+        public static final ObjectTypeEnum IMAGE = new ObjectTypeEnum("IMAGE");
+
+        /**
          * Enum ALL_IMAGES for value: "ALL_IMAGES"
          */
         public static final ObjectTypeEnum ALL_IMAGES = new ObjectTypeEnum("ALL_IMAGES");
@@ -63,6 +68,7 @@ public class TaskApplyObjectInfo {
             map.put("ALL_DESKTOPS", ALL_DESKTOPS);
             map.put("DESKTOP_POOL", DESKTOP_POOL);
             map.put("DESKTOP_TAG", DESKTOP_TAG);
+            map.put("IMAGE", IMAGE);
             map.put("ALL_IMAGES", ALL_IMAGES);
             map.put("APPLICATION_SERVER", APPLICATION_SERVER);
             map.put("APPLICATION_SERVER_GROUP", APPLICATION_SERVER_GROUP);
@@ -131,7 +137,7 @@ public class TaskApplyObjectInfo {
     }
 
     /**
-     * 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
+     * 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、IMAGE（镜像）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
      * @return objectType
      */
     public ObjectTypeEnum getObjectType() {

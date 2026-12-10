@@ -977,6 +977,11 @@ public class CdnMeta {
             .withContentType("application/json");
 
         // requests
+        builder.<String>withRequestField("task_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAccessControlTaskRequest::getTaskId, ListAccessControlTaskRequest::setTaskId));
         builder.<Long>withRequestField("start_time",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,

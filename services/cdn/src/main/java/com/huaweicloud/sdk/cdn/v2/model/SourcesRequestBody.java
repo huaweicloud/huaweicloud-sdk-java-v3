@@ -26,7 +26,7 @@ public class SourcesRequestBody {
     private String ipOrDomain;
 
     /**
-     * 源站类型取值：ipaddr：源站IP、 domain：源站域名、obs_bucket：OBS桶域名。
+     * **参数解释：** 源站类型 **约束限制：** 不涉及 **取值范围：** - ipaddr: 源站IP - domain: 源站域名 - obs_bucket: OBS桶域名  **默认取值：** 不涉及
      */
     public static final class OriginTypeEnum {
 
@@ -117,6 +117,21 @@ public class SourcesRequestBody {
     private Integer activeStandby;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "priority")
+
+    private Integer priority;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "weight")
+
+    private Integer weight;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "host_name")
+
+    private String hostName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "enable_obs_web_hosting")
 
     private Integer enableObsWebHosting;
@@ -137,7 +152,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * 加速域名id。
+     * **参数解释：** 加速域名ID，系统自动生成，创建域名时无需传入此参数 **约束限制：** 不涉及 **取值范围：** 不涉及 **默认取值：** 不涉及
      * @return domainId
      */
     public String getDomainId() {
@@ -154,7 +169,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * 源站IP（非内网IP）或者域名。
+     * **参数解释：** 源站IP或者域名 **约束限制：** 不能配置内网IP **取值范围：** 不涉及 **默认取值：** 不涉及
      * @return ipOrDomain
      */
     public String getIpOrDomain() {
@@ -171,7 +186,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * 源站类型取值：ipaddr：源站IP、 domain：源站域名、obs_bucket：OBS桶域名。
+     * **参数解释：** 源站类型 **约束限制：** 不涉及 **取值范围：** - ipaddr: 源站IP - domain: 源站域名 - obs_bucket: OBS桶域名  **默认取值：** 不涉及
      * @return originType
      */
     public OriginTypeEnum getOriginType() {
@@ -188,7 +203,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * OBS桶类型，源站类型是“OBS桶域名”时需要传该参数，不传默认为“public”。   - private: 私有桶（除桶ACL授权外的其他用户无桶的访问权限）。   - public: 公有桶（任何用户都可以对桶内对象进行读操作）。
+     * **参数解释：** OBS回源鉴权开关，适用于OBS桶源站场景，如果桶需要带鉴权访问，则需要打开OBS回源鉴权开关。如此，CDN节点回源时会携带鉴权信息，鉴权信息与OBS桶不匹配时，回源失败，避免非授权的请求盗刷流量 **约束限制：** 源站类型是“OBS桶域名”时需要传该参数 **取值范围：** - private: 开启回源鉴权开关 - public: 关闭回源鉴权开关  **默认取值：** public: 关闭回源鉴权开关
      * @return obsBucketType
      */
     public String getObsBucketType() {
@@ -205,7 +220,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * 主备状态，1代表主源站，0代表备源站。
+     * **参数解释：** 设置主/备源站，主源站优先级高于备源站，CDN节点回源时优先回到主源站 >- 主源站优先级默认为70，备源站优先级默认为30。  **约束限制：** 与priority二者至少传一个，同时存在时以priority为准 **取值范围：** - 1: 主源站 - 0: 备源站  **默认取值：** 不涉及
      * @return activeStandby
      */
     public Integer getActiveStandby() {
@@ -216,13 +231,64 @@ public class SourcesRequestBody {
         this.activeStandby = activeStandby;
     }
 
+    public SourcesRequestBody withPriority(Integer priority) {
+        this.priority = priority;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 源站优先级，数值越大优先级越高，创建域名时可用于替代active_standby指定源站优先级 **约束限制：** - 与active_standby二者至少传一个，同时存在时以priority为准 - 不同优先级数量不超过6个  **取值范围：** 1-1000 **默认取值：** 不涉及
+     * @return priority
+     */
+    public Integer getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Integer priority) {
+        this.priority = priority;
+    }
+
+    public SourcesRequestBody withWeight(Integer weight) {
+        this.weight = weight;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 权重，值越大回源到该源站的次数越多。多个优先级相同的源站，由权重决定回源到各个源站的比例 **约束限制：** 不涉及 **取值范围：** 1-100 **默认取值：** 50
+     * @return weight
+     */
+    public Integer getWeight() {
+        return weight;
+    }
+
+    public void setWeight(Integer weight) {
+        this.weight = weight;
+    }
+
+    public SourcesRequestBody withHostName(String hostName) {
+        this.hostName = hostName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 回源HOST **约束限制：** 不涉及 **取值范围：** 不涉及 **默认取值：** 加速域名
+     * @return hostName
+     */
+    public String getHostName() {
+        return hostName;
+    }
+
+    public void setHostName(String hostName) {
+        this.hostName = hostName;
+    }
+
     public SourcesRequestBody withEnableObsWebHosting(Integer enableObsWebHosting) {
         this.enableObsWebHosting = enableObsWebHosting;
         return this;
     }
 
     /**
-     * 是否开启OBS静态网站托管(0表示关闭,1表示则为开启)，源站类型为obs_bucket时传递。
+     * **参数解释：** 是否开启静态网站托管功能，如果您的源站是OBS桶域名且配置了静态网站托管，开启该功能后，客户端即可访问静态网站托管页面 > 开启该功能后将自动给桶源站地址加上website字段，如果地址中已有website字段，该参数不生效 **约束限制：** - 源站类型为obs_bucket时需要传该参数 - 只有当源站OBS桶已经开启静态网站托管时，才可开启，否则将导致业务异常  **取值范围：** - 0: 关闭 - 1: 开启  **默认取值：** 0: 关闭
      * @return enableObsWebHosting
      */
     public Integer getEnableObsWebHosting() {
@@ -239,7 +305,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * HTTP端口，默认80,端口取值取值范围1-65535。
+     * **参数解释：** HTTP端口 **约束限制：** 不涉及 **取值范围：** 1-65535 **默认取值：** 80
      * @return httpPort
      */
     public Integer getHttpPort() {
@@ -256,7 +322,7 @@ public class SourcesRequestBody {
     }
 
     /**
-     * HTTPS端口，默认443,端口取值取值范围1-65535。
+     * **参数解释：** HTTPS端口 **约束限制：** 不涉及 **取值范围：** 1-65535 **默认取值：** 443
      * @return httpsPort
      */
     public Integer getHttpsPort() {
@@ -279,7 +345,8 @@ public class SourcesRequestBody {
         return Objects.equals(this.domainId, that.domainId) && Objects.equals(this.ipOrDomain, that.ipOrDomain)
             && Objects.equals(this.originType, that.originType)
             && Objects.equals(this.obsBucketType, that.obsBucketType)
-            && Objects.equals(this.activeStandby, that.activeStandby)
+            && Objects.equals(this.activeStandby, that.activeStandby) && Objects.equals(this.priority, that.priority)
+            && Objects.equals(this.weight, that.weight) && Objects.equals(this.hostName, that.hostName)
             && Objects.equals(this.enableObsWebHosting, that.enableObsWebHosting)
             && Objects.equals(this.httpPort, that.httpPort) && Objects.equals(this.httpsPort, that.httpsPort);
     }
@@ -291,6 +358,9 @@ public class SourcesRequestBody {
             originType,
             obsBucketType,
             activeStandby,
+            priority,
+            weight,
+            hostName,
             enableObsWebHosting,
             httpPort,
             httpsPort);
@@ -305,6 +375,9 @@ public class SourcesRequestBody {
         sb.append("    originType: ").append(toIndentedString(originType)).append("\n");
         sb.append("    obsBucketType: ").append(toIndentedString(obsBucketType)).append("\n");
         sb.append("    activeStandby: ").append(toIndentedString(activeStandby)).append("\n");
+        sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
+        sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
+        sb.append("    hostName: ").append(toIndentedString(hostName)).append("\n");
         sb.append("    enableObsWebHosting: ").append(toIndentedString(enableObsWebHosting)).append("\n");
         sb.append("    httpPort: ").append(toIndentedString(httpPort)).append("\n");
         sb.append("    httpsPort: ").append(toIndentedString(httpsPort)).append("\n");

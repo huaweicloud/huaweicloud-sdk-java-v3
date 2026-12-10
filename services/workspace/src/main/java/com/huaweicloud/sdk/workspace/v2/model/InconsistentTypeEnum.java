@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 通过该类型过滤出与桌面池规格类型不一致的桌面 - product_id: 查找productID与桌面池套餐ID不一致的桌面 - image_id: 查找imageID与桌面池镜像ID不一致的桌面 - disk_num: 查找数据盘数量与桌面池配置不一致的桌面 - disk_size: 查找磁盘累加容量与桌面池配置不一致的桌面
+ * 通过该类型过滤出与桌面池规格类型不一致的桌面 - product_id: 查找productID与桌面池套餐ID不一致的桌面 - image_id: 查找imageID与桌面池镜像ID不一致的桌面 - disk_num: 查找数据盘数量与桌面池配置不一致的桌面 - disk_size: 查找磁盘累加容量与桌面池配置不一致的桌面 - disk_type: 查找磁盘类型与桌面池配置不一致的桌面
  */
 public class InconsistentTypeEnum {
 
@@ -32,6 +32,11 @@ public class InconsistentTypeEnum {
      */
     public static final InconsistentTypeEnum DISK_SIZE = new InconsistentTypeEnum("disk_size");
 
+    /**
+     * Enum DISK_TYPE for value: "disk_type"
+     */
+    public static final InconsistentTypeEnum DISK_TYPE = new InconsistentTypeEnum("disk_type");
+
     private static final Map<String, InconsistentTypeEnum> STATIC_FIELDS = createStaticFields();
 
     private static Map<String, InconsistentTypeEnum> createStaticFields() {
@@ -40,6 +45,7 @@ public class InconsistentTypeEnum {
         map.put("image_id", IMAGE_ID);
         map.put("disk_num", DISK_NUM);
         map.put("disk_size", DISK_SIZE);
+        map.put("disk_type", DISK_TYPE);
         return Collections.unmodifiableMap(map);
     }
 

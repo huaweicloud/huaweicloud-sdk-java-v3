@@ -77,6 +77,16 @@ public class ShowInstanceArtifactResponse extends SdkResponse {
     private List<ArtifactTag> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "extra_attrs")
+
+    private Map<String, Object> extraAttrs = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "references")
+
+    private List<Reference> references = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "scan_overview")
 
     private Map<String, NativeReportSummary> scanOverview = null;
@@ -301,6 +311,72 @@ public class ShowInstanceArtifactResponse extends SdkResponse {
         this.tags = tags;
     }
 
+    public ShowInstanceArtifactResponse withExtraAttrs(Map<String, Object> extraAttrs) {
+        this.extraAttrs = extraAttrs;
+        return this;
+    }
+
+    public ShowInstanceArtifactResponse putExtraAttrsItem(String key, Object extraAttrsItem) {
+        if (this.extraAttrs == null) {
+            this.extraAttrs = new HashMap<>();
+        }
+        this.extraAttrs.put(key, extraAttrsItem);
+        return this;
+    }
+
+    public ShowInstanceArtifactResponse withExtraAttrs(Consumer<Map<String, Object>> extraAttrsSetter) {
+        if (this.extraAttrs == null) {
+            this.extraAttrs = new HashMap<>();
+        }
+        extraAttrsSetter.accept(this.extraAttrs);
+        return this;
+    }
+
+    /**
+     * 制品的一些额外属性，比如制品的构建时间(created)、支持的操作系统(os)、支持CPU架构(architecture)等信息。
+     * @return extraAttrs
+     */
+    public Map<String, Object> getExtraAttrs() {
+        return extraAttrs;
+    }
+
+    public void setExtraAttrs(Map<String, Object> extraAttrs) {
+        this.extraAttrs = extraAttrs;
+    }
+
+    public ShowInstanceArtifactResponse withReferences(List<Reference> references) {
+        this.references = references;
+        return this;
+    }
+
+    public ShowInstanceArtifactResponse addReferencesItem(Reference referencesItem) {
+        if (this.references == null) {
+            this.references = new ArrayList<>();
+        }
+        this.references.add(referencesItem);
+        return this;
+    }
+
+    public ShowInstanceArtifactResponse withReferences(Consumer<List<Reference>> referencesSetter) {
+        if (this.references == null) {
+            this.references = new ArrayList<>();
+        }
+        referencesSetter.accept(this.references);
+        return this;
+    }
+
+    /**
+     * 当制品为多架构镜像索引时，显示其引用的所有子制品。
+     * @return references
+     */
+    public List<Reference> getReferences() {
+        return references;
+    }
+
+    public void setReferences(List<Reference> references) {
+        this.references = references;
+    }
+
     public ShowInstanceArtifactResponse withScanOverview(Map<String, NativeReportSummary> scanOverview) {
         this.scanOverview = scanOverview;
         return this;
@@ -351,6 +427,7 @@ public class ShowInstanceArtifactResponse extends SdkResponse {
             && Objects.equals(this.manifestMediaType, that.manifestMediaType)
             && Objects.equals(this.pullTime, that.pullTime) && Objects.equals(this.pushTime, that.pushTime)
             && Objects.equals(this.size, that.size) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.extraAttrs, that.extraAttrs) && Objects.equals(this.references, that.references)
             && Objects.equals(this.scanOverview, that.scanOverview);
     }
 
@@ -368,6 +445,8 @@ public class ShowInstanceArtifactResponse extends SdkResponse {
             pushTime,
             size,
             tags,
+            extraAttrs,
+            references,
             scanOverview);
     }
 
@@ -387,6 +466,8 @@ public class ShowInstanceArtifactResponse extends SdkResponse {
         sb.append("    pushTime: ").append(toIndentedString(pushTime)).append("\n");
         sb.append("    size: ").append(toIndentedString(size)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    extraAttrs: ").append(toIndentedString(extraAttrs)).append("\n");
+        sb.append("    references: ").append(toIndentedString(references)).append("\n");
         sb.append("    scanOverview: ").append(toIndentedString(scanOverview)).append("\n");
         sb.append("}");
         return sb.toString();

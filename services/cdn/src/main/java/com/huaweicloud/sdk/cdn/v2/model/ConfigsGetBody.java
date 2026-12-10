@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 配置项。
+ * **参数解释：** 域名配置项，包含业务类型、服务范围、源站配置、缓存规则、HTTPS证书等配置信息 **约束限制：** 不涉及 **取值范围：** 不涉及 **默认取值：** 不涉及
  */
 public class ConfigsGetBody {
 
@@ -208,6 +208,11 @@ public class ConfigsGetBody {
 
     private List<FlowLimitStrategy> flowLimitStrategy = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "bandwidth_alarm_strategy")
+
+    private BandwidthAlarmStrategy bandwidthAlarmStrategy;
+
     public ConfigsGetBody withBusinessType(String businessType) {
         this.businessType = businessType;
         return this;
@@ -248,7 +253,7 @@ public class ConfigsGetBody {
     }
 
     /**
-     * 域名备注。
+     * **参数解释：** 域名备注。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return remark
      */
     public String getRemark() {
@@ -281,7 +286,7 @@ public class ConfigsGetBody {
     }
 
     /**
-     * 回源请求头配置
+     * 回源请求头配置。
      * @return originRequestHeader
      */
     public List<OriginRequestHeader> getOriginRequestHeader() {
@@ -314,7 +319,7 @@ public class ConfigsGetBody {
     }
 
     /**
-     * http header配置
+     * http header配置。
      * @return httpResponseHeader
      */
     public List<HttpResponseHeader> getHttpResponseHeader() {
@@ -791,7 +796,7 @@ public class ConfigsGetBody {
     }
 
     /**
-     * 回源超时时间，单位：秒。
+     * **参数解释：** 回源超时时间，单位：秒。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return originReceiveTimeout
      */
     public Integer getOriginReceiveTimeout() {
@@ -902,7 +907,7 @@ public class ConfigsGetBody {
     }
 
     /**
-     * 请求限速。
+     * Get requestLimitRules
      * @return requestLimitRules
      */
     public List<RequestLimitRules> getRequestLimitRules() {
@@ -1235,6 +1240,32 @@ public class ConfigsGetBody {
         this.flowLimitStrategy = flowLimitStrategy;
     }
 
+    public ConfigsGetBody withBandwidthAlarmStrategy(BandwidthAlarmStrategy bandwidthAlarmStrategy) {
+        this.bandwidthAlarmStrategy = bandwidthAlarmStrategy;
+        return this;
+    }
+
+    public ConfigsGetBody withBandwidthAlarmStrategy(Consumer<BandwidthAlarmStrategy> bandwidthAlarmStrategySetter) {
+        if (this.bandwidthAlarmStrategy == null) {
+            this.bandwidthAlarmStrategy = new BandwidthAlarmStrategy();
+            bandwidthAlarmStrategySetter.accept(this.bandwidthAlarmStrategy);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get bandwidthAlarmStrategy
+     * @return bandwidthAlarmStrategy
+     */
+    public BandwidthAlarmStrategy getBandwidthAlarmStrategy() {
+        return bandwidthAlarmStrategy;
+    }
+
+    public void setBandwidthAlarmStrategy(BandwidthAlarmStrategy bandwidthAlarmStrategy) {
+        this.bandwidthAlarmStrategy = bandwidthAlarmStrategy;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -1274,7 +1305,8 @@ public class ConfigsGetBody {
             && Objects.equals(this.accessAreaFilter, that.accessAreaFilter)
             && Objects.equals(this.clientCert, that.clientCert)
             && Objects.equals(this.httpsTlsVersion, that.httpsTlsVersion)
-            && Objects.equals(this.flowLimitStrategy, that.flowLimitStrategy);
+            && Objects.equals(this.flowLimitStrategy, that.flowLimitStrategy)
+            && Objects.equals(this.bandwidthAlarmStrategy, that.bandwidthAlarmStrategy);
     }
 
     @Override
@@ -1317,7 +1349,8 @@ public class ConfigsGetBody {
             accessAreaFilter,
             clientCert,
             httpsTlsVersion,
-            flowLimitStrategy);
+            flowLimitStrategy,
+            bandwidthAlarmStrategy);
     }
 
     @Override
@@ -1363,6 +1396,7 @@ public class ConfigsGetBody {
         sb.append("    clientCert: ").append(toIndentedString(clientCert)).append("\n");
         sb.append("    httpsTlsVersion: ").append(toIndentedString(httpsTlsVersion)).append("\n");
         sb.append("    flowLimitStrategy: ").append(toIndentedString(flowLimitStrategy)).append("\n");
+        sb.append("    bandwidthAlarmStrategy: ").append(toIndentedString(bandwidthAlarmStrategy)).append("\n");
         sb.append("}");
         return sb.toString();
     }

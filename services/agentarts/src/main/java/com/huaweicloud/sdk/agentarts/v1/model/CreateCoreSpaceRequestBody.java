@@ -33,6 +33,81 @@ public class CreateCoreSpaceRequestBody {
 
     private String apiKeyId;
 
+    /**
+     * **参数解释：** 认证方式。 **约束限制：** 当认证方式从api_key升级到iam时，宽限期由 api_key_expire_at 时间字段管理。 **取值范围：** - iam: IAM认证。 - api_key: API Key 认证。 **默认取值：** api_key。 
+     */
+    public static final class AuthTypeEnum {
+
+        /**
+         * Enum IAM for value: "iam"
+         */
+        public static final AuthTypeEnum IAM = new AuthTypeEnum("iam");
+
+        /**
+         * Enum API_KEY for value: "api_key"
+         */
+        public static final AuthTypeEnum API_KEY = new AuthTypeEnum("api_key");
+
+        private static final Map<String, AuthTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AuthTypeEnum> createStaticFields() {
+            Map<String, AuthTypeEnum> map = new HashMap<>();
+            map.put("iam", IAM);
+            map.put("api_key", API_KEY);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AuthTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AuthTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AuthTypeEnum(value));
+        }
+
+        public static AuthTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AuthTypeEnum) {
+                return this.value.equals(((AuthTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "auth_type")
+
+    private AuthTypeEnum authType;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "message_ttl_hours")
 
@@ -59,7 +134,7 @@ public class CreateCoreSpaceRequestBody {
     private List<CoreSpaceTag> tags = null;
 
     /**
-     * **参数解释：** 内置策略类型列表，与memory_strategies_customized至少选填一项。 当前包含 4 种内置策略： - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） **约束限制：** 数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 内置策略类型列表，与memory_strategies_customized至少选填一项。 当前包含 5 种内置策略： - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） - **procedural**：程序性记忆提取（extraction → consolidation） **约束限制：** 数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      */
     public static final class MemoryStrategiesBuiltinEnum {
 
@@ -84,6 +159,11 @@ public class CreateCoreSpaceRequestBody {
          */
         public static final MemoryStrategiesBuiltinEnum EPISODIC = new MemoryStrategiesBuiltinEnum("episodic");
 
+        /**
+         * Enum PROCEDURAL for value: "procedural"
+         */
+        public static final MemoryStrategiesBuiltinEnum PROCEDURAL = new MemoryStrategiesBuiltinEnum("procedural");
+
         private static final Map<String, MemoryStrategiesBuiltinEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, MemoryStrategiesBuiltinEnum> createStaticFields() {
@@ -92,6 +172,7 @@ public class CreateCoreSpaceRequestBody {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -162,13 +243,18 @@ public class CreateCoreSpaceRequestBody {
 
     private EncryptionConfig encryptionConfig;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "model_configuration")
+
+    private SpaceModelConfiguration modelConfiguration;
+
     public CreateCoreSpaceRequestBody withName(String name) {
         this.name = name;
         return this;
     }
 
     /**
-     * **参数解释：** 空间名称。 **约束限制：** 仅支持字母、数字和中划线。 **取值范围：** 长度1-48字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库名称。 **约束限制：** 仅支持字母、数字和中划线。 **取值范围：** 长度1-48字符。 **默认取值：** 不涉及。 
      * @return name
      */
     public String getName() {
@@ -185,7 +271,7 @@ public class CreateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：**  空间描述。 **约束限制：**  不涉及。 **取值范围：**  不超过1000个字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库描述。 **约束限制：** 不涉及。 **取值范围：** 支持中文字符、英文字母、数字及常用标点符号，长度1-1000字符。 **默认取值：** 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -202,7 +288,7 @@ public class CreateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：**  空间访问Key。 **约束限制：**  不涉及。 **取值范围：**  由英文字母、数字、\"-\"组成的字符串。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库访问Key，获取方式：通过创建API Key的接口返回获取。 **约束限制：** 不涉及。 **取值范围：** 由英文字母、数字和中划线组成，长度1-2048字符。 **默认取值：** 不涉及。 
      * @return apiKeyId
      */
     public String getApiKeyId() {
@@ -211,6 +297,23 @@ public class CreateCoreSpaceRequestBody {
 
     public void setApiKeyId(String apiKeyId) {
         this.apiKeyId = apiKeyId;
+    }
+
+    public CreateCoreSpaceRequestBody withAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 认证方式。 **约束限制：** 当认证方式从api_key升级到iam时，宽限期由 api_key_expire_at 时间字段管理。 **取值范围：** - iam: IAM认证。 - api_key: API Key 认证。 **默认取值：** api_key。 
+     * @return authType
+     */
+    public AuthTypeEnum getAuthType() {
+        return authType;
+    }
+
+    public void setAuthType(AuthTypeEnum authType) {
+        this.authType = authType;
     }
 
     public CreateCoreSpaceRequestBody withMessageTtlHours(Integer messageTtlHours) {
@@ -311,7 +414,7 @@ public class CreateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：** 库标签列表。 **约束限制：** 数组长度0-20个；键最大长度36字符，不允许为空；值最大长度43字符，可以为空。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆库标签列表。 **约束限制：** 数组长度0-20个；键最大长度36字符，不允许为空；值最大长度43字符，可以为空。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      * @return tags
      */
     public List<CoreSpaceTag> getTags() {
@@ -347,7 +450,7 @@ public class CreateCoreSpaceRequestBody {
     }
 
     /**
-     * **参数解释：** 内置策略类型列表，与memory_strategies_customized至少选填一项。 **约束限制：** 数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 内置策略类型列表，与memory_strategies_customized至少选填一项。   当前包含 5 种内置策略：   - **semantic**：语义记忆提取（extraction → consolidation）   - **user_preference**：用户偏好提取（extraction → consolidation）   - **summary**：会话摘要生成（consolidation）   - **episodic**：情景记忆提取（extraction → consolidation → reflection）   - **procedural**：程序性记忆提取（extraction → consolidation） **约束限制：** 与memory_strategies_customized至少选填一项，数组长度0-10个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      * @return memoryStrategiesBuiltin
      */
     public List<MemoryStrategiesBuiltinEnum> getMemoryStrategiesBuiltin() {
@@ -448,6 +551,33 @@ public class CreateCoreSpaceRequestBody {
         this.encryptionConfig = encryptionConfig;
     }
 
+    public CreateCoreSpaceRequestBody withModelConfiguration(SpaceModelConfiguration modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+        return this;
+    }
+
+    public CreateCoreSpaceRequestBody withModelConfiguration(
+        Consumer<SpaceModelConfiguration> modelConfigurationSetter) {
+        if (this.modelConfiguration == null) {
+            this.modelConfiguration = new SpaceModelConfiguration();
+            modelConfigurationSetter.accept(this.modelConfiguration);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get modelConfiguration
+     * @return modelConfiguration
+     */
+    public SpaceModelConfiguration getModelConfiguration() {
+        return modelConfiguration;
+    }
+
+    public void setModelConfiguration(SpaceModelConfiguration modelConfiguration) {
+        this.modelConfiguration = modelConfiguration;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -458,7 +588,7 @@ public class CreateCoreSpaceRequestBody {
         }
         CreateCoreSpaceRequestBody that = (CreateCoreSpaceRequestBody) obj;
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
-            && Objects.equals(this.apiKeyId, that.apiKeyId)
+            && Objects.equals(this.apiKeyId, that.apiKeyId) && Objects.equals(this.authType, that.authType)
             && Objects.equals(this.messageTtlHours, that.messageTtlHours)
             && Objects.equals(this.memoryExtractIdleSeconds, that.memoryExtractIdleSeconds)
             && Objects.equals(this.memoryExtractMaxTokens, that.memoryExtractMaxTokens)
@@ -467,7 +597,8 @@ public class CreateCoreSpaceRequestBody {
             && Objects.equals(this.memoryStrategiesBuiltin, that.memoryStrategiesBuiltin)
             && Objects.equals(this.memoryStrategiesCustomized, that.memoryStrategiesCustomized)
             && Objects.equals(this.networkAccess, that.networkAccess)
-            && Objects.equals(this.encryptionConfig, that.encryptionConfig);
+            && Objects.equals(this.encryptionConfig, that.encryptionConfig)
+            && Objects.equals(this.modelConfiguration, that.modelConfiguration);
     }
 
     @Override
@@ -475,6 +606,7 @@ public class CreateCoreSpaceRequestBody {
         return Objects.hash(name,
             description,
             apiKeyId,
+            authType,
             messageTtlHours,
             memoryExtractIdleSeconds,
             memoryExtractMaxTokens,
@@ -483,7 +615,8 @@ public class CreateCoreSpaceRequestBody {
             memoryStrategiesBuiltin,
             memoryStrategiesCustomized,
             networkAccess,
-            encryptionConfig);
+            encryptionConfig,
+            modelConfiguration);
     }
 
     @Override
@@ -493,6 +626,7 @@ public class CreateCoreSpaceRequestBody {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    apiKeyId: ").append(toIndentedString(apiKeyId)).append("\n");
+        sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
         sb.append("    messageTtlHours: ").append(toIndentedString(messageTtlHours)).append("\n");
         sb.append("    memoryExtractIdleSeconds: ").append(toIndentedString(memoryExtractIdleSeconds)).append("\n");
         sb.append("    memoryExtractMaxTokens: ").append(toIndentedString(memoryExtractMaxTokens)).append("\n");
@@ -502,6 +636,7 @@ public class CreateCoreSpaceRequestBody {
         sb.append("    memoryStrategiesCustomized: ").append(toIndentedString(memoryStrategiesCustomized)).append("\n");
         sb.append("    networkAccess: ").append(toIndentedString(networkAccess)).append("\n");
         sb.append("    encryptionConfig: ").append(toIndentedString(encryptionConfig)).append("\n");
+        sb.append("    modelConfiguration: ").append(toIndentedString(modelConfiguration)).append("\n");
         sb.append("}");
         return sb.toString();
     }

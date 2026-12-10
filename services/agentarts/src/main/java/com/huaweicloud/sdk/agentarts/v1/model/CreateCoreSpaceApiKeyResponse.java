@@ -27,7 +27,7 @@ public class CreateCoreSpaceApiKeyResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** API Key ID，唯一标识一个 API Key，可通过\"创建 API Key\"接口获取。用于创建space时，指定入参api_key_id。 **取值范围：** 不涉及。 
+     * **参数解释：** API Key ID，唯一标识一个 API Key，可通过“创建 API Key”接口获取。用于创建space时，指定入参api_key_id。 **取值范围：** 不涉及。 
      * @return id
      */
     public String getId() {

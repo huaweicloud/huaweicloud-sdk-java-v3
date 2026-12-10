@@ -54,7 +54,7 @@ public class ListDirectConnectLocationsResponse extends SdkResponse {
     }
 
     /**
-     * 专线接入点列表
+     * **参数解释：** 专线接入点列表
      * @return directConnectLocations
      */
     public List<DirectConnectLocationEntry> getDirectConnectLocations() {
@@ -97,7 +97,7 @@ public class ListDirectConnectLocationsResponse extends SdkResponse {
     }
 
     /**
-     * 请求ID。
+     * **参数解释：** 请求ID。 **取值范围：** 长度不超过36个字符
      * @return requestId
      */
     public String getRequestId() {

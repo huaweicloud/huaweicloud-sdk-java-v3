@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.cdn.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -66,13 +68,18 @@ public class HttpsDetail {
 
     private Integer http2;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "certificates")
+
+    private List<HttpsDetailCertificates> certificates = null;
+
     public HttpsDetail withDomainId(String domainId) {
         this.domainId = domainId;
         return this;
     }
 
     /**
-     * 域名id。
+     * **参数解释：** 域名id。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return domainId
      */
     public String getDomainId() {
@@ -89,7 +96,7 @@ public class HttpsDetail {
     }
 
     /**
-     * 绑定该证书的域名。
+     * **参数解释：** 绑定该证书的域名。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return domainName
      */
     public String getDomainName() {
@@ -106,7 +113,7 @@ public class HttpsDetail {
     }
 
     /**
-     * 证书名字。
+     * **参数解释：** 证书名字。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return certName
      */
     public String getCertName() {
@@ -123,7 +130,7 @@ public class HttpsDetail {
     }
 
     /**
-     * 证书内容。
+     * **参数解释：** 证书内容。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return certificate
      */
     public String getCertificate() {
@@ -140,7 +147,7 @@ public class HttpsDetail {
     }
 
     /**
-     * 私钥内容。
+     * **参数解释：** 私钥内容。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return privateKey
      */
     public String getPrivateKey() {
@@ -174,7 +181,7 @@ public class HttpsDetail {
     }
 
     /**
-     * 证书过期时间。
+     * **参数解释：** 证书过期时间，Unix时间戳格式，单位为毫秒。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return expirationTime
      */
     public Long getExpirationTime() {
@@ -262,6 +269,39 @@ public class HttpsDetail {
         this.http2 = http2;
     }
 
+    public HttpsDetail withCertificates(List<HttpsDetailCertificates> certificates) {
+        this.certificates = certificates;
+        return this;
+    }
+
+    public HttpsDetail addCertificatesItem(HttpsDetailCertificates certificatesItem) {
+        if (this.certificates == null) {
+            this.certificates = new ArrayList<>();
+        }
+        this.certificates.add(certificatesItem);
+        return this;
+    }
+
+    public HttpsDetail withCertificates(Consumer<List<HttpsDetailCertificates>> certificatesSetter) {
+        if (this.certificates == null) {
+            this.certificates = new ArrayList<>();
+        }
+        certificatesSetter.accept(this.certificates);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 证书列表，配置双证书场景下包含国际证书和国密证书两项 **约束限制：** 不涉及
+     * @return certificates
+     */
+    public List<HttpsDetailCertificates> getCertificates() {
+        return certificates;
+    }
+
+    public void setCertificates(List<HttpsDetailCertificates> certificates) {
+        this.certificates = certificates;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -279,7 +319,7 @@ public class HttpsDetail {
             && Objects.equals(this.httpsStatus, that.httpsStatus)
             && Objects.equals(this.forceRedirectHttps, that.forceRedirectHttps)
             && Objects.equals(this.forceRedirectConfig, that.forceRedirectConfig)
-            && Objects.equals(this.http2, that.http2);
+            && Objects.equals(this.http2, that.http2) && Objects.equals(this.certificates, that.certificates);
     }
 
     @Override
@@ -294,7 +334,8 @@ public class HttpsDetail {
             httpsStatus,
             forceRedirectHttps,
             forceRedirectConfig,
-            http2);
+            http2,
+            certificates);
     }
 
     @Override
@@ -312,6 +353,7 @@ public class HttpsDetail {
         sb.append("    forceRedirectHttps: ").append(toIndentedString(forceRedirectHttps)).append("\n");
         sb.append("    forceRedirectConfig: ").append(toIndentedString(forceRedirectConfig)).append("\n");
         sb.append("    http2: ").append(toIndentedString(http2)).append("\n");
+        sb.append("    certificates: ").append(toIndentedString(certificates)).append("\n");
         sb.append("}");
         return sb.toString();
     }

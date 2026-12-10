@@ -12,6 +12,9 @@ import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationToInstancesRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationToInstancesRequestBody;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ApplyConfigurationToInstancesResponse;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteEnlargeFailedNodesRequest;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteEnlargeFailedNodesRequestBody;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteEnlargeFailedNodesResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteManualBackupRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteManualBackupRequestBody;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.BatchDeleteManualBackupResponse;
@@ -282,6 +285,8 @@ import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPoliciesRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPoliciesResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPolicyRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowBackupPolicyResponse;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowColdVolumeRequest;
+import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowColdVolumeResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowConfigurationDetailRequest;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowConfigurationDetailResponse;
 import com.huaweicloud.sdk.gaussdbfornosql.v3.model.ShowDisasterRecoverySettingsRequest;
@@ -447,6 +452,39 @@ public class GaussDBforNoSQLMeta {
             TypeCasts.uncheckedConversion(ApplyConfigurationToInstancesRequestBody.class),
             f -> f.withMarshaller(ApplyConfigurationToInstancesRequest::getBody,
                 ApplyConfigurationToInstancesRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteEnlargeFailedNodesRequest, BatchDeleteEnlargeFailedNodesResponse> batchDeleteEnlargeFailedNodes =
+        genForBatchDeleteEnlargeFailedNodes();
+
+    private static HttpRequestDef<BatchDeleteEnlargeFailedNodesRequest, BatchDeleteEnlargeFailedNodesResponse> genForBatchDeleteEnlargeFailedNodes() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteEnlargeFailedNodesRequest, BatchDeleteEnlargeFailedNodesResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteEnlargeFailedNodesRequest.class,
+                    BatchDeleteEnlargeFailedNodesResponse.class)
+                .withName("BatchDeleteEnlargeFailedNodes")
+                .withUri("/v3/{project_id}/instances/{instance_id}/enlarge-failed-nodes/batch-delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchDeleteEnlargeFailedNodesRequest::getInstanceId,
+                BatchDeleteEnlargeFailedNodesRequest::setInstanceId));
+        builder.<BatchDeleteEnlargeFailedNodesRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteEnlargeFailedNodesRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteEnlargeFailedNodesRequest::getBody,
+                BatchDeleteEnlargeFailedNodesRequest::setBody));
 
         // response
 
@@ -3809,6 +3847,29 @@ public class GaussDBforNoSQLMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowBackupPolicyRequest::getInstanceId, ShowBackupPolicyRequest::setInstanceId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowColdVolumeRequest, ShowColdVolumeResponse> showColdVolume =
+        genForShowColdVolume();
+
+    private static HttpRequestDef<ShowColdVolumeRequest, ShowColdVolumeResponse> genForShowColdVolume() {
+        // basic
+        HttpRequestDef.Builder<ShowColdVolumeRequest, ShowColdVolumeResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowColdVolumeRequest.class, ShowColdVolumeResponse.class)
+                .withName("ShowColdVolume")
+                .withUri("/v3/{project_id}/instances/{instance_id}/cold-volume")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowColdVolumeRequest::getInstanceId, ShowColdVolumeRequest::setInstanceId));
 
         // response
 

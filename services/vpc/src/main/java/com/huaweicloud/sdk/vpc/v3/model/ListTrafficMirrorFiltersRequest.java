@@ -26,16 +26,6 @@ public class ListTrafficMirrorFiltersRequest {
     private String description;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "created_at")
-
-    private String createdAt;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "updated_at")
-
-    private String updatedAt;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "limit")
 
     private Integer limit;
@@ -96,40 +86,6 @@ public class ListTrafficMirrorFiltersRequest {
         this.description = description;
     }
 
-    public ListTrafficMirrorFiltersRequest withCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-        return this;
-    }
-
-    /**
-     * 使用创建时间戳排序
-     * @return createdAt
-     */
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public ListTrafficMirrorFiltersRequest withUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-        return this;
-    }
-
-    /**
-     * 使用更新时间戳排序
-     * @return updatedAt
-     */
-    public String getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
     public ListTrafficMirrorFiltersRequest withLimit(Integer limit) {
         this.limit = limit;
         return this;
@@ -174,14 +130,13 @@ public class ListTrafficMirrorFiltersRequest {
         }
         ListTrafficMirrorFiltersRequest that = (ListTrafficMirrorFiltersRequest) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
-            && Objects.equals(this.description, that.description) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt) && Objects.equals(this.limit, that.limit)
+            && Objects.equals(this.description, that.description) && Objects.equals(this.limit, that.limit)
             && Objects.equals(this.marker, that.marker);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, createdAt, updatedAt, limit, marker);
+        return Objects.hash(id, name, description, limit, marker);
     }
 
     @Override
@@ -191,8 +146,6 @@ public class ListTrafficMirrorFiltersRequest {
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
-        sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-        sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    marker: ").append(toIndentedString(marker)).append("\n");
         sb.append("}");

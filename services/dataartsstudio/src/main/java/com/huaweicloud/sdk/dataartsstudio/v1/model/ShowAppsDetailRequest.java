@@ -225,7 +225,7 @@ public class ShowAppsDetailRequest {
     }
 
     /**
-     * app编号。
+     * APP编号。
      * @return appId
      */
     public String getAppId() {

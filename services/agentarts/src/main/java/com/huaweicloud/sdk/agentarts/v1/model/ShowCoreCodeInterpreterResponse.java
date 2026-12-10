@@ -37,6 +37,11 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
     private String description;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "created_at")
 
     private OffsetDateTime createdAt;
@@ -164,7 +169,12 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "network_config")
 
-    private CoreToolsVpcConfig networkConfig;
+    private CoreToolsOutboundNetwork networkConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "root_ca_certificates")
+
+    private List<RootCaCertificate> rootCaCertificates = null;
 
     public ShowCoreCodeInterpreterResponse withId(UUID id) {
         this.id = id;
@@ -217,13 +227,30 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         this.description = description;
     }
 
+    public ShowCoreCodeInterpreterResponse withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启IAM入站细粒度鉴权。 **取值范围：** true或false。  
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
     public ShowCoreCodeInterpreterResponse withCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
         return this;
     }
 
     /**
-     * **参数解释：** 创建时间。 **取值范围：** ISO 8601格式的时间字符串，例如：2026-04-09T08:29:59.922+00:00。
+     * **参数解释：** 创建时间。使用ISO 8601格式，例如：2026-04-09T08:29:59.922+00:00。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -240,7 +267,7 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 更新时间。 **取值范围：** ISO 8601格式的时间字符串，例如：2026-04-09T08:29:59.922+00:00。
+     * **参数解释：** 更新时间。使用ISO 8601格式，例如：2026-04-09T08:29:59.922+00:00。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {
@@ -439,14 +466,14 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         this.apiKeyName = apiKeyName;
     }
 
-    public ShowCoreCodeInterpreterResponse withNetworkConfig(CoreToolsVpcConfig networkConfig) {
+    public ShowCoreCodeInterpreterResponse withNetworkConfig(CoreToolsOutboundNetwork networkConfig) {
         this.networkConfig = networkConfig;
         return this;
     }
 
-    public ShowCoreCodeInterpreterResponse withNetworkConfig(Consumer<CoreToolsVpcConfig> networkConfigSetter) {
+    public ShowCoreCodeInterpreterResponse withNetworkConfig(Consumer<CoreToolsOutboundNetwork> networkConfigSetter) {
         if (this.networkConfig == null) {
-            this.networkConfig = new CoreToolsVpcConfig();
+            this.networkConfig = new CoreToolsOutboundNetwork();
             networkConfigSetter.accept(this.networkConfig);
         }
 
@@ -457,12 +484,46 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
      * Get networkConfig
      * @return networkConfig
      */
-    public CoreToolsVpcConfig getNetworkConfig() {
+    public CoreToolsOutboundNetwork getNetworkConfig() {
         return networkConfig;
     }
 
-    public void setNetworkConfig(CoreToolsVpcConfig networkConfig) {
+    public void setNetworkConfig(CoreToolsOutboundNetwork networkConfig) {
         this.networkConfig = networkConfig;
+    }
+
+    public ShowCoreCodeInterpreterResponse withRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
+        return this;
+    }
+
+    public ShowCoreCodeInterpreterResponse addRootCaCertificatesItem(RootCaCertificate rootCaCertificatesItem) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        this.rootCaCertificates.add(rootCaCertificatesItem);
+        return this;
+    }
+
+    public ShowCoreCodeInterpreterResponse withRootCaCertificates(
+        Consumer<List<RootCaCertificate>> rootCaCertificatesSetter) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        rootCaCertificatesSetter.accept(this.rootCaCertificates);
+        return this;
+    }
+
+    /**
+     * **参数解释：** CSMS 凭据（CA 证书）引用列表，元素为对象。 **取值范围：** 最多 10 个；name 匹配 ^[a-zA-Z0-9_-]{1,64}$。
+     * @return rootCaCertificates
+     */
+    public List<RootCaCertificate> getRootCaCertificates() {
+        return rootCaCertificates;
+    }
+
+    public void setRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
     }
 
     @Override
@@ -475,8 +536,9 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         }
         ShowCoreCodeInterpreterResponse that = (ShowCoreCodeInterpreterResponse) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
-            && Objects.equals(this.description, that.description) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt)
+            && Objects.equals(this.description, that.description)
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission)
+            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt)
             && Objects.equals(this.executionAgencyName, that.executionAgencyName)
             && Objects.equals(this.agentGatewayId, that.agentGatewayId)
             && Objects.equals(this.workloadIdentity, that.workloadIdentity)
@@ -484,7 +546,8 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
             && Objects.equals(this.observability, that.observability) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.status, that.status) && Objects.equals(this.authType, that.authType)
             && Objects.equals(this.apiKeyName, that.apiKeyName)
-            && Objects.equals(this.networkConfig, that.networkConfig);
+            && Objects.equals(this.networkConfig, that.networkConfig)
+            && Objects.equals(this.rootCaCertificates, that.rootCaCertificates);
     }
 
     @Override
@@ -492,6 +555,7 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         return Objects.hash(id,
             name,
             description,
+            isCheckPermission,
             createdAt,
             updatedAt,
             executionAgencyName,
@@ -503,7 +567,8 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
             status,
             authType,
             apiKeyName,
-            networkConfig);
+            networkConfig,
+            rootCaCertificates);
     }
 
     @Override
@@ -513,6 +578,7 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    executionAgencyName: ").append(toIndentedString(executionAgencyName)).append("\n");
@@ -525,6 +591,7 @@ public class ShowCoreCodeInterpreterResponse extends SdkResponse {
         sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
         sb.append("    apiKeyName: ").append(toIndentedString(apiKeyName)).append("\n");
         sb.append("    networkConfig: ").append(toIndentedString(networkConfig)).append("\n");
+        sb.append("    rootCaCertificates: ").append(toIndentedString(rootCaCertificates)).append("\n");
         sb.append("}");
         return sb.toString();
     }

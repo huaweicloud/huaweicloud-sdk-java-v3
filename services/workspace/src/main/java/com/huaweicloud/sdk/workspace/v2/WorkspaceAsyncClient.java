@@ -61,6 +61,8 @@ import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppRulesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppRulesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAssistAuthConfigsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAssistAuthConfigsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopNamePolicyRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopNamePolicyResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopSnapshotRequest;
@@ -105,12 +107,16 @@ import com.huaweicloud.sdk.workspace.v2.model.BatchLogoffDesktopsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchLogoffDesktopsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchModifyQosVolumesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchModifyQosVolumesResponse;
+import com.huaweicloud.sdk.workspace.v2.model.BatchMoveDesktopsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchMoveDesktopsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRebuildDesktopsSystemDiskRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRebuildDesktopsSystemDiskResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRestoreDesktopSnapshotRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRestoreDesktopSnapshotResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRunDesktopsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRunDesktopsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.BatchStopDesktopProcessesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchStopDesktopProcessesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateAppAuthorizationsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateAppAuthorizationsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateDesktopDomainRequest;
@@ -137,10 +143,14 @@ import com.huaweicloud.sdk.workspace.v2.model.CheckEdgeSiteResourcesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEdgeSiteResourcesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEnterpriseIdRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEnterpriseIdResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CheckStatusRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CheckStatusResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CheckSysprepInfoRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CheckSysprepInfoResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CloseDomainNewRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CloseDomainNewResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CountImagesByAgentVersionAndOsTypeRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CountImagesByAgentVersionAndOsTypeResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAccessPolicyRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAccessPolicyResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAgenciesRequest;
@@ -149,6 +159,8 @@ import com.huaweicloud.sdk.workspace.v2.model.CreateAndAuthorizeBucketRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAndAuthorizeBucketResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAppRuleRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAppRuleResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CreateAssistAuthMethodConfigRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CreateAssistAuthMethodConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateBucketCredentialRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateBucketCredentialResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateCertRequest;
@@ -265,6 +277,8 @@ import com.huaweicloud.sdk.workspace.v2.model.DeleteTenantUpgradeStrategyRequest
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTenantUpgradeStrategyResponse;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTerminalsBindingDesktopsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTerminalsBindingDesktopsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeRecordDetailsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeRecordDetailsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeTaskRequest;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeTaskResponse;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUserGroupRequest;
@@ -323,14 +337,16 @@ import com.huaweicloud.sdk.workspace.v2.model.ExportCertCsrFileRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertCsrFileResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertPemFileRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertPemFileResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopListNewRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopListNewResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ExportClientVersionUsersRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ExportClientVersionUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopUsageMetricNewRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopUsageMetricNewResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopVersionListRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopVersionListResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportHostsDetailRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportHostsDetailResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ExportImagesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ExportImagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportIpTemplateRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportIpTemplateResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportPolicyGroupsRequest;
@@ -403,12 +419,18 @@ import com.huaweicloud.sdk.workspace.v2.model.ListApplyObjectsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListApplyObjectsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAppsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAppsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListAssistAuthConfigsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListAssistAuthConfigsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAvailabilityZonesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAvailabilityZonesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAzsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAzsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCertsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListCertsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionStatisticsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionStatisticsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionUsersRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillPackagesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillPackagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillResourcesRequest;
@@ -431,6 +453,8 @@ import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsByUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsByUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListDesktopProcessesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListDesktopProcessesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopSnapshotRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopSnapshotResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopStatisticsByVersionRequest;
@@ -563,8 +587,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListScriptTasksRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptTasksResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptsResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListSecurityGroupsRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListSecurityGroupsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSecurityPolicyControlResourcesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSecurityPolicyControlResourcesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListServersByHostIdRequest;
@@ -573,6 +595,10 @@ import com.huaweicloud.sdk.workspace.v2.model.ListSharerProductsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSharerProductsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSiteConfigsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSiteConfigsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationEventsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationEventsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillPackagesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillPackagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillResourcesRequest;
@@ -581,8 +607,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListSkillsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubnetBandwidthsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubnetBandwidthsResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListSubnetsRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListSubnetsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubscribeAiAssistantUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubscribeAiAssistantUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListTargetOfPolicyGroupRequest;
@@ -625,8 +649,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListVolumeProductInfoRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListVolumeProductInfoResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListVpcInfoRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListVpcInfoResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListWksEdgeSitesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListWksEdgeSitesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListWorkspacesRequest;
@@ -651,6 +673,8 @@ import com.huaweicloud.sdk.workspace.v2.model.RetryJobsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RetryJobsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RetryScriptExecutionRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RetryScriptExecutionResponse;
+import com.huaweicloud.sdk.workspace.v2.model.RetryUpgradeRecordDetailRequest;
+import com.huaweicloud.sdk.workspace.v2.model.RetryUpgradeRecordDetailResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnGroupRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnGroupResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnWorkspaceJobRequest;
@@ -739,6 +763,8 @@ import com.huaweicloud.sdk.workspace.v2.model.ShowSkillPackageRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillPackageResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ShowSpeedLimitQuotasRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ShowSpeedLimitQuotasResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSubnetBandwidthControlListRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSubnetBandwidthControlListResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSysprepInfoRequest;
@@ -783,6 +809,8 @@ import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthConfigRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthMethodConfigRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthMethodConfigResponse;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateCustomVersionConfigRequest;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateCustomVersionConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDcVncRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDcVncResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDesktopNamePolicyRequest;
@@ -833,6 +861,8 @@ import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillPackageRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillPackageResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillResponse;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateSpeedLimitQuotasRequest;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateSpeedLimitQuotasResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateStrategyApplyObjectsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateStrategyApplyObjectsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSubnetBandwidthControlListRequest;
@@ -2345,6 +2375,94 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 批量删除辅助认证策略
+     *
+     * 根据策略ID列表批量删除辅助认证策略。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteAssistAuthConfigsRequest 请求对象
+     * @return CompletableFuture<BatchDeleteAssistAuthConfigsResponse>
+     */
+    public CompletableFuture<BatchDeleteAssistAuthConfigsResponse> batchDeleteAssistAuthConfigsAsync(
+        BatchDeleteAssistAuthConfigsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.batchDeleteAssistAuthConfigs);
+    }
+
+    /**
+     * 批量删除辅助认证策略
+     *
+     * 根据策略ID列表批量删除辅助认证策略。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteAssistAuthConfigsRequest 请求对象
+     * @return AsyncInvoker<BatchDeleteAssistAuthConfigsRequest, BatchDeleteAssistAuthConfigsResponse>
+     */
+    public AsyncInvoker<BatchDeleteAssistAuthConfigsRequest, BatchDeleteAssistAuthConfigsResponse> batchDeleteAssistAuthConfigsAsyncInvoker(
+        BatchDeleteAssistAuthConfigsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.batchDeleteAssistAuthConfigs, hcClient);
+    }
+
+    /**
+     * 检测相关状态
+     *
+     * 检测相关状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CheckStatusRequest 请求对象
+     * @return CompletableFuture<CheckStatusResponse>
+     */
+    public CompletableFuture<CheckStatusResponse> checkStatusAsync(CheckStatusRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.checkStatus);
+    }
+
+    /**
+     * 检测相关状态
+     *
+     * 检测相关状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CheckStatusRequest 请求对象
+     * @return AsyncInvoker<CheckStatusRequest, CheckStatusResponse>
+     */
+    public AsyncInvoker<CheckStatusRequest, CheckStatusResponse> checkStatusAsyncInvoker(CheckStatusRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.checkStatus, hcClient);
+    }
+
+    /**
+     * 创建辅助认证策略配置
+     *
+     * 创建辅助认证策略配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssistAuthMethodConfigRequest 请求对象
+     * @return CompletableFuture<CreateAssistAuthMethodConfigResponse>
+     */
+    public CompletableFuture<CreateAssistAuthMethodConfigResponse> createAssistAuthMethodConfigAsync(
+        CreateAssistAuthMethodConfigRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.createAssistAuthMethodConfig);
+    }
+
+    /**
+     * 创建辅助认证策略配置
+     *
+     * 创建辅助认证策略配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAssistAuthMethodConfigRequest 请求对象
+     * @return AsyncInvoker<CreateAssistAuthMethodConfigRequest, CreateAssistAuthMethodConfigResponse>
+     */
+    public AsyncInvoker<CreateAssistAuthMethodConfigRequest, CreateAssistAuthMethodConfigResponse> createAssistAuthMethodConfigAsyncInvoker(
+        CreateAssistAuthMethodConfigRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.createAssistAuthMethodConfig, hcClient);
+    }
+
+    /**
      * 下载SAML 2.0元数据信息
      *
      * 下载SAML 2.0元数据信息。
@@ -2400,6 +2518,36 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<DownloadSpMetadataRequest, DownloadSpMetadataResponse> downloadSpMetadataAsyncInvoker(
         DownloadSpMetadataRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.downloadSpMetadata, hcClient);
+    }
+
+    /**
+     * 查询辅助认证策略列表
+     *
+     * 查询辅助认证策略列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssistAuthConfigsRequest 请求对象
+     * @return CompletableFuture<ListAssistAuthConfigsResponse>
+     */
+    public CompletableFuture<ListAssistAuthConfigsResponse> listAssistAuthConfigsAsync(
+        ListAssistAuthConfigsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listAssistAuthConfigs);
+    }
+
+    /**
+     * 查询辅助认证策略列表
+     *
+     * 查询辅助认证策略列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAssistAuthConfigsRequest 请求对象
+     * @return AsyncInvoker<ListAssistAuthConfigsRequest, ListAssistAuthConfigsResponse>
+     */
+    public AsyncInvoker<ListAssistAuthConfigsRequest, ListAssistAuthConfigsResponse> listAssistAuthConfigsAsyncInvoker(
+        ListAssistAuthConfigsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listAssistAuthConfigs, hcClient);
     }
 
     /**
@@ -3518,6 +3666,35 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 调整桌面归属
+     *
+     * 调整桌面归属。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchMoveDesktopsRequest 请求对象
+     * @return CompletableFuture<BatchMoveDesktopsResponse>
+     */
+    public CompletableFuture<BatchMoveDesktopsResponse> batchMoveDesktopsAsync(BatchMoveDesktopsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.batchMoveDesktops);
+    }
+
+    /**
+     * 调整桌面归属
+     *
+     * 调整桌面归属。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchMoveDesktopsRequest 请求对象
+     * @return AsyncInvoker<BatchMoveDesktopsRequest, BatchMoveDesktopsResponse>
+     */
+    public AsyncInvoker<BatchMoveDesktopsRequest, BatchMoveDesktopsResponse> batchMoveDesktopsAsyncInvoker(
+        BatchMoveDesktopsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.batchMoveDesktops, hcClient);
+    }
+
+    /**
      * 重建桌面
      *
      * 批量重建桌面系统盘。
@@ -3574,6 +3751,36 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<BatchRunDesktopsRequest, BatchRunDesktopsResponse> batchRunDesktopsAsyncInvoker(
         BatchRunDesktopsRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.batchRunDesktops, hcClient);
+    }
+
+    /**
+     * 批量终止桌面进程
+     *
+     * 批量终止指定桌面上的进程。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchStopDesktopProcessesRequest 请求对象
+     * @return CompletableFuture<BatchStopDesktopProcessesResponse>
+     */
+    public CompletableFuture<BatchStopDesktopProcessesResponse> batchStopDesktopProcessesAsync(
+        BatchStopDesktopProcessesRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.batchStopDesktopProcesses);
+    }
+
+    /**
+     * 批量终止桌面进程
+     *
+     * 批量终止指定桌面上的进程。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchStopDesktopProcessesRequest 请求对象
+     * @return AsyncInvoker<BatchStopDesktopProcessesRequest, BatchStopDesktopProcessesResponse>
+     */
+    public AsyncInvoker<BatchStopDesktopProcessesRequest, BatchStopDesktopProcessesResponse> batchStopDesktopProcessesAsyncInvoker(
+        BatchStopDesktopProcessesRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.batchStopDesktopProcesses, hcClient);
     }
 
     /**
@@ -3960,6 +4167,36 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<ListDesktopDetachInfoRequest, ListDesktopDetachInfoResponse> listDesktopDetachInfoAsyncInvoker(
         ListDesktopDetachInfoRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.listDesktopDetachInfo, hcClient);
+    }
+
+    /**
+     * 获取桌面实时进程列表
+     *
+     * 获取指定桌面的实时进程详细信息列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListDesktopProcessesRequest 请求对象
+     * @return CompletableFuture<ListDesktopProcessesResponse>
+     */
+    public CompletableFuture<ListDesktopProcessesResponse> listDesktopProcessesAsync(
+        ListDesktopProcessesRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listDesktopProcesses);
+    }
+
+    /**
+     * 获取桌面实时进程列表
+     *
+     * 获取指定桌面的实时进程详细信息列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListDesktopProcessesRequest 请求对象
+     * @return AsyncInvoker<ListDesktopProcessesRequest, ListDesktopProcessesResponse>
+     */
+    public AsyncInvoker<ListDesktopProcessesRequest, ListDesktopProcessesResponse> listDesktopProcessesAsyncInvoker(
+        ListDesktopProcessesRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listDesktopProcesses, hcClient);
     }
 
     /**
@@ -5528,36 +5765,6 @@ public class WorkspaceAsyncClient {
     }
 
     /**
-     * 导出桌面列表
-     *
-     * 导出桌面列表的excel文件。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ExportDesktopListNewRequest 请求对象
-     * @return CompletableFuture<ExportDesktopListNewResponse>
-     */
-    public CompletableFuture<ExportDesktopListNewResponse> exportDesktopListNewAsync(
-        ExportDesktopListNewRequest request) {
-        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.exportDesktopListNew);
-    }
-
-    /**
-     * 导出桌面列表
-     *
-     * 导出桌面列表的excel文件。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ExportDesktopListNewRequest 请求对象
-     * @return AsyncInvoker<ExportDesktopListNewRequest, ExportDesktopListNewResponse>
-     */
-    public AsyncInvoker<ExportDesktopListNewRequest, ExportDesktopListNewResponse> exportDesktopListNewAsyncInvoker(
-        ExportDesktopListNewRequest request) {
-        return new AsyncInvoker<>(request, WorkspaceMeta.exportDesktopListNew, hcClient);
-    }
-
-    /**
      * 查询休眠类型
      *
      * 查询休眠类型
@@ -6164,6 +6371,65 @@ public class WorkspaceAsyncClient {
      */
     public AsyncInvoker<ListImagesRequest, ListImagesResponse> listImagesAsyncInvoker(ListImagesRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.listImages, hcClient);
+    }
+
+    /**
+     * 根据Agent版本和操作系统类型统计镜像数量
+     *
+     * 根据(agent_version, os_type)列表批量统计镜像数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CountImagesByAgentVersionAndOsTypeRequest 请求对象
+     * @return CompletableFuture<CountImagesByAgentVersionAndOsTypeResponse>
+     */
+    public CompletableFuture<CountImagesByAgentVersionAndOsTypeResponse> countImagesByAgentVersionAndOsTypeAsync(
+        CountImagesByAgentVersionAndOsTypeRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.countImagesByAgentVersionAndOsType);
+    }
+
+    /**
+     * 根据Agent版本和操作系统类型统计镜像数量
+     *
+     * 根据(agent_version, os_type)列表批量统计镜像数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CountImagesByAgentVersionAndOsTypeRequest 请求对象
+     * @return AsyncInvoker<CountImagesByAgentVersionAndOsTypeRequest, CountImagesByAgentVersionAndOsTypeResponse>
+     */
+    public AsyncInvoker<CountImagesByAgentVersionAndOsTypeRequest, CountImagesByAgentVersionAndOsTypeResponse> countImagesByAgentVersionAndOsTypeAsyncInvoker(
+        CountImagesByAgentVersionAndOsTypeRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.countImagesByAgentVersionAndOsType, hcClient);
+    }
+
+    /**
+     * 导出镜像列表
+     *
+     * 根据筛选条件导出镜像列表Excel，返回导出任务ID。支持按agent_version筛选。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportImagesRequest 请求对象
+     * @return CompletableFuture<ExportImagesResponse>
+     */
+    public CompletableFuture<ExportImagesResponse> exportImagesAsync(ExportImagesRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.exportImages);
+    }
+
+    /**
+     * 导出镜像列表
+     *
+     * 根据筛选条件导出镜像列表Excel，返回导出任务ID。支持按agent_version筛选。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportImagesRequest 请求对象
+     * @return AsyncInvoker<ExportImagesRequest, ExportImagesResponse>
+     */
+    public AsyncInvoker<ExportImagesRequest, ExportImagesResponse> exportImagesAsyncInvoker(
+        ExportImagesRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.exportImages, hcClient);
     }
 
     /**
@@ -7338,35 +7604,6 @@ public class WorkspaceAsyncClient {
     }
 
     /**
-     * 查询安全组列表
-     *
-     * 该接口查询安全组列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListSecurityGroupsRequest 请求对象
-     * @return CompletableFuture<ListSecurityGroupsResponse>
-     */
-    public CompletableFuture<ListSecurityGroupsResponse> listSecurityGroupsAsync(ListSecurityGroupsRequest request) {
-        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listSecurityGroups);
-    }
-
-    /**
-     * 查询安全组列表
-     *
-     * 该接口查询安全组列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListSecurityGroupsRequest 请求对象
-     * @return AsyncInvoker<ListSecurityGroupsRequest, ListSecurityGroupsResponse>
-     */
-    public AsyncInvoker<ListSecurityGroupsRequest, ListSecurityGroupsResponse> listSecurityGroupsAsyncInvoker(
-        ListSecurityGroupsRequest request) {
-        return new AsyncInvoker<>(request, WorkspaceMeta.listSecurityGroups, hcClient);
-    }
-
-    /**
      * 查询云办公带宽列表
      *
      * 查询云办公带宽列表。
@@ -7394,62 +7631,6 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<ListSubnetBandwidthsRequest, ListSubnetBandwidthsResponse> listSubnetBandwidthsAsyncInvoker(
         ListSubnetBandwidthsRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.listSubnetBandwidths, hcClient);
-    }
-
-    /**
-     * 查询子网列表
-     *
-     * 查询子网列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListSubnetsRequest 请求对象
-     * @return CompletableFuture<ListSubnetsResponse>
-     */
-    public CompletableFuture<ListSubnetsResponse> listSubnetsAsync(ListSubnetsRequest request) {
-        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listSubnets);
-    }
-
-    /**
-     * 查询子网列表
-     *
-     * 查询子网列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListSubnetsRequest 请求对象
-     * @return AsyncInvoker<ListSubnetsRequest, ListSubnetsResponse>
-     */
-    public AsyncInvoker<ListSubnetsRequest, ListSubnetsResponse> listSubnetsAsyncInvoker(ListSubnetsRequest request) {
-        return new AsyncInvoker<>(request, WorkspaceMeta.listSubnets, hcClient);
-    }
-
-    /**
-     * 查询vpc
-     *
-     * 查询vpc。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListVpcInfoRequest 请求对象
-     * @return CompletableFuture<ListVpcInfoResponse>
-     */
-    public CompletableFuture<ListVpcInfoResponse> listVpcInfoAsync(ListVpcInfoRequest request) {
-        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listVpcInfo);
-    }
-
-    /**
-     * 查询vpc
-     *
-     * 查询vpc。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListVpcInfoRequest 请求对象
-     * @return AsyncInvoker<ListVpcInfoRequest, ListVpcInfoResponse>
-     */
-    public AsyncInvoker<ListVpcInfoRequest, ListVpcInfoResponse> listVpcInfoAsyncInvoker(ListVpcInfoRequest request) {
-        return new AsyncInvoker<>(request, WorkspaceMeta.listVpcInfo, hcClient);
     }
 
     /**
@@ -9356,6 +9537,36 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 根据升级记录详情重试
+     *
+     * 根据升级记录详情重试
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request RetryUpgradeRecordDetailRequest 请求对象
+     * @return CompletableFuture<RetryUpgradeRecordDetailResponse>
+     */
+    public CompletableFuture<RetryUpgradeRecordDetailResponse> retryUpgradeRecordDetailAsync(
+        RetryUpgradeRecordDetailRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.retryUpgradeRecordDetail);
+    }
+
+    /**
+     * 根据升级记录详情重试
+     *
+     * 根据升级记录详情重试
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request RetryUpgradeRecordDetailRequest 请求对象
+     * @return AsyncInvoker<RetryUpgradeRecordDetailRequest, RetryUpgradeRecordDetailResponse>
+     */
+    public AsyncInvoker<RetryUpgradeRecordDetailRequest, RetryUpgradeRecordDetailResponse> retryUpgradeRecordDetailAsyncInvoker(
+        RetryUpgradeRecordDetailRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.retryUpgradeRecordDetail, hcClient);
+    }
+
+    /**
      * 查询升级任务详情
      *
      * 根据任务ID查询升级任务详情。
@@ -10591,6 +10802,76 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 查询技能安装事件流水
+     *
+     * 查询技能安装事件流水列表（数据源：tbl_skill_installation_event 事件流水表）。
+     * 一次安装/升级可能经历多次尝试（失败→重试→成功），流水表完整呈现每次操作的过程与终态。
+     * 支持按实例、技能、技能包（匹配 from_package_id 或 to_package_id）、操作类型、操作结果、时间范围组合过滤；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSkillInstallationEventsRequest 请求对象
+     * @return CompletableFuture<ListSkillInstallationEventsResponse>
+     */
+    public CompletableFuture<ListSkillInstallationEventsResponse> listSkillInstallationEventsAsync(
+        ListSkillInstallationEventsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listSkillInstallationEvents);
+    }
+
+    /**
+     * 查询技能安装事件流水
+     *
+     * 查询技能安装事件流水列表（数据源：tbl_skill_installation_event 事件流水表）。
+     * 一次安装/升级可能经历多次尝试（失败→重试→成功），流水表完整呈现每次操作的过程与终态。
+     * 支持按实例、技能、技能包（匹配 from_package_id 或 to_package_id）、操作类型、操作结果、时间范围组合过滤；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSkillInstallationEventsRequest 请求对象
+     * @return AsyncInvoker<ListSkillInstallationEventsRequest, ListSkillInstallationEventsResponse>
+     */
+    public AsyncInvoker<ListSkillInstallationEventsRequest, ListSkillInstallationEventsResponse> listSkillInstallationEventsAsyncInvoker(
+        ListSkillInstallationEventsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listSkillInstallationEvents, hcClient);
+    }
+
+    /**
+     * 查询技能安装状态
+     *
+     * 查询技能安装状态列表（数据源：tbl_skill_installation 当前状态表）。
+     * 支持按实例、技能、技能包、安装状态、时间范围组合过滤，所有过滤条件均可选；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSkillInstallationsRequest 请求对象
+     * @return CompletableFuture<ListSkillInstallationsResponse>
+     */
+    public CompletableFuture<ListSkillInstallationsResponse> listSkillInstallationsAsync(
+        ListSkillInstallationsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listSkillInstallations);
+    }
+
+    /**
+     * 查询技能安装状态
+     *
+     * 查询技能安装状态列表（数据源：tbl_skill_installation 当前状态表）。
+     * 支持按实例、技能、技能包、安装状态、时间范围组合过滤，所有过滤条件均可选；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSkillInstallationsRequest 请求对象
+     * @return AsyncInvoker<ListSkillInstallationsRequest, ListSkillInstallationsResponse>
+     */
+    public AsyncInvoker<ListSkillInstallationsRequest, ListSkillInstallationsResponse> listSkillInstallationsAsyncInvoker(
+        ListSkillInstallationsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listSkillInstallations, hcClient);
+    }
+
+    /**
      * 批量查询技能包
      *
      * 根据技能ID列表批量查询当前生效的技能包信息。
@@ -11200,6 +11481,66 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<ListDesktopSnapshotRequest, ListDesktopSnapshotResponse> listDesktopSnapshotAsyncInvoker(
         ListDesktopSnapshotRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.listDesktopSnapshot, hcClient);
+    }
+
+    /**
+     * 查询限速配额
+     *
+     * 查询租户的限速配额信息，支持按站点过滤。未配置的站点返回默认值100MB/s。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowSpeedLimitQuotasRequest 请求对象
+     * @return CompletableFuture<ShowSpeedLimitQuotasResponse>
+     */
+    public CompletableFuture<ShowSpeedLimitQuotasResponse> showSpeedLimitQuotasAsync(
+        ShowSpeedLimitQuotasRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.showSpeedLimitQuotas);
+    }
+
+    /**
+     * 查询限速配额
+     *
+     * 查询租户的限速配额信息，支持按站点过滤。未配置的站点返回默认值100MB/s。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowSpeedLimitQuotasRequest 请求对象
+     * @return AsyncInvoker<ShowSpeedLimitQuotasRequest, ShowSpeedLimitQuotasResponse>
+     */
+    public AsyncInvoker<ShowSpeedLimitQuotasRequest, ShowSpeedLimitQuotasResponse> showSpeedLimitQuotasAsyncInvoker(
+        ShowSpeedLimitQuotasRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.showSpeedLimitQuotas, hcClient);
+    }
+
+    /**
+     * 更新限速配额
+     *
+     * 更新租户的限速配额信息，支持批量upsert操作。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateSpeedLimitQuotasRequest 请求对象
+     * @return CompletableFuture<UpdateSpeedLimitQuotasResponse>
+     */
+    public CompletableFuture<UpdateSpeedLimitQuotasResponse> updateSpeedLimitQuotasAsync(
+        UpdateSpeedLimitQuotasRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.updateSpeedLimitQuotas);
+    }
+
+    /**
+     * 更新限速配额
+     *
+     * 更新租户的限速配额信息，支持批量upsert操作。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateSpeedLimitQuotasRequest 请求对象
+     * @return AsyncInvoker<UpdateSpeedLimitQuotasRequest, UpdateSpeedLimitQuotasResponse>
+     */
+    public AsyncInvoker<UpdateSpeedLimitQuotasRequest, UpdateSpeedLimitQuotasResponse> updateSpeedLimitQuotasAsyncInvoker(
+        UpdateSpeedLimitQuotasRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.updateSpeedLimitQuotas, hcClient);
     }
 
     /**
@@ -11914,6 +12255,96 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 导出客户端版本用户列表
+     *
+     * 创建客户端版本用户列表导出任务。创建后根据taskId调用ListExportTasks查询任务状态，调用DownloadExportFile下载导出文件。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportClientVersionUsersRequest 请求对象
+     * @return CompletableFuture<ExportClientVersionUsersResponse>
+     */
+    public CompletableFuture<ExportClientVersionUsersResponse> exportClientVersionUsersAsync(
+        ExportClientVersionUsersRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.exportClientVersionUsers);
+    }
+
+    /**
+     * 导出客户端版本用户列表
+     *
+     * 创建客户端版本用户列表导出任务。创建后根据taskId调用ListExportTasks查询任务状态，调用DownloadExportFile下载导出文件。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportClientVersionUsersRequest 请求对象
+     * @return AsyncInvoker<ExportClientVersionUsersRequest, ExportClientVersionUsersResponse>
+     */
+    public AsyncInvoker<ExportClientVersionUsersRequest, ExportClientVersionUsersResponse> exportClientVersionUsersAsyncInvoker(
+        ExportClientVersionUsersRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.exportClientVersionUsers, hcClient);
+    }
+
+    /**
+     * 查询客户端版本用户统计
+     *
+     * 根据租户ID和客户端版本号列表，统计每个版本号下的用户数量。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListClientVersionStatisticsRequest 请求对象
+     * @return CompletableFuture<ListClientVersionStatisticsResponse>
+     */
+    public CompletableFuture<ListClientVersionStatisticsResponse> listClientVersionStatisticsAsync(
+        ListClientVersionStatisticsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listClientVersionStatistics);
+    }
+
+    /**
+     * 查询客户端版本用户统计
+     *
+     * 根据租户ID和客户端版本号列表，统计每个版本号下的用户数量。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListClientVersionStatisticsRequest 请求对象
+     * @return AsyncInvoker<ListClientVersionStatisticsRequest, ListClientVersionStatisticsResponse>
+     */
+    public AsyncInvoker<ListClientVersionStatisticsRequest, ListClientVersionStatisticsResponse> listClientVersionStatisticsAsyncInvoker(
+        ListClientVersionStatisticsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listClientVersionStatistics, hcClient);
+    }
+
+    /**
+     * 查询客户端版本用户列表
+     *
+     * 根据租户ID、客户端版本号和操作系统类型，分页查询使用该版本的用户列表，支持用户名模糊筛选。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListClientVersionUsersRequest 请求对象
+     * @return CompletableFuture<ListClientVersionUsersResponse>
+     */
+    public CompletableFuture<ListClientVersionUsersResponse> listClientVersionUsersAsync(
+        ListClientVersionUsersRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.listClientVersionUsers);
+    }
+
+    /**
+     * 查询客户端版本用户列表
+     *
+     * 根据租户ID、客户端版本号和操作系统类型，分页查询使用该版本的用户列表，支持用户名模糊筛选。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListClientVersionUsersRequest 请求对象
+     * @return AsyncInvoker<ListClientVersionUsersRequest, ListClientVersionUsersResponse>
+     */
+    public AsyncInvoker<ListClientVersionUsersRequest, ListClientVersionUsersResponse> listClientVersionUsersAsyncInvoker(
+        ListClientVersionUsersRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.listClientVersionUsers, hcClient);
+    }
+
+    /**
      * 创建升级策略
      *
      * 创建升级策略，同时支持关联应用对象。
@@ -12209,6 +12640,36 @@ public class WorkspaceAsyncClient {
     }
 
     /**
+     * 自定义版本配置
+     *
+     * 自定义版本配置（租户自定义客户端版本的描述和下载地址）
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCustomVersionConfigRequest 请求对象
+     * @return CompletableFuture<UpdateCustomVersionConfigResponse>
+     */
+    public CompletableFuture<UpdateCustomVersionConfigResponse> updateCustomVersionConfigAsync(
+        UpdateCustomVersionConfigRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.updateCustomVersionConfig);
+    }
+
+    /**
+     * 自定义版本配置
+     *
+     * 自定义版本配置（租户自定义客户端版本的描述和下载地址）
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCustomVersionConfigRequest 请求对象
+     * @return AsyncInvoker<UpdateCustomVersionConfigRequest, UpdateCustomVersionConfigResponse>
+     */
+    public AsyncInvoker<UpdateCustomVersionConfigRequest, UpdateCustomVersionConfigResponse> updateCustomVersionConfigAsyncInvoker(
+        UpdateCustomVersionConfigRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.updateCustomVersionConfig, hcClient);
+    }
+
+    /**
      * 增加终端与桌面绑定配置
      *
      * 增加终端与桌面绑定配置。
@@ -12446,6 +12907,36 @@ public class WorkspaceAsyncClient {
     public AsyncInvoker<ExportTerminalsBindingDesktopsInfoNewRequest, ExportTerminalsBindingDesktopsInfoNewResponse> exportTerminalsBindingDesktopsInfoNewAsyncInvoker(
         ExportTerminalsBindingDesktopsInfoNewRequest request) {
         return new AsyncInvoker<>(request, WorkspaceMeta.exportTerminalsBindingDesktopsInfoNew, hcClient);
+    }
+
+    /**
+     * 批量删除历史升级记录详情
+     *
+     * 批量删除历史升级记录详情
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteUpgradeRecordDetailsRequest 请求对象
+     * @return CompletableFuture<DeleteUpgradeRecordDetailsResponse>
+     */
+    public CompletableFuture<DeleteUpgradeRecordDetailsResponse> deleteUpgradeRecordDetailsAsync(
+        DeleteUpgradeRecordDetailsRequest request) {
+        return hcClient.asyncInvokeHttp(request, WorkspaceMeta.deleteUpgradeRecordDetails);
+    }
+
+    /**
+     * 批量删除历史升级记录详情
+     *
+     * 批量删除历史升级记录详情
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteUpgradeRecordDetailsRequest 请求对象
+     * @return AsyncInvoker<DeleteUpgradeRecordDetailsRequest, DeleteUpgradeRecordDetailsResponse>
+     */
+    public AsyncInvoker<DeleteUpgradeRecordDetailsRequest, DeleteUpgradeRecordDetailsResponse> deleteUpgradeRecordDetailsAsyncInvoker(
+        DeleteUpgradeRecordDetailsRequest request) {
+        return new AsyncInvoker<>(request, WorkspaceMeta.deleteUpgradeRecordDetails, hcClient);
     }
 
     /**

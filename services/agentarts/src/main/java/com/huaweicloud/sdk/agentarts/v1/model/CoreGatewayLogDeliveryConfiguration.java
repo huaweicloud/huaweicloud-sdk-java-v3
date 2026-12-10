@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * 日志上报配置。
+ * **参数解释：** 日志上报配置。 
  */
 public class CoreGatewayLogDeliveryConfiguration {
 
@@ -32,7 +32,7 @@ public class CoreGatewayLogDeliveryConfiguration {
     }
 
     /**
-     * 是否启用日志。
+     * **参数解释：** 是否启用日志。 **取值范围：** 当取值为true时，表示启用日志。当取值为false时，表示不启用日志。 
      * @return enabled
      */
     public Boolean getEnabled() {
@@ -49,7 +49,7 @@ public class CoreGatewayLogDeliveryConfiguration {
     }
 
     /**
-     * LTS日志组ID。
+     * **参数解释：** LTS日志组ID，云日志服务的日志组唯一标识。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 
      * @return logGroupId
      */
     public UUID getLogGroupId() {
@@ -66,7 +66,7 @@ public class CoreGatewayLogDeliveryConfiguration {
     }
 
     /**
-     * LTS日志流ID。
+     * **参数解释：** LTS日志流ID，云日志服务的日志流唯一标识。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 
      * @return logStreamId
      */
     public UUID getLogStreamId() {

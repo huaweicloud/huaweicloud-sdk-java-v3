@@ -374,7 +374,7 @@ public class FlinkJobArtifact {
     }
 
     /**
-     * **参数解释**：用户自定义的SQL Gateway访问鉴权Token，调用方通过HTTP请求头 Authorization: Bearer {token} 携带。 **约束限制**：不涉及。 **取值范围**：长度为1~256个字符。 **默认取值**：不涉及。
+     * **参数解释**：用户自定义的SQL Gateway访问鉴权Token，调用方通过HTTP请求头 Authorization: Bearer {token} 携带。 **约束限制**：至少包含大写字母、小写字母、数字、特殊字符中的3类，不得包含3个连续相同字符，不得为常见弱口令。 **取值范围**：长度为8~128个字符。 **默认取值**：不涉及。
      * @return sqlGatewayToken
      */
     public String getSqlGatewayToken() {

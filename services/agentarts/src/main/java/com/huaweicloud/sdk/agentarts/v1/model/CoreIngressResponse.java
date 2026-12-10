@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * **参数解释**: Ingress响应体。 
@@ -131,6 +132,11 @@ public class CoreIngressResponse {
     private Boolean enablePublicNetwork;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "vpc")
+
+    private IngressVpcConfig vpc;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "public_domain_name")
 
     private String publicDomainName;
@@ -230,6 +236,32 @@ public class CoreIngressResponse {
         this.enablePublicNetwork = enablePublicNetwork;
     }
 
+    public CoreIngressResponse withVpc(IngressVpcConfig vpc) {
+        this.vpc = vpc;
+        return this;
+    }
+
+    public CoreIngressResponse withVpc(Consumer<IngressVpcConfig> vpcSetter) {
+        if (this.vpc == null) {
+            this.vpc = new IngressVpcConfig();
+            vpcSetter.accept(this.vpc);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get vpc
+     * @return vpc
+     */
+    public IngressVpcConfig getVpc() {
+        return vpc;
+    }
+
+    public void setVpc(IngressVpcConfig vpc) {
+        this.vpc = vpc;
+    }
+
     public CoreIngressResponse withPublicDomainName(String publicDomainName) {
         this.publicDomainName = publicDomainName;
         return this;
@@ -292,14 +324,15 @@ public class CoreIngressResponse {
         CoreIngressResponse that = (CoreIngressResponse) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
             && Objects.equals(this.description, that.description) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.enablePublicNetwork, that.enablePublicNetwork)
+            && Objects.equals(this.enablePublicNetwork, that.enablePublicNetwork) && Objects.equals(this.vpc, that.vpc)
             && Objects.equals(this.publicDomainName, that.publicDomainName)
             && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, status, enablePublicNetwork, publicDomainName, createdAt, updatedAt);
+        return Objects
+            .hash(id, name, description, status, enablePublicNetwork, vpc, publicDomainName, createdAt, updatedAt);
     }
 
     @Override
@@ -311,6 +344,7 @@ public class CoreIngressResponse {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    enablePublicNetwork: ").append(toIndentedString(enablePublicNetwork)).append("\n");
+        sb.append("    vpc: ").append(toIndentedString(vpc)).append("\n");
         sb.append("    publicDomainName: ").append(toIndentedString(publicDomainName)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");

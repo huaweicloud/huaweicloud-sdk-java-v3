@@ -60,6 +60,11 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
     private String availabilityZone;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "site_type")
+
+    private String siteType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "subnet_id")
 
     private String subnetId;
@@ -193,6 +198,11 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
     @JsonProperty(value = "domain")
 
     private String domain;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "backup_vault_id")
+
+    private String backupVaultId;
 
     public ShowDesktopPoolDetailResponse withId(String id) {
         this.id = id;
@@ -345,6 +355,23 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
 
     public void setAvailabilityZone(String availabilityZone) {
         this.availabilityZone = availabilityZone;
+    }
+
+    public ShowDesktopPoolDetailResponse withSiteType(String siteType) {
+        this.siteType = siteType;
+        return this;
+    }
+
+    /**
+     * 站点类型。例如CENTER表示中心站点，IES表示边缘站点。
+     * @return siteType
+     */
+    public String getSiteType() {
+        return siteType;
+    }
+
+    public void setSiteType(String siteType) {
+        this.siteType = siteType;
     }
 
     public ShowDesktopPoolDetailResponse withSubnetId(String subnetId) {
@@ -906,6 +933,23 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
         this.domain = domain;
     }
 
+    public ShowDesktopPoolDetailResponse withBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+        return this;
+    }
+
+    /**
+     * CBR资源备份存储库ID，用于绑定备份云桌面。(仅静态池支持绑定存储库)
+     * @return backupVaultId
+     */
+    public String getBackupVaultId() {
+        return backupVaultId;
+    }
+
+    public void setBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -922,9 +966,10 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
             && Objects.equals(this.desktopCount, that.desktopCount)
             && Objects.equals(this.desktopUsed, that.desktopUsed)
             && Objects.equals(this.availabilityZone, that.availabilityZone)
-            && Objects.equals(this.subnetId, that.subnetId) && Objects.equals(this.subnetIds, that.subnetIds)
-            && Objects.equals(this.product, that.product) && Objects.equals(this.imageId, that.imageId)
-            && Objects.equals(this.imageName, that.imageName) && Objects.equals(this.imageOsType, that.imageOsType)
+            && Objects.equals(this.siteType, that.siteType) && Objects.equals(this.subnetId, that.subnetId)
+            && Objects.equals(this.subnetIds, that.subnetIds) && Objects.equals(this.product, that.product)
+            && Objects.equals(this.imageId, that.imageId) && Objects.equals(this.imageName, that.imageName)
+            && Objects.equals(this.imageOsType, that.imageOsType)
             && Objects.equals(this.imageOsVersion, that.imageOsVersion)
             && Objects.equals(this.imageOsPlatform, that.imageOsPlatform)
             && Objects.equals(this.imageProductCode, that.imageProductCode)
@@ -941,7 +986,7 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
             && Objects.equals(this.desktopNamePolicyId, that.desktopNamePolicyId)
             && Objects.equals(this.tags, that.tags) && Objects.equals(this.ouName, that.ouName)
             && Objects.equals(this.vpcId, that.vpcId) && Objects.equals(this.isolationNum, that.isolationNum)
-            && Objects.equals(this.domain, that.domain);
+            && Objects.equals(this.domain, that.domain) && Objects.equals(this.backupVaultId, that.backupVaultId);
     }
 
     @Override
@@ -955,6 +1000,7 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
             desktopCount,
             desktopUsed,
             availabilityZone,
+            siteType,
             subnetId,
             subnetIds,
             product,
@@ -981,7 +1027,8 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
             ouName,
             vpcId,
             isolationNum,
-            domain);
+            domain,
+            backupVaultId);
     }
 
     @Override
@@ -997,6 +1044,7 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
         sb.append("    desktopCount: ").append(toIndentedString(desktopCount)).append("\n");
         sb.append("    desktopUsed: ").append(toIndentedString(desktopUsed)).append("\n");
         sb.append("    availabilityZone: ").append(toIndentedString(availabilityZone)).append("\n");
+        sb.append("    siteType: ").append(toIndentedString(siteType)).append("\n");
         sb.append("    subnetId: ").append(toIndentedString(subnetId)).append("\n");
         sb.append("    subnetIds: ").append(toIndentedString(subnetIds)).append("\n");
         sb.append("    product: ").append(toIndentedString(product)).append("\n");
@@ -1026,6 +1074,7 @@ public class ShowDesktopPoolDetailResponse extends SdkResponse {
         sb.append("    vpcId: ").append(toIndentedString(vpcId)).append("\n");
         sb.append("    isolationNum: ").append(toIndentedString(isolationNum)).append("\n");
         sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
+        sb.append("    backupVaultId: ").append(toIndentedString(backupVaultId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

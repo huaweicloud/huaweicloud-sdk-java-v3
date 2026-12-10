@@ -8371,45 +8371,6 @@ public class HssMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAsset =
-        genForListServerlessAsset();
-
-    private static HttpRequestDef<ListServerlessAssetRequest, ListServerlessAssetResponse> genForListServerlessAsset() {
-        // basic
-        HttpRequestDef.Builder<ListServerlessAssetRequest, ListServerlessAssetResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListServerlessAssetRequest.class, ListServerlessAssetResponse.class)
-                .withName("ListServerlessAsset")
-                .withUri("/v5/{project_id}/serverless/asset")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("enterprise_project_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListServerlessAssetRequest::getEnterpriseProjectId,
-                ListServerlessAssetRequest::setEnterpriseProjectId));
-        builder.<Integer>withRequestField("limit",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ListServerlessAssetRequest::getLimit, ListServerlessAssetRequest::setLimit));
-        builder.<Integer>withRequestField("offset",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ListServerlessAssetRequest::getOffset, ListServerlessAssetRequest::setOffset));
-        builder.<String>withRequestField("category",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListServerlessAssetRequest::getCategory, ListServerlessAssetRequest::setCategory));
-
-        // response
-
-        return builder.build();
-    }
-
     public static final HttpRequestDef<ListServerlessAssetDetailRequest, ListServerlessAssetDetailResponse> listServerlessAssetDetail =
         genForListServerlessAssetDetail();
 
@@ -25704,6 +25665,51 @@ public class HssMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListInstanceProtectionsRequest::getOffset,
                 ListInstanceProtectionsRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListServerlessAssetRequest, ListServerlessAssetResponse> listServerlessAsset =
+        genForListServerlessAsset();
+
+    private static HttpRequestDef<ListServerlessAssetRequest, ListServerlessAssetResponse> genForListServerlessAsset() {
+        // basic
+        HttpRequestDef.Builder<ListServerlessAssetRequest, ListServerlessAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListServerlessAssetRequest.class, ListServerlessAssetResponse.class)
+                .withName("ListServerlessAsset")
+                .withUri("/v5/{project_id}/serverless/asset")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("enterprise_project_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServerlessAssetRequest::getEnterpriseProjectId,
+                ListServerlessAssetRequest::setEnterpriseProjectId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListServerlessAssetRequest::getLimit, ListServerlessAssetRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListServerlessAssetRequest::getOffset, ListServerlessAssetRequest::setOffset));
+        builder.<String>withRequestField("category",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServerlessAssetRequest::getCategory, ListServerlessAssetRequest::setCategory));
+        builder.<String>withRequestField("protect_status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServerlessAssetRequest::getProtectStatus,
+                ListServerlessAssetRequest::setProtectStatus));
 
         // response
 

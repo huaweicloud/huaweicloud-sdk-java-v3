@@ -23,6 +23,11 @@ public class UpdateCoreCodeInterpreterRequestBody {
 
     private List<CoreToolsTag> tags = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "root_ca_certificates")
+
+    private List<RootCaCertificate> rootCaCertificates = null;
+
     public UpdateCoreCodeInterpreterRequestBody withObservability(CoreToolsObservability observability) {
         this.observability = observability;
         return this;
@@ -72,7 +77,7 @@ public class UpdateCoreCodeInterpreterRequestBody {
     }
 
     /**
-     * **参数解释：** 资源标签。 **约束范围：** 不涉及。 **取值范围：** 最多20个，且键值不能重复。 **默认取值：** 不涉及。
+     * **参数解释：** 资源标签。 **约束限制：** 最多20个，且键值不能重复。
      * @return tags
      */
     public List<CoreToolsTag> getTags() {
@@ -81,6 +86,40 @@ public class UpdateCoreCodeInterpreterRequestBody {
 
     public void setTags(List<CoreToolsTag> tags) {
         this.tags = tags;
+    }
+
+    public UpdateCoreCodeInterpreterRequestBody withRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
+        return this;
+    }
+
+    public UpdateCoreCodeInterpreterRequestBody addRootCaCertificatesItem(RootCaCertificate rootCaCertificatesItem) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        this.rootCaCertificates.add(rootCaCertificatesItem);
+        return this;
+    }
+
+    public UpdateCoreCodeInterpreterRequestBody withRootCaCertificates(
+        Consumer<List<RootCaCertificate>> rootCaCertificatesSetter) {
+        if (this.rootCaCertificates == null) {
+            this.rootCaCertificates = new ArrayList<>();
+        }
+        rootCaCertificatesSetter.accept(this.rootCaCertificates);
+        return this;
+    }
+
+    /**
+     * **参数解释：** CSMS 凭据（CA 证书）引用列表，元素为对象。 **约束限制：** 最多 10 个；name 需要满足正则表达式：^[a-zA-Z0-9_-]{1,64}$。 **更新语义：** 字段缺省（不出现该键）= 保留原有配置，不是删除；显式传空数组 = 清空；非空数组 = 全量替换。 **默认取值：** 不传表示不修改既有配置。
+     * @return rootCaCertificates
+     */
+    public List<RootCaCertificate> getRootCaCertificates() {
+        return rootCaCertificates;
+    }
+
+    public void setRootCaCertificates(List<RootCaCertificate> rootCaCertificates) {
+        this.rootCaCertificates = rootCaCertificates;
     }
 
     @Override
@@ -92,12 +131,13 @@ public class UpdateCoreCodeInterpreterRequestBody {
             return false;
         }
         UpdateCoreCodeInterpreterRequestBody that = (UpdateCoreCodeInterpreterRequestBody) obj;
-        return Objects.equals(this.observability, that.observability) && Objects.equals(this.tags, that.tags);
+        return Objects.equals(this.observability, that.observability) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.rootCaCertificates, that.rootCaCertificates);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(observability, tags);
+        return Objects.hash(observability, tags, rootCaCertificates);
     }
 
     @Override
@@ -106,6 +146,7 @@ public class UpdateCoreCodeInterpreterRequestBody {
         sb.append("class UpdateCoreCodeInterpreterRequestBody {\n");
         sb.append("    observability: ").append(toIndentedString(observability)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    rootCaCertificates: ").append(toIndentedString(rootCaCertificates)).append("\n");
         sb.append("}");
         return sb.toString();
     }

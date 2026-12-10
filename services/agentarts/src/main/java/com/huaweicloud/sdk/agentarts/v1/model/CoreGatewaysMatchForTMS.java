@@ -16,7 +16,7 @@ import java.util.Objects;
 public class CoreGatewaysMatchForTMS {
 
     /**
-     * **参数解释：** 搜索字段，key为要匹配的字段。 **约束限制：** 当前只支持按照网关名称resource_name过滤资源。 **取值范围：** 固定为resource_name。 **默认取值：** resource_name。 
+     * **参数解释：** 搜索字段，key为要匹配的字段。 **约束限制：** 当前只支持按照名称resource_name过滤资源。 **取值范围：** 固定为resource_name。 **默认取值：** resource_name。 
      */
     public static final class KeyEnum {
 
@@ -95,7 +95,7 @@ public class CoreGatewaysMatchForTMS {
     }
 
     /**
-     * **参数解释：** 搜索字段，key为要匹配的字段。 **约束限制：** 当前只支持按照网关名称resource_name过滤资源。 **取值范围：** 固定为resource_name。 **默认取值：** resource_name。 
+     * **参数解释：** 搜索字段，key为要匹配的字段。 **约束限制：** 当前只支持按照名称resource_name过滤资源。 **取值范围：** 固定为resource_name。 **默认取值：** resource_name。 
      * @return key
      */
     public KeyEnum getKey() {
@@ -112,7 +112,7 @@ public class CoreGatewaysMatchForTMS {
     }
 
     /**
-     * **参数解释：** 搜索匹配值，用于与网关名称做搜索。 **约束限制：** 支持前缀搜索，如果value为空字符串精确匹配（不存在资源名称为空的情况，因此此类情况会返回空列表）。 **取值范围：** 最大长度255个unicode字符。  **默认取值：** 不涉及。 
+     * **参数解释：** 搜索匹配值，用于与名称做搜索。 **约束限制：** 支持前缀搜索，如果value为空字符串精确匹配（不存在资源名称为空的情况，因此此类情况会返回空列表）。 **取值范围：** 最大长度255个unicode字符。 **默认取值：** 不涉及。 
      * @return value
      */
     public String getValue() {

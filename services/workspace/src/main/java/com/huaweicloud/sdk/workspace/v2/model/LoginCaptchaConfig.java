@@ -44,6 +44,8 @@ public class LoginCaptchaConfig {
 
     /**
      * 用户登录失败 trigger_threshold 次后开始要求验证码认证。验证码不启用时无意义，启用时若不传默认为 3。
+     * minimum: 0
+     * maximum: 255
      * @return triggerThreshold
      */
     public Integer getTriggerThreshold() {

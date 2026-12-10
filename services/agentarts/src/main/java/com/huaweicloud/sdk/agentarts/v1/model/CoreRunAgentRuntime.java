@@ -140,6 +140,81 @@ public class CoreRunAgentRuntime {
 
     private ArchEnum arch;
 
+    /**
+     * **参数解释**: 运行时状态。 **取值范围**: - READY：就绪 - DELETING：删除中 
+     */
+    public static final class StatusEnum {
+
+        /**
+         * Enum READY for value: "READY"
+         */
+        public static final StatusEnum READY = new StatusEnum("READY");
+
+        /**
+         * Enum DELETING for value: "DELETING"
+         */
+        public static final StatusEnum DELETING = new StatusEnum("DELETING");
+
+        private static final Map<String, StatusEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, StatusEnum> createStaticFields() {
+            Map<String, StatusEnum> map = new HashMap<>();
+            map.put("READY", READY);
+            map.put("DELETING", DELETING);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        StatusEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static StatusEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new StatusEnum(value));
+        }
+
+        public static StatusEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof StatusEnum) {
+                return this.value.equals(((StatusEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "status")
+
+    private StatusEnum status;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "version_detail")
 
@@ -331,6 +406,23 @@ public class CoreRunAgentRuntime {
         this.arch = arch;
     }
 
+    public CoreRunAgentRuntime withStatus(StatusEnum status) {
+        this.status = status;
+        return this;
+    }
+
+    /**
+     * **参数解释**: 运行时状态。 **取值范围**: - READY：就绪 - DELETING：删除中 
+     * @return status
+     */
+    public StatusEnum getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusEnum status) {
+        this.status = status;
+    }
+
     public CoreRunAgentRuntime withVersionDetail(CoreRunRuntimeVersion versionDetail) {
         this.versionDetail = versionDetail;
         return this;
@@ -373,7 +465,7 @@ public class CoreRunAgentRuntime {
             && Objects.equals(this.updatedAt, that.updatedAt)
             && Objects.equals(this.workloadIdentityUrn, that.workloadIdentityUrn)
             && Objects.equals(this.tags, that.tags) && Objects.equals(this.arch, that.arch)
-            && Objects.equals(this.versionDetail, that.versionDetail);
+            && Objects.equals(this.status, that.status) && Objects.equals(this.versionDetail, that.versionDetail);
     }
 
     @Override
@@ -388,6 +480,7 @@ public class CoreRunAgentRuntime {
             workloadIdentityUrn,
             tags,
             arch,
+            status,
             versionDetail);
     }
 
@@ -405,6 +498,7 @@ public class CoreRunAgentRuntime {
         sb.append("    workloadIdentityUrn: ").append(toIndentedString(workloadIdentityUrn)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    arch: ").append(toIndentedString(arch)).append("\n");
+        sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    versionDetail: ").append(toIndentedString(versionDetail)).append("\n");
         sb.append("}");
         return sb.toString();

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 会话管理配置。
+ * **参数解释：** 会话管理配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewaySessionConfiguration {
 
@@ -21,7 +21,7 @@ public class CoreGatewaySessionConfiguration {
     }
 
     /**
-     * 会话管理开关。
+     * **参数解释：** 会话管理开关。 **约束限制 ：** 不涉及。 **取值范围：** - ture: 启用会话管理； - false: 禁用会话管理； **默认取值：** false 
      * @return enabled
      */
     public Boolean getEnabled() {

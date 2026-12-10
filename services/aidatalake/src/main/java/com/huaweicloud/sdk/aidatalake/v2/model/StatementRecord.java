@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * **参数解释**：Sql执行历史记录。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
@@ -179,6 +180,46 @@ public class StatementRecord {
     @JsonProperty(value = "finish_time")
 
     private OffsetDateTime finishTime;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tuple_processed")
+
+    private Long tupleProcessed;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "statement_type")
+
+    private String statementType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "statement_name")
+
+    private String statementName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "wait_timeout")
+
+    private Integer waitTimeout;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "max_retry_times")
+
+    private Integer maxRetryTimes;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "priority")
+
+    private Integer priority;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "source")
+
+    private Integer source;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "error")
+
+    private ErrorMessage error;
 
     public StatementRecord withId(String id) {
         this.id = id;
@@ -418,6 +459,151 @@ public class StatementRecord {
         this.finishTime = finishTime;
     }
 
+    public StatementRecord withTupleProcessed(Long tupleProcessed) {
+        this.tupleProcessed = tupleProcessed;
+        return this;
+    }
+
+    /**
+     * **参数解释**：已处理行数，仅JOB类型返回，SQL类型返回null。 **取值范围**：不涉及。
+     * @return tupleProcessed
+     */
+    public Long getTupleProcessed() {
+        return tupleProcessed;
+    }
+
+    public void setTupleProcessed(Long tupleProcessed) {
+        this.tupleProcessed = tupleProcessed;
+    }
+
+    public StatementRecord withStatementType(String statementType) {
+        this.statementType = statementType;
+        return this;
+    }
+
+    /**
+     * **参数解释**：作业类型（SQL/JOB）。 **取值范围**：SQL、JOB。
+     * @return statementType
+     */
+    public String getStatementType() {
+        return statementType;
+    }
+
+    public void setStatementType(String statementType) {
+        this.statementType = statementType;
+    }
+
+    public StatementRecord withStatementName(String statementName) {
+        this.statementName = statementName;
+        return this;
+    }
+
+    /**
+     * **参数解释**：作业名称。 **取值范围**：不涉及。
+     * @return statementName
+     */
+    public String getStatementName() {
+        return statementName;
+    }
+
+    public void setStatementName(String statementName) {
+        this.statementName = statementName;
+    }
+
+    public StatementRecord withWaitTimeout(Integer waitTimeout) {
+        this.waitTimeout = waitTimeout;
+        return this;
+    }
+
+    /**
+     * **参数解释**：sql作业排队超时时间（秒）。 **取值范围**：不涉及。
+     * @return waitTimeout
+     */
+    public Integer getWaitTimeout() {
+        return waitTimeout;
+    }
+
+    public void setWaitTimeout(Integer waitTimeout) {
+        this.waitTimeout = waitTimeout;
+    }
+
+    public StatementRecord withMaxRetryTimes(Integer maxRetryTimes) {
+        this.maxRetryTimes = maxRetryTimes;
+        return this;
+    }
+
+    /**
+     * **参数解释**：sql作业排队最大重试次数。 **取值范围**：不涉及。
+     * @return maxRetryTimes
+     */
+    public Integer getMaxRetryTimes() {
+        return maxRetryTimes;
+    }
+
+    public void setMaxRetryTimes(Integer maxRetryTimes) {
+        this.maxRetryTimes = maxRetryTimes;
+    }
+
+    public StatementRecord withPriority(Integer priority) {
+        this.priority = priority;
+        return this;
+    }
+
+    /**
+     * **参数解释**：sql作业所属会话的优先级。 **取值范围**：不涉及。
+     * @return priority
+     */
+    public Integer getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Integer priority) {
+        this.priority = priority;
+    }
+
+    public StatementRecord withSource(Integer source) {
+        this.source = source;
+        return this;
+    }
+
+    /**
+     * **参数解释**：SQL语句来源。 **取值范围**：  - 0：API调用。  - 1：控制台。  - 2：运维通道。
+     * @return source
+     */
+    public Integer getSource() {
+        return source;
+    }
+
+    public void setSource(Integer source) {
+        this.source = source;
+    }
+
+    public StatementRecord withError(ErrorMessage error) {
+        this.error = error;
+        return this;
+    }
+
+    public StatementRecord withError(Consumer<ErrorMessage> errorSetter) {
+        if (this.error == null) {
+            this.error = new ErrorMessage();
+            errorSetter.accept(this.error);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get error
+     * @return error
+     */
+    public ErrorMessage getError() {
+        return error;
+    }
+
+    public void setError(ErrorMessage error) {
+        this.error = error;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -434,7 +620,13 @@ public class StatementRecord {
             && Objects.equals(this.dpuDuration, that.dpuDuration) && Objects.equals(this.duration, that.duration)
             && Objects.equals(this.dpuCost, that.dpuCost) && Objects.equals(this.status, that.status)
             && Objects.equals(this.userName, that.userName) && Objects.equals(this.createTime, that.createTime)
-            && Objects.equals(this.startTime, that.startTime) && Objects.equals(this.finishTime, that.finishTime);
+            && Objects.equals(this.startTime, that.startTime) && Objects.equals(this.finishTime, that.finishTime)
+            && Objects.equals(this.tupleProcessed, that.tupleProcessed)
+            && Objects.equals(this.statementType, that.statementType)
+            && Objects.equals(this.statementName, that.statementName)
+            && Objects.equals(this.waitTimeout, that.waitTimeout)
+            && Objects.equals(this.maxRetryTimes, that.maxRetryTimes) && Objects.equals(this.priority, that.priority)
+            && Objects.equals(this.source, that.source) && Objects.equals(this.error, that.error);
     }
 
     @Override
@@ -452,7 +644,15 @@ public class StatementRecord {
             userName,
             createTime,
             startTime,
-            finishTime);
+            finishTime,
+            tupleProcessed,
+            statementType,
+            statementName,
+            waitTimeout,
+            maxRetryTimes,
+            priority,
+            source,
+            error);
     }
 
     @Override
@@ -473,6 +673,14 @@ public class StatementRecord {
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
         sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
         sb.append("    finishTime: ").append(toIndentedString(finishTime)).append("\n");
+        sb.append("    tupleProcessed: ").append(toIndentedString(tupleProcessed)).append("\n");
+        sb.append("    statementType: ").append(toIndentedString(statementType)).append("\n");
+        sb.append("    statementName: ").append(toIndentedString(statementName)).append("\n");
+        sb.append("    waitTimeout: ").append(toIndentedString(waitTimeout)).append("\n");
+        sb.append("    maxRetryTimes: ").append(toIndentedString(maxRetryTimes)).append("\n");
+        sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
+        sb.append("    source: ").append(toIndentedString(source)).append("\n");
+        sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("}");
         return sb.toString();
     }

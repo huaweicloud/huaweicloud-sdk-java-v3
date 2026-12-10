@@ -37,7 +37,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     private String description;
 
     /**
-     * 网关的当前状态。
+     * **参数解释：** 网关的当前状态。 **取值范围：** - `active`: 运行中 - `inactive`: 已停用 - `creating`: 创建中 - `deleting`: 删除中 - `updating`: 更新中 - `failed`: 创建或运行失败 
      */
     public static final class StatusEnum {
 
@@ -136,7 +136,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     private StatusEnum status;
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） 
      */
     public static final class ProtocolTypeEnum {
 
@@ -210,7 +210,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     private CoreGatewayProtocolConfiguration protocolConfiguration;
 
     /**
-     * 入站认证类型。
+     * **参数解释：** 入站认证类型，查询响应中不返回配置详情，可通过 workload_identity.urn 获取入站认证配置详情。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证 - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证 
      */
     public static final class AuthorizerTypeEnum {
 
@@ -326,9 +326,19 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     private CoreGatewayOutboundNetworkConfiguration outboundNetworkConfiguration;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
     private List<CoreGatewayTag> tags = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "policy_engine_configuration")
+
+    private CoreGatewayPolicyEngineConfiguration policyEngineConfiguration;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "created_at")
@@ -346,7 +356,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关的唯一标识符。
+     * **参数解释：** 网关的唯一标识符。 网关ID获取方式： 1. 进入AgentArts平台，在左侧导航栏选择“托管与运行 > 网关”，进入网关界面。 2. 在网关列表中“网关名称/ID”处复制网关ID即可。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 
      * @return gatewayId
      */
     public UUID getGatewayId() {
@@ -363,7 +373,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关名称。
+     * **参数解释：** 网关名称。 **取值范围：** 长度为 2-40 个字符，匹配以小写字母开头、以小写字母或数字结尾、中间可包含0到38个小写字母、数字或连字符的字符串，符合正则条件^[a-z][a-z0-9-]{0,38}[a-z0-9]$。 
      * @return name
      */
     public String getName() {
@@ -380,7 +390,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关的详细描述。
+     * **参数解释：** 网关的详细描述。 **取值范围：** 长度为 1-1000 个字符。 
      * @return description
      */
     public String getDescription() {
@@ -397,7 +407,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关的当前状态。
+     * **参数解释：** 网关的当前状态。 **取值范围：** - `active`: 运行中 - `inactive`: 已停用 - `creating`: 创建中 - `deleting`: 删除中 - `updating`: 更新中 - `failed`: 创建或运行失败 
      * @return status
      */
     public StatusEnum getStatus() {
@@ -414,7 +424,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） 
      * @return protocolType
      */
     public ProtocolTypeEnum getProtocolType() {
@@ -458,7 +468,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 入站认证类型。
+     * **参数解释：** 入站认证类型，查询响应中不返回配置详情，可通过 workload_identity.urn 获取入站认证配置详情。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证 - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证 
      * @return authorizerType
      */
     public AuthorizerTypeEnum getAuthorizerType() {
@@ -475,7 +485,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 委托名称。
+     * **参数解释：** 委托名称，用于指定网关使用的委托身份。 **取值范围：** 长度为 1-64 个字符。 
      * @return agencyName
      */
     public String getAgencyName() {
@@ -492,7 +502,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 访问网关的 URL 端点。
+     * **参数解释：** 访问网关的 URL 端点。 **取值范围：** 长度为 1-512 个字符。 - 示例：https://gateway-fo2ao8pg-beta1-gw-gu2geoldgz.cn-southwest-301.huaweicloud-agentarts.com 
      * @return endpointUrl
      */
     public String getEndpointUrl() {
@@ -525,7 +535,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 访问网关的URL列表。
+     * **参数解释：** 访问网关的URL列表。 **取值范围：** 数组长度为1-10个。 
      * @return endpointUrls
      */
     public List<String> getEndpointUrls() {
@@ -597,7 +607,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * AgentGateway ID。
+     * **参数解释：** AgentGateway ID，关联底层 AgentGateway 实例。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 
      * @return agentGatewayId
      */
     public UUID getAgentGatewayId() {
@@ -636,6 +646,23 @@ public class CreateCoreGatewayResponse extends SdkResponse {
         this.outboundNetworkConfiguration = outboundNetworkConfiguration;
     }
 
+    public CreateCoreGatewayResponse withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启细粒度鉴权。 **取值范围：** true或者false。 
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
     public CreateCoreGatewayResponse withTags(List<CoreGatewayTag> tags) {
         this.tags = tags;
         return this;
@@ -658,7 +685,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 资源标签列表。
+     * **参数解释：** 资源标签列表。 **取值范围：** 数组长度为0-20。 
      * @return tags
      */
     public List<CoreGatewayTag> getTags() {
@@ -669,13 +696,41 @@ public class CreateCoreGatewayResponse extends SdkResponse {
         this.tags = tags;
     }
 
+    public CreateCoreGatewayResponse withPolicyEngineConfiguration(
+        CoreGatewayPolicyEngineConfiguration policyEngineConfiguration) {
+        this.policyEngineConfiguration = policyEngineConfiguration;
+        return this;
+    }
+
+    public CreateCoreGatewayResponse withPolicyEngineConfiguration(
+        Consumer<CoreGatewayPolicyEngineConfiguration> policyEngineConfigurationSetter) {
+        if (this.policyEngineConfiguration == null) {
+            this.policyEngineConfiguration = new CoreGatewayPolicyEngineConfiguration();
+            policyEngineConfigurationSetter.accept(this.policyEngineConfiguration);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get policyEngineConfiguration
+     * @return policyEngineConfiguration
+     */
+    public CoreGatewayPolicyEngineConfiguration getPolicyEngineConfiguration() {
+        return policyEngineConfiguration;
+    }
+
+    public void setPolicyEngineConfiguration(CoreGatewayPolicyEngineConfiguration policyEngineConfiguration) {
+        this.policyEngineConfiguration = policyEngineConfiguration;
+    }
+
     public CreateCoreGatewayResponse withCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
         return this;
     }
 
     /**
-     * 网关创建时间戳。
+     * **参数解释：** 网关创建时间戳。 **取值范围：** 遵循ISO 8601标准格式，例如：2022-11-09 16:37:24。 
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -692,7 +747,7 @@ public class CreateCoreGatewayResponse extends SdkResponse {
     }
 
     /**
-     * 网关最后更新时间戳。
+     * **参数解释：** 网关最后更新时间戳。 **取值范围：** 遵循ISO 8601标准格式，例如：2022-11-09 16:37:24。 
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {
@@ -723,8 +778,9 @@ public class CreateCoreGatewayResponse extends SdkResponse {
             && Objects.equals(this.workloadIdentity, that.workloadIdentity)
             && Objects.equals(this.agentGatewayId, that.agentGatewayId)
             && Objects.equals(this.outboundNetworkConfiguration, that.outboundNetworkConfiguration)
-            && Objects.equals(this.tags, that.tags) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.policyEngineConfiguration, that.policyEngineConfiguration)
+            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
     }
 
     @Override
@@ -743,7 +799,9 @@ public class CreateCoreGatewayResponse extends SdkResponse {
             workloadIdentity,
             agentGatewayId,
             outboundNetworkConfiguration,
+            isCheckPermission,
             tags,
+            policyEngineConfiguration,
             createdAt,
             updatedAt);
     }
@@ -768,7 +826,9 @@ public class CreateCoreGatewayResponse extends SdkResponse {
         sb.append("    outboundNetworkConfiguration: ")
             .append(toIndentedString(outboundNetworkConfiguration))
             .append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    policyEngineConfiguration: ").append(toIndentedString(policyEngineConfiguration)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("}");

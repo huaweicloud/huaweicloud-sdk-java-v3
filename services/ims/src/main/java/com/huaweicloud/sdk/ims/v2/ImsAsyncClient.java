@@ -131,6 +131,7 @@ public class ImsAsyncClient {
      * @param request AddImageTagRequest 请求对象
      * @return CompletableFuture<AddImageTagResponse>
      */
+    @Deprecated
     public CompletableFuture<AddImageTagResponse> addImageTagAsync(AddImageTagRequest request) {
         return hcClient.asyncInvokeHttp(request, ImsMeta.addImageTag);
     }
@@ -145,6 +146,7 @@ public class ImsAsyncClient {
      * @param request AddImageTagRequest 请求对象
      * @return AsyncInvoker<AddImageTagRequest, AddImageTagResponse>
      */
+    @Deprecated
     public AsyncInvoker<AddImageTagRequest, AddImageTagResponse> addImageTagAsyncInvoker(AddImageTagRequest request) {
         return new AsyncInvoker<>(request, ImsMeta.addImageTag, hcClient);
     }
@@ -251,6 +253,7 @@ public class ImsAsyncClient {
      * @param request BatchDeleteTagsRequest 请求对象
      * @return CompletableFuture<BatchDeleteTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<BatchDeleteTagsResponse> batchDeleteTagsAsync(BatchDeleteTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, ImsMeta.batchDeleteTags);
     }
@@ -265,6 +268,7 @@ public class ImsAsyncClient {
      * @param request BatchDeleteTagsRequest 请求对象
      * @return AsyncInvoker<BatchDeleteTagsRequest, BatchDeleteTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<BatchDeleteTagsRequest, BatchDeleteTagsResponse> batchDeleteTagsAsyncInvoker(
         BatchDeleteTagsRequest request) {
         return new AsyncInvoker<>(request, ImsMeta.batchDeleteTags, hcClient);
@@ -569,6 +573,7 @@ public class ImsAsyncClient {
      * @param request CreateOrUpdateTagsRequest 请求对象
      * @return CompletableFuture<CreateOrUpdateTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<CreateOrUpdateTagsResponse> createOrUpdateTagsAsync(CreateOrUpdateTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, ImsMeta.createOrUpdateTags);
     }
@@ -583,6 +588,7 @@ public class ImsAsyncClient {
      * @param request CreateOrUpdateTagsRequest 请求对象
      * @return AsyncInvoker<CreateOrUpdateTagsRequest, CreateOrUpdateTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<CreateOrUpdateTagsRequest, CreateOrUpdateTagsResponse> createOrUpdateTagsAsyncInvoker(
         CreateOrUpdateTagsRequest request) {
         return new AsyncInvoker<>(request, ImsMeta.createOrUpdateTags, hcClient);
@@ -627,6 +633,7 @@ public class ImsAsyncClient {
      * @param request DeleteImageTagRequest 请求对象
      * @return CompletableFuture<DeleteImageTagResponse>
      */
+    @Deprecated
     public CompletableFuture<DeleteImageTagResponse> deleteImageTagAsync(DeleteImageTagRequest request) {
         return hcClient.asyncInvokeHttp(request, ImsMeta.deleteImageTag);
     }
@@ -641,6 +648,7 @@ public class ImsAsyncClient {
      * @param request DeleteImageTagRequest 请求对象
      * @return AsyncInvoker<DeleteImageTagRequest, DeleteImageTagResponse>
      */
+    @Deprecated
     public AsyncInvoker<DeleteImageTagRequest, DeleteImageTagResponse> deleteImageTagAsyncInvoker(
         DeleteImageTagRequest request) {
         return new AsyncInvoker<>(request, ImsMeta.deleteImageTag, hcClient);
@@ -956,6 +964,7 @@ public class ImsAsyncClient {
      * @param request ListTagsRequest 请求对象
      * @return CompletableFuture<ListTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<ListTagsResponse> listTagsAsync(ListTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, ImsMeta.listTags);
     }
@@ -970,6 +979,7 @@ public class ImsAsyncClient {
      * @param request ListTagsRequest 请求对象
      * @return AsyncInvoker<ListTagsRequest, ListTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<ListTagsRequest, ListTagsResponse> listTagsAsyncInvoker(ListTagsRequest request) {
         return new AsyncInvoker<>(request, ImsMeta.listTags, hcClient);
     }

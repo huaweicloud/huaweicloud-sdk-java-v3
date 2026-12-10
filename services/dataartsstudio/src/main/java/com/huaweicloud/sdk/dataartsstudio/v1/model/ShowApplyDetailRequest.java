@@ -140,7 +140,7 @@ public class ShowApplyDetailRequest {
     }
 
     /**
-     * 审核信息id。
+     * 审核信息ID。
      * @return applyId
      */
     public String getApplyId() {

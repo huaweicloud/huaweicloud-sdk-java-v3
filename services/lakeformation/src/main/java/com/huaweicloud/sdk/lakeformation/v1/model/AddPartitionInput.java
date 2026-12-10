@@ -23,6 +23,11 @@ public class AddPartitionInput {
 
     private List<PartitionInput> partitions = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "use_table_column")
+
+    private Boolean useTableColumn;
+
     public AddPartitionInput withIfNotExist(Boolean ifNotExist) {
         this.ifNotExist = ifNotExist;
         return this;
@@ -73,6 +78,23 @@ public class AddPartitionInput {
         this.partitions = partitions;
     }
 
+    public AddPartitionInput withUseTableColumn(Boolean useTableColumn) {
+        this.useTableColumn = useTableColumn;
+        return this;
+    }
+
+    /**
+     * 是否使用表的列作为分区中的列。默认为false
+     * @return useTableColumn
+     */
+    public Boolean getUseTableColumn() {
+        return useTableColumn;
+    }
+
+    public void setUseTableColumn(Boolean useTableColumn) {
+        this.useTableColumn = useTableColumn;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -82,12 +104,13 @@ public class AddPartitionInput {
             return false;
         }
         AddPartitionInput that = (AddPartitionInput) obj;
-        return Objects.equals(this.ifNotExist, that.ifNotExist) && Objects.equals(this.partitions, that.partitions);
+        return Objects.equals(this.ifNotExist, that.ifNotExist) && Objects.equals(this.partitions, that.partitions)
+            && Objects.equals(this.useTableColumn, that.useTableColumn);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(ifNotExist, partitions);
+        return Objects.hash(ifNotExist, partitions, useTableColumn);
     }
 
     @Override
@@ -96,6 +119,7 @@ public class AddPartitionInput {
         sb.append("class AddPartitionInput {\n");
         sb.append("    ifNotExist: ").append(toIndentedString(ifNotExist)).append("\n");
         sb.append("    partitions: ").append(toIndentedString(partitions)).append("\n");
+        sb.append("    useTableColumn: ").append(toIndentedString(useTableColumn)).append("\n");
         sb.append("}");
         return sb.toString();
     }

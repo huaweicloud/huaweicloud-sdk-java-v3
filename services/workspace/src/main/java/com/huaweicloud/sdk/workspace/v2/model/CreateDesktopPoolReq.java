@@ -208,6 +208,11 @@ public class CreateDesktopPoolReq {
 
     private String domain;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "backup_vault_id")
+
+    private String backupVaultId;
+
     public CreateDesktopPoolReq withName(String name) {
         this.name = name;
         return this;
@@ -727,6 +732,23 @@ public class CreateDesktopPoolReq {
         this.domain = domain;
     }
 
+    public CreateDesktopPoolReq withBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+        return this;
+    }
+
+    /**
+     * CBR资源备份存储库ID，用于绑定云桌面。
+     * @return backupVaultId
+     */
+    public String getBackupVaultId() {
+        return backupVaultId;
+    }
+
+    public void setBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -752,7 +774,7 @@ public class CreateDesktopPoolReq {
             && Objects.equals(this.autoscalePolicy, that.autoscalePolicy)
             && Objects.equals(this.userResetPolicy, that.userResetPolicy)
             && Objects.equals(this.desktopNamePolicyId, that.desktopNamePolicyId)
-            && Objects.equals(this.domain, that.domain);
+            && Objects.equals(this.domain, that.domain) && Objects.equals(this.backupVaultId, that.backupVaultId);
     }
 
     @Override
@@ -780,7 +802,8 @@ public class CreateDesktopPoolReq {
             autoscalePolicy,
             userResetPolicy,
             desktopNamePolicyId,
-            domain);
+            domain,
+            backupVaultId);
     }
 
     @Override
@@ -813,6 +836,7 @@ public class CreateDesktopPoolReq {
         sb.append("    userResetPolicy: ").append(toIndentedString(userResetPolicy)).append("\n");
         sb.append("    desktopNamePolicyId: ").append(toIndentedString(desktopNamePolicyId)).append("\n");
         sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
+        sb.append("    backupVaultId: ").append(toIndentedString(backupVaultId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

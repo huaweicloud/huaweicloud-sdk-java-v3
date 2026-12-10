@@ -675,6 +675,97 @@ public class LakeFormationPolicy {
 
     private List<String> authorizationPaths = null;
 
+    /**
+     * 权限策略类型：DEFAULT-普通策略、ROW_FILTER-行过滤权限策略、DATA_MASK-列掩码权限策略。
+     */
+    public static final class AccessPolicyTypeEnum {
+
+        /**
+         * Enum DEFAULT for value: "DEFAULT"
+         */
+        public static final AccessPolicyTypeEnum DEFAULT = new AccessPolicyTypeEnum("DEFAULT");
+
+        /**
+         * Enum ROW_FILTER for value: "ROW_FILTER"
+         */
+        public static final AccessPolicyTypeEnum ROW_FILTER = new AccessPolicyTypeEnum("ROW_FILTER");
+
+        /**
+         * Enum DATA_MASK for value: "DATA_MASK"
+         */
+        public static final AccessPolicyTypeEnum DATA_MASK = new AccessPolicyTypeEnum("DATA_MASK");
+
+        private static final Map<String, AccessPolicyTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AccessPolicyTypeEnum> createStaticFields() {
+            Map<String, AccessPolicyTypeEnum> map = new HashMap<>();
+            map.put("DEFAULT", DEFAULT);
+            map.put("ROW_FILTER", ROW_FILTER);
+            map.put("DATA_MASK", DATA_MASK);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AccessPolicyTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AccessPolicyTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AccessPolicyTypeEnum(value));
+        }
+
+        public static AccessPolicyTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AccessPolicyTypeEnum) {
+                return this.value.equals(((AccessPolicyTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "access_policy_type")
+
+    private AccessPolicyTypeEnum accessPolicyType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "obs_access_label")
+
+    private String obsAccessLabel;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parameters")
+
+    private Map<String, String> parameters = null;
+
     public LakeFormationPolicy withProjectId(String projectId) {
         this.projectId = projectId;
         return this;
@@ -954,6 +1045,73 @@ public class LakeFormationPolicy {
         this.authorizationPaths = authorizationPaths;
     }
 
+    public LakeFormationPolicy withAccessPolicyType(AccessPolicyTypeEnum accessPolicyType) {
+        this.accessPolicyType = accessPolicyType;
+        return this;
+    }
+
+    /**
+     * 权限策略类型：DEFAULT-普通策略、ROW_FILTER-行过滤权限策略、DATA_MASK-列掩码权限策略。
+     * @return accessPolicyType
+     */
+    public AccessPolicyTypeEnum getAccessPolicyType() {
+        return accessPolicyType;
+    }
+
+    public void setAccessPolicyType(AccessPolicyTypeEnum accessPolicyType) {
+        this.accessPolicyType = accessPolicyType;
+    }
+
+    public LakeFormationPolicy withObsAccessLabel(String obsAccessLabel) {
+        this.obsAccessLabel = obsAccessLabel;
+        return this;
+    }
+
+    /**
+     * OBS Access Label, 描述了该条LakeFormation权限
+     * @return obsAccessLabel
+     */
+    public String getObsAccessLabel() {
+        return obsAccessLabel;
+    }
+
+    public void setObsAccessLabel(String obsAccessLabel) {
+        this.obsAccessLabel = obsAccessLabel;
+    }
+
+    public LakeFormationPolicy withParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+        return this;
+    }
+
+    public LakeFormationPolicy putParametersItem(String key, String parametersItem) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        this.parameters.put(key, parametersItem);
+        return this;
+    }
+
+    public LakeFormationPolicy withParameters(Consumer<Map<String, String>> parametersSetter) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        parametersSetter.accept(this.parameters);
+        return this;
+    }
+
+    /**
+     * 参数。
+     * @return parameters
+     */
+    public Map<String, String> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -972,7 +1130,10 @@ public class LakeFormationPolicy {
             && Objects.equals(this.grantAblePermissions, that.grantAblePermissions)
             && Objects.equals(this.createdTime, that.createdTime) && Objects.equals(this.condition, that.condition)
             && Objects.equals(this.obligation, that.obligation)
-            && Objects.equals(this.authorizationPaths, that.authorizationPaths);
+            && Objects.equals(this.authorizationPaths, that.authorizationPaths)
+            && Objects.equals(this.accessPolicyType, that.accessPolicyType)
+            && Objects.equals(this.obsAccessLabel, that.obsAccessLabel)
+            && Objects.equals(this.parameters, that.parameters);
     }
 
     @Override
@@ -989,7 +1150,10 @@ public class LakeFormationPolicy {
             createdTime,
             condition,
             obligation,
-            authorizationPaths);
+            authorizationPaths,
+            accessPolicyType,
+            obsAccessLabel,
+            parameters);
     }
 
     @Override
@@ -1009,6 +1173,9 @@ public class LakeFormationPolicy {
         sb.append("    condition: ").append(toIndentedString(condition)).append("\n");
         sb.append("    obligation: ").append(toIndentedString(obligation)).append("\n");
         sb.append("    authorizationPaths: ").append(toIndentedString(authorizationPaths)).append("\n");
+        sb.append("    accessPolicyType: ").append(toIndentedString(accessPolicyType)).append("\n");
+        sb.append("    obsAccessLabel: ").append(toIndentedString(obsAccessLabel)).append("\n");
+        sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -98,6 +98,11 @@ public class UpdateDesktopPoolAttributesReq {
 
     private String enterpriseProjectId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "backup_vault_id")
+
+    private String backupVaultId;
+
     public UpdateDesktopPoolAttributesReq withName(String name) {
         this.name = name;
         return this;
@@ -480,6 +485,23 @@ public class UpdateDesktopPoolAttributesReq {
         this.enterpriseProjectId = enterpriseProjectId;
     }
 
+    public UpdateDesktopPoolAttributesReq withBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+        return this;
+    }
+
+    /**
+     * CBR资源备份存储库ID，用于绑定备份云桌面。
+     * @return backupVaultId
+     */
+    public String getBackupVaultId() {
+        return backupVaultId;
+    }
+
+    public void setBackupVaultId(String backupVaultId) {
+        this.backupVaultId = backupVaultId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -501,7 +523,8 @@ public class UpdateDesktopPoolAttributesReq {
             && Objects.equals(this.rootVolume, that.rootVolume) && Objects.equals(this.dataVolumes, that.dataVolumes)
             && Objects.equals(this.vpcId, that.vpcId) && Objects.equals(this.subnetIds, that.subnetIds)
             && Objects.equals(this.securityGroups, that.securityGroups)
-            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId);
+            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
+            && Objects.equals(this.backupVaultId, that.backupVaultId);
     }
 
     @Override
@@ -522,7 +545,8 @@ public class UpdateDesktopPoolAttributesReq {
             vpcId,
             subnetIds,
             securityGroups,
-            enterpriseProjectId);
+            enterpriseProjectId,
+            backupVaultId);
     }
 
     @Override
@@ -548,6 +572,7 @@ public class UpdateDesktopPoolAttributesReq {
         sb.append("    subnetIds: ").append(toIndentedString(subnetIds)).append("\n");
         sb.append("    securityGroups: ").append(toIndentedString(securityGroups)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
+        sb.append("    backupVaultId: ").append(toIndentedString(backupVaultId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

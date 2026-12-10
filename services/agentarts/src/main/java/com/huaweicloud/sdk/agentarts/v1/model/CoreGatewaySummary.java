@@ -31,7 +31,7 @@ public class CoreGatewaySummary {
     private String name;
 
     /**
-     * 网关的当前状态。
+     * **参数解释：** 网关的当前状态。 **取值范围：** - `active`: 运行中 - `inactive`: 已停用 - `creating`: 创建中 - `deleting`: 删除中 - `updating`: 更新中 - `failed`: 创建或运行失败 
      */
     public static final class StatusEnum {
 
@@ -130,7 +130,7 @@ public class CoreGatewaySummary {
     private StatusEnum status;
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） 
      */
     public static final class ProtocolTypeEnum {
 
@@ -199,7 +199,7 @@ public class CoreGatewaySummary {
     private ProtocolTypeEnum protocolType;
 
     /**
-     * 授权器类型。
+     * **参数解释：** 授权器类型。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证（必须携带 authorizer_configuration） - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证（必须携带 authorizer_configuration） 
      */
     public static final class AuthorizerTypeEnum {
 
@@ -285,9 +285,24 @@ public class CoreGatewaySummary {
     private String agencyName;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "is_check_permission")
+
+    private Boolean isCheckPermission;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "gateway_urn")
+
+    private String gatewayUrn;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
     private List<CoreGatewayTag> tags = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "policy_engine")
+
+    private Boolean policyEngine;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "created_at")
@@ -305,7 +320,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 网关的唯一标识符。
+     * **参数解释：** 网关的唯一标识符。 网关ID获取方式： 1. 进入AgentArts平台，在左侧导航栏选择“托管与运行 > 网关”，进入网关界面。 2. 在网关列表中“网关名称/ID”处复制网关ID即可。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 
      * @return gatewayId
      */
     public UUID getGatewayId() {
@@ -322,7 +337,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 网关名称。
+     * **参数解释：** 网关名称。 **取值范围：** 长度为 2-40 个字符，匹配以小写字母开头、以小写字母或数字结尾、中间可包含0到38个小写字母、数字或连字符的字符串，符合正则条件^[a-z][a-z0-9-]{0,38}[a-z0-9]$。 
      * @return name
      */
     public String getName() {
@@ -339,7 +354,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 网关的当前状态。
+     * **参数解释：** 网关的当前状态。 **取值范围：** - `active`: 运行中 - `inactive`: 已停用 - `creating`: 创建中 - `deleting`: 删除中 - `updating`: 更新中 - `failed`: 创建或运行失败 
      * @return status
      */
     public StatusEnum getStatus() {
@@ -356,7 +371,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 网关协议类型。
+     * **参数解释：** 网关协议类型。 **取值范围：** - `mcp`: 模型上下文协议（Model Context Protocol） 
      * @return protocolType
      */
     public ProtocolTypeEnum getProtocolType() {
@@ -373,7 +388,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 授权器类型。
+     * **参数解释：** 授权器类型。 **取值范围：** - `custom_jwt`: 使用自定义 JWT 认证（必须携带 authorizer_configuration） - `iam`: 使用 IAM 认证 - `api_key`: 使用 API 密钥认证（必须携带 authorizer_configuration） 
      * @return authorizerType
      */
     public AuthorizerTypeEnum getAuthorizerType() {
@@ -390,7 +405,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 委托名称。
+     * **参数解释：** 委托名称，用于指定网关使用的委托身份。 **取值范围：** 长度为 1-64 个字符。 
      * @return agencyName
      */
     public String getAgencyName() {
@@ -399,6 +414,40 @@ public class CoreGatewaySummary {
 
     public void setAgencyName(String agencyName) {
         this.agencyName = agencyName;
+    }
+
+    public CoreGatewaySummary withIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否开启细粒度鉴权。 **取值范围：** true或者false。 
+     * @return isCheckPermission
+     */
+    public Boolean getIsCheckPermission() {
+        return isCheckPermission;
+    }
+
+    public void setIsCheckPermission(Boolean isCheckPermission) {
+        this.isCheckPermission = isCheckPermission;
+    }
+
+    public CoreGatewaySummary withGatewayUrn(String gatewayUrn) {
+        this.gatewayUrn = gatewayUrn;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 网关资源的唯一资源名称（URN），用于标识网关资源的全局唯一位置。 **格式：** agentarts:{region_id}:{account_id}:gateway:{gateway_id} **取值范围：** 不涉及。 
+     * @return gatewayUrn
+     */
+    public String getGatewayUrn() {
+        return gatewayUrn;
+    }
+
+    public void setGatewayUrn(String gatewayUrn) {
+        this.gatewayUrn = gatewayUrn;
     }
 
     public CoreGatewaySummary withTags(List<CoreGatewayTag> tags) {
@@ -423,7 +472,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 资源标签列表。
+     * **参数解释：** 资源标签列表。 **取值范围：** 数组长度为 0-20。 - 键：支持大小写字母、数字、连字符、下划线和中文字符，最大长度 36，不允许为空。 - 值：支持大小写字母、数字、连字符、下划线和中文字符，最大长度 43，可以为空。 
      * @return tags
      */
     public List<CoreGatewayTag> getTags() {
@@ -434,13 +483,30 @@ public class CoreGatewaySummary {
         this.tags = tags;
     }
 
+    public CoreGatewaySummary withPolicyEngine(Boolean policyEngine) {
+        this.policyEngine = policyEngine;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 网关是否支持关联策略集。 **取值范围：** - `true`: 支持关联策略集 - `false`: 不支持关联策略集 
+     * @return policyEngine
+     */
+    public Boolean getPolicyEngine() {
+        return policyEngine;
+    }
+
+    public void setPolicyEngine(Boolean policyEngine) {
+        this.policyEngine = policyEngine;
+    }
+
     public CoreGatewaySummary withCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
         return this;
     }
 
     /**
-     * 网关创建时间戳。
+     * **参数解释：** 网关创建时间戳。 **取值范围：** 不涉及。 
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -457,7 +523,7 @@ public class CoreGatewaySummary {
     }
 
     /**
-     * 网关最后更新时间戳。
+     * **参数解释：** 网关最后更新时间戳。 **取值范围：** 不涉及。 
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {
@@ -480,14 +546,27 @@ public class CoreGatewaySummary {
         return Objects.equals(this.gatewayId, that.gatewayId) && Objects.equals(this.name, that.name)
             && Objects.equals(this.status, that.status) && Objects.equals(this.protocolType, that.protocolType)
             && Objects.equals(this.authorizerType, that.authorizerType)
-            && Objects.equals(this.agencyName, that.agencyName) && Objects.equals(this.tags, that.tags)
-            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.agencyName, that.agencyName)
+            && Objects.equals(this.isCheckPermission, that.isCheckPermission)
+            && Objects.equals(this.gatewayUrn, that.gatewayUrn) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.policyEngine, that.policyEngine) && Objects.equals(this.createdAt, that.createdAt)
+            && Objects.equals(this.updatedAt, that.updatedAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(gatewayId, name, status, protocolType, authorizerType, agencyName, tags, createdAt, updatedAt);
+        return Objects.hash(gatewayId,
+            name,
+            status,
+            protocolType,
+            authorizerType,
+            agencyName,
+            isCheckPermission,
+            gatewayUrn,
+            tags,
+            policyEngine,
+            createdAt,
+            updatedAt);
     }
 
     @Override
@@ -500,7 +579,10 @@ public class CoreGatewaySummary {
         sb.append("    protocolType: ").append(toIndentedString(protocolType)).append("\n");
         sb.append("    authorizerType: ").append(toIndentedString(authorizerType)).append("\n");
         sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
+        sb.append("    isCheckPermission: ").append(toIndentedString(isCheckPermission)).append("\n");
+        sb.append("    gatewayUrn: ").append(toIndentedString(gatewayUrn)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    policyEngine: ").append(toIndentedString(policyEngine)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("}");

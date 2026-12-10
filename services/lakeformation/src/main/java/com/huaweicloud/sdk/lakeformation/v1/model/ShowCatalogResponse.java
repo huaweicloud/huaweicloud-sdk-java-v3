@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -224,6 +225,101 @@ public class ShowCatalogResponse extends SdkResponse {
 
     private OwnerSourceEnum ownerSource;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "catalog_id")
+
+    private String catalogId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "create_time")
+
+    private OffsetDateTime createTime;
+
+    /**
+     * catalog类型，可选值为DEFAULT（代表默认的元数据类型）、CLICKHOUSE（代表CH类型），不设置时默认为DEFAULT。 创建时指定，不可修改。
+     */
+    public static final class TypeEnum {
+
+        /**
+         * Enum DEFAULT for value: "DEFAULT"
+         */
+        public static final TypeEnum DEFAULT = new TypeEnum("DEFAULT");
+
+        /**
+         * Enum CLICKHOUSE for value: "CLICKHOUSE"
+         */
+        public static final TypeEnum CLICKHOUSE = new TypeEnum("CLICKHOUSE");
+
+        private static final Map<String, TypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, TypeEnum> createStaticFields() {
+            Map<String, TypeEnum> map = new HashMap<>();
+            map.put("DEFAULT", DEFAULT);
+            map.put("CLICKHOUSE", CLICKHOUSE);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        TypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static TypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new TypeEnum(value));
+        }
+
+        public static TypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof TypeEnum) {
+                return this.value.equals(((TypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "type")
+
+    private TypeEnum type;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "update_time")
+
+    private OffsetDateTime updateTime;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "version_id")
+
+    private String versionId;
+
     public ShowCatalogResponse withCatalogName(String catalogName) {
         this.catalogName = catalogName;
         return this;
@@ -359,6 +455,91 @@ public class ShowCatalogResponse extends SdkResponse {
         this.ownerSource = ownerSource;
     }
 
+    public ShowCatalogResponse withCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+        return this;
+    }
+
+    /**
+     * catalogID。
+     * @return catalogId
+     */
+    public String getCatalogId() {
+        return catalogId;
+    }
+
+    public void setCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+    }
+
+    public ShowCatalogResponse withCreateTime(OffsetDateTime createTime) {
+        this.createTime = createTime;
+        return this;
+    }
+
+    /**
+     * catalog元数据创建时间。
+     * @return createTime
+     */
+    public OffsetDateTime getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(OffsetDateTime createTime) {
+        this.createTime = createTime;
+    }
+
+    public ShowCatalogResponse withType(TypeEnum type) {
+        this.type = type;
+        return this;
+    }
+
+    /**
+     * catalog类型，可选值为DEFAULT（代表默认的元数据类型）、CLICKHOUSE（代表CH类型），不设置时默认为DEFAULT。 创建时指定，不可修改。
+     * @return type
+     */
+    public TypeEnum getType() {
+        return type;
+    }
+
+    public void setType(TypeEnum type) {
+        this.type = type;
+    }
+
+    public ShowCatalogResponse withUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+        return this;
+    }
+
+    /**
+     * catalog元数据最后一次修改时间。
+     * @return updateTime
+     */
+    public OffsetDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    public ShowCatalogResponse withVersionId(String versionId) {
+        this.versionId = versionId;
+        return this;
+    }
+
+    /**
+     * 版本ID
+     * @return versionId
+     */
+    public String getVersionId() {
+        return versionId;
+    }
+
+    public void setVersionId(String versionId) {
+        this.versionId = versionId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -372,12 +553,25 @@ public class ShowCatalogResponse extends SdkResponse {
             && Objects.equals(this.location, that.location)
             && Objects.equals(this.databaseLocationList, that.databaseLocationList)
             && Objects.equals(this.owner, that.owner) && Objects.equals(this.ownerType, that.ownerType)
-            && Objects.equals(this.ownerSource, that.ownerSource);
+            && Objects.equals(this.ownerSource, that.ownerSource) && Objects.equals(this.catalogId, that.catalogId)
+            && Objects.equals(this.createTime, that.createTime) && Objects.equals(this.type, that.type)
+            && Objects.equals(this.updateTime, that.updateTime) && Objects.equals(this.versionId, that.versionId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(catalogName, description, location, databaseLocationList, owner, ownerType, ownerSource);
+        return Objects.hash(catalogName,
+            description,
+            location,
+            databaseLocationList,
+            owner,
+            ownerType,
+            ownerSource,
+            catalogId,
+            createTime,
+            type,
+            updateTime,
+            versionId);
     }
 
     @Override
@@ -391,6 +585,11 @@ public class ShowCatalogResponse extends SdkResponse {
         sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
         sb.append("    ownerType: ").append(toIndentedString(ownerType)).append("\n");
         sb.append("    ownerSource: ").append(toIndentedString(ownerSource)).append("\n");
+        sb.append("    catalogId: ").append(toIndentedString(catalogId)).append("\n");
+        sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
+        sb.append("    type: ").append(toIndentedString(type)).append("\n");
+        sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
+        sb.append("    versionId: ").append(toIndentedString(versionId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

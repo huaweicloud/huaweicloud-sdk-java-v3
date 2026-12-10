@@ -276,6 +276,8 @@ import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyResponse;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrRequest;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupsRequest;
@@ -2618,6 +2620,45 @@ public class RdsMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListAutoScalingPolicyRequest::getXLanguage,
                 ListAutoScalingPolicyRequest::setXLanguage));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse> listAvailableManagementIpCidr =
+        genForListAvailableManagementIpCidr();
+
+    private static HttpRequestDef<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse> genForListAvailableManagementIpCidr() {
+        // basic
+        HttpRequestDef.Builder<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAvailableManagementIpCidrRequest.class,
+                    ListAvailableManagementIpCidrResponse.class)
+                .withName("ListAvailableManagementIpCidr")
+                .withUri("/v3/{project_id}/available-management-ip-cidr")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("vpc_id",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAvailableManagementIpCidrRequest::getVpcId,
+                ListAvailableManagementIpCidrRequest::setVpcId));
+        builder.<String>withRequestField("subnet_id",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAvailableManagementIpCidrRequest::getSubnetId,
+                ListAvailableManagementIpCidrRequest::setSubnetId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAvailableManagementIpCidrRequest::getXLanguage,
+                ListAvailableManagementIpCidrRequest::setXLanguage));
 
         // response
 

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 云服务Open API目标配置。
+ * **参数解释：** OpenAPI 规范目标配置，支持内联文档或从 OBS 获取规范文档。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayCloudServiceApiTargetConfiguration {
 
@@ -21,7 +21,7 @@ public class CoreGatewayCloudServiceApiTargetConfiguration {
     }
 
     /**
-     * OpenAPI规范文档内容（JSON或YAML格式的内联内容）。
+     * **参数解释：** OpenAPI 规范文档内容（JSON 或 YAML 格式的内联内容）。 **约束限制：** 不涉及。 **取值范围：** 长度为 1-1048576 个字符。 **默认取值：** 不涉及。 
      * @return payload
      */
     public String getPayload() {

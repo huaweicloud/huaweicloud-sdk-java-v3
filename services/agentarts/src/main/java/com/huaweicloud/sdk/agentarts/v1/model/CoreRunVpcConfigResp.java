@@ -28,6 +28,11 @@ public class CoreRunVpcConfigResp {
 
     private List<String> securityGroupIds = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "project_id")
+
+    private String projectId;
+
     public CoreRunVpcConfigResp withVpcId(String vpcId) {
         this.vpcId = vpcId;
         return this;
@@ -95,6 +100,23 @@ public class CoreRunVpcConfigResp {
         this.securityGroupIds = securityGroupIds;
     }
 
+    public CoreRunVpcConfigResp withProjectId(String projectId) {
+        this.projectId = projectId;
+        return this;
+    }
+
+    /**
+     * **参数解释**: VPC网络关联的项目ID。 **取值范围**: 长度为 1 - 64 个字符。 
+     * @return projectId
+     */
+    public String getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -105,12 +127,13 @@ public class CoreRunVpcConfigResp {
         }
         CoreRunVpcConfigResp that = (CoreRunVpcConfigResp) obj;
         return Objects.equals(this.vpcId, that.vpcId) && Objects.equals(this.subnetId, that.subnetId)
-            && Objects.equals(this.securityGroupIds, that.securityGroupIds);
+            && Objects.equals(this.securityGroupIds, that.securityGroupIds)
+            && Objects.equals(this.projectId, that.projectId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(vpcId, subnetId, securityGroupIds);
+        return Objects.hash(vpcId, subnetId, securityGroupIds, projectId);
     }
 
     @Override
@@ -120,6 +143,7 @@ public class CoreRunVpcConfigResp {
         sb.append("    vpcId: ").append(toIndentedString(vpcId)).append("\n");
         sb.append("    subnetId: ").append(toIndentedString(subnetId)).append("\n");
         sb.append("    securityGroupIds: ").append(toIndentedString(securityGroupIds)).append("\n");
+        sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

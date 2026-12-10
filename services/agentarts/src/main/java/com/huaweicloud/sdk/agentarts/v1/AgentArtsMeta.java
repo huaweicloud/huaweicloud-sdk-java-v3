@@ -6,9 +6,33 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchAddOpsEvaluationTaskCustomLab
 import com.huaweicloud.sdk.agentarts.v1.model.BatchAddOpsEvaluationTaskCustomLabelsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchAddOpsEvaluationTaskCustomLabelsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchAddOpsEvaluationTaskCustomLabelsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserProfileTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserProfileTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserProfileTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreBrowserTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreCodeInterpreterTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreCodeInterpreterTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreCodeInterpreterTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreEnvironmentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreEnvironmentTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreEnvironmentTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreGatewayTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreGatewayTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreGatewayTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreManagedAgentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreManagedAgentTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreManagedAgentTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeEndpointTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeEndpointTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeEndpointTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreRuntimeTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreSpaceTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreSpaceTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCoreSpaceTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCustomModelProviderTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCustomModelProviderTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateCustomModelProviderTagsResponse;
@@ -30,9 +54,31 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateOpsEvaluatorTagsRespons
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateOpsModelTuningTaskTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateOpsModelTuningTaskTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchCreateOpsModelTuningTaskTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserProfileTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserProfileTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserProfileTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreBrowserTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreCodeInterpreterTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreCodeInterpreterTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreCodeInterpreterTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreEnvironmentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreEnvironmentTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreEnvironmentTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreGatewayTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreGatewayTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreGatewayTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreManagedAgentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreManagedAgentTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreManagedAgentTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreRuntimeEndpointTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreRuntimeEndpointTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreRuntimeTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreRuntimeTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreSpaceTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreSpaceTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCoreSpaceTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCustomModelProviderTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCustomModelProviderTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteCustomModelProviderTagsResponse;
@@ -66,6 +112,8 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteOpsModelTuningTaskTagsR
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteOpsSynthesisTasksRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteOpsSynthesisTasksRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteOpsSynthesisTasksResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteRuntimeEndpointTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.BatchDeleteRuntimeTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDisassociateModelProxiesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDisassociateModelProxiesRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.BatchDisassociateModelProxiesResponse;
@@ -74,9 +122,20 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchUpdateOpsEvaluationTaskCustom
 import com.huaweicloud.sdk.agentarts.v1.model.BatchUpdateOpsEvaluationTaskCustomLabelValuesResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateAgentRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserProfileRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserProfileRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserProfileResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreCodeInterpreterRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreCodeInterpreterRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreCodeInterpreterResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreEnvironmentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreEnvironmentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreGatewayRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreGatewayRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreGatewayResponse;
@@ -98,6 +157,12 @@ import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceApiKeyRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceApiKeyResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceCustomizedStrategyRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceCustomizedStrategyResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceExportJobRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceExportJobRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceExportJobResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceImportJobRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceImportJobRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceImportJobResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceMemoryStrategyRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreSpaceRequestBody;
@@ -108,6 +173,7 @@ import com.huaweicloud.sdk.agentarts.v1.model.CreateCustomModelProviderModelResp
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCustomModelProviderRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCustomModelProviderRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCustomModelProviderResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateEnvironmentRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateIngressRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateModelProxyRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateModelProxyRequestBody;
@@ -148,8 +214,16 @@ import com.huaweicloud.sdk.agentarts.v1.model.DebugOpsEvaluatorResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DebugOpsThirdPartyAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DebugOpsThirdPartyAgentRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.DebugOpsThirdPartyAgentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreAgentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreAgentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreBrowserProfileRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreBrowserProfileResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreBrowserRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreBrowserResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreCodeInterpreterRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreCodeInterpreterResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreEnvironmentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreEnvironmentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreGatewayRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreGatewayResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreGatewayTargetRequest;
@@ -164,6 +238,8 @@ import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreRuntimeRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreRuntimeResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceCustomizedStrategyRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceCustomizedStrategyResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceJobRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceJobResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCoreSpaceResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.DeleteCustomModelProviderModelRequest;
@@ -213,8 +289,24 @@ import com.huaweicloud.sdk.agentarts.v1.model.ImportOpsResultsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.InvokeOpsFineGrainedEvaluationRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.InvokeOpsFineGrainedEvaluationRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.InvokeOpsFineGrainedEvaluationResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreBrowserProfileTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreBrowserProfileTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreBrowserTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreBrowserTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreCodeInterpreterTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreCodeInterpreterTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreEnvironmentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreEnvironmentTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreGatewayTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreGatewayTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreManagedAgentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreManagedAgentTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreRuntimeEndpointTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreRuntimeEndpointTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreRuntimeTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreRuntimeTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreSpaceTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListAllCoreSpaceTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllCustomModelProviderTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllCustomModelProviderTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllOpsAgentTuningTaskTagsRequest;
@@ -229,8 +321,40 @@ import com.huaweicloud.sdk.agentarts.v1.model.ListAllOpsEvaluatorTmsTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllOpsEvaluatorTmsTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllOpsModelTuningTaskTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListAllOpsModelTuningTaskTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreAgentVersionsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreAgentVersionsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreAgentsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreAgentsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfileTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfileTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfilesByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfilesByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfilesByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfilesRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserProfilesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserSessionsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserSessionsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowserTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowsersByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowsersByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowsersByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowsersRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreBrowsersResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpreterTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpreterTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpretersByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpretersByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpretersByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpretersRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreCodeInterpretersResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreEnvironmentsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreGatewayQuotasRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreGatewayQuotasResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreGatewaySupportedFeaturesRequest;
@@ -250,20 +374,42 @@ import com.huaweicloud.sdk.agentarts.v1.model.ListCoreIngressNetworksRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreIngressNetworksResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreIngressesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreIngressesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreManagedAgentByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreManagedAgentByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreManagedAgentByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreManagedAgentTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreManagedAgentTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeEndpointsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeSpecsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeSpecsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeVersionsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimeVersionsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreRuntimesResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceBuiltinStrategiesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceBuiltinStrategiesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceJobsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceJobsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceMemoriesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceMemoriesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpaceTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpacesByTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpacesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCoreSpacesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreToolSupportedFeaturesRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ListCoreToolSupportedFeaturesResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCustomModelProviderModelsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCustomModelProviderModelsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListCustomModelProviderTagsRequest;
@@ -377,6 +523,8 @@ import com.huaweicloud.sdk.agentarts.v1.model.ListOpsThirdPartyAgentsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ListOpsTraceRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ListOpsTraceRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.ListOpsTraceResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ListRuntimeEndpointsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ListRuntimesByTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.MemorySearchReq;
 import com.huaweicloud.sdk.agentarts.v1.model.OpsEvaluationQuotaResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.OpsQueryResourceInstancesFilterRequestBody;
@@ -397,8 +545,32 @@ import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentVersionRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentVersionResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserNumsByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserProfileNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserProfileNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserProfileNumsByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserProfileRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserProfileResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserSessionRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreBrowserSessionResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreCodeInterpreterNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreCodeInterpreterNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreCodeInterpreterNumsByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreCodeInterpreterRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreCodeInterpreterResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreEnvironmentNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreEnvironmentNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreEnvironmentNumsByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreEnvironmentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreEnvironmentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreGatewayNumsByTagsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreGatewayNumsByTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreGatewayNumsByTagsResponse;
@@ -410,12 +582,24 @@ import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreIngressNetworkRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreIngressNetworkResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreIngressRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreIngressResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreManagedAgentNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreManagedAgentNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreManagedAgentNumsByTagsResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeEndpointNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeEndpointNumsByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeEndpointRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeEndpointResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeEndpointsNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeNumsByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimeResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreRuntimesNumsByTagsRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceJobRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceJobResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceNumsByTagsRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceNumsByTagsRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceNumsByTagsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreSpaceResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCustomModelProviderModelRequest;
@@ -513,6 +697,8 @@ import com.huaweicloud.sdk.agentarts.v1.model.StartOpsAgentTuningTaskForAnalysis
 import com.huaweicloud.sdk.agentarts.v1.model.StartOpsAgentTuningTaskForAnalysisTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.StartOpsModelDeploymentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.StartOpsModelDeploymentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.StopCoreBrowserSessionRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.StopCoreBrowserSessionResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.StopOpsAgentTuningTaskRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.StopOpsAgentTuningTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.StopOpsAnalysisTaskRequest;
@@ -529,9 +715,17 @@ import com.huaweicloud.sdk.agentarts.v1.model.SyncCoreGatewayTargetsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateAgentRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreBrowserRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreBrowserRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreBrowserResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreCodeInterpreterRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreCodeInterpreterRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreCodeInterpreterResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreEnvironmentRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreEnvironmentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreGatewayRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreGatewayRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreGatewayResponse;
@@ -561,6 +755,7 @@ import com.huaweicloud.sdk.agentarts.v1.model.UpdateCustomModelProviderModelResp
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCustomModelProviderRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCustomModelProviderRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCustomModelProviderResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateEnvironmentRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateIngressRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateModelProxyRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateModelProxyRequestBody;
@@ -591,9 +786,6 @@ import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsModelTuningTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsSynthesisTaskRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsSynthesisTaskRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsSynthesisTaskResponse;
-import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsTraceFeedbackRequest;
-import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsTraceFeedbackRequestBody;
-import com.huaweicloud.sdk.agentarts.v1.model.UpdateOpsTraceFeedbackResponse;
 import com.huaweicloud.sdk.core.TypeCasts;
 import com.huaweicloud.sdk.core.http.FieldExistence;
 import com.huaweicloud.sdk.core.http.HttpMethod;
@@ -605,6 +797,138 @@ import java.util.UUID;
 
 @SuppressWarnings("unchecked")
 public class AgentArtsMeta {
+
+    public static final HttpRequestDef<BatchCreateCoreBrowserProfileTagsRequest, BatchCreateCoreBrowserProfileTagsResponse> batchCreateCoreBrowserProfileTags =
+        genForBatchCreateCoreBrowserProfileTags();
+
+    private static HttpRequestDef<BatchCreateCoreBrowserProfileTagsRequest, BatchCreateCoreBrowserProfileTagsResponse> genForBatchCreateCoreBrowserProfileTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreBrowserProfileTagsRequest, BatchCreateCoreBrowserProfileTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreBrowserProfileTagsRequest.class,
+                    BatchCreateCoreBrowserProfileTagsResponse.class)
+                .withName("BatchCreateCoreBrowserProfileTags")
+                .withUri("/v1/browser-profiles/{profile_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("profile_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreBrowserProfileTagsRequest::getProfileId,
+                BatchCreateCoreBrowserProfileTagsRequest::setProfileId));
+        builder.<BatchCreateCoreBrowserProfileTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreBrowserProfileTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreBrowserProfileTagsRequest::getBody,
+                BatchCreateCoreBrowserProfileTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreBrowserTagsRequest, BatchCreateCoreBrowserTagsResponse> batchCreateCoreBrowserTags =
+        genForBatchCreateCoreBrowserTags();
+
+    private static HttpRequestDef<BatchCreateCoreBrowserTagsRequest, BatchCreateCoreBrowserTagsResponse> genForBatchCreateCoreBrowserTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreBrowserTagsRequest, BatchCreateCoreBrowserTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreBrowserTagsRequest.class,
+                    BatchCreateCoreBrowserTagsResponse.class)
+                .withName("BatchCreateCoreBrowserTags")
+                .withUri("/v1/browsers/{browser_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchCreateCoreBrowserTagsRequest::getBrowserId,
+                BatchCreateCoreBrowserTagsRequest::setBrowserId));
+        builder.<BatchCreateCoreBrowserTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreBrowserTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreBrowserTagsRequest::getBody,
+                BatchCreateCoreBrowserTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreCodeInterpreterTagsRequest, BatchCreateCoreCodeInterpreterTagsResponse> batchCreateCoreCodeInterpreterTags =
+        genForBatchCreateCoreCodeInterpreterTags();
+
+    private static HttpRequestDef<BatchCreateCoreCodeInterpreterTagsRequest, BatchCreateCoreCodeInterpreterTagsResponse> genForBatchCreateCoreCodeInterpreterTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreCodeInterpreterTagsRequest, BatchCreateCoreCodeInterpreterTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreCodeInterpreterTagsRequest.class,
+                    BatchCreateCoreCodeInterpreterTagsResponse.class)
+                .withName("BatchCreateCoreCodeInterpreterTags")
+                .withUri("/v1/code-interpreters/{code_interpreter_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("code_interpreter_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreCodeInterpreterTagsRequest::getCodeInterpreterId,
+                BatchCreateCoreCodeInterpreterTagsRequest::setCodeInterpreterId));
+        builder.<BatchCreateCoreCodeInterpreterTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreCodeInterpreterTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreCodeInterpreterTagsRequest::getBody,
+                BatchCreateCoreCodeInterpreterTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreEnvironmentTagsRequest, BatchCreateCoreEnvironmentTagsResponse> batchCreateCoreEnvironmentTags =
+        genForBatchCreateCoreEnvironmentTags();
+
+    private static HttpRequestDef<BatchCreateCoreEnvironmentTagsRequest, BatchCreateCoreEnvironmentTagsResponse> genForBatchCreateCoreEnvironmentTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreEnvironmentTagsRequest, BatchCreateCoreEnvironmentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreEnvironmentTagsRequest.class,
+                    BatchCreateCoreEnvironmentTagsResponse.class)
+                .withName("BatchCreateCoreEnvironmentTags")
+                .withUri("/v1/environments/{environment_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreEnvironmentTagsRequest::getEnvironmentId,
+                BatchCreateCoreEnvironmentTagsRequest::setEnvironmentId));
+        builder.<BatchCreateCoreEnvironmentTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreEnvironmentTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreEnvironmentTagsRequest::getBody,
+                BatchCreateCoreEnvironmentTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
 
     public static final HttpRequestDef<BatchCreateCoreGatewayTagsRequest, BatchCreateCoreGatewayTagsResponse> batchCreateCoreGatewayTags =
         genForBatchCreateCoreGatewayTags();
@@ -633,6 +957,135 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(BatchCreateCoreGatewayTagsRequestBody.class),
             f -> f.withMarshaller(BatchCreateCoreGatewayTagsRequest::getBody,
                 BatchCreateCoreGatewayTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreManagedAgentTagsRequest, BatchCreateCoreManagedAgentTagsResponse> batchCreateCoreManagedAgentTags =
+        genForBatchCreateCoreManagedAgentTags();
+
+    private static HttpRequestDef<BatchCreateCoreManagedAgentTagsRequest, BatchCreateCoreManagedAgentTagsResponse> genForBatchCreateCoreManagedAgentTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreManagedAgentTagsRequest, BatchCreateCoreManagedAgentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreManagedAgentTagsRequest.class,
+                    BatchCreateCoreManagedAgentTagsResponse.class)
+                .withName("BatchCreateCoreManagedAgentTags")
+                .withUri("/v1/managed-agents/{agent_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreManagedAgentTagsRequest::getAgentId,
+                BatchCreateCoreManagedAgentTagsRequest::setAgentId));
+        builder.<BatchCreateCoreManagedAgentTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreManagedAgentTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreManagedAgentTagsRequest::getBody,
+                BatchCreateCoreManagedAgentTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreRuntimeEndpointTagsRequest, BatchCreateCoreRuntimeEndpointTagsResponse> batchCreateCoreRuntimeEndpointTags =
+        genForBatchCreateCoreRuntimeEndpointTags();
+
+    private static HttpRequestDef<BatchCreateCoreRuntimeEndpointTagsRequest, BatchCreateCoreRuntimeEndpointTagsResponse> genForBatchCreateCoreRuntimeEndpointTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreRuntimeEndpointTagsRequest, BatchCreateCoreRuntimeEndpointTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreRuntimeEndpointTagsRequest.class,
+                    BatchCreateCoreRuntimeEndpointTagsResponse.class)
+                .withName("BatchCreateCoreRuntimeEndpointTags")
+                .withUri("/v1/runtime-endpoints/{endpoint_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("endpoint_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreRuntimeEndpointTagsRequest::getEndpointId,
+                BatchCreateCoreRuntimeEndpointTagsRequest::setEndpointId));
+        builder.<BatchCreateCoreRuntimeEndpointTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreRuntimeEndpointTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreRuntimeEndpointTagsRequest::getBody,
+                BatchCreateCoreRuntimeEndpointTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreRuntimeTagsRequest, BatchCreateCoreRuntimeTagsResponse> batchCreateCoreRuntimeTags =
+        genForBatchCreateCoreRuntimeTags();
+
+    private static HttpRequestDef<BatchCreateCoreRuntimeTagsRequest, BatchCreateCoreRuntimeTagsResponse> genForBatchCreateCoreRuntimeTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreRuntimeTagsRequest, BatchCreateCoreRuntimeTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchCreateCoreRuntimeTagsRequest.class,
+                    BatchCreateCoreRuntimeTagsResponse.class)
+                .withName("BatchCreateCoreRuntimeTags")
+                .withUri("/v1/runtimes/{runtime_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("runtime_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreRuntimeTagsRequest::getRuntimeId,
+                BatchCreateCoreRuntimeTagsRequest::setRuntimeId));
+        builder.<BatchCreateCoreRuntimeTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreRuntimeTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreRuntimeTagsRequest::getBody,
+                BatchCreateCoreRuntimeTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchCreateCoreSpaceTagsRequest, BatchCreateCoreSpaceTagsResponse> batchCreateCoreSpaceTags =
+        genForBatchCreateCoreSpaceTags();
+
+    private static HttpRequestDef<BatchCreateCoreSpaceTagsRequest, BatchCreateCoreSpaceTagsResponse> genForBatchCreateCoreSpaceTags() {
+        // basic
+        HttpRequestDef.Builder<BatchCreateCoreSpaceTagsRequest, BatchCreateCoreSpaceTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, BatchCreateCoreSpaceTagsRequest.class, BatchCreateCoreSpaceTagsResponse.class)
+                .withName("BatchCreateCoreSpaceTags")
+                .withUri("/v1/memory-space/{space_id}/tags/create")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchCreateCoreSpaceTagsRequest::getSpaceId,
+                BatchCreateCoreSpaceTagsRequest::setSpaceId));
+        builder.<BatchCreateCoreSpaceTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchCreateCoreSpaceTagsRequestBody.class),
+            f -> f.withMarshaller(BatchCreateCoreSpaceTagsRequest::getBody, BatchCreateCoreSpaceTagsRequest::setBody));
 
         // response
 
@@ -672,6 +1125,138 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchDeleteCoreBrowserProfileTagsRequest, BatchDeleteCoreBrowserProfileTagsResponse> batchDeleteCoreBrowserProfileTags =
+        genForBatchDeleteCoreBrowserProfileTags();
+
+    private static HttpRequestDef<BatchDeleteCoreBrowserProfileTagsRequest, BatchDeleteCoreBrowserProfileTagsResponse> genForBatchDeleteCoreBrowserProfileTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreBrowserProfileTagsRequest, BatchDeleteCoreBrowserProfileTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreBrowserProfileTagsRequest.class,
+                    BatchDeleteCoreBrowserProfileTagsResponse.class)
+                .withName("BatchDeleteCoreBrowserProfileTags")
+                .withUri("/v1/browser-profiles/{profile_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("profile_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreBrowserProfileTagsRequest::getProfileId,
+                BatchDeleteCoreBrowserProfileTagsRequest::setProfileId));
+        builder.<BatchDeleteCoreBrowserProfileTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreBrowserProfileTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreBrowserProfileTagsRequest::getBody,
+                BatchDeleteCoreBrowserProfileTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreBrowserTagsRequest, BatchDeleteCoreBrowserTagsResponse> batchDeleteCoreBrowserTags =
+        genForBatchDeleteCoreBrowserTags();
+
+    private static HttpRequestDef<BatchDeleteCoreBrowserTagsRequest, BatchDeleteCoreBrowserTagsResponse> genForBatchDeleteCoreBrowserTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreBrowserTagsRequest, BatchDeleteCoreBrowserTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreBrowserTagsRequest.class,
+                    BatchDeleteCoreBrowserTagsResponse.class)
+                .withName("BatchDeleteCoreBrowserTags")
+                .withUri("/v1/browsers/{browser_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchDeleteCoreBrowserTagsRequest::getBrowserId,
+                BatchDeleteCoreBrowserTagsRequest::setBrowserId));
+        builder.<BatchDeleteCoreBrowserTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreBrowserTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreBrowserTagsRequest::getBody,
+                BatchDeleteCoreBrowserTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreCodeInterpreterTagsRequest, BatchDeleteCoreCodeInterpreterTagsResponse> batchDeleteCoreCodeInterpreterTags =
+        genForBatchDeleteCoreCodeInterpreterTags();
+
+    private static HttpRequestDef<BatchDeleteCoreCodeInterpreterTagsRequest, BatchDeleteCoreCodeInterpreterTagsResponse> genForBatchDeleteCoreCodeInterpreterTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreCodeInterpreterTagsRequest, BatchDeleteCoreCodeInterpreterTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreCodeInterpreterTagsRequest.class,
+                    BatchDeleteCoreCodeInterpreterTagsResponse.class)
+                .withName("BatchDeleteCoreCodeInterpreterTags")
+                .withUri("/v1/code-interpreters/{code_interpreter_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("code_interpreter_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreCodeInterpreterTagsRequest::getCodeInterpreterId,
+                BatchDeleteCoreCodeInterpreterTagsRequest::setCodeInterpreterId));
+        builder.<BatchDeleteCoreCodeInterpreterTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreCodeInterpreterTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreCodeInterpreterTagsRequest::getBody,
+                BatchDeleteCoreCodeInterpreterTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreEnvironmentTagsRequest, BatchDeleteCoreEnvironmentTagsResponse> batchDeleteCoreEnvironmentTags =
+        genForBatchDeleteCoreEnvironmentTags();
+
+    private static HttpRequestDef<BatchDeleteCoreEnvironmentTagsRequest, BatchDeleteCoreEnvironmentTagsResponse> genForBatchDeleteCoreEnvironmentTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreEnvironmentTagsRequest, BatchDeleteCoreEnvironmentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreEnvironmentTagsRequest.class,
+                    BatchDeleteCoreEnvironmentTagsResponse.class)
+                .withName("BatchDeleteCoreEnvironmentTags")
+                .withUri("/v1/environments/{environment_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreEnvironmentTagsRequest::getEnvironmentId,
+                BatchDeleteCoreEnvironmentTagsRequest::setEnvironmentId));
+        builder.<BatchDeleteCoreEnvironmentTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreEnvironmentTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreEnvironmentTagsRequest::getBody,
+                BatchDeleteCoreEnvironmentTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<BatchDeleteCoreGatewayTagsRequest, BatchDeleteCoreGatewayTagsResponse> batchDeleteCoreGatewayTags =
         genForBatchDeleteCoreGatewayTags();
 
@@ -699,6 +1284,135 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(BatchDeleteCoreGatewayTagsRequestBody.class),
             f -> f.withMarshaller(BatchDeleteCoreGatewayTagsRequest::getBody,
                 BatchDeleteCoreGatewayTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreManagedAgentTagsRequest, BatchDeleteCoreManagedAgentTagsResponse> batchDeleteCoreManagedAgentTags =
+        genForBatchDeleteCoreManagedAgentTags();
+
+    private static HttpRequestDef<BatchDeleteCoreManagedAgentTagsRequest, BatchDeleteCoreManagedAgentTagsResponse> genForBatchDeleteCoreManagedAgentTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreManagedAgentTagsRequest, BatchDeleteCoreManagedAgentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreManagedAgentTagsRequest.class,
+                    BatchDeleteCoreManagedAgentTagsResponse.class)
+                .withName("BatchDeleteCoreManagedAgentTags")
+                .withUri("/v1/managed-agents/{agent_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreManagedAgentTagsRequest::getAgentId,
+                BatchDeleteCoreManagedAgentTagsRequest::setAgentId));
+        builder.<BatchDeleteCoreManagedAgentTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreManagedAgentTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreManagedAgentTagsRequest::getBody,
+                BatchDeleteCoreManagedAgentTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreRuntimeEndpointTagsRequest, BatchDeleteCoreRuntimeEndpointTagsResponse> batchDeleteCoreRuntimeEndpointTags =
+        genForBatchDeleteCoreRuntimeEndpointTags();
+
+    private static HttpRequestDef<BatchDeleteCoreRuntimeEndpointTagsRequest, BatchDeleteCoreRuntimeEndpointTagsResponse> genForBatchDeleteCoreRuntimeEndpointTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreRuntimeEndpointTagsRequest, BatchDeleteCoreRuntimeEndpointTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreRuntimeEndpointTagsRequest.class,
+                    BatchDeleteCoreRuntimeEndpointTagsResponse.class)
+                .withName("BatchDeleteCoreRuntimeEndpointTags")
+                .withUri("/v1/runtime-endpoints/{endpoint_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("endpoint_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreRuntimeEndpointTagsRequest::getEndpointId,
+                BatchDeleteCoreRuntimeEndpointTagsRequest::setEndpointId));
+        builder.<BatchDeleteRuntimeEndpointTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteRuntimeEndpointTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreRuntimeEndpointTagsRequest::getBody,
+                BatchDeleteCoreRuntimeEndpointTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreRuntimeTagsRequest, BatchDeleteCoreRuntimeTagsResponse> batchDeleteCoreRuntimeTags =
+        genForBatchDeleteCoreRuntimeTags();
+
+    private static HttpRequestDef<BatchDeleteCoreRuntimeTagsRequest, BatchDeleteCoreRuntimeTagsResponse> genForBatchDeleteCoreRuntimeTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreRuntimeTagsRequest, BatchDeleteCoreRuntimeTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCoreRuntimeTagsRequest.class,
+                    BatchDeleteCoreRuntimeTagsResponse.class)
+                .withName("BatchDeleteCoreRuntimeTags")
+                .withUri("/v1/runtimes/{runtime_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("runtime_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreRuntimeTagsRequest::getRuntimeId,
+                BatchDeleteCoreRuntimeTagsRequest::setRuntimeId));
+        builder.<BatchDeleteRuntimeTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteRuntimeTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreRuntimeTagsRequest::getBody,
+                BatchDeleteCoreRuntimeTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCoreSpaceTagsRequest, BatchDeleteCoreSpaceTagsResponse> batchDeleteCoreSpaceTags =
+        genForBatchDeleteCoreSpaceTags();
+
+    private static HttpRequestDef<BatchDeleteCoreSpaceTagsRequest, BatchDeleteCoreSpaceTagsResponse> genForBatchDeleteCoreSpaceTags() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCoreSpaceTagsRequest, BatchDeleteCoreSpaceTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, BatchDeleteCoreSpaceTagsRequest.class, BatchDeleteCoreSpaceTagsResponse.class)
+                .withName("BatchDeleteCoreSpaceTags")
+                .withUri("/v1/memory-space/{space_id}/tags/delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(BatchDeleteCoreSpaceTagsRequest::getSpaceId,
+                BatchDeleteCoreSpaceTagsRequest::setSpaceId));
+        builder.<BatchDeleteCoreSpaceTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteCoreSpaceTagsRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCoreSpaceTagsRequest::getBody, BatchDeleteCoreSpaceTagsRequest::setBody));
 
         // response
 
@@ -765,6 +1479,76 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CreateCoreAgentRequest, CreateCoreAgentResponse> createCoreAgent =
+        genForCreateCoreAgent();
+
+    private static HttpRequestDef<CreateCoreAgentRequest, CreateCoreAgentResponse> genForCreateCoreAgent() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreAgentRequest, CreateCoreAgentResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, CreateCoreAgentRequest.class, CreateCoreAgentResponse.class)
+                .withName("CreateCoreAgent")
+                .withUri("/v1/core/agents")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateAgentRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateAgentRequestBody.class),
+            f -> f.withMarshaller(CreateCoreAgentRequest::getBody, CreateCoreAgentRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCoreBrowserRequest, CreateCoreBrowserResponse> createCoreBrowser =
+        genForCreateCoreBrowser();
+
+    private static HttpRequestDef<CreateCoreBrowserRequest, CreateCoreBrowserResponse> genForCreateCoreBrowser() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreBrowserRequest, CreateCoreBrowserResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, CreateCoreBrowserRequest.class, CreateCoreBrowserResponse.class)
+                .withName("CreateCoreBrowser")
+                .withUri("/v1/core/browsers")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateCoreBrowserRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateCoreBrowserRequestBody.class),
+            f -> f.withMarshaller(CreateCoreBrowserRequest::getBody, CreateCoreBrowserRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCoreBrowserProfileRequest, CreateCoreBrowserProfileResponse> createCoreBrowserProfile =
+        genForCreateCoreBrowserProfile();
+
+    private static HttpRequestDef<CreateCoreBrowserProfileRequest, CreateCoreBrowserProfileResponse> genForCreateCoreBrowserProfile() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreBrowserProfileRequest, CreateCoreBrowserProfileResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, CreateCoreBrowserProfileRequest.class, CreateCoreBrowserProfileResponse.class)
+                .withName("CreateCoreBrowserProfile")
+                .withUri("/v1/core/browser-profiles")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateCoreBrowserProfileRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateCoreBrowserProfileRequestBody.class),
+            f -> f.withMarshaller(CreateCoreBrowserProfileRequest::getBody, CreateCoreBrowserProfileRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateCoreCodeInterpreterRequest, CreateCoreCodeInterpreterResponse> createCoreCodeInterpreter =
         genForCreateCoreCodeInterpreter();
 
@@ -786,6 +1570,29 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(CreateCoreCodeInterpreterRequestBody.class),
             f -> f.withMarshaller(CreateCoreCodeInterpreterRequest::getBody,
                 CreateCoreCodeInterpreterRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCoreEnvironmentRequest, CreateCoreEnvironmentResponse> createCoreEnvironment =
+        genForCreateCoreEnvironment();
+
+    private static HttpRequestDef<CreateCoreEnvironmentRequest, CreateCoreEnvironmentResponse> genForCreateCoreEnvironment() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreEnvironmentRequest, CreateCoreEnvironmentResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, CreateCoreEnvironmentRequest.class, CreateCoreEnvironmentResponse.class)
+            .withName("CreateCoreEnvironment")
+            .withUri("/v1/core/environments")
+            .withContentType("application/json");
+
+        // requests
+        builder.<CreateEnvironmentRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateEnvironmentRequestBody.class),
+            f -> f.withMarshaller(CreateCoreEnvironmentRequest::getBody, CreateCoreEnvironmentRequest::setBody));
 
         // response
 
@@ -1027,6 +1834,66 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CreateCoreSpaceExportJobRequest, CreateCoreSpaceExportJobResponse> createCoreSpaceExportJob =
+        genForCreateCoreSpaceExportJob();
+
+    private static HttpRequestDef<CreateCoreSpaceExportJobRequest, CreateCoreSpaceExportJobResponse> genForCreateCoreSpaceExportJob() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreSpaceExportJobRequest, CreateCoreSpaceExportJobResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, CreateCoreSpaceExportJobRequest.class, CreateCoreSpaceExportJobResponse.class)
+                .withName("CreateCoreSpaceExportJob")
+                .withUri("/v1/core/spaces/{space_id}/export")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(CreateCoreSpaceExportJobRequest::getSpaceId,
+                CreateCoreSpaceExportJobRequest::setSpaceId));
+        builder.<CreateCoreSpaceExportJobRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateCoreSpaceExportJobRequestBody.class),
+            f -> f.withMarshaller(CreateCoreSpaceExportJobRequest::getBody, CreateCoreSpaceExportJobRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCoreSpaceImportJobRequest, CreateCoreSpaceImportJobResponse> createCoreSpaceImportJob =
+        genForCreateCoreSpaceImportJob();
+
+    private static HttpRequestDef<CreateCoreSpaceImportJobRequest, CreateCoreSpaceImportJobResponse> genForCreateCoreSpaceImportJob() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreSpaceImportJobRequest, CreateCoreSpaceImportJobResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, CreateCoreSpaceImportJobRequest.class, CreateCoreSpaceImportJobResponse.class)
+                .withName("CreateCoreSpaceImportJob")
+                .withUri("/v1/core/spaces/{space_id}/import")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(CreateCoreSpaceImportJobRequest::getSpaceId,
+                CreateCoreSpaceImportJobRequest::setSpaceId));
+        builder.<CreateCoreSpaceImportJobRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateCoreSpaceImportJobRequestBody.class),
+            f -> f.withMarshaller(CreateCoreSpaceImportJobRequest::getBody, CreateCoreSpaceImportJobRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateCustomModelProviderRequest, CreateCustomModelProviderResponse> createCustomModelProvider =
         genForCreateCustomModelProvider();
 
@@ -1110,6 +1977,79 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<DeleteCoreAgentRequest, DeleteCoreAgentResponse> deleteCoreAgent =
+        genForDeleteCoreAgent();
+
+    private static HttpRequestDef<DeleteCoreAgentRequest, DeleteCoreAgentResponse> genForDeleteCoreAgent() {
+        // basic
+        HttpRequestDef.Builder<DeleteCoreAgentRequest, DeleteCoreAgentResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeleteCoreAgentRequest.class, DeleteCoreAgentResponse.class)
+                .withName("DeleteCoreAgent")
+                .withUri("/v1/core/agents/{agent_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(DeleteCoreAgentRequest::getAgentId, DeleteCoreAgentRequest::setAgentId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteCoreBrowserRequest, DeleteCoreBrowserResponse> deleteCoreBrowser =
+        genForDeleteCoreBrowser();
+
+    private static HttpRequestDef<DeleteCoreBrowserRequest, DeleteCoreBrowserResponse> genForDeleteCoreBrowser() {
+        // basic
+        HttpRequestDef.Builder<DeleteCoreBrowserRequest, DeleteCoreBrowserResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeleteCoreBrowserRequest.class, DeleteCoreBrowserResponse.class)
+                .withName("DeleteCoreBrowser")
+                .withUri("/v1/core/browsers/{browser_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteCoreBrowserRequest::getBrowserId, DeleteCoreBrowserRequest::setBrowserId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteCoreBrowserProfileRequest, DeleteCoreBrowserProfileResponse> deleteCoreBrowserProfile =
+        genForDeleteCoreBrowserProfile();
+
+    private static HttpRequestDef<DeleteCoreBrowserProfileRequest, DeleteCoreBrowserProfileResponse> genForDeleteCoreBrowserProfile() {
+        // basic
+        HttpRequestDef.Builder<DeleteCoreBrowserProfileRequest, DeleteCoreBrowserProfileResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.DELETE,
+                    DeleteCoreBrowserProfileRequest.class,
+                    DeleteCoreBrowserProfileResponse.class)
+                .withName("DeleteCoreBrowserProfile")
+                .withUri("/v1/core/browser-profiles/{profile_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("profile_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(DeleteCoreBrowserProfileRequest::getProfileId,
+                DeleteCoreBrowserProfileRequest::setProfileId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<DeleteCoreCodeInterpreterRequest, DeleteCoreCodeInterpreterResponse> deleteCoreCodeInterpreter =
         genForDeleteCoreCodeInterpreter();
 
@@ -1131,6 +2071,30 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(UUID.class),
             f -> f.withMarshaller(DeleteCoreCodeInterpreterRequest::getCodeInterpreterId,
                 DeleteCoreCodeInterpreterRequest::setCodeInterpreterId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteCoreEnvironmentRequest, DeleteCoreEnvironmentResponse> deleteCoreEnvironment =
+        genForDeleteCoreEnvironment();
+
+    private static HttpRequestDef<DeleteCoreEnvironmentRequest, DeleteCoreEnvironmentResponse> genForDeleteCoreEnvironment() {
+        // basic
+        HttpRequestDef.Builder<DeleteCoreEnvironmentRequest, DeleteCoreEnvironmentResponse> builder = HttpRequestDef
+            .builder(HttpMethod.DELETE, DeleteCoreEnvironmentRequest.class, DeleteCoreEnvironmentResponse.class)
+            .withName("DeleteCoreEnvironment")
+            .withUri("/v1/core/environments/{environment_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(DeleteCoreEnvironmentRequest::getEnvironmentId,
+                DeleteCoreEnvironmentRequest::setEnvironmentId));
 
         // response
 
@@ -1358,6 +2322,34 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<DeleteCoreSpaceJobRequest, DeleteCoreSpaceJobResponse> deleteCoreSpaceJob =
+        genForDeleteCoreSpaceJob();
+
+    private static HttpRequestDef<DeleteCoreSpaceJobRequest, DeleteCoreSpaceJobResponse> genForDeleteCoreSpaceJob() {
+        // basic
+        HttpRequestDef.Builder<DeleteCoreSpaceJobRequest, DeleteCoreSpaceJobResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeleteCoreSpaceJobRequest.class, DeleteCoreSpaceJobResponse.class)
+                .withName("DeleteCoreSpaceJob")
+                .withUri("/v1/core/spaces/{space_id}/jobs/{job_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(DeleteCoreSpaceJobRequest::getSpaceId, DeleteCoreSpaceJobRequest::setSpaceId));
+        builder.<UUID>withRequestField("job_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(DeleteCoreSpaceJobRequest::getJobId, DeleteCoreSpaceJobRequest::setJobId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<DeleteCustomModelProviderRequest, DeleteCustomModelProviderResponse> deleteCustomModelProvider =
         genForDeleteCustomModelProvider();
 
@@ -1418,6 +2410,133 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListAllCoreBrowserProfileTagsRequest, ListAllCoreBrowserProfileTagsResponse> listAllCoreBrowserProfileTags =
+        genForListAllCoreBrowserProfileTags();
+
+    private static HttpRequestDef<ListAllCoreBrowserProfileTagsRequest, ListAllCoreBrowserProfileTagsResponse> genForListAllCoreBrowserProfileTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreBrowserProfileTagsRequest, ListAllCoreBrowserProfileTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAllCoreBrowserProfileTagsRequest.class,
+                    ListAllCoreBrowserProfileTagsResponse.class)
+                .withName("ListAllCoreBrowserProfileTags")
+                .withUri("/v1/browser-profiles/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreBrowserProfileTagsRequest::getLimit,
+                ListAllCoreBrowserProfileTagsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreBrowserProfileTagsRequest::getOffset,
+                ListAllCoreBrowserProfileTagsRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreBrowserTagsRequest, ListAllCoreBrowserTagsResponse> listAllCoreBrowserTags =
+        genForListAllCoreBrowserTags();
+
+    private static HttpRequestDef<ListAllCoreBrowserTagsRequest, ListAllCoreBrowserTagsResponse> genForListAllCoreBrowserTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreBrowserTagsRequest, ListAllCoreBrowserTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListAllCoreBrowserTagsRequest.class, ListAllCoreBrowserTagsResponse.class)
+            .withName("ListAllCoreBrowserTags")
+            .withUri("/v1/browsers/tags")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreBrowserTagsRequest::getLimit, ListAllCoreBrowserTagsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreBrowserTagsRequest::getOffset, ListAllCoreBrowserTagsRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreCodeInterpreterTagsRequest, ListAllCoreCodeInterpreterTagsResponse> listAllCoreCodeInterpreterTags =
+        genForListAllCoreCodeInterpreterTags();
+
+    private static HttpRequestDef<ListAllCoreCodeInterpreterTagsRequest, ListAllCoreCodeInterpreterTagsResponse> genForListAllCoreCodeInterpreterTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreCodeInterpreterTagsRequest, ListAllCoreCodeInterpreterTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAllCoreCodeInterpreterTagsRequest.class,
+                    ListAllCoreCodeInterpreterTagsResponse.class)
+                .withName("ListAllCoreCodeInterpreterTags")
+                .withUri("/v1/code-interpreters/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreCodeInterpreterTagsRequest::getLimit,
+                ListAllCoreCodeInterpreterTagsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreCodeInterpreterTagsRequest::getOffset,
+                ListAllCoreCodeInterpreterTagsRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreEnvironmentTagsRequest, ListAllCoreEnvironmentTagsResponse> listAllCoreEnvironmentTags =
+        genForListAllCoreEnvironmentTags();
+
+    private static HttpRequestDef<ListAllCoreEnvironmentTagsRequest, ListAllCoreEnvironmentTagsResponse> genForListAllCoreEnvironmentTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreEnvironmentTagsRequest, ListAllCoreEnvironmentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAllCoreEnvironmentTagsRequest.class,
+                    ListAllCoreEnvironmentTagsResponse.class)
+                .withName("ListAllCoreEnvironmentTags")
+                .withUri("/v1/environments/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreEnvironmentTagsRequest::getOffset,
+                ListAllCoreEnvironmentTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreEnvironmentTagsRequest::getLimit,
+                ListAllCoreEnvironmentTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListAllCoreGatewayTagsRequest, ListAllCoreGatewayTagsResponse> listAllCoreGatewayTags =
         genForListAllCoreGatewayTags();
 
@@ -1440,6 +2559,128 @@ public class AgentArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListAllCoreGatewayTagsRequest::getLimit, ListAllCoreGatewayTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreManagedAgentTagsRequest, ListAllCoreManagedAgentTagsResponse> listAllCoreManagedAgentTags =
+        genForListAllCoreManagedAgentTags();
+
+    private static HttpRequestDef<ListAllCoreManagedAgentTagsRequest, ListAllCoreManagedAgentTagsResponse> genForListAllCoreManagedAgentTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreManagedAgentTagsRequest, ListAllCoreManagedAgentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAllCoreManagedAgentTagsRequest.class,
+                    ListAllCoreManagedAgentTagsResponse.class)
+                .withName("ListAllCoreManagedAgentTags")
+                .withUri("/v1/managed-agents/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreManagedAgentTagsRequest::getOffset,
+                ListAllCoreManagedAgentTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreManagedAgentTagsRequest::getLimit,
+                ListAllCoreManagedAgentTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreRuntimeEndpointTagsRequest, ListAllCoreRuntimeEndpointTagsResponse> listAllCoreRuntimeEndpointTags =
+        genForListAllCoreRuntimeEndpointTags();
+
+    private static HttpRequestDef<ListAllCoreRuntimeEndpointTagsRequest, ListAllCoreRuntimeEndpointTagsResponse> genForListAllCoreRuntimeEndpointTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreRuntimeEndpointTagsRequest, ListAllCoreRuntimeEndpointTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListAllCoreRuntimeEndpointTagsRequest.class,
+                    ListAllCoreRuntimeEndpointTagsResponse.class)
+                .withName("ListAllCoreRuntimeEndpointTags")
+                .withUri("/v1/runtime-endpoints/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreRuntimeEndpointTagsRequest::getOffset,
+                ListAllCoreRuntimeEndpointTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreRuntimeEndpointTagsRequest::getLimit,
+                ListAllCoreRuntimeEndpointTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreRuntimeTagsRequest, ListAllCoreRuntimeTagsResponse> listAllCoreRuntimeTags =
+        genForListAllCoreRuntimeTags();
+
+    private static HttpRequestDef<ListAllCoreRuntimeTagsRequest, ListAllCoreRuntimeTagsResponse> genForListAllCoreRuntimeTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreRuntimeTagsRequest, ListAllCoreRuntimeTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListAllCoreRuntimeTagsRequest.class, ListAllCoreRuntimeTagsResponse.class)
+            .withName("ListAllCoreRuntimeTags")
+            .withUri("/v1/runtimes/tags")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreRuntimeTagsRequest::getOffset, ListAllCoreRuntimeTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreRuntimeTagsRequest::getLimit, ListAllCoreRuntimeTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllCoreSpaceTagsRequest, ListAllCoreSpaceTagsResponse> listAllCoreSpaceTags =
+        genForListAllCoreSpaceTags();
+
+    private static HttpRequestDef<ListAllCoreSpaceTagsRequest, ListAllCoreSpaceTagsResponse> genForListAllCoreSpaceTags() {
+        // basic
+        HttpRequestDef.Builder<ListAllCoreSpaceTagsRequest, ListAllCoreSpaceTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListAllCoreSpaceTagsRequest.class, ListAllCoreSpaceTagsResponse.class)
+            .withName("ListAllCoreSpaceTags")
+            .withUri("/v1/memory-space/tags")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreSpaceTagsRequest::getOffset, ListAllCoreSpaceTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAllCoreSpaceTagsRequest::getLimit, ListAllCoreSpaceTagsRequest::setLimit));
 
         // response
 
@@ -1473,6 +2714,458 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListAllCustomModelProviderTagsRequest::getLimit,
                 ListAllCustomModelProviderTagsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreAgentVersionsRequest, ListCoreAgentVersionsResponse> listCoreAgentVersions =
+        genForListCoreAgentVersions();
+
+    private static HttpRequestDef<ListCoreAgentVersionsRequest, ListCoreAgentVersionsResponse> genForListCoreAgentVersions() {
+        // basic
+        HttpRequestDef.Builder<ListCoreAgentVersionsRequest, ListCoreAgentVersionsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreAgentVersionsRequest.class, ListCoreAgentVersionsResponse.class)
+            .withName("ListCoreAgentVersions")
+            .withUri("/v1/core/agents/{agent_id}/versions")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreAgentVersionsRequest::getAgentId, ListCoreAgentVersionsRequest::setAgentId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreAgentVersionsRequest::getLimit, ListCoreAgentVersionsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreAgentVersionsRequest::getOffset, ListCoreAgentVersionsRequest::setOffset));
+        builder.<String>withRequestField("sort",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreAgentVersionsRequest::getSort, ListCoreAgentVersionsRequest::setSort));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreAgentsRequest, ListCoreAgentsResponse> listCoreAgents =
+        genForListCoreAgents();
+
+    private static HttpRequestDef<ListCoreAgentsRequest, ListCoreAgentsResponse> genForListCoreAgents() {
+        // basic
+        HttpRequestDef.Builder<ListCoreAgentsRequest, ListCoreAgentsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListCoreAgentsRequest.class, ListCoreAgentsResponse.class)
+                .withName("ListCoreAgents")
+                .withUri("/v1/core/agents")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getName, ListCoreAgentsRequest::setName));
+        builder.<String>withRequestField("description",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getDescription, ListCoreAgentsRequest::setDescription));
+        builder.<List<UUID>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getTagKeyExists, ListCoreAgentsRequest::setTagKeyExists));
+        builder.<List<UUID>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getTagKeyMatches, ListCoreAgentsRequest::setTagKeyMatches));
+        builder.<List<UUID>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getTagValueMatches,
+                ListCoreAgentsRequest::setTagValueMatches));
+        builder.<ListCoreAgentsRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreAgentsRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getTagMatchPolicy, ListCoreAgentsRequest::setTagMatchPolicy));
+        builder.<ListCoreAgentsRequest.MatchTypeEnum>withRequestField("match_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreAgentsRequest.MatchTypeEnum.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getMatchType, ListCoreAgentsRequest::setMatchType));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getLimit, ListCoreAgentsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreAgentsRequest::getOffset, ListCoreAgentsRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowserProfileTagsRequest, ListCoreBrowserProfileTagsResponse> listCoreBrowserProfileTags =
+        genForListCoreBrowserProfileTags();
+
+    private static HttpRequestDef<ListCoreBrowserProfileTagsRequest, ListCoreBrowserProfileTagsResponse> genForListCoreBrowserProfileTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowserProfileTagsRequest, ListCoreBrowserProfileTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListCoreBrowserProfileTagsRequest.class,
+                    ListCoreBrowserProfileTagsResponse.class)
+                .withName("ListCoreBrowserProfileTags")
+                .withUri("/v1/browser-profiles/{profile_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("profile_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreBrowserProfileTagsRequest::getProfileId,
+                ListCoreBrowserProfileTagsRequest::setProfileId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowserProfilesRequest, ListCoreBrowserProfilesResponse> listCoreBrowserProfiles =
+        genForListCoreBrowserProfiles();
+
+    private static HttpRequestDef<ListCoreBrowserProfilesRequest, ListCoreBrowserProfilesResponse> genForListCoreBrowserProfiles() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowserProfilesRequest, ListCoreBrowserProfilesResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreBrowserProfilesRequest.class, ListCoreBrowserProfilesResponse.class)
+            .withName("ListCoreBrowserProfiles")
+            .withUri("/v1/core/browser-profiles")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getName, ListCoreBrowserProfilesRequest::setName));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getOffset,
+                ListCoreBrowserProfilesRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getLimit, ListCoreBrowserProfilesRequest::setLimit));
+        builder.<ListCoreBrowserProfilesRequest.SortKeyEnum>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowserProfilesRequest.SortKeyEnum.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getSortKey,
+                ListCoreBrowserProfilesRequest::setSortKey));
+        builder.<ListCoreBrowserProfilesRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowserProfilesRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getSortDir,
+                ListCoreBrowserProfilesRequest::setSortDir));
+        builder.<List<String>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getTagKeyExists,
+                ListCoreBrowserProfilesRequest::setTagKeyExists));
+        builder.<List<String>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getTagKeyMatches,
+                ListCoreBrowserProfilesRequest::setTagKeyMatches));
+        builder.<List<String>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getTagValueMatches,
+                ListCoreBrowserProfilesRequest::setTagValueMatches));
+        builder.<ListCoreBrowserProfilesRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowserProfilesRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesRequest::getTagMatchPolicy,
+                ListCoreBrowserProfilesRequest::setTagMatchPolicy));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowserProfilesByTagsRequest, ListCoreBrowserProfilesByTagsResponse> listCoreBrowserProfilesByTags =
+        genForListCoreBrowserProfilesByTags();
+
+    private static HttpRequestDef<ListCoreBrowserProfilesByTagsRequest, ListCoreBrowserProfilesByTagsResponse> genForListCoreBrowserProfilesByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowserProfilesByTagsRequest, ListCoreBrowserProfilesByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListCoreBrowserProfilesByTagsRequest.class,
+                    ListCoreBrowserProfilesByTagsResponse.class)
+                .withName("ListCoreBrowserProfilesByTags")
+                .withUri("/v1/browser-profiles/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesByTagsRequest::getOffset,
+                ListCoreBrowserProfilesByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesByTagsRequest::getLimit,
+                ListCoreBrowserProfilesByTagsRequest::setLimit));
+        builder.<ListCoreBrowserProfilesByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreBrowserProfilesByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreBrowserProfilesByTagsRequest::getBody,
+                ListCoreBrowserProfilesByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowserSessionsRequest, ListCoreBrowserSessionsResponse> listCoreBrowserSessions =
+        genForListCoreBrowserSessions();
+
+    private static HttpRequestDef<ListCoreBrowserSessionsRequest, ListCoreBrowserSessionsResponse> genForListCoreBrowserSessions() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowserSessionsRequest, ListCoreBrowserSessionsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreBrowserSessionsRequest.class, ListCoreBrowserSessionsResponse.class)
+            .withName("ListCoreBrowserSessions")
+            .withUri("/v1/core/browser/{browser_id}/sessions")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getBrowserId,
+                ListCoreBrowserSessionsRequest::setBrowserId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getLimit, ListCoreBrowserSessionsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getOffset,
+                ListCoreBrowserSessionsRequest::setOffset));
+        builder.<ListCoreBrowserSessionsRequest.SortKeyEnum>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowserSessionsRequest.SortKeyEnum.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getSortKey,
+                ListCoreBrowserSessionsRequest::setSortKey));
+        builder.<ListCoreBrowserSessionsRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowserSessionsRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getSortDir,
+                ListCoreBrowserSessionsRequest::setSortDir));
+        builder.<String>withRequestField("session_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getSessionId,
+                ListCoreBrowserSessionsRequest::setSessionId));
+        builder.<String>withRequestField("status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getStatus,
+                ListCoreBrowserSessionsRequest::setStatus));
+        builder.<String>withRequestField("session_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserSessionsRequest::getSessionName,
+                ListCoreBrowserSessionsRequest::setSessionName));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowserTagsRequest, ListCoreBrowserTagsResponse> listCoreBrowserTags =
+        genForListCoreBrowserTags();
+
+    private static HttpRequestDef<ListCoreBrowserTagsRequest, ListCoreBrowserTagsResponse> genForListCoreBrowserTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowserTagsRequest, ListCoreBrowserTagsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListCoreBrowserTagsRequest.class, ListCoreBrowserTagsResponse.class)
+                .withName("ListCoreBrowserTags")
+                .withUri("/v1/browsers/{browser_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowserTagsRequest::getBrowserId, ListCoreBrowserTagsRequest::setBrowserId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowsersRequest, ListCoreBrowsersResponse> listCoreBrowsers =
+        genForListCoreBrowsers();
+
+    private static HttpRequestDef<ListCoreBrowsersRequest, ListCoreBrowsersResponse> genForListCoreBrowsers() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowsersRequest, ListCoreBrowsersResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListCoreBrowsersRequest.class, ListCoreBrowsersResponse.class)
+                .withName("ListCoreBrowsers")
+                .withUri("/v1/core/browsers")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getName, ListCoreBrowsersRequest::setName));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getOffset, ListCoreBrowsersRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getLimit, ListCoreBrowsersRequest::setLimit));
+        builder.<ListCoreBrowsersRequest.SortKeyEnum>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowsersRequest.SortKeyEnum.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getSortKey, ListCoreBrowsersRequest::setSortKey));
+        builder.<ListCoreBrowsersRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowsersRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getSortDir, ListCoreBrowsersRequest::setSortDir));
+        builder.<List<String>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getTagKeyExists, ListCoreBrowsersRequest::setTagKeyExists));
+        builder.<List<String>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getTagKeyMatches,
+                ListCoreBrowsersRequest::setTagKeyMatches));
+        builder.<List<String>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getTagValueMatches,
+                ListCoreBrowsersRequest::setTagValueMatches));
+        builder.<ListCoreBrowsersRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreBrowsersRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreBrowsersRequest::getTagMatchPolicy,
+                ListCoreBrowsersRequest::setTagMatchPolicy));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreBrowsersByTagsRequest, ListCoreBrowsersByTagsResponse> listCoreBrowsersByTags =
+        genForListCoreBrowsersByTags();
+
+    private static HttpRequestDef<ListCoreBrowsersByTagsRequest, ListCoreBrowsersByTagsResponse> genForListCoreBrowsersByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreBrowsersByTagsRequest, ListCoreBrowsersByTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, ListCoreBrowsersByTagsRequest.class, ListCoreBrowsersByTagsResponse.class)
+            .withName("ListCoreBrowsersByTags")
+            .withUri("/v1/browsers/resource-instances/filter")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowsersByTagsRequest::getOffset, ListCoreBrowsersByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreBrowsersByTagsRequest::getLimit, ListCoreBrowsersByTagsRequest::setLimit));
+        builder.<ListCoreBrowsersByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreBrowsersByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreBrowsersByTagsRequest::getBody, ListCoreBrowsersByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreCodeInterpreterTagsRequest, ListCoreCodeInterpreterTagsResponse> listCoreCodeInterpreterTags =
+        genForListCoreCodeInterpreterTags();
+
+    private static HttpRequestDef<ListCoreCodeInterpreterTagsRequest, ListCoreCodeInterpreterTagsResponse> genForListCoreCodeInterpreterTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreCodeInterpreterTagsRequest, ListCoreCodeInterpreterTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListCoreCodeInterpreterTagsRequest.class,
+                    ListCoreCodeInterpreterTagsResponse.class)
+                .withName("ListCoreCodeInterpreterTags")
+                .withUri("/v1/code-interpreters/{code_interpreter_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("code_interpreter_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreCodeInterpreterTagsRequest::getCodeInterpreterId,
+                ListCoreCodeInterpreterTagsRequest::setCodeInterpreterId));
 
         // response
 
@@ -1521,22 +3214,22 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(ListCoreCodeInterpretersRequest.SortDirEnum.class),
             f -> f.withMarshaller(ListCoreCodeInterpretersRequest::getSortDir,
                 ListCoreCodeInterpretersRequest::setSortDir));
-        builder.<String>withRequestField("tag_key_exists",
+        builder.<List<String>>withRequestField("tag_key_exists",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreCodeInterpretersRequest::getTagKeyExists,
                 ListCoreCodeInterpretersRequest::setTagKeyExists));
-        builder.<String>withRequestField("tag_key_matches",
+        builder.<List<String>>withRequestField("tag_key_matches",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreCodeInterpretersRequest::getTagKeyMatches,
                 ListCoreCodeInterpretersRequest::setTagKeyMatches));
-        builder.<String>withRequestField("tag_value_matches",
+        builder.<List<String>>withRequestField("tag_value_matches",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreCodeInterpretersRequest::getTagValueMatches,
                 ListCoreCodeInterpretersRequest::setTagValueMatches));
         builder.<ListCoreCodeInterpretersRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
@@ -1545,6 +3238,177 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(ListCoreCodeInterpretersRequest.TagMatchPolicyEnum.class),
             f -> f.withMarshaller(ListCoreCodeInterpretersRequest::getTagMatchPolicy,
                 ListCoreCodeInterpretersRequest::setTagMatchPolicy));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreCodeInterpretersByTagsRequest, ListCoreCodeInterpretersByTagsResponse> listCoreCodeInterpretersByTags =
+        genForListCoreCodeInterpretersByTags();
+
+    private static HttpRequestDef<ListCoreCodeInterpretersByTagsRequest, ListCoreCodeInterpretersByTagsResponse> genForListCoreCodeInterpretersByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreCodeInterpretersByTagsRequest, ListCoreCodeInterpretersByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListCoreCodeInterpretersByTagsRequest.class,
+                    ListCoreCodeInterpretersByTagsResponse.class)
+                .withName("ListCoreCodeInterpretersByTags")
+                .withUri("/v1/code-interpreters/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreCodeInterpretersByTagsRequest::getOffset,
+                ListCoreCodeInterpretersByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreCodeInterpretersByTagsRequest::getLimit,
+                ListCoreCodeInterpretersByTagsRequest::setLimit));
+        builder.<ListCoreCodeInterpretersByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreCodeInterpretersByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreCodeInterpretersByTagsRequest::getBody,
+                ListCoreCodeInterpretersByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreEnvironmentByTagsRequest, ListCoreEnvironmentByTagsResponse> listCoreEnvironmentByTags =
+        genForListCoreEnvironmentByTags();
+
+    private static HttpRequestDef<ListCoreEnvironmentByTagsRequest, ListCoreEnvironmentByTagsResponse> genForListCoreEnvironmentByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreEnvironmentByTagsRequest, ListCoreEnvironmentByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListCoreEnvironmentByTagsRequest.class,
+                    ListCoreEnvironmentByTagsResponse.class)
+                .withName("ListCoreEnvironmentByTags")
+                .withUri("/v1/environments/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreEnvironmentByTagsRequest::getOffset,
+                ListCoreEnvironmentByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreEnvironmentByTagsRequest::getLimit,
+                ListCoreEnvironmentByTagsRequest::setLimit));
+        builder.<ListCoreEnvironmentByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreEnvironmentByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreEnvironmentByTagsRequest::getBody,
+                ListCoreEnvironmentByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreEnvironmentTagsRequest, ListCoreEnvironmentTagsResponse> listCoreEnvironmentTags =
+        genForListCoreEnvironmentTags();
+
+    private static HttpRequestDef<ListCoreEnvironmentTagsRequest, ListCoreEnvironmentTagsResponse> genForListCoreEnvironmentTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreEnvironmentTagsRequest, ListCoreEnvironmentTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreEnvironmentTagsRequest.class, ListCoreEnvironmentTagsResponse.class)
+            .withName("ListCoreEnvironmentTags")
+            .withUri("/v1/environments/{environment_id}/tags")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreEnvironmentTagsRequest::getEnvironmentId,
+                ListCoreEnvironmentTagsRequest::setEnvironmentId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreEnvironmentsRequest, ListCoreEnvironmentsResponse> listCoreEnvironments =
+        genForListCoreEnvironments();
+
+    private static HttpRequestDef<ListCoreEnvironmentsRequest, ListCoreEnvironmentsResponse> genForListCoreEnvironments() {
+        // basic
+        HttpRequestDef.Builder<ListCoreEnvironmentsRequest, ListCoreEnvironmentsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreEnvironmentsRequest.class, ListCoreEnvironmentsResponse.class)
+            .withName("ListCoreEnvironments")
+            .withUri("/v1/core/environments")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getName, ListCoreEnvironmentsRequest::setName));
+        builder.<String>withRequestField("description",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getDescription,
+                ListCoreEnvironmentsRequest::setDescription));
+        builder.<List<UUID>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getTagKeyExists,
+                ListCoreEnvironmentsRequest::setTagKeyExists));
+        builder.<List<UUID>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getTagKeyMatches,
+                ListCoreEnvironmentsRequest::setTagKeyMatches));
+        builder.<List<UUID>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getTagValueMatches,
+                ListCoreEnvironmentsRequest::setTagValueMatches));
+        builder.<ListCoreEnvironmentsRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreEnvironmentsRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getTagMatchPolicy,
+                ListCoreEnvironmentsRequest::setTagMatchPolicy));
+        builder.<ListCoreEnvironmentsRequest.MatchTypeEnum>withRequestField("match_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreEnvironmentsRequest.MatchTypeEnum.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getMatchType,
+                ListCoreEnvironmentsRequest::setMatchType));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getLimit, ListCoreEnvironmentsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreEnvironmentsRequest::getOffset, ListCoreEnvironmentsRequest::setOffset));
 
         // response
 
@@ -1729,6 +3593,34 @@ public class AgentArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(UUID.class),
             f -> f.withMarshaller(ListCoreGatewaysRequest::getGatewayId, ListCoreGatewaysRequest::setGatewayId));
+        builder.<List<String>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreGatewaysRequest::getTagKeyExists, ListCoreGatewaysRequest::setTagKeyExists));
+        builder.<Boolean>withRequestField("policy_engine",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListCoreGatewaysRequest::getPolicyEngine, ListCoreGatewaysRequest::setPolicyEngine));
+        builder.<List<String>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreGatewaysRequest::getTagKeyMatches,
+                ListCoreGatewaysRequest::setTagKeyMatches));
+        builder.<List<String>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreGatewaysRequest::getTagValueMatches,
+                ListCoreGatewaysRequest::setTagValueMatches));
+        builder.<ListCoreGatewaysRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreGatewaysRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreGatewaysRequest::getTagMatchPolicy,
+                ListCoreGatewaysRequest::setTagMatchPolicy));
         builder.<Integer>withRequestField("limit",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -1835,6 +3727,169 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListCoreManagedAgentByTagsRequest, ListCoreManagedAgentByTagsResponse> listCoreManagedAgentByTags =
+        genForListCoreManagedAgentByTags();
+
+    private static HttpRequestDef<ListCoreManagedAgentByTagsRequest, ListCoreManagedAgentByTagsResponse> genForListCoreManagedAgentByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreManagedAgentByTagsRequest, ListCoreManagedAgentByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListCoreManagedAgentByTagsRequest.class,
+                    ListCoreManagedAgentByTagsResponse.class)
+                .withName("ListCoreManagedAgentByTags")
+                .withUri("/v1/managed-agents/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreManagedAgentByTagsRequest::getOffset,
+                ListCoreManagedAgentByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreManagedAgentByTagsRequest::getLimit,
+                ListCoreManagedAgentByTagsRequest::setLimit));
+        builder.<ListCoreManagedAgentByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreManagedAgentByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreManagedAgentByTagsRequest::getBody,
+                ListCoreManagedAgentByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreManagedAgentTagsRequest, ListCoreManagedAgentTagsResponse> listCoreManagedAgentTags =
+        genForListCoreManagedAgentTags();
+
+    private static HttpRequestDef<ListCoreManagedAgentTagsRequest, ListCoreManagedAgentTagsResponse> genForListCoreManagedAgentTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreManagedAgentTagsRequest, ListCoreManagedAgentTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET, ListCoreManagedAgentTagsRequest.class, ListCoreManagedAgentTagsResponse.class)
+                .withName("ListCoreManagedAgentTags")
+                .withUri("/v1/managed-agents/{agent_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreManagedAgentTagsRequest::getAgentId,
+                ListCoreManagedAgentTagsRequest::setAgentId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreRuntimeByTagsRequest, ListCoreRuntimeByTagsResponse> listCoreRuntimeByTags =
+        genForListCoreRuntimeByTags();
+
+    private static HttpRequestDef<ListCoreRuntimeByTagsRequest, ListCoreRuntimeByTagsResponse> genForListCoreRuntimeByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreRuntimeByTagsRequest, ListCoreRuntimeByTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, ListCoreRuntimeByTagsRequest.class, ListCoreRuntimeByTagsResponse.class)
+            .withName("ListCoreRuntimeByTags")
+            .withUri("/v1/runtimes/resource-instances/filter")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeByTagsRequest::getOffset, ListCoreRuntimeByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeByTagsRequest::getLimit, ListCoreRuntimeByTagsRequest::setLimit));
+        builder.<ListRuntimesByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListRuntimesByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreRuntimeByTagsRequest::getBody, ListCoreRuntimeByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreRuntimeEndpointByTagsRequest, ListCoreRuntimeEndpointByTagsResponse> listCoreRuntimeEndpointByTags =
+        genForListCoreRuntimeEndpointByTags();
+
+    private static HttpRequestDef<ListCoreRuntimeEndpointByTagsRequest, ListCoreRuntimeEndpointByTagsResponse> genForListCoreRuntimeEndpointByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreRuntimeEndpointByTagsRequest, ListCoreRuntimeEndpointByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListCoreRuntimeEndpointByTagsRequest.class,
+                    ListCoreRuntimeEndpointByTagsResponse.class)
+                .withName("ListCoreRuntimeEndpointByTags")
+                .withUri("/v1/runtime-endpoints/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeEndpointByTagsRequest::getOffset,
+                ListCoreRuntimeEndpointByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeEndpointByTagsRequest::getLimit,
+                ListCoreRuntimeEndpointByTagsRequest::setLimit));
+        builder.<ListRuntimeEndpointsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListRuntimeEndpointsByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreRuntimeEndpointByTagsRequest::getBody,
+                ListCoreRuntimeEndpointByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreRuntimeEndpointTagsRequest, ListCoreRuntimeEndpointTagsResponse> listCoreRuntimeEndpointTags =
+        genForListCoreRuntimeEndpointTags();
+
+    private static HttpRequestDef<ListCoreRuntimeEndpointTagsRequest, ListCoreRuntimeEndpointTagsResponse> genForListCoreRuntimeEndpointTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreRuntimeEndpointTagsRequest, ListCoreRuntimeEndpointTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListCoreRuntimeEndpointTagsRequest.class,
+                    ListCoreRuntimeEndpointTagsResponse.class)
+                .withName("ListCoreRuntimeEndpointTags")
+                .withUri("/v1/runtime-endpoints/{endpoint_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("endpoint_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreRuntimeEndpointTagsRequest::getEndpointId,
+                ListCoreRuntimeEndpointTagsRequest::setEndpointId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListCoreRuntimeEndpointsRequest, ListCoreRuntimeEndpointsResponse> listCoreRuntimeEndpoints =
         genForListCoreRuntimeEndpoints();
 
@@ -1890,6 +3945,57 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(ListCoreRuntimeEndpointsRequest.TagMatchPolicyEnum.class),
             f -> f.withMarshaller(ListCoreRuntimeEndpointsRequest::getTagMatchPolicy,
                 ListCoreRuntimeEndpointsRequest::setTagMatchPolicy));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreRuntimeSpecsRequest, ListCoreRuntimeSpecsResponse> listCoreRuntimeSpecs =
+        genForListCoreRuntimeSpecs();
+
+    private static HttpRequestDef<ListCoreRuntimeSpecsRequest, ListCoreRuntimeSpecsResponse> genForListCoreRuntimeSpecs() {
+        // basic
+        HttpRequestDef.Builder<ListCoreRuntimeSpecsRequest, ListCoreRuntimeSpecsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListCoreRuntimeSpecsRequest.class, ListCoreRuntimeSpecsResponse.class)
+            .withName("ListCoreRuntimeSpecs")
+            .withUri("/v1/core/runtime-specs")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeSpecsRequest::getOffset, ListCoreRuntimeSpecsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreRuntimeSpecsRequest::getLimit, ListCoreRuntimeSpecsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreRuntimeTagsRequest, ListCoreRuntimeTagsResponse> listCoreRuntimeTags =
+        genForListCoreRuntimeTags();
+
+    private static HttpRequestDef<ListCoreRuntimeTagsRequest, ListCoreRuntimeTagsResponse> genForListCoreRuntimeTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreRuntimeTagsRequest, ListCoreRuntimeTagsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListCoreRuntimeTagsRequest.class, ListCoreRuntimeTagsResponse.class)
+                .withName("ListCoreRuntimeTags")
+                .withUri("/v1/runtimes/{runtime_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("runtime_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreRuntimeTagsRequest::getRuntimeId, ListCoreRuntimeTagsRequest::setRuntimeId));
 
         // response
 
@@ -1963,6 +4069,34 @@ public class AgentArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListCoreRuntimesRequest::getLimit, ListCoreRuntimesRequest::setLimit));
+        builder.<List<String>>withRequestField("tag_key_exists",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreRuntimesRequest::getTagKeyExists, ListCoreRuntimesRequest::setTagKeyExists));
+        builder.<List<String>>withRequestField("tag_key_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreRuntimesRequest::getTagKeyMatches,
+                ListCoreRuntimesRequest::setTagKeyMatches));
+        builder.<List<String>>withRequestField("tag_value_matches",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreRuntimesRequest::getTagValueMatches,
+                ListCoreRuntimesRequest::setTagValueMatches));
+        builder.<ListCoreRuntimesRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreRuntimesRequest.TagMatchPolicyEnum.class),
+            f -> f.withMarshaller(ListCoreRuntimesRequest::getTagMatchPolicy,
+                ListCoreRuntimesRequest::setTagMatchPolicy));
+        builder.<ListCoreRuntimesRequest.MatchTypeEnum>withRequestField("match_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListCoreRuntimesRequest.MatchTypeEnum.class),
+            f -> f.withMarshaller(ListCoreRuntimesRequest::getMatchType, ListCoreRuntimesRequest::setMatchType));
 
         // response
 
@@ -1996,6 +4130,39 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListCoreSpaceBuiltinStrategiesRequest::getOffset,
                 ListCoreSpaceBuiltinStrategiesRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreSpaceByTagsRequest, ListCoreSpaceByTagsResponse> listCoreSpaceByTags =
+        genForListCoreSpaceByTags();
+
+    private static HttpRequestDef<ListCoreSpaceByTagsRequest, ListCoreSpaceByTagsResponse> genForListCoreSpaceByTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreSpaceByTagsRequest, ListCoreSpaceByTagsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, ListCoreSpaceByTagsRequest.class, ListCoreSpaceByTagsResponse.class)
+                .withName("ListCoreSpaceByTags")
+                .withUri("/v1/memory-space/resource-instances/filter")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreSpaceByTagsRequest::getOffset, ListCoreSpaceByTagsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreSpaceByTagsRequest::getLimit, ListCoreSpaceByTagsRequest::setLimit));
+        builder.<ListCoreSpacesByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListCoreSpacesByTagsRequestBody.class),
+            f -> f.withMarshaller(ListCoreSpaceByTagsRequest::getBody, ListCoreSpaceByTagsRequest::setBody));
 
         // response
 
@@ -2085,10 +4252,10 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListCoreSpaceMemoriesRequest::getAssistantId,
                 ListCoreSpaceMemoriesRequest::setAssistantId));
-        builder.<UUID>withRequestField("session_id",
+        builder.<String>withRequestField("session_id",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(UUID.class),
+            TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListCoreSpaceMemoriesRequest::getSessionId,
                 ListCoreSpaceMemoriesRequest::setSessionId));
         builder.<Long>withRequestField("start_time",
@@ -2129,6 +4296,29 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListCoreSpaceTagsRequest, ListCoreSpaceTagsResponse> listCoreSpaceTags =
+        genForListCoreSpaceTags();
+
+    private static HttpRequestDef<ListCoreSpaceTagsRequest, ListCoreSpaceTagsResponse> genForListCoreSpaceTags() {
+        // basic
+        HttpRequestDef.Builder<ListCoreSpaceTagsRequest, ListCoreSpaceTagsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListCoreSpaceTagsRequest.class, ListCoreSpaceTagsResponse.class)
+                .withName("ListCoreSpaceTags")
+                .withUri("/v1/memory-space/{space_id}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("space_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ListCoreSpaceTagsRequest::getSpaceId, ListCoreSpaceTagsRequest::setSpaceId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListCoreSpacesRequest, ListCoreSpacesResponse> listCoreSpaces =
         genForListCoreSpaces();
 
@@ -2151,20 +4341,20 @@ public class AgentArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListCoreSpacesRequest::getOffset, ListCoreSpacesRequest::setOffset));
-        builder.<String>withRequestField("tag_key_exists",
+        builder.<List<String>>withRequestField("tag_key_exists",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreSpacesRequest::getTagKeyExists, ListCoreSpacesRequest::setTagKeyExists));
-        builder.<String>withRequestField("tag_key_matches",
+        builder.<List<String>>withRequestField("tag_key_matches",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreSpacesRequest::getTagKeyMatches, ListCoreSpacesRequest::setTagKeyMatches));
-        builder.<String>withRequestField("tag_value_matches",
+        builder.<List<String>>withRequestField("tag_value_matches",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(List.class),
             f -> f.withMarshaller(ListCoreSpacesRequest::getTagValueMatches,
                 ListCoreSpacesRequest::setTagValueMatches));
         builder.<ListCoreSpacesRequest.TagMatchPolicyEnum>withRequestField("tag_match_policy",
@@ -2172,6 +4362,60 @@ public class AgentArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(ListCoreSpacesRequest.TagMatchPolicyEnum.class),
             f -> f.withMarshaller(ListCoreSpacesRequest::getTagMatchPolicy, ListCoreSpacesRequest::setTagMatchPolicy));
+        builder.<List<UUID>>withRequestField("id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreSpacesRequest::getId, ListCoreSpacesRequest::setId));
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreSpacesRequest::getName, ListCoreSpacesRequest::setName));
+        builder.<List<ListCoreSpacesRequest.StatusEnum>>withRequestField("status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListCoreSpacesRequest::getStatus, ListCoreSpacesRequest::setStatus));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListCoreToolSupportedFeaturesRequest, ListCoreToolSupportedFeaturesResponse> listCoreToolSupportedFeatures =
+        genForListCoreToolSupportedFeatures();
+
+    private static HttpRequestDef<ListCoreToolSupportedFeaturesRequest, ListCoreToolSupportedFeaturesResponse> genForListCoreToolSupportedFeatures() {
+        // basic
+        HttpRequestDef.Builder<ListCoreToolSupportedFeaturesRequest, ListCoreToolSupportedFeaturesResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListCoreToolSupportedFeaturesRequest.class,
+                    ListCoreToolSupportedFeaturesResponse.class)
+                .withName("ListCoreToolSupportedFeatures")
+                .withUri("/v1/core/tool-supported-features")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("tool_id",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCoreToolSupportedFeaturesRequest::getToolId,
+                ListCoreToolSupportedFeaturesRequest::setToolId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreToolSupportedFeaturesRequest::getLimit,
+                ListCoreToolSupportedFeaturesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListCoreToolSupportedFeaturesRequest::getOffset,
+                ListCoreToolSupportedFeaturesRequest::setOffset));
 
         // response
 
@@ -2451,6 +4695,188 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowCoreAgentRequest, ShowCoreAgentResponse> showCoreAgent =
+        genForShowCoreAgent();
+
+    private static HttpRequestDef<ShowCoreAgentRequest, ShowCoreAgentResponse> genForShowCoreAgent() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreAgentRequest, ShowCoreAgentResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowCoreAgentRequest.class, ShowCoreAgentResponse.class)
+                .withName("ShowCoreAgent")
+                .withUri("/v1/core/agents/{agent_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreAgentRequest::getAgentId, ShowCoreAgentRequest::setAgentId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreAgentVersionRequest, ShowCoreAgentVersionResponse> showCoreAgentVersion =
+        genForShowCoreAgentVersion();
+
+    private static HttpRequestDef<ShowCoreAgentVersionRequest, ShowCoreAgentVersionResponse> genForShowCoreAgentVersion() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreAgentVersionRequest, ShowCoreAgentVersionResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowCoreAgentVersionRequest.class, ShowCoreAgentVersionResponse.class)
+            .withName("ShowCoreAgentVersion")
+            .withUri("/v1/core/agents/{agent_id}/versions/{version}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreAgentVersionRequest::getAgentId, ShowCoreAgentVersionRequest::setAgentId));
+        builder.<String>withRequestField("version",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowCoreAgentVersionRequest::getVersion, ShowCoreAgentVersionRequest::setVersion));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreBrowserRequest, ShowCoreBrowserResponse> showCoreBrowser =
+        genForShowCoreBrowser();
+
+    private static HttpRequestDef<ShowCoreBrowserRequest, ShowCoreBrowserResponse> genForShowCoreBrowser() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreBrowserRequest, ShowCoreBrowserResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowCoreBrowserRequest.class, ShowCoreBrowserResponse.class)
+                .withName("ShowCoreBrowser")
+                .withUri("/v1/core/browsers/{browser_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowCoreBrowserRequest::getBrowserId, ShowCoreBrowserRequest::setBrowserId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreBrowserNumsByTagsRequest, ShowCoreBrowserNumsByTagsResponse> showCoreBrowserNumsByTags =
+        genForShowCoreBrowserNumsByTags();
+
+    private static HttpRequestDef<ShowCoreBrowserNumsByTagsRequest, ShowCoreBrowserNumsByTagsResponse> genForShowCoreBrowserNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreBrowserNumsByTagsRequest, ShowCoreBrowserNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreBrowserNumsByTagsRequest.class,
+                    ShowCoreBrowserNumsByTagsResponse.class)
+                .withName("ShowCoreBrowserNumsByTags")
+                .withUri("/v1/browsers/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreBrowserNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreBrowserNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreBrowserNumsByTagsRequest::getBody,
+                ShowCoreBrowserNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreBrowserProfileRequest, ShowCoreBrowserProfileResponse> showCoreBrowserProfile =
+        genForShowCoreBrowserProfile();
+
+    private static HttpRequestDef<ShowCoreBrowserProfileRequest, ShowCoreBrowserProfileResponse> genForShowCoreBrowserProfile() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreBrowserProfileRequest, ShowCoreBrowserProfileResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowCoreBrowserProfileRequest.class, ShowCoreBrowserProfileResponse.class)
+            .withName("ShowCoreBrowserProfile")
+            .withUri("/v1/core/browser-profiles/{profile_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("profile_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreBrowserProfileRequest::getProfileId,
+                ShowCoreBrowserProfileRequest::setProfileId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreBrowserProfileNumsByTagsRequest, ShowCoreBrowserProfileNumsByTagsResponse> showCoreBrowserProfileNumsByTags =
+        genForShowCoreBrowserProfileNumsByTags();
+
+    private static HttpRequestDef<ShowCoreBrowserProfileNumsByTagsRequest, ShowCoreBrowserProfileNumsByTagsResponse> genForShowCoreBrowserProfileNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreBrowserProfileNumsByTagsRequest, ShowCoreBrowserProfileNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreBrowserProfileNumsByTagsRequest.class,
+                    ShowCoreBrowserProfileNumsByTagsResponse.class)
+                .withName("ShowCoreBrowserProfileNumsByTags")
+                .withUri("/v1/browser-profiles/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreBrowserProfileNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreBrowserProfileNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreBrowserProfileNumsByTagsRequest::getBody,
+                ShowCoreBrowserProfileNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreBrowserSessionRequest, ShowCoreBrowserSessionResponse> showCoreBrowserSession =
+        genForShowCoreBrowserSession();
+
+    private static HttpRequestDef<ShowCoreBrowserSessionRequest, ShowCoreBrowserSessionResponse> genForShowCoreBrowserSession() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreBrowserSessionRequest, ShowCoreBrowserSessionResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowCoreBrowserSessionRequest.class, ShowCoreBrowserSessionResponse.class)
+            .withName("ShowCoreBrowserSession")
+            .withUri("/v1/core/browser/{browser_id}/sessions/{session_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowCoreBrowserSessionRequest::getBrowserId,
+                ShowCoreBrowserSessionRequest::setBrowserId));
+        builder.<UUID>withRequestField("session_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreBrowserSessionRequest::getSessionId,
+                ShowCoreBrowserSessionRequest::setSessionId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowCoreCodeInterpreterRequest, ShowCoreCodeInterpreterResponse> showCoreCodeInterpreter =
         genForShowCoreCodeInterpreter();
 
@@ -2469,6 +4895,84 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(UUID.class),
             f -> f.withMarshaller(ShowCoreCodeInterpreterRequest::getCodeInterpreterId,
                 ShowCoreCodeInterpreterRequest::setCodeInterpreterId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreCodeInterpreterNumsByTagsRequest, ShowCoreCodeInterpreterNumsByTagsResponse> showCoreCodeInterpreterNumsByTags =
+        genForShowCoreCodeInterpreterNumsByTags();
+
+    private static HttpRequestDef<ShowCoreCodeInterpreterNumsByTagsRequest, ShowCoreCodeInterpreterNumsByTagsResponse> genForShowCoreCodeInterpreterNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreCodeInterpreterNumsByTagsRequest, ShowCoreCodeInterpreterNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreCodeInterpreterNumsByTagsRequest.class,
+                    ShowCoreCodeInterpreterNumsByTagsResponse.class)
+                .withName("ShowCoreCodeInterpreterNumsByTags")
+                .withUri("/v1/code-interpreters/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreCodeInterpreterNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreCodeInterpreterNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreCodeInterpreterNumsByTagsRequest::getBody,
+                ShowCoreCodeInterpreterNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreEnvironmentRequest, ShowCoreEnvironmentResponse> showCoreEnvironment =
+        genForShowCoreEnvironment();
+
+    private static HttpRequestDef<ShowCoreEnvironmentRequest, ShowCoreEnvironmentResponse> genForShowCoreEnvironment() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreEnvironmentRequest, ShowCoreEnvironmentResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowCoreEnvironmentRequest.class, ShowCoreEnvironmentResponse.class)
+                .withName("ShowCoreEnvironment")
+                .withUri("/v1/core/environments/{environment_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreEnvironmentRequest::getEnvironmentId,
+                ShowCoreEnvironmentRequest::setEnvironmentId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreEnvironmentNumsByTagsRequest, ShowCoreEnvironmentNumsByTagsResponse> showCoreEnvironmentNumsByTags =
+        genForShowCoreEnvironmentNumsByTags();
+
+    private static HttpRequestDef<ShowCoreEnvironmentNumsByTagsRequest, ShowCoreEnvironmentNumsByTagsResponse> genForShowCoreEnvironmentNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreEnvironmentNumsByTagsRequest, ShowCoreEnvironmentNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreEnvironmentNumsByTagsRequest.class,
+                    ShowCoreEnvironmentNumsByTagsResponse.class)
+                .withName("ShowCoreEnvironmentNumsByTags")
+                .withUri("/v1/environments/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreEnvironmentNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreEnvironmentNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreEnvironmentNumsByTagsRequest::getBody,
+                ShowCoreEnvironmentNumsByTagsRequest::setBody));
 
         // response
 
@@ -2608,6 +5112,33 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowCoreManagedAgentNumsByTagsRequest, ShowCoreManagedAgentNumsByTagsResponse> showCoreManagedAgentNumsByTags =
+        genForShowCoreManagedAgentNumsByTags();
+
+    private static HttpRequestDef<ShowCoreManagedAgentNumsByTagsRequest, ShowCoreManagedAgentNumsByTagsResponse> genForShowCoreManagedAgentNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreManagedAgentNumsByTagsRequest, ShowCoreManagedAgentNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreManagedAgentNumsByTagsRequest.class,
+                    ShowCoreManagedAgentNumsByTagsResponse.class)
+                .withName("ShowCoreManagedAgentNumsByTags")
+                .withUri("/v1/managed-agents/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreManagedAgentNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreManagedAgentNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreManagedAgentNumsByTagsRequest::getBody,
+                ShowCoreManagedAgentNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowCoreRuntimeRequest, ShowCoreRuntimeResponse> showCoreRuntime =
         genForShowCoreRuntime();
 
@@ -2666,6 +5197,60 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowCoreRuntimeEndpointNumsByTagsRequest, ShowCoreRuntimeEndpointNumsByTagsResponse> showCoreRuntimeEndpointNumsByTags =
+        genForShowCoreRuntimeEndpointNumsByTags();
+
+    private static HttpRequestDef<ShowCoreRuntimeEndpointNumsByTagsRequest, ShowCoreRuntimeEndpointNumsByTagsResponse> genForShowCoreRuntimeEndpointNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreRuntimeEndpointNumsByTagsRequest, ShowCoreRuntimeEndpointNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreRuntimeEndpointNumsByTagsRequest.class,
+                    ShowCoreRuntimeEndpointNumsByTagsResponse.class)
+                .withName("ShowCoreRuntimeEndpointNumsByTags")
+                .withUri("/v1/runtime-endpoints/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreRuntimeEndpointsNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreRuntimeEndpointsNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreRuntimeEndpointNumsByTagsRequest::getBody,
+                ShowCoreRuntimeEndpointNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreRuntimeNumsByTagsRequest, ShowCoreRuntimeNumsByTagsResponse> showCoreRuntimeNumsByTags =
+        genForShowCoreRuntimeNumsByTags();
+
+    private static HttpRequestDef<ShowCoreRuntimeNumsByTagsRequest, ShowCoreRuntimeNumsByTagsResponse> genForShowCoreRuntimeNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreRuntimeNumsByTagsRequest, ShowCoreRuntimeNumsByTagsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ShowCoreRuntimeNumsByTagsRequest.class,
+                    ShowCoreRuntimeNumsByTagsResponse.class)
+                .withName("ShowCoreRuntimeNumsByTags")
+                .withUri("/v1/runtimes/resource-instances/count")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreRuntimesNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreRuntimesNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreRuntimeNumsByTagsRequest::getBody,
+                ShowCoreRuntimeNumsByTagsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowCoreSpaceRequest, ShowCoreSpaceResponse> showCoreSpace =
         genForShowCoreSpace();
 
@@ -2711,6 +5296,29 @@ public class AgentArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UUID.class),
             f -> f.withMarshaller(ShowCoreSpaceJobRequest::getJobId, ShowCoreSpaceJobRequest::setJobId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreSpaceNumsByTagsRequest, ShowCoreSpaceNumsByTagsResponse> showCoreSpaceNumsByTags =
+        genForShowCoreSpaceNumsByTags();
+
+    private static HttpRequestDef<ShowCoreSpaceNumsByTagsRequest, ShowCoreSpaceNumsByTagsResponse> genForShowCoreSpaceNumsByTags() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreSpaceNumsByTagsRequest, ShowCoreSpaceNumsByTagsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, ShowCoreSpaceNumsByTagsRequest.class, ShowCoreSpaceNumsByTagsResponse.class)
+            .withName("ShowCoreSpaceNumsByTags")
+            .withUri("/v1/memory-space/resource-instances/count")
+            .withContentType("application/json");
+
+        // requests
+        builder.<ShowCoreSpaceNumsByTagsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowCoreSpaceNumsByTagsRequestBody.class),
+            f -> f.withMarshaller(ShowCoreSpaceNumsByTagsRequest::getBody, ShowCoreSpaceNumsByTagsRequest::setBody));
 
         // response
 
@@ -2801,6 +5409,36 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<StopCoreBrowserSessionRequest, StopCoreBrowserSessionResponse> stopCoreBrowserSession =
+        genForStopCoreBrowserSession();
+
+    private static HttpRequestDef<StopCoreBrowserSessionRequest, StopCoreBrowserSessionResponse> genForStopCoreBrowserSession() {
+        // basic
+        HttpRequestDef.Builder<StopCoreBrowserSessionRequest, StopCoreBrowserSessionResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, StopCoreBrowserSessionRequest.class, StopCoreBrowserSessionResponse.class)
+            .withName("StopCoreBrowserSession")
+            .withUri("/v1/core/browser/{browser_id}/sessions/{session_id}/stop")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(StopCoreBrowserSessionRequest::getBrowserId,
+                StopCoreBrowserSessionRequest::setBrowserId));
+        builder.<UUID>withRequestField("session_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(StopCoreBrowserSessionRequest::getSessionId,
+                StopCoreBrowserSessionRequest::setSessionId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<SyncCoreGatewayTargetsRequest, SyncCoreGatewayTargetsResponse> syncCoreGatewayTargets =
         genForSyncCoreGatewayTargets();
 
@@ -2824,6 +5462,62 @@ public class AgentArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(SyncCoreGatewayTargetsRequestBody.class),
             f -> f.withMarshaller(SyncCoreGatewayTargetsRequest::getBody, SyncCoreGatewayTargetsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCoreAgentRequest, UpdateCoreAgentResponse> updateCoreAgent =
+        genForUpdateCoreAgent();
+
+    private static HttpRequestDef<UpdateCoreAgentRequest, UpdateCoreAgentResponse> genForUpdateCoreAgent() {
+        // basic
+        HttpRequestDef.Builder<UpdateCoreAgentRequest, UpdateCoreAgentResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, UpdateCoreAgentRequest.class, UpdateCoreAgentResponse.class)
+                .withName("UpdateCoreAgent")
+                .withUri("/v1/core/agents/{agent_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreAgentRequest::getAgentId, UpdateCoreAgentRequest::setAgentId));
+        builder.<UpdateAgentRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateAgentRequestBody.class),
+            f -> f.withMarshaller(UpdateCoreAgentRequest::getBody, UpdateCoreAgentRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCoreBrowserRequest, UpdateCoreBrowserResponse> updateCoreBrowser =
+        genForUpdateCoreBrowser();
+
+    private static HttpRequestDef<UpdateCoreBrowserRequest, UpdateCoreBrowserResponse> genForUpdateCoreBrowser() {
+        // basic
+        HttpRequestDef.Builder<UpdateCoreBrowserRequest, UpdateCoreBrowserResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, UpdateCoreBrowserRequest.class, UpdateCoreBrowserResponse.class)
+                .withName("UpdateCoreBrowser")
+                .withUri("/v1/core/browsers/{browser_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("browser_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateCoreBrowserRequest::getBrowserId, UpdateCoreBrowserRequest::setBrowserId));
+        builder.<UpdateCoreBrowserRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateCoreBrowserRequestBody.class),
+            f -> f.withMarshaller(UpdateCoreBrowserRequest::getBody, UpdateCoreBrowserRequest::setBody));
 
         // response
 
@@ -2857,6 +5551,35 @@ public class AgentArtsMeta {
             TypeCasts.uncheckedConversion(UpdateCoreCodeInterpreterRequestBody.class),
             f -> f.withMarshaller(UpdateCoreCodeInterpreterRequest::getBody,
                 UpdateCoreCodeInterpreterRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCoreEnvironmentRequest, UpdateCoreEnvironmentResponse> updateCoreEnvironment =
+        genForUpdateCoreEnvironment();
+
+    private static HttpRequestDef<UpdateCoreEnvironmentRequest, UpdateCoreEnvironmentResponse> genForUpdateCoreEnvironment() {
+        // basic
+        HttpRequestDef.Builder<UpdateCoreEnvironmentRequest, UpdateCoreEnvironmentResponse> builder = HttpRequestDef
+            .builder(HttpMethod.PUT, UpdateCoreEnvironmentRequest.class, UpdateCoreEnvironmentResponse.class)
+            .withName("UpdateCoreEnvironment")
+            .withUri("/v1/core/environments/{environment_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("environment_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreEnvironmentRequest::getEnvironmentId,
+                UpdateCoreEnvironmentRequest::setEnvironmentId));
+        builder.<UpdateEnvironmentRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateEnvironmentRequestBody.class),
+            f -> f.withMarshaller(UpdateCoreEnvironmentRequest::getBody, UpdateCoreEnvironmentRequest::setBody));
 
         // response
 
@@ -3229,7 +5952,7 @@ public class AgentArtsMeta {
                     CreateOpsAgentObservationResponse.class)
                 .withName("CreateOpsAgentObservation")
                 .withUri("/v1/ops/observation/agents")
-                .withContentType("application/json;charset=utf-8");
+                .withContentType("application/json");
 
         // requests
         builder.<CreateOpsAgentObservationRequestBody>withRequestField("body",
@@ -3357,7 +6080,7 @@ public class AgentArtsMeta {
                     UpdateOpsAgentObservationResponse.class)
                 .withName("UpdateOpsAgentObservation")
                 .withUri("/v1/ops/observation/agents/{agent_id}")
-                .withContentType("application/json;charset=utf-8");
+                .withContentType("application/json");
 
         // requests
         builder.<String>withRequestField("agent_id",
@@ -6648,7 +9371,7 @@ public class AgentArtsMeta {
             .builder(HttpMethod.POST, ShowOpsAgentMetricGaugeRequest.class, ShowOpsAgentMetricGaugeResponse.class)
             .withName("ShowOpsAgentMetricGauge")
             .withUri("/v1/ops/observation/agents/metric/gauge")
-            .withContentType("application/json;charset=utf-8");
+            .withContentType("application/json");
 
         // requests
         builder.<ShowOpsAgentMetricTypeRequestBody>withRequestField("body",
@@ -6671,7 +9394,7 @@ public class AgentArtsMeta {
             .builder(HttpMethod.POST, ShowOpsAgentMetricTopNRequest.class, ShowOpsAgentMetricTopNResponse.class)
             .withName("ShowOpsAgentMetricTopN")
             .withUri("/v1/ops/observation/agents/metric/topn")
-            .withContentType("application/json;charset=utf-8");
+            .withContentType("application/json");
 
         // requests
         builder.<ShowOpsAgentMetricTopNRequestBody>withRequestField("body",
@@ -6694,7 +9417,7 @@ public class AgentArtsMeta {
             .builder(HttpMethod.POST, ShowOpsAgentMetricTrendRequest.class, ShowOpsAgentMetricTrendResponse.class)
             .withName("ShowOpsAgentMetricTrend")
             .withUri("/v1/ops/observation/agents/metric/trend")
-            .withContentType("application/json;charset=utf-8");
+            .withContentType("application/json");
 
         // requests
         builder.<ShowOpsAgentMetricTrendRequestBody>withRequestField("body",
@@ -7246,7 +9969,7 @@ public class AgentArtsMeta {
             HttpRequestDef.builder(HttpMethod.POST, ListOpsSessionRequest.class, ListOpsSessionResponse.class)
                 .withName("ListOpsSession")
                 .withUri("/v1/ops/observation/sessions")
-                .withContentType("application/json;charset=utf-8");
+                .withContentType("application/json");
 
         // requests
         builder.<ListOpsSessionRequestBody>withRequestField("body",
@@ -7519,12 +10242,6 @@ public class AgentArtsMeta {
                 CheckOpsEvaluationTaskNameRequest::setTaskName));
 
         // response
-        builder.<Object>withResponseField("body",
-            LocationType.Body,
-            FieldExistence.NULL_IGNORE,
-            Object.class,
-            f -> f.withMarshaller(CheckOpsEvaluationTaskNameResponse::getBody,
-                CheckOpsEvaluationTaskNameResponse::setBody));
 
         return builder.build();
     }
@@ -8168,7 +10885,7 @@ public class AgentArtsMeta {
             HttpRequestDef.builder(HttpMethod.POST, ListOpsTraceRequest.class, ListOpsTraceResponse.class)
                 .withName("ListOpsTrace")
                 .withUri("/v1/ops/observation/traces")
-                .withContentType("application/json;charset=utf-8");
+                .withContentType("application/json");
 
         // requests
         builder.<ListOpsTraceRequestBody>withRequestField("body",
@@ -8213,7 +10930,7 @@ public class AgentArtsMeta {
             HttpRequestDef.builder(HttpMethod.POST, TagOpsTraceLabelRequest.class, TagOpsTraceLabelResponse.class)
                 .withName("TagOpsTraceLabel")
                 .withUri("/v1/ops/observation/traces/{trace_id}/label")
-                .withContentType("application/json;charset=utf-8");
+                .withContentType("application/json");
 
         // requests
         builder.<String>withRequestField("trace_id",
@@ -8226,35 +10943,6 @@ public class AgentArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(TagOpsTraceLabelRequestBody.class),
             f -> f.withMarshaller(TagOpsTraceLabelRequest::getBody, TagOpsTraceLabelRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<UpdateOpsTraceFeedbackRequest, UpdateOpsTraceFeedbackResponse> updateOpsTraceFeedback =
-        genForUpdateOpsTraceFeedback();
-
-    private static HttpRequestDef<UpdateOpsTraceFeedbackRequest, UpdateOpsTraceFeedbackResponse> genForUpdateOpsTraceFeedback() {
-        // basic
-        HttpRequestDef.Builder<UpdateOpsTraceFeedbackRequest, UpdateOpsTraceFeedbackResponse> builder = HttpRequestDef
-            .builder(HttpMethod.PUT, UpdateOpsTraceFeedbackRequest.class, UpdateOpsTraceFeedbackResponse.class)
-            .withName("UpdateOpsTraceFeedback")
-            .withUri("/v1/ops/observation/traces/{trace_id}/feedback")
-            .withContentType("application/json;charset=utf-8");
-
-        // requests
-        builder.<String>withRequestField("trace_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(UpdateOpsTraceFeedbackRequest::getTraceId,
-                UpdateOpsTraceFeedbackRequest::setTraceId));
-        builder.<UpdateOpsTraceFeedbackRequestBody>withRequestField("body",
-            LocationType.Body,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(UpdateOpsTraceFeedbackRequestBody.class),
-            f -> f.withMarshaller(UpdateOpsTraceFeedbackRequest::getBody, UpdateOpsTraceFeedbackRequest::setBody));
 
         // response
 

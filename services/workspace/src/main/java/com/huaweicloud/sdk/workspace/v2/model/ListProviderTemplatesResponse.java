@@ -15,9 +15,31 @@ import java.util.function.Consumer;
 public class ListProviderTemplatesResponse extends SdkResponse {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "total")
+
+    private Integer total;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "templates")
 
     private List<ProviderTemplateInfo> templates = null;
+
+    public ListProviderTemplatesResponse withTotal(Integer total) {
+        this.total = total;
+        return this;
+    }
+
+    /**
+     * 供应商模板总数。
+     * @return total
+     */
+    public Integer getTotal() {
+        return total;
+    }
+
+    public void setTotal(Integer total) {
+        this.total = total;
+    }
 
     public ListProviderTemplatesResponse withTemplates(List<ProviderTemplateInfo> templates) {
         this.templates = templates;
@@ -61,18 +83,19 @@ public class ListProviderTemplatesResponse extends SdkResponse {
             return false;
         }
         ListProviderTemplatesResponse that = (ListProviderTemplatesResponse) obj;
-        return Objects.equals(this.templates, that.templates);
+        return Objects.equals(this.total, that.total) && Objects.equals(this.templates, that.templates);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(templates);
+        return Objects.hash(total, templates);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListProviderTemplatesResponse {\n");
+        sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("    templates: ").append(toIndentedString(templates)).append("\n");
         sb.append("}");
         return sb.toString();

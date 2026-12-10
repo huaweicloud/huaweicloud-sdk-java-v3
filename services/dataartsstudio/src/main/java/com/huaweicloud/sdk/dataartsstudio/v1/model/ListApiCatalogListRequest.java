@@ -167,7 +167,7 @@ public class ListApiCatalogListRequest {
     }
 
     /**
-     * 查询起始坐标, 即跳过前X条数据。
+     * 查询起始坐标，即跳过前X条数据。
      * @return offset
      */
     public Integer getOffset() {
@@ -184,7 +184,7 @@ public class ListApiCatalogListRequest {
     }
 
     /**
-     * 查询条数, 即查询Y条数据。
+     * 查询条数，即查询Y条数据。
      * @return limit
      */
     public Integer getLimit() {

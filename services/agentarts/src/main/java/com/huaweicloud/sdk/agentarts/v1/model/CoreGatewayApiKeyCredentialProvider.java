@@ -21,7 +21,7 @@ public class CoreGatewayApiKeyCredentialProvider {
     private String providerName;
 
     /**
-     * **参数解释：** 凭证传递位置。 **约束限制：** 不涉及。 **取值范围：** - `header`: 通过 HTTP 请求头传递 API 密钥 - `query`: 通过 URL 查询参数传递 API 密钥 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证传递位置。 **约束限制：** 不涉及。 **取值范围：** - `header`: 通过 HTTP 请求头传递 API 密钥 - `query`: 通过 URL 查询参数传递 API 密钥 **默认取值：** header。 
      */
     public static final class CredentialLocationEnum {
 
@@ -111,7 +111,7 @@ public class CoreGatewayApiKeyCredentialProvider {
     }
 
     /**
-     * **参数解释：** 凭证提供者名称。 **约束限制：** 不涉及。 **取值范围：** 长度为 1-56 个字符，由字母、数字、下划线或短横线组成的、长度为1到56个字符的字符串，符合正则条件^[a-zA-Z0-9_-]{1,56}$。 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证提供者名称。 **约束限制：** 不涉及。 **取值范围：** 由字母、数字、下划线或短横线组成的、长度为1-56个字符的字符串，符合正则条件^[a-zA-Z0-9_-]{1,56}$。 **默认取值：** 不涉及。 
      * @return providerName
      */
     public String getProviderName() {
@@ -128,7 +128,7 @@ public class CoreGatewayApiKeyCredentialProvider {
     }
 
     /**
-     * **参数解释：** 凭证传递位置。 **约束限制：** 不涉及。 **取值范围：** - `header`: 通过 HTTP 请求头传递 API 密钥 - `query`: 通过 URL 查询参数传递 API 密钥 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证传递位置。 **约束限制：** 不涉及。 **取值范围：** - `header`: 通过 HTTP 请求头传递 API 密钥 - `query`: 通过 URL 查询参数传递 API 密钥 **默认取值：** header。 
      * @return credentialLocation
      */
     public CredentialLocationEnum getCredentialLocation() {
@@ -162,7 +162,7 @@ public class CoreGatewayApiKeyCredentialProvider {
     }
 
     /**
-     * **参数解释：** 凭证前缀（如 \"Bearer \"）。 **约束限制：** 不涉及。 **取值范围：** 长度为 0-64 个字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证前缀（如 \"Bearer \"）。 **约束限制：** 不涉及。 **取值范围：** 长度为 0-64 个字符。 **默认取值：** \"Bearer \"。 
      * @return credentialPrefix
      */
     public String getCredentialPrefix() {

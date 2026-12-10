@@ -96,6 +96,9 @@ import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppRulesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppsReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAppsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAssistAuthConfigRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAssistAuthConfigsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteAssistAuthConfigsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopNamePolicyReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopNamePolicyRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchDeleteDesktopNamePolicyResponse;
@@ -152,6 +155,9 @@ import com.huaweicloud.sdk.workspace.v2.model.BatchLogoffDesktopsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchModifyQosVolumesReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchModifyQosVolumesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchModifyQosVolumesResponse;
+import com.huaweicloud.sdk.workspace.v2.model.BatchMoveDesktopsReq;
+import com.huaweicloud.sdk.workspace.v2.model.BatchMoveDesktopsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchMoveDesktopsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchOperateAppRulesReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchOperateAppsReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchOperateJobsReq;
@@ -164,6 +170,9 @@ import com.huaweicloud.sdk.workspace.v2.model.BatchRestoreSnapshotReq;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRunDesktopsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchRunDesktopsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchSetMaintenanceModeReq;
+import com.huaweicloud.sdk.workspace.v2.model.BatchStopDesktopProcessesReq;
+import com.huaweicloud.sdk.workspace.v2.model.BatchStopDesktopProcessesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.BatchStopDesktopProcessesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateAppAuthorizationsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateAppAuthorizationsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.BatchUpdateDesktopDomainRequest;
@@ -196,12 +205,16 @@ import com.huaweicloud.sdk.workspace.v2.model.CheckEdgeSiteResourcesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEnterpriseIdReq;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEnterpriseIdRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CheckEnterpriseIdResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CheckStatusRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CheckStatusResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CheckSysprepInfoRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CheckSysprepInfoRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.CheckSysprepInfoResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CloseDomainNewReq;
 import com.huaweicloud.sdk.workspace.v2.model.CloseDomainNewRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CloseDomainNewResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CountImagesByAgentVersionAndOsTypeRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CountImagesByAgentVersionAndOsTypeResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAccessPolicyReq;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAccessPolicyRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAccessPolicyResponse;
@@ -213,6 +226,9 @@ import com.huaweicloud.sdk.workspace.v2.model.CreateAndAuthorizeBucketResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAppRuleReq;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAppRuleRequest;
 import com.huaweicloud.sdk.workspace.v2.model.CreateAppRuleResponse;
+import com.huaweicloud.sdk.workspace.v2.model.CreateAssistAuthMethodConfigRequest;
+import com.huaweicloud.sdk.workspace.v2.model.CreateAssistAuthMethodConfigRequestBody;
+import com.huaweicloud.sdk.workspace.v2.model.CreateAssistAuthMethodConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.CreateBatchChangeOrderRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.CreateBucketCredentialReq;
 import com.huaweicloud.sdk.workspace.v2.model.CreateBucketCredentialRequest;
@@ -370,6 +386,9 @@ import com.huaweicloud.sdk.workspace.v2.model.DeleteTenantUpgradeStrategyRespons
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTerminalsBindingDesktopsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTerminalsBindingDesktopsRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteTerminalsBindingDesktopsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeRecordDetailsReq;
+import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeRecordDetailsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeRecordDetailsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeTaskRequest;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeTaskRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.DeleteUpgradeTaskResponse;
@@ -450,14 +469,16 @@ import com.huaweicloud.sdk.workspace.v2.model.ExportCertCsrFileRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertCsrFileResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertPemFileRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportCertPemFileResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopListNewRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopListNewResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ExportClientVersionUsersRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ExportClientVersionUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopUsageMetricNewRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopUsageMetricNewResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopVersionListRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportDesktopVersionListResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportHostsDetailRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportHostsDetailResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ExportImagesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ExportImagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportIpTemplateRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportIpTemplateResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportPolicyGroupsReq;
@@ -491,6 +512,7 @@ import com.huaweicloud.sdk.workspace.v2.model.ExportUsersNewRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportUsersNewResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ExportUsersTemplateRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ExportUsersTemplateResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ImageCountByAgentVersionReq;
 import com.huaweicloud.sdk.workspace.v2.model.ImportCertRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ImportCertResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ImportCertificatePemReq;
@@ -539,12 +561,19 @@ import com.huaweicloud.sdk.workspace.v2.model.ListApplyObjectsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListApplyObjectsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAppsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAppsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListAssistAuthConfigsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListAssistAuthConfigsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAvailabilityZonesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAvailabilityZonesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListAzsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListAzsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCertsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListCertsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionStatisticsReq;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionStatisticsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionStatisticsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionUsersRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListClientVersionUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillPackagesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillPackagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListCommonSkillResourcesRequest;
@@ -567,6 +596,8 @@ import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsByUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsByUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopPoolsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListDesktopProcessesRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListDesktopProcessesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopSnapshotRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopSnapshotResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListDesktopStatisticsByVersionRequest;
@@ -702,8 +733,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListScriptTasksRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptTasksResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListScriptsResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListSecurityGroupsRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListSecurityGroupsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSecurityPolicyControlResourcesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSecurityPolicyControlResourcesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListServersByHostIdRequest;
@@ -712,6 +741,10 @@ import com.huaweicloud.sdk.workspace.v2.model.ListSharerProductsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSharerProductsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSiteConfigsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSiteConfigsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationEventsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationEventsResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationsRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ListSkillInstallationsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillPackagesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillPackagesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillResourcesRequest;
@@ -720,8 +753,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListSkillsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSkillsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubnetBandwidthsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubnetBandwidthsResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListSubnetsRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListSubnetsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubscribeAiAssistantUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListSubscribeAiAssistantUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListTargetOfPolicyGroupRequest;
@@ -765,8 +796,6 @@ import com.huaweicloud.sdk.workspace.v2.model.ListUsersRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListUsersResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListVolumeProductInfoRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListVolumeProductInfoResponse;
-import com.huaweicloud.sdk.workspace.v2.model.ListVpcInfoRequest;
-import com.huaweicloud.sdk.workspace.v2.model.ListVpcInfoResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListWksEdgeSitesRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ListWksEdgeSitesResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ListWorkspacesRequest;
@@ -786,6 +815,8 @@ import com.huaweicloud.sdk.workspace.v2.model.ModifyWorkspaceAttributesReq;
 import com.huaweicloud.sdk.workspace.v2.model.OperateUserReq;
 import com.huaweicloud.sdk.workspace.v2.model.PreBatchAttachInstancesReq;
 import com.huaweicloud.sdk.workspace.v2.model.QueryDesktopByTagReq;
+import com.huaweicloud.sdk.workspace.v2.model.QuerySkillInstallationEventsReq;
+import com.huaweicloud.sdk.workspace.v2.model.QuerySkillInstallationsReq;
 import com.huaweicloud.sdk.workspace.v2.model.RebuildDesktopPoolReq;
 import com.huaweicloud.sdk.workspace.v2.model.RebuildDesktopPoolRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RebuildDesktopPoolResponse;
@@ -814,6 +845,9 @@ import com.huaweicloud.sdk.workspace.v2.model.RetryJobsResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RetryScriptExecutionReq;
 import com.huaweicloud.sdk.workspace.v2.model.RetryScriptExecutionRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RetryScriptExecutionResponse;
+import com.huaweicloud.sdk.workspace.v2.model.RetryUpgradeRecordDetailRequest;
+import com.huaweicloud.sdk.workspace.v2.model.RetryUpgradeRecordDetailRequestBody;
+import com.huaweicloud.sdk.workspace.v2.model.RetryUpgradeRecordDetailResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnGroupRequest;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnGroupResponse;
 import com.huaweicloud.sdk.workspace.v2.model.RunActionsOnWorkspaceJobRequest;
@@ -907,6 +941,8 @@ import com.huaweicloud.sdk.workspace.v2.model.ShowSkillPackageRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillPackageResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSkillResponse;
+import com.huaweicloud.sdk.workspace.v2.model.ShowSpeedLimitQuotasRequest;
+import com.huaweicloud.sdk.workspace.v2.model.ShowSpeedLimitQuotasResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSubnetBandwidthControlListRequest;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSubnetBandwidthControlListResponse;
 import com.huaweicloud.sdk.workspace.v2.model.ShowSysprepInfoRequest;
@@ -963,6 +999,9 @@ import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthConfigRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthMethodConfigRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateAuthMethodConfigResponse;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateCustomVersionConfigReq;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateCustomVersionConfigRequest;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateCustomVersionConfigResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDcVncRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDcVncRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateDcVncResponse;
@@ -1034,6 +1073,9 @@ import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillPackageResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillReq;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateSkillResponse;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateSpeedLimitQuotasReq;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateSpeedLimitQuotasRequest;
+import com.huaweicloud.sdk.workspace.v2.model.UpdateSpeedLimitQuotasResponse;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateStrategyApplyObjectsRequest;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateStrategyApplyObjectsRequestBody;
 import com.huaweicloud.sdk.workspace.v2.model.UpdateStrategyApplyObjectsResponse;
@@ -1595,6 +1637,16 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListInstanceStatisticsRequest::getAiAgentType,
                 ListInstanceStatisticsRequest::setAiAgentType));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListInstanceStatisticsRequest::getOffset, ListInstanceStatisticsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListInstanceStatisticsRequest::getLimit, ListInstanceStatisticsRequest::setLimit));
 
         // response
 
@@ -2516,6 +2568,82 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchDeleteAssistAuthConfigsRequest, BatchDeleteAssistAuthConfigsResponse> batchDeleteAssistAuthConfigs =
+        genForBatchDeleteAssistAuthConfigs();
+
+    private static HttpRequestDef<BatchDeleteAssistAuthConfigsRequest, BatchDeleteAssistAuthConfigsResponse> genForBatchDeleteAssistAuthConfigs() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteAssistAuthConfigsRequest, BatchDeleteAssistAuthConfigsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteAssistAuthConfigsRequest.class,
+                    BatchDeleteAssistAuthConfigsResponse.class)
+                .withName("BatchDeleteAssistAuthConfigs")
+                .withUri("/v2/{project_id}/assist-auth-config/batch-delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<BatchDeleteAssistAuthConfigRequest>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteAssistAuthConfigRequest.class),
+            f -> f.withMarshaller(BatchDeleteAssistAuthConfigsRequest::getBody,
+                BatchDeleteAssistAuthConfigsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CheckStatusRequest, CheckStatusResponse> checkStatus = genForCheckStatus();
+
+    private static HttpRequestDef<CheckStatusRequest, CheckStatusResponse> genForCheckStatus() {
+        // basic
+        HttpRequestDef.Builder<CheckStatusRequest, CheckStatusResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, CheckStatusRequest.class, CheckStatusResponse.class)
+                .withName("CheckStatus")
+                .withUri("/v2/{project_id}/auth-config/status")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("check_type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CheckStatusRequest::getCheckType, CheckStatusRequest::setCheckType));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateAssistAuthMethodConfigRequest, CreateAssistAuthMethodConfigResponse> createAssistAuthMethodConfig =
+        genForCreateAssistAuthMethodConfig();
+
+    private static HttpRequestDef<CreateAssistAuthMethodConfigRequest, CreateAssistAuthMethodConfigResponse> genForCreateAssistAuthMethodConfig() {
+        // basic
+        HttpRequestDef.Builder<CreateAssistAuthMethodConfigRequest, CreateAssistAuthMethodConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateAssistAuthMethodConfigRequest.class,
+                    CreateAssistAuthMethodConfigResponse.class)
+                .withName("CreateAssistAuthMethodConfig")
+                .withUri("/v2/{project_id}/assist-auth-config/method-config")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateAssistAuthMethodConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateAssistAuthMethodConfigRequestBody.class),
+            f -> f.withMarshaller(CreateAssistAuthMethodConfigRequest::getBody,
+                CreateAssistAuthMethodConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<DownloadMetadataRequest, DownloadMetadataResponse> downloadMetadata =
         genForDownloadMetadata();
 
@@ -2574,6 +2702,73 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListAssistAuthConfigsRequest, ListAssistAuthConfigsResponse> listAssistAuthConfigs =
+        genForListAssistAuthConfigs();
+
+    private static HttpRequestDef<ListAssistAuthConfigsRequest, ListAssistAuthConfigsResponse> genForListAssistAuthConfigs() {
+        // basic
+        HttpRequestDef.Builder<ListAssistAuthConfigsRequest, ListAssistAuthConfigsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListAssistAuthConfigsRequest.class, ListAssistAuthConfigsResponse.class)
+            .withName("ListAssistAuthConfigs")
+            .withUri("/v2/{project_id}/assist-auth-config")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("config_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getConfigId,
+                ListAssistAuthConfigsRequest::setConfigId));
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getName, ListAssistAuthConfigsRequest::setName));
+        builder.<String>withRequestField("auth_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getAuthType,
+                ListAssistAuthConfigsRequest::setAuthType));
+        builder.<Boolean>withRequestField("enabled",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getEnabled, ListAssistAuthConfigsRequest::setEnabled));
+        builder.<String>withRequestField("access_mode",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getAccessMode,
+                ListAssistAuthConfigsRequest::setAccessMode));
+        builder.<Integer>withRequestField("priority",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getPriority,
+                ListAssistAuthConfigsRequest::setPriority));
+        builder.<String>withRequestField("keyword",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getKeyword, ListAssistAuthConfigsRequest::setKeyword));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getOffset, ListAssistAuthConfigsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssistAuthConfigsRequest::getLimit, ListAssistAuthConfigsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowAssistAuthConfigRequest, ShowAssistAuthConfigResponse> showAssistAuthConfig =
         genForShowAssistAuthConfig();
 
@@ -2592,6 +2787,11 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowAssistAuthConfigRequest::getMainAuthConfigId,
                 ShowAssistAuthConfigRequest::setMainAuthConfigId));
+        builder.<String>withRequestField("config_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssistAuthConfigRequest::getConfigId, ShowAssistAuthConfigRequest::setConfigId));
 
         // response
 
@@ -2625,6 +2825,18 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowAssistAuthConfigApplyObjectsRequest::getObjectName,
                 ShowAssistAuthConfigApplyObjectsRequest::setObjectName));
+        builder.<List<String>>withRequestField("config_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ShowAssistAuthConfigApplyObjectsRequest::getConfigId,
+                ShowAssistAuthConfigApplyObjectsRequest::setConfigId));
+        builder.<String>withRequestField("keyword",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowAssistAuthConfigApplyObjectsRequest::getKeyword,
+                ShowAssistAuthConfigApplyObjectsRequest::setKeyword));
         builder.<Integer>withRequestField("offset",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -3689,6 +3901,29 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchMoveDesktopsRequest, BatchMoveDesktopsResponse> batchMoveDesktops =
+        genForBatchMoveDesktops();
+
+    private static HttpRequestDef<BatchMoveDesktopsRequest, BatchMoveDesktopsResponse> genForBatchMoveDesktops() {
+        // basic
+        HttpRequestDef.Builder<BatchMoveDesktopsRequest, BatchMoveDesktopsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, BatchMoveDesktopsRequest.class, BatchMoveDesktopsResponse.class)
+                .withName("BatchMoveDesktops")
+                .withUri("/v2/{project_id}/desktops/batch-move")
+                .withContentType("application/json");
+
+        // requests
+        builder.<BatchMoveDesktopsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchMoveDesktopsReq.class),
+            f -> f.withMarshaller(BatchMoveDesktopsRequest::getBody, BatchMoveDesktopsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<BatchRebuildDesktopsSystemDiskRequest, BatchRebuildDesktopsSystemDiskResponse> batchRebuildDesktopsSystemDisk =
         genForBatchRebuildDesktopsSystemDisk();
 
@@ -3733,6 +3968,39 @@ public class WorkspaceMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(BatchActionDesktopsReq.class),
             f -> f.withMarshaller(BatchRunDesktopsRequest::getBody, BatchRunDesktopsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchStopDesktopProcessesRequest, BatchStopDesktopProcessesResponse> batchStopDesktopProcesses =
+        genForBatchStopDesktopProcesses();
+
+    private static HttpRequestDef<BatchStopDesktopProcessesRequest, BatchStopDesktopProcessesResponse> genForBatchStopDesktopProcesses() {
+        // basic
+        HttpRequestDef.Builder<BatchStopDesktopProcessesRequest, BatchStopDesktopProcessesResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchStopDesktopProcessesRequest.class,
+                    BatchStopDesktopProcessesResponse.class)
+                .withName("BatchStopDesktopProcesses")
+                .withUri("/v2/{project_id}/desktops/{desktop_id}/processes/batch-stop")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("desktop_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchStopDesktopProcessesRequest::getDesktopId,
+                BatchStopDesktopProcessesRequest::setDesktopId));
+        builder.<BatchStopDesktopProcessesReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchStopDesktopProcessesReq.class),
+            f -> f.withMarshaller(BatchStopDesktopProcessesRequest::getBody,
+                BatchStopDesktopProcessesRequest::setBody));
 
         // response
 
@@ -4153,6 +4421,40 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListDesktopDetachInfoRequest::getDesktopId,
                 ListDesktopDetachInfoRequest::setDesktopId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListDesktopProcessesRequest, ListDesktopProcessesResponse> listDesktopProcesses =
+        genForListDesktopProcesses();
+
+    private static HttpRequestDef<ListDesktopProcessesRequest, ListDesktopProcessesResponse> genForListDesktopProcesses() {
+        // basic
+        HttpRequestDef.Builder<ListDesktopProcessesRequest, ListDesktopProcessesResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListDesktopProcessesRequest.class, ListDesktopProcessesResponse.class)
+            .withName("ListDesktopProcesses")
+            .withUri("/v2/{project_id}/desktops/{desktop_id}/processes")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("desktop_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListDesktopProcessesRequest::getDesktopId,
+                ListDesktopProcessesRequest::setDesktopId));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListDesktopProcessesRequest::getOffset, ListDesktopProcessesRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListDesktopProcessesRequest::getLimit, ListDesktopProcessesRequest::setLimit));
 
         // response
 
@@ -5611,6 +5913,12 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(Boolean.class),
             f -> f.withMarshaller(ListPoolDesktopsDetailRequest::getIsolated,
                 ListPoolDesktopsDetailRequest::setIsolated));
+        builder.<String>withRequestField("agent_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListPoolDesktopsDetailRequest::getAgentVersion,
+                ListPoolDesktopsDetailRequest::setAgentVersion));
 
         // response
 
@@ -6067,165 +6375,6 @@ public class WorkspaceMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTagByDesktopIdRequest::getDesktopId, ShowTagByDesktopIdRequest::setDesktopId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ExportDesktopListNewRequest, ExportDesktopListNewResponse> exportDesktopListNew =
-        genForExportDesktopListNew();
-
-    private static HttpRequestDef<ExportDesktopListNewRequest, ExportDesktopListNewResponse> genForExportDesktopListNew() {
-        // basic
-        HttpRequestDef.Builder<ExportDesktopListNewRequest, ExportDesktopListNewResponse> builder = HttpRequestDef
-            .builder(HttpMethod.GET, ExportDesktopListNewRequest.class, ExportDesktopListNewResponse.class)
-            .withName("ExportDesktopListNew")
-            .withUri("/v3/{project_id}/desktops/export")
-            .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("computer_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getComputerName,
-                ExportDesktopListNewRequest::setComputerName));
-        builder.<List<String>>withRequestField("computer_names",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(List.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getComputerNames,
-                ExportDesktopListNewRequest::setComputerNames));
-        builder.<String>withRequestField("desktop_ip",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getDesktopIp,
-                ExportDesktopListNewRequest::setDesktopIp));
-        builder.<String>withRequestField("desktop_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getDesktopId,
-                ExportDesktopListNewRequest::setDesktopId));
-        builder.<String>withRequestField("tag",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getTag, ExportDesktopListNewRequest::setTag));
-        builder.<Boolean>withRequestField("without_any_tag",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Boolean.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getWithoutAnyTag,
-                ExportDesktopListNewRequest::setWithoutAnyTag));
-        builder.<ExportDesktopListNewRequest.LanguageEnum>withRequestField("language",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(ExportDesktopListNewRequest.LanguageEnum.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getLanguage, ExportDesktopListNewRequest::setLanguage));
-        builder.<String>withRequestField("enterprise_project_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getEnterpriseProjectId,
-                ExportDesktopListNewRequest::setEnterpriseProjectId));
-        builder.<String>withRequestField("desktop_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getDesktopType,
-                ExportDesktopListNewRequest::setDesktopType));
-        builder.<String>withRequestField("status",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getStatus, ExportDesktopListNewRequest::setStatus));
-        builder.<List<String>>withRequestField("user_names",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(List.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getUserNames,
-                ExportDesktopListNewRequest::setUserNames));
-        builder.<ExportDesktopListNewRequest.SortFieldEnum>withRequestField("sort_field",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(ExportDesktopListNewRequest.SortFieldEnum.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getSortField,
-                ExportDesktopListNewRequest::setSortField));
-        builder.<ExportDesktopListNewRequest.SortTypeEnum>withRequestField("sort_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(ExportDesktopListNewRequest.SortTypeEnum.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getSortType, ExportDesktopListNewRequest::setSortType));
-        builder.<Boolean>withRequestField("user_attached",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Boolean.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getUserAttached,
-                ExportDesktopListNewRequest::setUserAttached));
-        builder.<String>withRequestField("image_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getImageId, ExportDesktopListNewRequest::setImageId));
-        builder.<String>withRequestField("charge_mode",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getChargeMode,
-                ExportDesktopListNewRequest::setChargeMode));
-        builder.<Boolean>withRequestField("in_maintenance_mode",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Boolean.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getInMaintenanceMode,
-                ExportDesktopListNewRequest::setInMaintenanceMode));
-        builder.<String>withRequestField("subnet_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getSubnetId, ExportDesktopListNewRequest::setSubnetId));
-        builder.<String>withRequestField("connection_status_version",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getConnectionStatusVersion,
-                ExportDesktopListNewRequest::setConnectionStatusVersion));
-        builder.<String>withRequestField("pool_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getPoolId, ExportDesktopListNewRequest::setPoolId));
-        builder.<Boolean>withRequestField("include_pool",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Boolean.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getIncludePool,
-                ExportDesktopListNewRequest::setIncludePool));
-        builder.<String>withRequestField("pool_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getPoolName, ExportDesktopListNewRequest::setPoolName));
-        builder.<ExportDesktopListNewRequest.PoolTypeEnum>withRequestField("pool_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(ExportDesktopListNewRequest.PoolTypeEnum.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getPoolType, ExportDesktopListNewRequest::setPoolType));
-        builder.<Boolean>withRequestField("pool_in_maintenance_mode",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Boolean.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getPoolInMaintenanceMode,
-                ExportDesktopListNewRequest::setPoolInMaintenanceMode));
-        builder.<String>withRequestField("pool_enterprise_project_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ExportDesktopListNewRequest::getPoolEnterpriseProjectId,
-                ExportDesktopListNewRequest::setPoolEnterpriseProjectId));
 
         // response
 
@@ -6972,6 +7121,16 @@ public class WorkspaceMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListImChannelsRequest::getId, ListImChannelsRequest::setId));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListImChannelsRequest::getOffset, ListImChannelsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListImChannelsRequest::getLimit, ListImChannelsRequest::setLimit));
 
         // response
 
@@ -7062,6 +7221,181 @@ public class WorkspaceMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListImagesRequest::getSortType, ListImagesRequest::setSortType));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CountImagesByAgentVersionAndOsTypeRequest, CountImagesByAgentVersionAndOsTypeResponse> countImagesByAgentVersionAndOsType =
+        genForCountImagesByAgentVersionAndOsType();
+
+    private static HttpRequestDef<CountImagesByAgentVersionAndOsTypeRequest, CountImagesByAgentVersionAndOsTypeResponse> genForCountImagesByAgentVersionAndOsType() {
+        // basic
+        HttpRequestDef.Builder<CountImagesByAgentVersionAndOsTypeRequest, CountImagesByAgentVersionAndOsTypeResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CountImagesByAgentVersionAndOsTypeRequest.class,
+                    CountImagesByAgentVersionAndOsTypeResponse.class)
+                .withName("CountImagesByAgentVersionAndOsType")
+                .withUri("/v3/{project_id}/images/statistics/by-version")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ImageCountByAgentVersionReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ImageCountByAgentVersionReq.class),
+            f -> f.withMarshaller(CountImagesByAgentVersionAndOsTypeRequest::getBody,
+                CountImagesByAgentVersionAndOsTypeRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ExportImagesRequest, ExportImagesResponse> exportImages = genForExportImages();
+
+    private static HttpRequestDef<ExportImagesRequest, ExportImagesResponse> genForExportImages() {
+        // basic
+        HttpRequestDef.Builder<ExportImagesRequest, ExportImagesResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ExportImagesRequest.class, ExportImagesResponse.class)
+                .withName("ExportImages")
+                .withUri("/v3/{project_id}/images/export")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("os_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getOsType, ExportImagesRequest::setOsType));
+        builder.<String>withRequestField("os_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getOsVersion, ExportImagesRequest::setOsVersion));
+        builder.<String>withRequestField("image_type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getImageType, ExportImagesRequest::setImageType));
+        builder.<String>withRequestField("business_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getBusinessType, ExportImagesRequest::setBusinessType));
+        builder.<String>withRequestField("platform",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getPlatform, ExportImagesRequest::setPlatform));
+        builder.<String>withRequestField("architecture",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getArchitecture, ExportImagesRequest::setArchitecture));
+        builder.<String>withRequestField("package_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getPackageType, ExportImagesRequest::setPackageType));
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getName, ExportImagesRequest::setName));
+        builder.<String>withRequestField("id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getId, ExportImagesRequest::setId));
+        builder.<String>withRequestField("image_group_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getImageGroupId, ExportImagesRequest::setImageGroupId));
+        builder.<String>withRequestField("image_ids",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getImageIds, ExportImagesRequest::setImageIds));
+        builder.<String>withRequestField("status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getStatus, ExportImagesRequest::setStatus));
+        builder.<String>withRequestField("enterprise_project_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getEnterpriseProjectId,
+                ExportImagesRequest::setEnterpriseProjectId));
+        builder.<Integer>withRequestField("period_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ExportImagesRequest::getPeriodType, ExportImagesRequest::setPeriodType));
+        builder.<Boolean>withRequestField("is_gpu",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ExportImagesRequest::getIsGpu, ExportImagesRequest::setIsGpu));
+        builder.<String>withRequestField("support_gpu_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getSupportGpuType, ExportImagesRequest::setSupportGpuType));
+        builder.<Boolean>withRequestField("is_vdi",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ExportImagesRequest::getIsVdi, ExportImagesRequest::setIsVdi));
+        builder.<String>withRequestField("product_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getProductId, ExportImagesRequest::setProductId));
+        builder.<String>withRequestField("product_code",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getProductCode, ExportImagesRequest::setProductCode));
+        builder.<String>withRequestField("flavor_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getFlavorId, ExportImagesRequest::setFlavorId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ExportImagesRequest::getLimit, ExportImagesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ExportImagesRequest::getOffset, ExportImagesRequest::setOffset));
+        builder.<String>withRequestField("agent_version",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getAgentVersion, ExportImagesRequest::setAgentVersion));
+        builder.<String>withRequestField("sort_field",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getSortField, ExportImagesRequest::setSortField));
+        builder.<String>withRequestField("sort_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportImagesRequest::getSortType, ExportImagesRequest::setSortType));
+        builder.<ExportImagesRequest.LanguageEnum>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ExportImagesRequest.LanguageEnum.class),
+            f -> f.withMarshaller(ExportImagesRequest::getLanguage, ExportImagesRequest::setLanguage));
 
         // response
 
@@ -8252,24 +8586,6 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<ListSecurityGroupsRequest, ListSecurityGroupsResponse> listSecurityGroups =
-        genForListSecurityGroups();
-
-    private static HttpRequestDef<ListSecurityGroupsRequest, ListSecurityGroupsResponse> genForListSecurityGroups() {
-        // basic
-        HttpRequestDef.Builder<ListSecurityGroupsRequest, ListSecurityGroupsResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListSecurityGroupsRequest.class, ListSecurityGroupsResponse.class)
-                .withName("ListSecurityGroups")
-                .withUri("/v2/{project_id}/security-groups")
-                .withContentType("application/json");
-
-        // requests
-
-        // response
-
-        return builder.build();
-    }
-
     public static final HttpRequestDef<ListSubnetBandwidthsRequest, ListSubnetBandwidthsResponse> listSubnetBandwidths =
         genForListSubnetBandwidths();
 
@@ -8320,51 +8636,6 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListSubnetBandwidthsRequest::getBandwidthName,
                 ListSubnetBandwidthsRequest::setBandwidthName));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListSubnetsRequest, ListSubnetsResponse> listSubnets = genForListSubnets();
-
-    private static HttpRequestDef<ListSubnetsRequest, ListSubnetsResponse> genForListSubnets() {
-        // basic
-        HttpRequestDef.Builder<ListSubnetsRequest, ListSubnetsResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListSubnetsRequest.class, ListSubnetsResponse.class)
-                .withName("ListSubnets")
-                .withUri("/v2/{project_id}/subnets")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("vpc_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListSubnetsRequest::getVpcId, ListSubnetsRequest::setVpcId));
-        builder.<String>withRequestField("availability_zone_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListSubnetsRequest::getAvailabilityZoneId,
-                ListSubnetsRequest::setAvailabilityZoneId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListVpcInfoRequest, ListVpcInfoResponse> listVpcInfo = genForListVpcInfo();
-
-    private static HttpRequestDef<ListVpcInfoRequest, ListVpcInfoResponse> genForListVpcInfo() {
-        // basic
-        HttpRequestDef.Builder<ListVpcInfoRequest, ListVpcInfoResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListVpcInfoRequest.class, ListVpcInfoResponse.class)
-                .withName("ListVpcInfo")
-                .withUri("/v2/{project_id}/vpcs")
-                .withContentType("application/json");
-
-        // requests
 
         // response
 
@@ -9630,6 +9901,16 @@ public class WorkspaceMeta {
             .withContentType("application/json");
 
         // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListProviderTemplatesRequest::getOffset, ListProviderTemplatesRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListProviderTemplatesRequest::getLimit, ListProviderTemplatesRequest::setLimit));
 
         // response
 
@@ -10375,6 +10656,36 @@ public class WorkspaceMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListUpgradeTasksRequest::getLimit, ListUpgradeTasksRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<RetryUpgradeRecordDetailRequest, RetryUpgradeRecordDetailResponse> retryUpgradeRecordDetail =
+        genForRetryUpgradeRecordDetail();
+
+    private static HttpRequestDef<RetryUpgradeRecordDetailRequest, RetryUpgradeRecordDetailResponse> genForRetryUpgradeRecordDetail() {
+        // basic
+        HttpRequestDef.Builder<RetryUpgradeRecordDetailRequest, RetryUpgradeRecordDetailResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST, RetryUpgradeRecordDetailRequest.class, RetryUpgradeRecordDetailResponse.class)
+                .withName("RetryUpgradeRecordDetail")
+                .withUri("/v2/{project_id}/upgrade-record-details/{record_id}/retry")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Long>withRequestField("record_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Long.class),
+            f -> f.withMarshaller(RetryUpgradeRecordDetailRequest::getRecordId,
+                RetryUpgradeRecordDetailRequest::setRecordId));
+        builder.<RetryUpgradeRecordDetailRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(RetryUpgradeRecordDetailRequestBody.class),
+            f -> f.withMarshaller(RetryUpgradeRecordDetailRequest::getBody, RetryUpgradeRecordDetailRequest::setBody));
 
         // response
 
@@ -11801,6 +12112,80 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListSkillInstallationEventsRequest, ListSkillInstallationEventsResponse> listSkillInstallationEvents =
+        genForListSkillInstallationEvents();
+
+    private static HttpRequestDef<ListSkillInstallationEventsRequest, ListSkillInstallationEventsResponse> genForListSkillInstallationEvents() {
+        // basic
+        HttpRequestDef.Builder<ListSkillInstallationEventsRequest, ListSkillInstallationEventsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListSkillInstallationEventsRequest.class,
+                    ListSkillInstallationEventsResponse.class)
+                .withName("ListSkillInstallationEvents")
+                .withUri("/v3/ai-agents/skill-installation-events/query")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ListSkillInstallationEventsRequest.XLanguageEnum>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListSkillInstallationEventsRequest.XLanguageEnum.class),
+            f -> f.withMarshaller(ListSkillInstallationEventsRequest::getXLanguage,
+                ListSkillInstallationEventsRequest::setXLanguage));
+        builder.<QuerySkillInstallationEventsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(QuerySkillInstallationEventsReq.class),
+            f -> f.withMarshaller(ListSkillInstallationEventsRequest::getBody,
+                ListSkillInstallationEventsRequest::setBody));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListSkillInstallationEventsResponse::getXRequestId,
+                ListSkillInstallationEventsResponse::setXRequestId));
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListSkillInstallationsRequest, ListSkillInstallationsResponse> listSkillInstallations =
+        genForListSkillInstallations();
+
+    private static HttpRequestDef<ListSkillInstallationsRequest, ListSkillInstallationsResponse> genForListSkillInstallations() {
+        // basic
+        HttpRequestDef.Builder<ListSkillInstallationsRequest, ListSkillInstallationsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, ListSkillInstallationsRequest.class, ListSkillInstallationsResponse.class)
+            .withName("ListSkillInstallations")
+            .withUri("/v3/ai-agents/skill-installations/query")
+            .withContentType("application/json");
+
+        // requests
+        builder.<ListSkillInstallationsRequest.XLanguageEnum>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListSkillInstallationsRequest.XLanguageEnum.class),
+            f -> f.withMarshaller(ListSkillInstallationsRequest::getXLanguage,
+                ListSkillInstallationsRequest::setXLanguage));
+        builder.<QuerySkillInstallationsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(QuerySkillInstallationsReq.class),
+            f -> f.withMarshaller(ListSkillInstallationsRequest::getBody, ListSkillInstallationsRequest::setBody));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListSkillInstallationsResponse::getXRequestId,
+                ListSkillInstallationsResponse::setXRequestId));
+        return builder.build();
+    }
+
     public static final HttpRequestDef<BatchListSkillPackagesRequest, BatchListSkillPackagesResponse> batchListSkillPackages =
         genForBatchListSkillPackages();
 
@@ -12677,6 +13062,72 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowSpeedLimitQuotasRequest, ShowSpeedLimitQuotasResponse> showSpeedLimitQuotas =
+        genForShowSpeedLimitQuotas();
+
+    private static HttpRequestDef<ShowSpeedLimitQuotasRequest, ShowSpeedLimitQuotasResponse> genForShowSpeedLimitQuotas() {
+        // basic
+        HttpRequestDef.Builder<ShowSpeedLimitQuotasRequest, ShowSpeedLimitQuotasResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowSpeedLimitQuotasRequest.class, ShowSpeedLimitQuotasResponse.class)
+            .withName("ShowSpeedLimitQuotas")
+            .withUri("/v2/{project_id}/sites/bandwidth-quota/configurations")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("site_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowSpeedLimitQuotasRequest::getSiteId, ShowSpeedLimitQuotasRequest::setSiteId));
+        builder.<ShowSpeedLimitQuotasRequest.SortKeyEnum>withRequestField("sort_key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ShowSpeedLimitQuotasRequest.SortKeyEnum.class),
+            f -> f.withMarshaller(ShowSpeedLimitQuotasRequest::getSortKey, ShowSpeedLimitQuotasRequest::setSortKey));
+        builder.<ShowSpeedLimitQuotasRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ShowSpeedLimitQuotasRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ShowSpeedLimitQuotasRequest::getSortDir, ShowSpeedLimitQuotasRequest::setSortDir));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowSpeedLimitQuotasRequest::getOffset, ShowSpeedLimitQuotasRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowSpeedLimitQuotasRequest::getLimit, ShowSpeedLimitQuotasRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateSpeedLimitQuotasRequest, UpdateSpeedLimitQuotasResponse> updateSpeedLimitQuotas =
+        genForUpdateSpeedLimitQuotas();
+
+    private static HttpRequestDef<UpdateSpeedLimitQuotasRequest, UpdateSpeedLimitQuotasResponse> genForUpdateSpeedLimitQuotas() {
+        // basic
+        HttpRequestDef.Builder<UpdateSpeedLimitQuotasRequest, UpdateSpeedLimitQuotasResponse> builder = HttpRequestDef
+            .builder(HttpMethod.PUT, UpdateSpeedLimitQuotasRequest.class, UpdateSpeedLimitQuotasResponse.class)
+            .withName("UpdateSpeedLimitQuotas")
+            .withUri("/v2/{project_id}/sites/bandwidth-quota/configurations")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UpdateSpeedLimitQuotasReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateSpeedLimitQuotasReq.class),
+            f -> f.withMarshaller(UpdateSpeedLimitQuotasRequest::getBody, UpdateSpeedLimitQuotasRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<AddMetricNotifyRuleRequest, AddMetricNotifyRuleResponse> addMetricNotifyRule =
         genForAddMetricNotifyRule();
 
@@ -13047,12 +13498,12 @@ public class WorkspaceMeta {
             f -> f.withMarshaller(ListMetricsRequest::getDim, ListMetricsRequest::setDim));
         builder.<String>withRequestField("start_time",
             LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
+            FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListMetricsRequest::getStartTime, ListMetricsRequest::setStartTime));
         builder.<String>withRequestField("end_time",
             LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
+            FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListMetricsRequest::getEndTime, ListMetricsRequest::setEndTime));
         builder.<List<String>>withRequestField("metric_names",
@@ -13588,6 +14039,181 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ExportClientVersionUsersRequest, ExportClientVersionUsersResponse> exportClientVersionUsers =
+        genForExportClientVersionUsers();
+
+    private static HttpRequestDef<ExportClientVersionUsersRequest, ExportClientVersionUsersResponse> genForExportClientVersionUsers() {
+        // basic
+        HttpRequestDef.Builder<ExportClientVersionUsersRequest, ExportClientVersionUsersResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET, ExportClientVersionUsersRequest.class, ExportClientVersionUsersResponse.class)
+                .withName("ExportClientVersionUsers")
+                .withUri("/v2/{project_id}/users/list-by-version/export")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("client_version",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getClientVersion,
+                ExportClientVersionUsersRequest::setClientVersion));
+        builder.<String>withRequestField("os_type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getOsType,
+                ExportClientVersionUsersRequest::setOsType));
+        builder.<String>withRequestField("user_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getUserName,
+                ExportClientVersionUsersRequest::setUserName));
+        builder.<String>withRequestField("client_ip",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getClientIp,
+                ExportClientVersionUsersRequest::setClientIp));
+        builder.<String>withRequestField("client_mac",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getClientMac,
+                ExportClientVersionUsersRequest::setClientMac));
+        builder.<String>withRequestField("last_connect_time_start",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getLastConnectTimeStart,
+                ExportClientVersionUsersRequest::setLastConnectTimeStart));
+        builder.<String>withRequestField("last_connect_time_end",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getLastConnectTimeEnd,
+                ExportClientVersionUsersRequest::setLastConnectTimeEnd));
+        builder.<ExportClientVersionUsersRequest.LanguageEnum>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ExportClientVersionUsersRequest.LanguageEnum.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getLanguage,
+                ExportClientVersionUsersRequest::setLanguage));
+        builder.<String>withRequestField("timezone",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExportClientVersionUsersRequest::getTimezone,
+                ExportClientVersionUsersRequest::setTimezone));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListClientVersionStatisticsRequest, ListClientVersionStatisticsResponse> listClientVersionStatistics =
+        genForListClientVersionStatistics();
+
+    private static HttpRequestDef<ListClientVersionStatisticsRequest, ListClientVersionStatisticsResponse> genForListClientVersionStatistics() {
+        // basic
+        HttpRequestDef.Builder<ListClientVersionStatisticsRequest, ListClientVersionStatisticsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ListClientVersionStatisticsRequest.class,
+                    ListClientVersionStatisticsResponse.class)
+                .withName("ListClientVersionStatistics")
+                .withUri("/v2/{project_id}/users/statistics/by-version")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<ListClientVersionStatisticsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListClientVersionStatisticsReq.class),
+            f -> f.withMarshaller(ListClientVersionStatisticsRequest::getBody,
+                ListClientVersionStatisticsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListClientVersionUsersRequest, ListClientVersionUsersResponse> listClientVersionUsers =
+        genForListClientVersionUsers();
+
+    private static HttpRequestDef<ListClientVersionUsersRequest, ListClientVersionUsersResponse> genForListClientVersionUsers() {
+        // basic
+        HttpRequestDef.Builder<ListClientVersionUsersRequest, ListClientVersionUsersResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListClientVersionUsersRequest.class, ListClientVersionUsersResponse.class)
+            .withName("ListClientVersionUsers")
+            .withUri("/v2/{project_id}/users/list-by-version")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("client_version",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getClientVersion,
+                ListClientVersionUsersRequest::setClientVersion));
+        builder.<String>withRequestField("os_type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getOsType, ListClientVersionUsersRequest::setOsType));
+        builder.<String>withRequestField("user_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getUserName,
+                ListClientVersionUsersRequest::setUserName));
+        builder.<String>withRequestField("client_ip",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getClientIp,
+                ListClientVersionUsersRequest::setClientIp));
+        builder.<String>withRequestField("client_mac",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getClientMac,
+                ListClientVersionUsersRequest::setClientMac));
+        builder.<String>withRequestField("last_connect_time_start",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getLastConnectTimeStart,
+                ListClientVersionUsersRequest::setLastConnectTimeStart));
+        builder.<String>withRequestField("last_connect_time_end",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getLastConnectTimeEnd,
+                ListClientVersionUsersRequest::setLastConnectTimeEnd));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getOffset, ListClientVersionUsersRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getLimit, ListClientVersionUsersRequest::setLimit));
+        builder.<String>withRequestField("timezone",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListClientVersionUsersRequest::getTimezone,
+                ListClientVersionUsersRequest::setTimezone));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateTenantUpgradeStrategyRequest, CreateTenantUpgradeStrategyResponse> createTenantUpgradeStrategy =
         genForCreateTenantUpgradeStrategy();
 
@@ -13972,6 +14598,39 @@ public class WorkspaceMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<UpdateCustomVersionConfigRequest, UpdateCustomVersionConfigResponse> updateCustomVersionConfig =
+        genForUpdateCustomVersionConfig();
+
+    private static HttpRequestDef<UpdateCustomVersionConfigRequest, UpdateCustomVersionConfigResponse> genForUpdateCustomVersionConfig() {
+        // basic
+        HttpRequestDef.Builder<UpdateCustomVersionConfigRequest, UpdateCustomVersionConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateCustomVersionConfigRequest.class,
+                    UpdateCustomVersionConfigResponse.class)
+                .withName("UpdateCustomVersionConfig")
+                .withUri("/v2/{project_id}/version-config/{version_config_id}/customization")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("version_config_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateCustomVersionConfigRequest::getVersionConfigId,
+                UpdateCustomVersionConfigRequest::setVersionConfigId));
+        builder.<UpdateCustomVersionConfigReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateCustomVersionConfigReq.class),
+            f -> f.withMarshaller(UpdateCustomVersionConfigRequest::getBody,
+                UpdateCustomVersionConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateTerminalsBindingDesktopsRequest, CreateTerminalsBindingDesktopsResponse> createTerminalsBindingDesktops =
         genForCreateTerminalsBindingDesktops();
 
@@ -14224,6 +14883,33 @@ public class WorkspaceMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ExportTerminalsBindingDesktopsInfoNewRequest::getMac,
                 ExportTerminalsBindingDesktopsInfoNewRequest::setMac));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteUpgradeRecordDetailsRequest, DeleteUpgradeRecordDetailsResponse> deleteUpgradeRecordDetails =
+        genForDeleteUpgradeRecordDetails();
+
+    private static HttpRequestDef<DeleteUpgradeRecordDetailsRequest, DeleteUpgradeRecordDetailsResponse> genForDeleteUpgradeRecordDetails() {
+        // basic
+        HttpRequestDef.Builder<DeleteUpgradeRecordDetailsRequest, DeleteUpgradeRecordDetailsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    DeleteUpgradeRecordDetailsRequest.class,
+                    DeleteUpgradeRecordDetailsResponse.class)
+                .withName("DeleteUpgradeRecordDetails")
+                .withUri("/v2/{project_id}/upgrade-record-details/batch-delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<DeleteUpgradeRecordDetailsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(DeleteUpgradeRecordDetailsReq.class),
+            f -> f.withMarshaller(DeleteUpgradeRecordDetailsRequest::getBody,
+                DeleteUpgradeRecordDetailsRequest::setBody));
 
         // response
 
@@ -15178,6 +15864,11 @@ public class WorkspaceMeta {
                 .withContentType("application/json");
 
         // requests
+        builder.<String>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListWorkspacesRequest::getLanguage, ListWorkspacesRequest::setLanguage));
 
         // response
 

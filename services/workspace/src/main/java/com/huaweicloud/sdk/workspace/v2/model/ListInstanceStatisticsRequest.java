@@ -15,6 +15,16 @@ public class ListInstanceStatisticsRequest {
 
     private String aiAgentType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "offset")
+
+    private Integer offset;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "limit")
+
+    private Integer limit;
+
     public ListInstanceStatisticsRequest withAiAgentType(String aiAgentType) {
         this.aiAgentType = aiAgentType;
         return this;
@@ -32,6 +42,44 @@ public class ListInstanceStatisticsRequest {
         this.aiAgentType = aiAgentType;
     }
 
+    public ListInstanceStatisticsRequest withOffset(Integer offset) {
+        this.offset = offset;
+        return this;
+    }
+
+    /**
+     * 偏移量，从0开始
+     * minimum: 0
+     * maximum: 100000
+     * @return offset
+     */
+    public Integer getOffset() {
+        return offset;
+    }
+
+    public void setOffset(Integer offset) {
+        this.offset = offset;
+    }
+
+    public ListInstanceStatisticsRequest withLimit(Integer limit) {
+        this.limit = limit;
+        return this;
+    }
+
+    /**
+     * 每页条数
+     * minimum: 1
+     * maximum: 100
+     * @return limit
+     */
+    public Integer getLimit() {
+        return limit;
+    }
+
+    public void setLimit(Integer limit) {
+        this.limit = limit;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +89,13 @@ public class ListInstanceStatisticsRequest {
             return false;
         }
         ListInstanceStatisticsRequest that = (ListInstanceStatisticsRequest) obj;
-        return Objects.equals(this.aiAgentType, that.aiAgentType);
+        return Objects.equals(this.aiAgentType, that.aiAgentType) && Objects.equals(this.offset, that.offset)
+            && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(aiAgentType);
+        return Objects.hash(aiAgentType, offset, limit);
     }
 
     @Override
@@ -54,6 +103,8 @@ public class ListInstanceStatisticsRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListInstanceStatisticsRequest {\n");
         sb.append("    aiAgentType: ").append(toIndentedString(aiAgentType)).append("\n");
+        sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
+        sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -30,7 +30,7 @@ public class ListCoreCodeInterpretersResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 总记录数。 **取值范围：** 正整数。
+     * **参数解释：** 总记录数。 **取值范围：** 0到20。
      * minimum: 0
      * maximum: 1000000
      * @return totalCount

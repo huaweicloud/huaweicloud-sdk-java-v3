@@ -199,13 +199,23 @@ public class DomainsWithPort {
 
     private String enterpriseProjectId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "cnames")
+
+    private String cnames;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private List<EpResourceTag> tags = null;
+
     public DomainsWithPort withId(String id) {
         this.id = id;
         return this;
     }
 
     /**
-     * 加速域名ID。
+     * **参数解释：** 加速域名ID。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return id
      */
     public String getId() {
@@ -222,7 +232,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 加速域名。
+     * **参数解释：** 加速域名。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return domainName
      */
     public String getDomainName() {
@@ -256,7 +266,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 域名所属用户的domain_id。
+     * **参数解释：** 域名所属用户的domain_id。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return userDomainId
      */
     public String getUserDomainId() {
@@ -290,7 +300,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 加速域名对应的CNAME。
+     * **参数解释：** 加速域名对应的CNAME。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return cname
      */
     public String getCname() {
@@ -323,7 +333,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 源站配置。
+     * **参数解释：** 域名的源站，包含源站类型、端口等信息。 **约束限制：** 不涉及
      * @return sources
      */
     public List<SourceWithPort> getSources() {
@@ -383,7 +393,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 域名创建时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。
+     * **参数解释：** 域名创建时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return createTime
      */
     public Long getCreateTime() {
@@ -400,7 +410,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 域名修改时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。
+     * **参数解释：** 域名修改时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return modifyTime
      */
     public Long getModifyTime() {
@@ -553,7 +563,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 域名锁定原因（Changing the config, please wait）。
+     * **参数解释：** 域名锁定原因（Changing the config, please wait）。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return lockedReason
      */
     public String getLockedReason() {
@@ -570,7 +580,7 @@ public class DomainsWithPort {
     }
 
     /**
-     * 当用户开启企业项目功能时，该参数生效，表示查询资源所属项目，不传表示查询默认项目。注意：当使用子帐号调用接口时，该参数必传。  您可以通过调用企业项目管理服务（EPS）的查询企业项目列表接口（ListEnterpriseProject）查询企业项目id。
+     * **参数解释：** 企业项目ID。 您可以通过调用企业项目管理服务（EPS）的查询企业项目列表接口（ListEnterpriseProject）查询企业项目id。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -579,6 +589,56 @@ public class DomainsWithPort {
 
     public void setEnterpriseProjectId(String enterpriseProjectId) {
         this.enterpriseProjectId = enterpriseProjectId;
+    }
+
+    public DomainsWithPort withCnames(String cnames) {
+        this.cnames = cnames;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 加速域名对应的CNAME，多个CNAME以英文逗号分隔 **约束限制：** 不涉及 **取值范围：** 不涉及
+     * @return cnames
+     */
+    public String getCnames() {
+        return cnames;
+    }
+
+    public void setCnames(String cnames) {
+        this.cnames = cnames;
+    }
+
+    public DomainsWithPort withTags(List<EpResourceTag> tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    public DomainsWithPort addTagsItem(EpResourceTag tagsItem) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        this.tags.add(tagsItem);
+        return this;
+    }
+
+    public DomainsWithPort withTags(Consumer<List<EpResourceTag>> tagsSetter) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        tagsSetter.accept(this.tags);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 标签信息 **约束限制：** 不涉及
+     * @return tags
+     */
+    public List<EpResourceTag> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<EpResourceTag> tags) {
+        this.tags = tags;
     }
 
     @Override
@@ -605,7 +665,8 @@ public class DomainsWithPort {
             && Objects.equals(this.originStatus, that.originStatus)
             && Objects.equals(this.bannedReason, that.bannedReason)
             && Objects.equals(this.lockedReason, that.lockedReason)
-            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId);
+            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
+            && Objects.equals(this.cnames, that.cnames) && Objects.equals(this.tags, that.tags);
     }
 
     @Override
@@ -630,7 +691,9 @@ public class DomainsWithPort {
             originStatus,
             bannedReason,
             lockedReason,
-            enterpriseProjectId);
+            enterpriseProjectId,
+            cnames,
+            tags);
     }
 
     @Override
@@ -658,6 +721,8 @@ public class DomainsWithPort {
         sb.append("    bannedReason: ").append(toIndentedString(bannedReason)).append("\n");
         sb.append("    lockedReason: ").append(toIndentedString(lockedReason)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
+        sb.append("    cnames: ").append(toIndentedString(cnames)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释：** Space 网络访问配置，公网和私网至少填写一个。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+ * **参数解释：** Space 网络访问配置，可选字段；不填写时默认放开公网访问（等价于 public_access_enable&#x3D;true）。填写时公网和私网至少开启一个。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CreateCoreSpaceNetworkRequestBody {
 

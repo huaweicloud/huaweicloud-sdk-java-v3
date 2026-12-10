@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * direct-connect-location专线接入点详情
+ * **参数解释：** direct-connect-location专线接入点详情 **取值范围：** 不涉及
  */
 public class DirectConnectLocationEntry {
 
@@ -84,13 +84,28 @@ public class DirectConnectLocationEntry {
 
     private List<String> availablePortSpeeds = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "location_type")
+
+    private String locationType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "city")
+
+    private String city;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "support_region_type")
+
+    private String supportRegionType;
+
     public DirectConnectLocationEntry withId(String id) {
         this.id = id;
         return this;
     }
 
     /**
-     * 专线接入站点资源的ID
+     * **参数解释：** 专线接入站点资源的ID **取值范围：** 长度不超过36个字符
      * @return id
      */
     public String getId() {
@@ -107,7 +122,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 专线接入点的名称
+     * **参数解释：** 专线接入点的名称 **取值范围：** 长度不超过64个字符
      * @return name
      */
     public String getName() {
@@ -124,7 +139,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * Location所属Region
+     * **参数解释：** Location所属Region **取值范围：** 不涉及
      * @return regionId
      */
     public String getRegionId() {
@@ -141,7 +156,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 专线接入点对应的站点编码
+     * **参数解释：** 专线接入点对应的站点编码 **取值范围：** 长度不超过64个字符
      * @return siteCode
      */
     public String getSiteCode() {
@@ -243,7 +258,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 专线接入点所属public_border_group
+     * **参数解释：** 专线接入点所属public_border_group **取值范围：** 长度不超过64个字符
      * @return publicBorderGroup
      */
     public String getPublicBorderGroup() {
@@ -260,7 +275,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 地理位置纬度
+     * **参数解释：** 地理位置纬度 **取值范围：** 长度不超过36个字符
      * @return latitude
      */
     public String getLatitude() {
@@ -277,7 +292,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 地理位置经度
+     * **参数解释：** 地理位置经度 **取值范围：** 长度不超过36个字符
      * @return longitude
      */
     public String getLongitude() {
@@ -294,7 +309,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 描述信息。
+     * **参数解释：** 描述信息。 **取值范围：** 长度不超过255个字符
      * @return description
      */
     public String getDescription() {
@@ -311,7 +326,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 创建时间。
+     * **参数解释：** 创建时间。
      * @return createdTime
      */
     public OffsetDateTime getCreatedTime() {
@@ -328,7 +343,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 更新时间。
+     * **参数解释：** 更新时间。
      * @return updatedTime
      */
     public OffsetDateTime getUpdatedTime() {
@@ -361,7 +376,7 @@ public class DirectConnectLocationEntry {
     }
 
     /**
-     * 接入点内设备可选的端口类型
+     * **参数解释：** 接入点内设备可选的端口类型
      * @return availablePortSpeeds
      */
     public List<String> getAvailablePortSpeeds() {
@@ -370,6 +385,57 @@ public class DirectConnectLocationEntry {
 
     public void setAvailablePortSpeeds(List<String> availablePortSpeeds) {
         this.availablePortSpeeds = availablePortSpeeds;
+    }
+
+    public DirectConnectLocationEntry withLocationType(String locationType) {
+        this.locationType = locationType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 位置类型 **取值范围：** 长度不超过64个字符
+     * @return locationType
+     */
+    public String getLocationType() {
+        return locationType;
+    }
+
+    public void setLocationType(String locationType) {
+        this.locationType = locationType;
+    }
+
+    public DirectConnectLocationEntry withCity(String city) {
+        this.city = city;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 城市 **取值范围：** 长度不超过64个字符
+     * @return city
+     */
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public DirectConnectLocationEntry withSupportRegionType(String supportRegionType) {
+        this.supportRegionType = supportRegionType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 支持的region类型 **取值范围：** 长度不超过64个字符
+     * @return supportRegionType
+     */
+    public String getSupportRegionType() {
+        return supportRegionType;
+    }
+
+    public void setSupportRegionType(String supportRegionType) {
+        this.supportRegionType = supportRegionType;
     }
 
     @Override
@@ -389,7 +455,9 @@ public class DirectConnectLocationEntry {
             && Objects.equals(this.latitude, that.latitude) && Objects.equals(this.longitude, that.longitude)
             && Objects.equals(this.description, that.description) && Objects.equals(this.createdTime, that.createdTime)
             && Objects.equals(this.updatedTime, that.updatedTime)
-            && Objects.equals(this.availablePortSpeeds, that.availablePortSpeeds);
+            && Objects.equals(this.availablePortSpeeds, that.availablePortSpeeds)
+            && Objects.equals(this.locationType, that.locationType) && Objects.equals(this.city, that.city)
+            && Objects.equals(this.supportRegionType, that.supportRegionType);
     }
 
     @Override
@@ -407,7 +475,10 @@ public class DirectConnectLocationEntry {
             description,
             createdTime,
             updatedTime,
-            availablePortSpeeds);
+            availablePortSpeeds,
+            locationType,
+            city,
+            supportRegionType);
     }
 
     @Override
@@ -428,6 +499,9 @@ public class DirectConnectLocationEntry {
         sb.append("    createdTime: ").append(toIndentedString(createdTime)).append("\n");
         sb.append("    updatedTime: ").append(toIndentedString(updatedTime)).append("\n");
         sb.append("    availablePortSpeeds: ").append(toIndentedString(availablePortSpeeds)).append("\n");
+        sb.append("    locationType: ").append(toIndentedString(locationType)).append("\n");
+        sb.append("    city: ").append(toIndentedString(city)).append("\n");
+        sb.append("    supportRegionType: ").append(toIndentedString(supportRegionType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

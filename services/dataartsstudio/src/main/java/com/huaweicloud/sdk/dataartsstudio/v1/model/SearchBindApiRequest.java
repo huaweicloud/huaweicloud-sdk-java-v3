@@ -150,7 +150,7 @@ public class SearchBindApiRequest {
     }
 
     /**
-     * app编号。
+     * APP编号。
      * @return appId
      */
     public String getAppId() {
@@ -167,7 +167,7 @@ public class SearchBindApiRequest {
     }
 
     /**
-     * 查询起始坐标, 即跳过前X条数据。仅支持0或limit的整数倍，不满足则向下取整。
+     * 查询起始坐标，即跳过前X条数据。仅支持0或limit的整数倍，不满足则向下取整。
      * @return offset
      */
     public Integer getOffset() {
@@ -184,7 +184,7 @@ public class SearchBindApiRequest {
     }
 
     /**
-     * 查询条数, 即查询Y条数据。
+     * 查询条数，即查询Y条数据。
      * @return limit
      */
     public Integer getLimit() {

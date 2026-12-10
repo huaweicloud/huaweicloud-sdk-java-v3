@@ -66,7 +66,7 @@ public class LdapConfig {
     private String objectClass;
 
     /**
-     * 安全类型。
+     * 安全类型。 - USE_SSL - USE_TLS - CLOSE
      */
     public static final class SecurityTypeEnum {
 
@@ -145,6 +145,11 @@ public class LdapConfig {
     @JsonProperty(value = "security_type")
 
     private SecurityTypeEnum securityType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "platform_auth_enabled")
+
+    private Boolean platformAuthEnabled;
 
     public LdapConfig withHost(String host) {
         this.host = host;
@@ -324,7 +329,7 @@ public class LdapConfig {
     }
 
     /**
-     * 安全类型。
+     * 安全类型。 - USE_SSL - USE_TLS - CLOSE
      * @return securityType
      */
     public SecurityTypeEnum getSecurityType() {
@@ -333,6 +338,23 @@ public class LdapConfig {
 
     public void setSecurityType(SecurityTypeEnum securityType) {
         this.securityType = securityType;
+    }
+
+    public LdapConfig withPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
+        return this;
+    }
+
+    /**
+     * 是否启用平台认证。
+     * @return platformAuthEnabled
+     */
+    public Boolean getPlatformAuthEnabled() {
+        return platformAuthEnabled;
+    }
+
+    public void setPlatformAuthEnabled(Boolean platformAuthEnabled) {
+        this.platformAuthEnabled = platformAuthEnabled;
     }
 
     @Override
@@ -351,7 +373,8 @@ public class LdapConfig {
             && Objects.equals(this.certContent, that.certContent)
             && Objects.equals(this.usernameAttribute, that.usernameAttribute)
             && Objects.equals(this.objectClass, that.objectClass)
-            && Objects.equals(this.securityType, that.securityType);
+            && Objects.equals(this.securityType, that.securityType)
+            && Objects.equals(this.platformAuthEnabled, that.platformAuthEnabled);
     }
 
     @Override
@@ -366,7 +389,8 @@ public class LdapConfig {
             certContent,
             usernameAttribute,
             objectClass,
-            securityType);
+            securityType,
+            platformAuthEnabled);
     }
 
     @Override
@@ -384,6 +408,7 @@ public class LdapConfig {
         sb.append("    usernameAttribute: ").append(toIndentedString(usernameAttribute)).append("\n");
         sb.append("    objectClass: ").append(toIndentedString(objectClass)).append("\n");
         sb.append("    securityType: ").append(toIndentedString(securityType)).append("\n");
+        sb.append("    platformAuthEnabled: ").append(toIndentedString(platformAuthEnabled)).append("\n");
         sb.append("}");
         return sb.toString();
     }

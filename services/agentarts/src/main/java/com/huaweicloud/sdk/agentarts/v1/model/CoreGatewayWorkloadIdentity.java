@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 工作负载身份标识。
+ * **参数解释：** 工作负载身份标识，用于代理身份认证。 
  */
 public class CoreGatewayWorkloadIdentity {
 
@@ -21,7 +21,7 @@ public class CoreGatewayWorkloadIdentity {
     }
 
     /**
-     * 工作负载标识的统一资源名称。
+     * **参数解释：** 工作负载标识的统一资源名称，格式为''agentIdentity:\\<region-id>:\\<account-id>:workloadIdentity:gateway_\\<gateway-name>''。 **取值范围：** 长度为 1-200 个字符。 
      * @return urn
      */
     public String getUrn() {

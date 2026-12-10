@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 public class CoreToolsOutboundNetwork {
 
     /**
-     * **参数解释：** 工具可以访问的网络类型。 **约束限制：** 2选1。 **取值范围：** - PUBLIC表示公网。 - VPC表示私有网络。 **默认取值：** 不涉及。
+     * **参数解释：** 工具可以访问的网络类型，PUBLIC和VPC二选一。 **约束限制：** 不涉及。 **取值范围：** - PUBLIC：公网； - VPC：私有网络。  **默认取值：** 不涉及。
      */
     public static final class NetworkModeEnum {
 
@@ -102,7 +102,7 @@ public class CoreToolsOutboundNetwork {
     }
 
     /**
-     * **参数解释：** 工具可以访问的网络类型。 **约束限制：** 2选1。 **取值范围：** - PUBLIC表示公网。 - VPC表示私有网络。 **默认取值：** 不涉及。
+     * **参数解释：** 工具可以访问的网络类型，PUBLIC和VPC二选一。 **约束限制：** 不涉及。 **取值范围：** - PUBLIC：公网； - VPC：私有网络。  **默认取值：** 不涉及。
      * @return networkMode
      */
     public NetworkModeEnum getNetworkMode() {

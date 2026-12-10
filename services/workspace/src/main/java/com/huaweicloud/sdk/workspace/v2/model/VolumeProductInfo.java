@@ -1,10 +1,15 @@
 package com.huaweicloud.sdk.workspace.v2.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -27,6 +32,87 @@ public class VolumeProductInfo {
     @JsonProperty(value = "volume_product_type")
 
     private String volumeProductType;
+
+    /**
+     * 磁盘套餐可用性状态： - CREATE_AND_EXPAND: 支持创建和扩容 - EXPAND_ONLY: 仅支持扩容（不允许新创建） - NONE: 不可用（已下架）
+     */
+    public static final class SupportModeEnum {
+
+        /**
+         * Enum CREATE_AND_EXPAND for value: "CREATE_AND_EXPAND"
+         */
+        public static final SupportModeEnum CREATE_AND_EXPAND = new SupportModeEnum("CREATE_AND_EXPAND");
+
+        /**
+         * Enum EXPAND_ONLY for value: "EXPAND_ONLY"
+         */
+        public static final SupportModeEnum EXPAND_ONLY = new SupportModeEnum("EXPAND_ONLY");
+
+        /**
+         * Enum NONE for value: "NONE"
+         */
+        public static final SupportModeEnum NONE = new SupportModeEnum("NONE");
+
+        private static final Map<String, SupportModeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, SupportModeEnum> createStaticFields() {
+            Map<String, SupportModeEnum> map = new HashMap<>();
+            map.put("CREATE_AND_EXPAND", CREATE_AND_EXPAND);
+            map.put("EXPAND_ONLY", EXPAND_ONLY);
+            map.put("NONE", NONE);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        SupportModeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SupportModeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SupportModeEnum(value));
+        }
+
+        public static SupportModeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof SupportModeEnum) {
+                return this.value.equals(((SupportModeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "support_mode")
+
+    private SupportModeEnum supportMode;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resource_type")
@@ -112,6 +198,23 @@ public class VolumeProductInfo {
 
     public void setVolumeProductType(String volumeProductType) {
         this.volumeProductType = volumeProductType;
+    }
+
+    public VolumeProductInfo withSupportMode(SupportModeEnum supportMode) {
+        this.supportMode = supportMode;
+        return this;
+    }
+
+    /**
+     * 磁盘套餐可用性状态： - CREATE_AND_EXPAND: 支持创建和扩容 - EXPAND_ONLY: 仅支持扩容（不允许新创建） - NONE: 不可用（已下架）
+     * @return supportMode
+     */
+    public SupportModeEnum getSupportMode() {
+        return supportMode;
+    }
+
+    public void setSupportMode(SupportModeEnum supportMode) {
+        this.supportMode = supportMode;
     }
 
     public VolumeProductInfo withResourceType(String resourceType) {
@@ -295,6 +398,7 @@ public class VolumeProductInfo {
         return Objects.equals(this.resourceSpecCode, that.resourceSpecCode)
             && Objects.equals(this.volumeType, that.volumeType)
             && Objects.equals(this.volumeProductType, that.volumeProductType)
+            && Objects.equals(this.supportMode, that.supportMode)
             && Objects.equals(this.resourceType, that.resourceType)
             && Objects.equals(this.cloudServiceType, that.cloudServiceType)
             && Objects.equals(this.domainIds, that.domainIds) && Objects.equals(this.name, that.name)
@@ -307,6 +411,7 @@ public class VolumeProductInfo {
         return Objects.hash(resourceSpecCode,
             volumeType,
             volumeProductType,
+            supportMode,
             resourceType,
             cloudServiceType,
             domainIds,
@@ -323,6 +428,7 @@ public class VolumeProductInfo {
         sb.append("    resourceSpecCode: ").append(toIndentedString(resourceSpecCode)).append("\n");
         sb.append("    volumeType: ").append(toIndentedString(volumeType)).append("\n");
         sb.append("    volumeProductType: ").append(toIndentedString(volumeProductType)).append("\n");
+        sb.append("    supportMode: ").append(toIndentedString(supportMode)).append("\n");
         sb.append("    resourceType: ").append(toIndentedString(resourceType)).append("\n");
         sb.append("    cloudServiceType: ").append(toIndentedString(cloudServiceType)).append("\n");
         sb.append("    domainIds: ").append(toIndentedString(domainIds)).append("\n");

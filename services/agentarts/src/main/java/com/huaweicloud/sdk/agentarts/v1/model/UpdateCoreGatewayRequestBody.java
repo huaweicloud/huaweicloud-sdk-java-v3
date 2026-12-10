@@ -39,7 +39,7 @@ public class UpdateCoreGatewayRequestBody {
     }
 
     /**
-     * 更新后的网关描述。
+     * **参数解释：** 更新后的网关描述。 **约束限制：** 不涉及。 **取值范围：** 长度为 0-1000 个字符。 **默认取值：** 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -128,7 +128,7 @@ public class UpdateCoreGatewayRequestBody {
     }
 
     /**
-     * 资源标签列表。
+     * **参数解释：** 资源标签列表。 **约束限制：** 不涉及。 **取值范围：** 数组长度为 0-20。 **默认取值：** 不涉及。 
      * @return tags
      */
     public List<CoreGatewayTagForRequest> getTags() {

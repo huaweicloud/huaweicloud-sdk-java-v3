@@ -295,6 +295,16 @@ public class IoTEdgeMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListAppInstancesRequest::getClusterId, ListAppInstancesRequest::setClusterId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAppInstancesRequest::getLimit, ListAppInstancesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAppInstancesRequest::getOffset, ListAppInstancesRequest::setOffset));
 
         // response
 
@@ -785,6 +795,16 @@ public class IoTEdgeMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListClusterNamespacesRequest::getClusterId,
                 ListClusterNamespacesRequest::setClusterId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClusterNamespacesRequest::getLimit, ListClusterNamespacesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClusterNamespacesRequest::getOffset, ListClusterNamespacesRequest::setOffset));
 
         // response
 
@@ -841,6 +861,16 @@ public class IoTEdgeMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListClusterNodesRequest::getClusterId, ListClusterNodesRequest::setClusterId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClusterNodesRequest::getLimit, ListClusterNodesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListClusterNodesRequest::getOffset, ListClusterNodesRequest::setOffset));
 
         // response
 

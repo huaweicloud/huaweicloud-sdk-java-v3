@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 推理目标的配置。
+ * **参数解释：** 推理目标的配置。要调用推理目标，请向网关的/inference/{path}路径发送请求，{path}替换为推理操作路径，如/inference/v1/chat/completions。 
  */
 public class CoreGatewayTargetInferenceConfiguration {
 
@@ -21,12 +21,12 @@ public class CoreGatewayTargetInferenceConfiguration {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "operations")
 
-    private List<CoreGatewayTargetInferenceConfigurationOperations> operations = null;
+    private List<CoreGatewayTargetInferenceOperationConfiguration> operations = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "model_mapping")
 
-    private CoreGatewayTargetInferenceConfigurationModelMapping modelMapping;
+    private CoreGatewayTargetInferenceModelMapping modelMapping;
 
     public CoreGatewayTargetInferenceConfiguration withEndpoint(String endpoint) {
         this.endpoint = endpoint;
@@ -34,7 +34,7 @@ public class CoreGatewayTargetInferenceConfiguration {
     }
 
     /**
-     * 推理提供者的HTTPS端点。
+     * **参数解释：** 网关转发请求时，推理提供者的HTTPS端点。 **约束限制：** 不涉及。 **取值范围：** 长度为1-2048个字符。以https://开头的完整URL。 **默认取值：** 不涉及。 
      * @return endpoint
      */
     public String getEndpoint() {
@@ -46,13 +46,13 @@ public class CoreGatewayTargetInferenceConfiguration {
     }
 
     public CoreGatewayTargetInferenceConfiguration withOperations(
-        List<CoreGatewayTargetInferenceConfigurationOperations> operations) {
+        List<CoreGatewayTargetInferenceOperationConfiguration> operations) {
         this.operations = operations;
         return this;
     }
 
     public CoreGatewayTargetInferenceConfiguration addOperationsItem(
-        CoreGatewayTargetInferenceConfigurationOperations operationsItem) {
+        CoreGatewayTargetInferenceOperationConfiguration operationsItem) {
         if (this.operations == null) {
             this.operations = new ArrayList<>();
         }
@@ -61,7 +61,7 @@ public class CoreGatewayTargetInferenceConfiguration {
     }
 
     public CoreGatewayTargetInferenceConfiguration withOperations(
-        Consumer<List<CoreGatewayTargetInferenceConfigurationOperations>> operationsSetter) {
+        Consumer<List<CoreGatewayTargetInferenceOperationConfiguration>> operationsSetter) {
         if (this.operations == null) {
             this.operations = new ArrayList<>();
         }
@@ -70,27 +70,27 @@ public class CoreGatewayTargetInferenceConfiguration {
     }
 
     /**
-     * 推理操作配置列表。
+     * **参数解释：** 特定推理操作的配置，包括其请求路径以及该操作支持的模型。 **约束限制：** 不涉及。 **取值范围：** 数组长度为1-10个，可联系技术调整配额。 **默认取值：** 不涉及。 
      * @return operations
      */
-    public List<CoreGatewayTargetInferenceConfigurationOperations> getOperations() {
+    public List<CoreGatewayTargetInferenceOperationConfiguration> getOperations() {
         return operations;
     }
 
-    public void setOperations(List<CoreGatewayTargetInferenceConfigurationOperations> operations) {
+    public void setOperations(List<CoreGatewayTargetInferenceOperationConfiguration> operations) {
         this.operations = operations;
     }
 
     public CoreGatewayTargetInferenceConfiguration withModelMapping(
-        CoreGatewayTargetInferenceConfigurationModelMapping modelMapping) {
+        CoreGatewayTargetInferenceModelMapping modelMapping) {
         this.modelMapping = modelMapping;
         return this;
     }
 
     public CoreGatewayTargetInferenceConfiguration withModelMapping(
-        Consumer<CoreGatewayTargetInferenceConfigurationModelMapping> modelMappingSetter) {
+        Consumer<CoreGatewayTargetInferenceModelMapping> modelMappingSetter) {
         if (this.modelMapping == null) {
-            this.modelMapping = new CoreGatewayTargetInferenceConfigurationModelMapping();
+            this.modelMapping = new CoreGatewayTargetInferenceModelMapping();
             modelMappingSetter.accept(this.modelMapping);
         }
 
@@ -101,11 +101,11 @@ public class CoreGatewayTargetInferenceConfiguration {
      * Get modelMapping
      * @return modelMapping
      */
-    public CoreGatewayTargetInferenceConfigurationModelMapping getModelMapping() {
+    public CoreGatewayTargetInferenceModelMapping getModelMapping() {
         return modelMapping;
     }
 
-    public void setModelMapping(CoreGatewayTargetInferenceConfigurationModelMapping modelMapping) {
+    public void setModelMapping(CoreGatewayTargetInferenceModelMapping modelMapping) {
         this.modelMapping = modelMapping;
     }
 

@@ -12,12 +12,12 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 出站网络配置。
+ * **参数解释：** 出站网络配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayOutboundNetworkConfiguration {
 
     /**
-     * 网络模式。
+     * **参数解释：** 网络模式。 **约束限制：** 不涉及。 **取值范围：** - `public`: 使用公网访问 - `vpc`: 使用VPC网络访问（需配置vpc_config） **默认取值：** public。 
      */
     public static final class NetworkModeEnum {
 
@@ -102,7 +102,7 @@ public class CoreGatewayOutboundNetworkConfiguration {
     }
 
     /**
-     * 网络模式。
+     * **参数解释：** 网络模式。 **约束限制：** 不涉及。 **取值范围：** - `public`: 使用公网访问 - `vpc`: 使用VPC网络访问（需配置vpc_config） **默认取值：** public。 
      * @return networkMode
      */
     public NetworkModeEnum getNetworkMode() {

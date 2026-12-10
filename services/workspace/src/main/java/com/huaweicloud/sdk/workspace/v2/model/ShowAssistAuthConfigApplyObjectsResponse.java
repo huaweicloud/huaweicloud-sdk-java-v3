@@ -17,19 +17,19 @@ public class ShowAssistAuthConfigApplyObjectsResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "objects")
 
-    private List<ApplyObjects> objects = null;
+    private List<ApplyObjectsForStrategy> objects = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "total_count")
 
     private Integer totalCount;
 
-    public ShowAssistAuthConfigApplyObjectsResponse withObjects(List<ApplyObjects> objects) {
+    public ShowAssistAuthConfigApplyObjectsResponse withObjects(List<ApplyObjectsForStrategy> objects) {
         this.objects = objects;
         return this;
     }
 
-    public ShowAssistAuthConfigApplyObjectsResponse addObjectsItem(ApplyObjects objectsItem) {
+    public ShowAssistAuthConfigApplyObjectsResponse addObjectsItem(ApplyObjectsForStrategy objectsItem) {
         if (this.objects == null) {
             this.objects = new ArrayList<>();
         }
@@ -37,7 +37,7 @@ public class ShowAssistAuthConfigApplyObjectsResponse extends SdkResponse {
         return this;
     }
 
-    public ShowAssistAuthConfigApplyObjectsResponse withObjects(Consumer<List<ApplyObjects>> objectsSetter) {
+    public ShowAssistAuthConfigApplyObjectsResponse withObjects(Consumer<List<ApplyObjectsForStrategy>> objectsSetter) {
         if (this.objects == null) {
             this.objects = new ArrayList<>();
         }
@@ -49,11 +49,11 @@ public class ShowAssistAuthConfigApplyObjectsResponse extends SdkResponse {
      * 应用对象。
      * @return objects
      */
-    public List<ApplyObjects> getObjects() {
+    public List<ApplyObjectsForStrategy> getObjects() {
         return objects;
     }
 
-    public void setObjects(List<ApplyObjects> objects) {
+    public void setObjects(List<ApplyObjectsForStrategy> objects) {
         this.objects = objects;
     }
 

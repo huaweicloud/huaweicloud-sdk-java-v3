@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 自定义JWT认证配置。
+ * **参数解释：** 自定义JWT认证配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayCustomJWTAuthorizerConfiguration {
 
@@ -44,7 +44,7 @@ public class CoreGatewayCustomJWTAuthorizerConfiguration {
     }
 
     /**
-     * JWT 发现 URL。
+     * **参数解释：** JWT 发现 URL。 **约束限制：** 不涉及。 **取值范围：** 长度为 1-2048 个字符，匹配以 https:// 开头、中间至少包含一个任意字符、并以 /.well-known/openid-configuration 结尾的 URL，符合正则条件^https://.+/\\.well-known/openid-configuration$。 **默认取值：** 不涉及。 
      * @return discoveryUrl
      */
     public String getDiscoveryUrl() {
@@ -78,7 +78,7 @@ public class CoreGatewayCustomJWTAuthorizerConfiguration {
     }
 
     /**
-     * 允许的 JWT 受众列表。
+     * **参数解释：** 允许的 JWT 受众（aud）列表，用于验证令牌的预期接收者。 **约束限制：** 不允许重复。 **取值范围：** 数组长度为 0-100。 **默认取值：** 不涉及。 
      * @return allowedAudience
      */
     public List<String> getAllowedAudience() {
@@ -111,7 +111,7 @@ public class CoreGatewayCustomJWTAuthorizerConfiguration {
     }
 
     /**
-     * 允许的客户端 ID 列表。
+     * **参数解释：** 允许的客户端 ID 列表，用于限制哪些客户端可以访问。 **约束限制：** 不允许重复。 **取值范围：** 数组长度为 0-100。 **默认取值：** 不涉及。 
      * @return allowedClients
      */
     public List<String> getAllowedClients() {
@@ -144,7 +144,7 @@ public class CoreGatewayCustomJWTAuthorizerConfiguration {
     }
 
     /**
-     * 允许的 JWT 作用域列表。
+     * **参数解释：** 允许的 JWT 作用域（scope）列表，用于控制访问权限。 **约束限制：** 不允许重复。 **取值范围：** 数组长度为 0-100。 **默认取值：** 不涉及。 
      * @return allowedScopes
      */
     public List<String> getAllowedScopes() {
@@ -180,7 +180,7 @@ public class CoreGatewayCustomJWTAuthorizerConfiguration {
     }
 
     /**
-     * 自定义声明验证规则列表。
+     * **参数解释：** 自定义声明验证规则列表，用于验证 JWT 中的自定义声明。 **约束限制：** 不允许重复。 **取值范围：** 数组长度为 0-100。 **默认取值：** 不涉及。 
      * @return customClaims
      */
     public List<CoreGatewayCustomClaimValidation> getCustomClaims() {

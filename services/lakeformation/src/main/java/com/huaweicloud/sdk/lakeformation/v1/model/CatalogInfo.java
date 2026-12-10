@@ -23,6 +23,11 @@ public class CatalogInfo {
 
     private String name;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "models")
+
+    private List<ModelInfo> models = null;
+
     public CatalogInfo withDatabases(List<DatabaseInfo> databases) {
         this.databases = databases;
         return this;
@@ -73,6 +78,39 @@ public class CatalogInfo {
         this.name = name;
     }
 
+    public CatalogInfo withModels(List<ModelInfo> models) {
+        this.models = models;
+        return this;
+    }
+
+    public CatalogInfo addModelsItem(ModelInfo modelsItem) {
+        if (this.models == null) {
+            this.models = new ArrayList<>();
+        }
+        this.models.add(modelsItem);
+        return this;
+    }
+
+    public CatalogInfo withModels(Consumer<List<ModelInfo>> modelsSetter) {
+        if (this.models == null) {
+            this.models = new ArrayList<>();
+        }
+        modelsSetter.accept(this.models);
+        return this;
+    }
+
+    /**
+     * 子模型信息。
+     * @return models
+     */
+    public List<ModelInfo> getModels() {
+        return models;
+    }
+
+    public void setModels(List<ModelInfo> models) {
+        this.models = models;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -82,12 +120,13 @@ public class CatalogInfo {
             return false;
         }
         CatalogInfo that = (CatalogInfo) obj;
-        return Objects.equals(this.databases, that.databases) && Objects.equals(this.name, that.name);
+        return Objects.equals(this.databases, that.databases) && Objects.equals(this.name, that.name)
+            && Objects.equals(this.models, that.models);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(databases, name);
+        return Objects.hash(databases, name, models);
     }
 
     @Override
@@ -96,6 +135,7 @@ public class CatalogInfo {
         sb.append("class CatalogInfo {\n");
         sb.append("    databases: ").append(toIndentedString(databases)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
+        sb.append("    models: ").append(toIndentedString(models)).append("\n");
         sb.append("}");
         return sb.toString();
     }

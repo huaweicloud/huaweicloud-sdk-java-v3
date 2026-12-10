@@ -77,7 +77,7 @@ public class ShowBackupRestoreTimeRequest {
     }
 
     /**
-     * **参数解释**：  所需查询的日期。  **约束限制**：  不涉及。  **取值范围**：  yyyy-mm-dd字符串格式，时区为UTC。  **默认取值**：  不涉及。
+     * 所需查询的日志，为yyyy-mm-dd字符串格式，时区为UTC。
      * @return date
      */
     public String getDate() {

@@ -6,6 +6,8 @@ import com.huaweicloud.sdk.core.http.HttpMethod;
 import com.huaweicloud.sdk.core.http.HttpRequestDef;
 import com.huaweicloud.sdk.core.http.LocationType;
 import com.huaweicloud.sdk.dcos.v1.model.AssetListRequestBody;
+import com.huaweicloud.sdk.dcos.v1.model.ListAssetsRecordsRequest;
+import com.huaweicloud.sdk.dcos.v1.model.ListAssetsRecordsResponse;
 import com.huaweicloud.sdk.dcos.v1.model.ListOrderRequest;
 import com.huaweicloud.sdk.dcos.v1.model.ListOrderResponse;
 import com.huaweicloud.sdk.dcos.v1.model.OrderCatalogue;
@@ -31,6 +33,46 @@ import java.util.List;
 
 @SuppressWarnings("unchecked")
 public class DcosMeta {
+
+    public static final HttpRequestDef<ListAssetsRecordsRequest, ListAssetsRecordsResponse> listAssetsRecords =
+        genForListAssetsRecords();
+
+    private static HttpRequestDef<ListAssetsRecordsRequest, ListAssetsRecordsResponse> genForListAssetsRecords() {
+        // basic
+        HttpRequestDef.Builder<ListAssetsRecordsRequest, ListAssetsRecordsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListAssetsRecordsRequest.class, ListAssetsRecordsResponse.class)
+                .withName("ListAssetsRecords")
+                .withUri("/v1/assets/records")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("start_completed_time",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetsRecordsRequest::getStartCompletedTime,
+                ListAssetsRecordsRequest::setStartCompletedTime));
+        builder.<String>withRequestField("end_completed_time",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAssetsRecordsRequest::getEndCompletedTime,
+                ListAssetsRecordsRequest::setEndCompletedTime));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetsRecordsRequest::getOffset, ListAssetsRecordsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAssetsRecordsRequest::getLimit, ListAssetsRecordsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
 
     public static final HttpRequestDef<ListOrderRequest, ListOrderResponse> listOrder = genForListOrder();
 

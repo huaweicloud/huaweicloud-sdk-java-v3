@@ -474,6 +474,116 @@ public class AccessPolicyInput {
 
     private String dataMask;
 
+    /**
+     * data mask type：REDACT修订， HASH哈希加密，PARTIAL_MASK部分掩码，NULLIFY用NULL值替换原值，UNMASKED原样显示，DATA_ONLY_SHOW_YEAR仅显示日期字符串的年份部分，CUSTOM自定义脱敏规则。
+     */
+    public static final class DataMaskTypeEnum {
+
+        /**
+         * Enum REDACT for value: "REDACT"
+         */
+        public static final DataMaskTypeEnum REDACT = new DataMaskTypeEnum("REDACT");
+
+        /**
+         * Enum HASH for value: "HASH"
+         */
+        public static final DataMaskTypeEnum HASH = new DataMaskTypeEnum("HASH");
+
+        /**
+         * Enum PARTIAL_MASK for value: "PARTIAL_MASK"
+         */
+        public static final DataMaskTypeEnum PARTIAL_MASK = new DataMaskTypeEnum("PARTIAL_MASK");
+
+        /**
+         * Enum NULLIFY for value: "NULLIFY"
+         */
+        public static final DataMaskTypeEnum NULLIFY = new DataMaskTypeEnum("NULLIFY");
+
+        /**
+         * Enum UNMASKED for value: "UNMASKED"
+         */
+        public static final DataMaskTypeEnum UNMASKED = new DataMaskTypeEnum("UNMASKED");
+
+        /**
+         * Enum DATA_ONLY_SHOW_YEAR for value: "DATA_ONLY_SHOW_YEAR"
+         */
+        public static final DataMaskTypeEnum DATA_ONLY_SHOW_YEAR = new DataMaskTypeEnum("DATA_ONLY_SHOW_YEAR");
+
+        /**
+         * Enum CUSTOM for value: "CUSTOM"
+         */
+        public static final DataMaskTypeEnum CUSTOM = new DataMaskTypeEnum("CUSTOM");
+
+        private static final Map<String, DataMaskTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, DataMaskTypeEnum> createStaticFields() {
+            Map<String, DataMaskTypeEnum> map = new HashMap<>();
+            map.put("REDACT", REDACT);
+            map.put("HASH", HASH);
+            map.put("PARTIAL_MASK", PARTIAL_MASK);
+            map.put("NULLIFY", NULLIFY);
+            map.put("UNMASKED", UNMASKED);
+            map.put("DATA_ONLY_SHOW_YEAR", DATA_ONLY_SHOW_YEAR);
+            map.put("CUSTOM", CUSTOM);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        DataMaskTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static DataMaskTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new DataMaskTypeEnum(value));
+        }
+
+        public static DataMaskTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof DataMaskTypeEnum) {
+                return this.value.equals(((DataMaskTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "data_mask_type")
+
+    private DataMaskTypeEnum dataMaskType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parameters")
+
+    private Map<String, String> parameters = null;
+
     public AccessPolicyInput withPrincipalList(List<Principal> principalList) {
         this.principalList = principalList;
         return this;
@@ -668,6 +778,56 @@ public class AccessPolicyInput {
         this.dataMask = dataMask;
     }
 
+    public AccessPolicyInput withDataMaskType(DataMaskTypeEnum dataMaskType) {
+        this.dataMaskType = dataMaskType;
+        return this;
+    }
+
+    /**
+     * data mask type：REDACT修订， HASH哈希加密，PARTIAL_MASK部分掩码，NULLIFY用NULL值替换原值，UNMASKED原样显示，DATA_ONLY_SHOW_YEAR仅显示日期字符串的年份部分，CUSTOM自定义脱敏规则。
+     * @return dataMaskType
+     */
+    public DataMaskTypeEnum getDataMaskType() {
+        return dataMaskType;
+    }
+
+    public void setDataMaskType(DataMaskTypeEnum dataMaskType) {
+        this.dataMaskType = dataMaskType;
+    }
+
+    public AccessPolicyInput withParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+        return this;
+    }
+
+    public AccessPolicyInput putParametersItem(String key, String parametersItem) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        this.parameters.put(key, parametersItem);
+        return this;
+    }
+
+    public AccessPolicyInput withParameters(Consumer<Map<String, String>> parametersSetter) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        parametersSetter.accept(this.parameters);
+        return this;
+    }
+
+    /**
+     * 参数。
+     * @return parameters
+     */
+    public Map<String, String> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -681,13 +841,22 @@ public class AccessPolicyInput {
             && Objects.equals(this.effect, that.effect) && Objects.equals(this.permissions, that.permissions)
             && Objects.equals(this.grantAblePermissions, that.grantAblePermissions)
             && Objects.equals(this.conditions, that.conditions) && Objects.equals(this.dataFilter, that.dataFilter)
-            && Objects.equals(this.dataMask, that.dataMask);
+            && Objects.equals(this.dataMask, that.dataMask) && Objects.equals(this.dataMaskType, that.dataMaskType)
+            && Objects.equals(this.parameters, that.parameters);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(principalList, resource, effect, permissions, grantAblePermissions, conditions, dataFilter, dataMask);
+        return Objects.hash(principalList,
+            resource,
+            effect,
+            permissions,
+            grantAblePermissions,
+            conditions,
+            dataFilter,
+            dataMask,
+            dataMaskType,
+            parameters);
     }
 
     @Override
@@ -702,6 +871,8 @@ public class AccessPolicyInput {
         sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
         sb.append("    dataFilter: ").append(toIndentedString(dataFilter)).append("\n");
         sb.append("    dataMask: ").append(toIndentedString(dataMask)).append("\n");
+        sb.append("    dataMaskType: ").append(toIndentedString(dataMaskType)).append("\n");
+        sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("}");
         return sb.toString();
     }

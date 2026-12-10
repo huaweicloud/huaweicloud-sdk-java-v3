@@ -186,7 +186,7 @@ public class CompareEvaluatorStat {
     /**
      * 该评估器的平均得分。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return avgScore
      */
     public Float getAvgScore() {
@@ -205,7 +205,7 @@ public class CompareEvaluatorStat {
     /**
      * 该评估器的最大得分。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return maxScore
      */
     public Float getMaxScore() {
@@ -224,7 +224,7 @@ public class CompareEvaluatorStat {
     /**
      * 该评估器的最小得分。
      * minimum: 0
-     * maximum: 1E+2
+     * maximum: 100
      * @return minScore
      */
     public Float getMinScore() {
@@ -243,7 +243,7 @@ public class CompareEvaluatorStat {
     /**
      * 该评估器的得分总和。
      * minimum: 0
-     * maximum: 1E+4
+     * maximum: 10000
      * @return sumScore
      */
     public Float getSumScore() {

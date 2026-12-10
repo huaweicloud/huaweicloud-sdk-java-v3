@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 网关协议的自定义设置（更新）。
+ * **参数解释：** 网关协议的自定义设置。 **约束限制：** - 当protocol_type的值为mcp时，可以配置mcp。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayUpdateProtocolConfiguration {
 

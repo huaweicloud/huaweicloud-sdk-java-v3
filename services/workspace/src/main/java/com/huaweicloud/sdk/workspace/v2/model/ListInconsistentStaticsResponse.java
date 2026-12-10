@@ -31,6 +31,11 @@ public class ListInconsistentStaticsResponse extends SdkResponse {
 
     private Integer diskSize;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "disk_type")
+
+    private Integer diskType;
+
     public ListInconsistentStaticsResponse withProductId(Integer productId) {
         this.productId = productId;
         return this;
@@ -107,6 +112,25 @@ public class ListInconsistentStaticsResponse extends SdkResponse {
         this.diskSize = diskSize;
     }
 
+    public ListInconsistentStaticsResponse withDiskType(Integer diskType) {
+        this.diskType = diskType;
+        return this;
+    }
+
+    /**
+     * 统计磁盘类型与桌面池配置不一致的桌面数量
+     * minimum: 0
+     * maximum: 20000
+     * @return diskType
+     */
+    public Integer getDiskType() {
+        return diskType;
+    }
+
+    public void setDiskType(Integer diskType) {
+        this.diskType = diskType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -117,12 +141,13 @@ public class ListInconsistentStaticsResponse extends SdkResponse {
         }
         ListInconsistentStaticsResponse that = (ListInconsistentStaticsResponse) obj;
         return Objects.equals(this.productId, that.productId) && Objects.equals(this.imageId, that.imageId)
-            && Objects.equals(this.diskNum, that.diskNum) && Objects.equals(this.diskSize, that.diskSize);
+            && Objects.equals(this.diskNum, that.diskNum) && Objects.equals(this.diskSize, that.diskSize)
+            && Objects.equals(this.diskType, that.diskType);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(productId, imageId, diskNum, diskSize);
+        return Objects.hash(productId, imageId, diskNum, diskSize, diskType);
     }
 
     @Override
@@ -133,6 +158,7 @@ public class ListInconsistentStaticsResponse extends SdkResponse {
         sb.append("    imageId: ").append(toIndentedString(imageId)).append("\n");
         sb.append("    diskNum: ").append(toIndentedString(diskNum)).append("\n");
         sb.append("    diskSize: ").append(toIndentedString(diskSize)).append("\n");
+        sb.append("    diskType: ").append(toIndentedString(diskType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

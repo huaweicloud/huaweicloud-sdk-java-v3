@@ -209,6 +209,8 @@ import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingHistoryResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListAutoScalingPolicyResponse;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrRequest;
+import com.huaweicloud.sdk.rds.v3.model.ListAvailableManagementIpCidrResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersRequest;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupTransfersResponse;
 import com.huaweicloud.sdk.rds.v3.model.ListBackupsRequest;
@@ -2323,6 +2325,36 @@ public class RdsAsyncClient {
     public AsyncInvoker<ListAutoScalingPolicyRequest, ListAutoScalingPolicyResponse> listAutoScalingPolicyAsyncInvoker(
         ListAutoScalingPolicyRequest request) {
         return new AsyncInvoker<>(request, RdsMeta.listAutoScalingPolicy, hcClient);
+    }
+
+    /**
+     * 查询可用管理IP网段
+     *
+     * 查询可用管理IP网段
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAvailableManagementIpCidrRequest 请求对象
+     * @return CompletableFuture<ListAvailableManagementIpCidrResponse>
+     */
+    public CompletableFuture<ListAvailableManagementIpCidrResponse> listAvailableManagementIpCidrAsync(
+        ListAvailableManagementIpCidrRequest request) {
+        return hcClient.asyncInvokeHttp(request, RdsMeta.listAvailableManagementIpCidr);
+    }
+
+    /**
+     * 查询可用管理IP网段
+     *
+     * 查询可用管理IP网段
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListAvailableManagementIpCidrRequest 请求对象
+     * @return AsyncInvoker<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse>
+     */
+    public AsyncInvoker<ListAvailableManagementIpCidrRequest, ListAvailableManagementIpCidrResponse> listAvailableManagementIpCidrAsyncInvoker(
+        ListAvailableManagementIpCidrRequest request) {
+        return new AsyncInvoker<>(request, RdsMeta.listAvailableManagementIpCidr, hcClient);
     }
 
     /**

@@ -50,19 +50,7 @@ Maven 项目的 `pom.xml` 文件加入相应的依赖项即可。
 
 指定依赖时请选择特定的版本号，否则可能会在构建时导致不可预见的问题。
 
-您可以通过 [SDK中心](https://console.huaweicloud.com/apiexplorer/#/sdkcenter?language=Java) 或 [Github Packages](https://github.com/huaweicloud/huaweicloud-sdk-java-v3/packages) 或 [Maven中心仓库](https://central.sonatype.com/search?q=huaweicloud-sdk&namespace=com.huaweicloud.sdk) 查询SDK版本信息。
-
-### 配置 Maven 镜像源（推荐）：
-
-配置华为云 Maven 加速镜像第一时间获取最新版本，编辑 maven 的 `settings.xml` 配置文件，在 `<mirrors>` 块下增加镜像配置：
-
-```yaml
-<mirror>
-    <id>huaweicloud</id>
-    <mirrorOf>*</mirrorOf>
-    <url>https://repo.huaweicloud.com/repository/maven/</url>
-</mirror>
-```
+您可以通过 [SDK中心](https://console.huaweicloud.com/apiexplorer/#/sdkcenter?language=Java) 或 [Maven中心仓库](https://central.sonatype.com/search?q=huaweicloud-sdk&namespace=com.huaweicloud.sdk) 查询SDK版本信息。
 
 ### 独立服务包：
 

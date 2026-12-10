@@ -29,7 +29,7 @@ public class CoreGatewaysTagValuesForTMS {
     }
 
     /**
-     * **参数解释：** 标签键。 **约束限制：** key不能为空或者空字符串，不能为空格。 **取值范围：** 最大长度128个unicode字符。  **默认取值：** 不涉及。 
+     * **参数解释：** 标签键。 **约束限制：** key不能为空或者空字符串，不能为空格。 **取值范围：** 最大长度128个unicode字符。 **默认取值：** 不涉及。 
      * @return key
      */
     public String getKey() {

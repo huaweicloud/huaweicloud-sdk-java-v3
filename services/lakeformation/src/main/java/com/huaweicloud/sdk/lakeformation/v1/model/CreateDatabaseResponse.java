@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -239,6 +240,207 @@ public class CreateDatabaseResponse extends SdkResponse {
 
     private List<String> functionLocationList = null;
 
+    /**
+     * 权限策略来源。可选值为：lakeformation、ranger、hive。
+     */
+    public static final class AccessPolicySourceEnum {
+
+        /**
+         * Enum LAKEFORMATION for value: "lakeformation"
+         */
+        public static final AccessPolicySourceEnum LAKEFORMATION = new AccessPolicySourceEnum("lakeformation");
+
+        /**
+         * Enum RANGER for value: "ranger"
+         */
+        public static final AccessPolicySourceEnum RANGER = new AccessPolicySourceEnum("ranger");
+
+        /**
+         * Enum HIVE for value: "hive"
+         */
+        public static final AccessPolicySourceEnum HIVE = new AccessPolicySourceEnum("hive");
+
+        private static final Map<String, AccessPolicySourceEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AccessPolicySourceEnum> createStaticFields() {
+            Map<String, AccessPolicySourceEnum> map = new HashMap<>();
+            map.put("lakeformation", LAKEFORMATION);
+            map.put("ranger", RANGER);
+            map.put("hive", HIVE);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AccessPolicySourceEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AccessPolicySourceEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AccessPolicySourceEnum(value));
+        }
+
+        public static AccessPolicySourceEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AccessPolicySourceEnum) {
+                return this.value.equals(((AccessPolicySourceEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "access_policy_source")
+
+    private AccessPolicySourceEnum accessPolicySource;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "catalog_id")
+
+    private String catalogId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "connection_name")
+
+    private String connectionName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "data_statistic_enable")
+
+    private Boolean dataStatisticEnable;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "database_id")
+
+    private String databaseId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "database_status")
+
+    private Integer databaseStatus;
+
+    /**
+     * 数据库类型：MANAGED_DATABASE内置数据库、FOREIGN_DATABASE外置数据库。
+     */
+    public static final class DatabaseTypeEnum {
+
+        /**
+         * Enum MANAGED_DATABASE for value: "MANAGED_DATABASE"
+         */
+        public static final DatabaseTypeEnum MANAGED_DATABASE = new DatabaseTypeEnum("MANAGED_DATABASE");
+
+        /**
+         * Enum FOREIGN_DATABASE for value: "FOREIGN_DATABASE"
+         */
+        public static final DatabaseTypeEnum FOREIGN_DATABASE = new DatabaseTypeEnum("FOREIGN_DATABASE");
+
+        private static final Map<String, DatabaseTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, DatabaseTypeEnum> createStaticFields() {
+            Map<String, DatabaseTypeEnum> map = new HashMap<>();
+            map.put("MANAGED_DATABASE", MANAGED_DATABASE);
+            map.put("FOREIGN_DATABASE", FOREIGN_DATABASE);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        DatabaseTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static DatabaseTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new DatabaseTypeEnum(value));
+        }
+
+        public static DatabaseTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof DatabaseTypeEnum) {
+                return this.value.equals(((DatabaseTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "database_type")
+
+    private DatabaseTypeEnum databaseType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "external_database_id")
+
+    private String externalDatabaseId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "permission_connection_name")
+
+    private String permissionConnectionName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "update_time")
+
+    private OffsetDateTime updateTime;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "version_id")
+
+    private String versionId;
+
     public CreateDatabaseResponse withCatalogName(String catalogName) {
         this.catalogName = catalogName;
         return this;
@@ -457,6 +659,195 @@ public class CreateDatabaseResponse extends SdkResponse {
         this.functionLocationList = functionLocationList;
     }
 
+    public CreateDatabaseResponse withAccessPolicySource(AccessPolicySourceEnum accessPolicySource) {
+        this.accessPolicySource = accessPolicySource;
+        return this;
+    }
+
+    /**
+     * 权限策略来源。可选值为：lakeformation、ranger、hive。
+     * @return accessPolicySource
+     */
+    public AccessPolicySourceEnum getAccessPolicySource() {
+        return accessPolicySource;
+    }
+
+    public void setAccessPolicySource(AccessPolicySourceEnum accessPolicySource) {
+        this.accessPolicySource = accessPolicySource;
+    }
+
+    public CreateDatabaseResponse withCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+        return this;
+    }
+
+    /**
+     * catalogID。
+     * @return catalogId
+     */
+    public String getCatalogId() {
+        return catalogId;
+    }
+
+    public void setCatalogId(String catalogId) {
+        this.catalogId = catalogId;
+    }
+
+    public CreateDatabaseResponse withConnectionName(String connectionName) {
+        this.connectionName = connectionName;
+        return this;
+    }
+
+    /**
+     * 连接名称。
+     * @return connectionName
+     */
+    public String getConnectionName() {
+        return connectionName;
+    }
+
+    public void setConnectionName(String connectionName) {
+        this.connectionName = connectionName;
+    }
+
+    public CreateDatabaseResponse withDataStatisticEnable(Boolean dataStatisticEnable) {
+        this.dataStatisticEnable = dataStatisticEnable;
+        return this;
+    }
+
+    /**
+     * 数据概况统计开关。默认状态为关，若要开启database下table的数据概况统计，需要先打开database的数据概况开关。database此开关开启后，database下所有table都会默认开启此开关
+     * @return dataStatisticEnable
+     */
+    public Boolean getDataStatisticEnable() {
+        return dataStatisticEnable;
+    }
+
+    public void setDataStatisticEnable(Boolean dataStatisticEnable) {
+        this.dataStatisticEnable = dataStatisticEnable;
+    }
+
+    public CreateDatabaseResponse withDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+        return this;
+    }
+
+    /**
+     * 数据库ID。
+     * @return databaseId
+     */
+    public String getDatabaseId() {
+        return databaseId;
+    }
+
+    public void setDatabaseId(String databaseId) {
+        this.databaseId = databaseId;
+    }
+
+    public CreateDatabaseResponse withDatabaseStatus(Integer databaseStatus) {
+        this.databaseStatus = databaseStatus;
+        return this;
+    }
+
+    /**
+     * 数据库状态：0表示正常，1表示删除中，2表示已删除，3表示恢复中，4表示清除中。
+     * minimum: 0
+     * maximum: 3
+     * @return databaseStatus
+     */
+    public Integer getDatabaseStatus() {
+        return databaseStatus;
+    }
+
+    public void setDatabaseStatus(Integer databaseStatus) {
+        this.databaseStatus = databaseStatus;
+    }
+
+    public CreateDatabaseResponse withDatabaseType(DatabaseTypeEnum databaseType) {
+        this.databaseType = databaseType;
+        return this;
+    }
+
+    /**
+     * 数据库类型：MANAGED_DATABASE内置数据库、FOREIGN_DATABASE外置数据库。
+     * @return databaseType
+     */
+    public DatabaseTypeEnum getDatabaseType() {
+        return databaseType;
+    }
+
+    public void setDatabaseType(DatabaseTypeEnum databaseType) {
+        this.databaseType = databaseType;
+    }
+
+    public CreateDatabaseResponse withExternalDatabaseId(String externalDatabaseId) {
+        this.externalDatabaseId = externalDatabaseId;
+        return this;
+    }
+
+    /**
+     * 用户端数据库id，创建时指定，不可修改。
+     * @return externalDatabaseId
+     */
+    public String getExternalDatabaseId() {
+        return externalDatabaseId;
+    }
+
+    public void setExternalDatabaseId(String externalDatabaseId) {
+        this.externalDatabaseId = externalDatabaseId;
+    }
+
+    public CreateDatabaseResponse withPermissionConnectionName(String permissionConnectionName) {
+        this.permissionConnectionName = permissionConnectionName;
+        return this;
+    }
+
+    /**
+     * 权限连接名称。绑定后由该权限连接代理鉴权。为空时保留原权限连接。
+     * @return permissionConnectionName
+     */
+    public String getPermissionConnectionName() {
+        return permissionConnectionName;
+    }
+
+    public void setPermissionConnectionName(String permissionConnectionName) {
+        this.permissionConnectionName = permissionConnectionName;
+    }
+
+    public CreateDatabaseResponse withUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+        return this;
+    }
+
+    /**
+     * 数据库元数据最后一次修改时间。
+     * @return updateTime
+     */
+    public OffsetDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(OffsetDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    public CreateDatabaseResponse withVersionId(String versionId) {
+        this.versionId = versionId;
+        return this;
+    }
+
+    /**
+     * 版本ID
+     * @return versionId
+     */
+    public String getVersionId() {
+        return versionId;
+    }
+
+    public void setVersionId(String versionId) {
+        this.versionId = versionId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -473,7 +864,17 @@ public class CreateDatabaseResponse extends SdkResponse {
             && Objects.equals(this.description, that.description) && Objects.equals(this.location, that.location)
             && Objects.equals(this.parameters, that.parameters)
             && Objects.equals(this.tableLocationList, that.tableLocationList)
-            && Objects.equals(this.functionLocationList, that.functionLocationList);
+            && Objects.equals(this.functionLocationList, that.functionLocationList)
+            && Objects.equals(this.accessPolicySource, that.accessPolicySource)
+            && Objects.equals(this.catalogId, that.catalogId)
+            && Objects.equals(this.connectionName, that.connectionName)
+            && Objects.equals(this.dataStatisticEnable, that.dataStatisticEnable)
+            && Objects.equals(this.databaseId, that.databaseId)
+            && Objects.equals(this.databaseStatus, that.databaseStatus)
+            && Objects.equals(this.databaseType, that.databaseType)
+            && Objects.equals(this.externalDatabaseId, that.externalDatabaseId)
+            && Objects.equals(this.permissionConnectionName, that.permissionConnectionName)
+            && Objects.equals(this.updateTime, that.updateTime) && Objects.equals(this.versionId, that.versionId);
     }
 
     @Override
@@ -487,7 +888,18 @@ public class CreateDatabaseResponse extends SdkResponse {
             location,
             parameters,
             tableLocationList,
-            functionLocationList);
+            functionLocationList,
+            accessPolicySource,
+            catalogId,
+            connectionName,
+            dataStatisticEnable,
+            databaseId,
+            databaseStatus,
+            databaseType,
+            externalDatabaseId,
+            permissionConnectionName,
+            updateTime,
+            versionId);
     }
 
     @Override
@@ -504,6 +916,17 @@ public class CreateDatabaseResponse extends SdkResponse {
         sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("    tableLocationList: ").append(toIndentedString(tableLocationList)).append("\n");
         sb.append("    functionLocationList: ").append(toIndentedString(functionLocationList)).append("\n");
+        sb.append("    accessPolicySource: ").append(toIndentedString(accessPolicySource)).append("\n");
+        sb.append("    catalogId: ").append(toIndentedString(catalogId)).append("\n");
+        sb.append("    connectionName: ").append(toIndentedString(connectionName)).append("\n");
+        sb.append("    dataStatisticEnable: ").append(toIndentedString(dataStatisticEnable)).append("\n");
+        sb.append("    databaseId: ").append(toIndentedString(databaseId)).append("\n");
+        sb.append("    databaseStatus: ").append(toIndentedString(databaseStatus)).append("\n");
+        sb.append("    databaseType: ").append(toIndentedString(databaseType)).append("\n");
+        sb.append("    externalDatabaseId: ").append(toIndentedString(externalDatabaseId)).append("\n");
+        sb.append("    permissionConnectionName: ").append(toIndentedString(permissionConnectionName)).append("\n");
+        sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
+        sb.append("    versionId: ").append(toIndentedString(versionId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

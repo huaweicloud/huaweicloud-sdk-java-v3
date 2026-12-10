@@ -41,7 +41,7 @@ public class BatchDisassociateModelProxiesRequestBody {
     }
 
     /**
-     * **参数解释：** 模型提供商和模型代理解绑详情。 **取值范围：** 不涉及。 
+     * **参数解释：** 模型提供商和模型代理解绑详情。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      * @return unbindings
      */
     public List<CoreModelProxyDetails> getUnbindings() {

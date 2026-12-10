@@ -1,20 +1,15 @@
 package com.huaweicloud.sdk.agentarts.v1.model;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * MCP网关配置。
+ * **参数解释：** MCP网关配置。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayMcpProtocolConfiguration {
 
@@ -23,86 +18,10 @@ public class CoreGatewayMcpProtocolConfiguration {
 
     private CoreGatewaySearchConfiguration searchConfiguration;
 
-    /**
-     * Gets or Sets supportedVersions
-     */
-    public static final class SupportedVersionsEnum {
-
-        /**
-         * Enum _2025_03_26 for value: "2025-03-26"
-         */
-        public static final SupportedVersionsEnum _2025_03_26 = new SupportedVersionsEnum("2025-03-26");
-
-        /**
-         * Enum _2025_06_18 for value: "2025-06-18"
-         */
-        public static final SupportedVersionsEnum _2025_06_18 = new SupportedVersionsEnum("2025-06-18");
-
-        /**
-         * Enum _2025_11_25 for value: "2025-11-25"
-         */
-        public static final SupportedVersionsEnum _2025_11_25 = new SupportedVersionsEnum("2025-11-25");
-
-        private static final Map<String, SupportedVersionsEnum> STATIC_FIELDS = createStaticFields();
-
-        private static Map<String, SupportedVersionsEnum> createStaticFields() {
-            Map<String, SupportedVersionsEnum> map = new HashMap<>();
-            map.put("2025-03-26", _2025_03_26);
-            map.put("2025-06-18", _2025_06_18);
-            map.put("2025-11-25", _2025_11_25);
-            return Collections.unmodifiableMap(map);
-        }
-
-        private String value;
-
-        SupportedVersionsEnum(String value) {
-            this.value = value;
-        }
-
-        @JsonValue
-        public String getValue() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return String.valueOf(value);
-        }
-
-        @JsonCreator
-        public static SupportedVersionsEnum fromValue(String value) {
-            if (value == null) {
-                return null;
-            }
-            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SupportedVersionsEnum(value));
-        }
-
-        public static SupportedVersionsEnum valueOf(String value) {
-            if (value == null) {
-                return null;
-            }
-            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
-                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (obj instanceof SupportedVersionsEnum) {
-                return this.value.equals(((SupportedVersionsEnum) obj).value);
-            }
-            return false;
-        }
-
-        @Override
-        public int hashCode() {
-            return this.value.hashCode();
-        }
-    }
-
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "supported_versions")
 
-    private List<SupportedVersionsEnum> supportedVersions = null;
+    private List<String> supportedVersions = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "session_configuration")
@@ -137,12 +56,12 @@ public class CoreGatewayMcpProtocolConfiguration {
         this.searchConfiguration = searchConfiguration;
     }
 
-    public CoreGatewayMcpProtocolConfiguration withSupportedVersions(List<SupportedVersionsEnum> supportedVersions) {
+    public CoreGatewayMcpProtocolConfiguration withSupportedVersions(List<String> supportedVersions) {
         this.supportedVersions = supportedVersions;
         return this;
     }
 
-    public CoreGatewayMcpProtocolConfiguration addSupportedVersionsItem(SupportedVersionsEnum supportedVersionsItem) {
+    public CoreGatewayMcpProtocolConfiguration addSupportedVersionsItem(String supportedVersionsItem) {
         if (this.supportedVersions == null) {
             this.supportedVersions = new ArrayList<>();
         }
@@ -150,8 +69,7 @@ public class CoreGatewayMcpProtocolConfiguration {
         return this;
     }
 
-    public CoreGatewayMcpProtocolConfiguration withSupportedVersions(
-        Consumer<List<SupportedVersionsEnum>> supportedVersionsSetter) {
+    public CoreGatewayMcpProtocolConfiguration withSupportedVersions(Consumer<List<String>> supportedVersionsSetter) {
         if (this.supportedVersions == null) {
             this.supportedVersions = new ArrayList<>();
         }
@@ -160,14 +78,14 @@ public class CoreGatewayMcpProtocolConfiguration {
     }
 
     /**
-     * MCP网关支持的协议版本列表。
+     * **参数解释：** MCP网关支持的协议版本列表，支持选择的MCP版本：2025-03-26、2025-06-18、2025-11-25。 **约束限制：** 不涉及。 **取值范围：** 每个元素为YYYY-MM-DD格式的MCP协议版本号。 **默认取值：** [2025-03-26]。 
      * @return supportedVersions
      */
-    public List<SupportedVersionsEnum> getSupportedVersions() {
+    public List<String> getSupportedVersions() {
         return supportedVersions;
     }
 
-    public void setSupportedVersions(List<SupportedVersionsEnum> supportedVersions) {
+    public void setSupportedVersions(List<String> supportedVersions) {
         this.supportedVersions = supportedVersions;
     }
 

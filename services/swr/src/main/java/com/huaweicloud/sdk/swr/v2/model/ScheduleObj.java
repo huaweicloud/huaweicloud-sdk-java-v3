@@ -16,7 +16,7 @@ import java.util.Objects;
 public class ScheduleObj {
 
     /**
-     * 计划类型。有效值为'None'（无）和 'Custom'（自定义）。  Custom' 表示按照指定的 cron 计划触发，而 'None' 则表示取消定时计划。 
+     * 计划类型。有效值为'None'（无）和 'Custom'（自定义）。 'Custom' 表示按照指定的 cron 计划触发，而 'None' 则表示取消定时计划。 
      */
     public static final class TypeEnum {
 
@@ -101,7 +101,7 @@ public class ScheduleObj {
     }
 
     /**
-     * 计划类型。有效值为'None'（无）和 'Custom'（自定义）。  Custom' 表示按照指定的 cron 计划触发，而 'None' 则表示取消定时计划。 
+     * 计划类型。有效值为'None'（无）和 'Custom'（自定义）。 'Custom' 表示按照指定的 cron 计划触发，而 'None' 则表示取消定时计划。 
      * @return type
      */
     public TypeEnum getType() {

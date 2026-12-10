@@ -140,7 +140,7 @@ public class ShowMessageDetailRequest {
     }
 
     /**
-     * 消息信息id。
+     * 消息信息ID。
      * @return messageId
      */
     public String getMessageId() {

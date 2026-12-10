@@ -226,7 +226,7 @@ public class OpsTuningProduct {
     /**
      * **参数解释：** 奖励值，该产物模型在评估时的得分。  **取值范围：** 0-1的浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return rewardValue
      */
     public Double getRewardValue() {
@@ -245,7 +245,7 @@ public class OpsTuningProduct {
     /**
      * **参数解释：** 在该步数下计算得出验证集上的奖励值，反映模型生成结果的质量。  **取值范围：** 浮点数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return evalRewardValue
      */
     public Double getEvalRewardValue() {
@@ -264,7 +264,7 @@ public class OpsTuningProduct {
     /**
      * **参数解释：** 平均响应长度，模型生成内容的平均Token数，单位：Token。  **取值范围：** 大于等于0的整数。
      * minimum: 0
-     * maximum: 1E+5
+     * maximum: 100000
      * @return responseLength
      */
     public Double getResponseLength() {

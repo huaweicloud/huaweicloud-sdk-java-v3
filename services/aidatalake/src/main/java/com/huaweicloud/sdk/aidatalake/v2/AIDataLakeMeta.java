@@ -62,6 +62,7 @@ import com.huaweicloud.sdk.aidatalake.v2.model.CreateV2TenantImageSnapshotRespon
 import com.huaweicloud.sdk.aidatalake.v2.model.CreateV2WorkspaceRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.CreateV2WorkspaceRequestInput;
 import com.huaweicloud.sdk.aidatalake.v2.model.CreateV2WorkspaceResponse;
+import com.huaweicloud.sdk.aidatalake.v2.model.DataframeJobMaintenanceQueryRequestBody;
 import com.huaweicloud.sdk.aidatalake.v2.model.DeleteFlinkSavepointRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.DeleteFlinkSavepointResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.DeleteV2AgencyRequest;
@@ -85,6 +86,8 @@ import com.huaweicloud.sdk.aidatalake.v2.model.DeleteV2WorkspaceResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.DetachV2AgencyPolicyRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.DetachV2AgencyPolicyResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.EngineType;
+import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraDataframeJobMaintenanceQueryRequest;
+import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraDataframeJobMaintenanceQueryResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraSqlStatementRequest;
 import com.huaweicloud.sdk.aidatalake.v2.model.ExecuteAuraSqlStatementResponse;
 import com.huaweicloud.sdk.aidatalake.v2.model.FlinkJobState;
@@ -1874,6 +1877,51 @@ public class AIDataLakeMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ExecuteAuraDataframeJobMaintenanceQueryRequest, ExecuteAuraDataframeJobMaintenanceQueryResponse> executeAuraDataframeJobMaintenanceQuery =
+        genForExecuteAuraDataframeJobMaintenanceQuery();
+
+    private static HttpRequestDef<ExecuteAuraDataframeJobMaintenanceQueryRequest, ExecuteAuraDataframeJobMaintenanceQueryResponse> genForExecuteAuraDataframeJobMaintenanceQuery() {
+        // basic
+        HttpRequestDef.Builder<ExecuteAuraDataframeJobMaintenanceQueryRequest, ExecuteAuraDataframeJobMaintenanceQueryResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    ExecuteAuraDataframeJobMaintenanceQueryRequest.class,
+                    ExecuteAuraDataframeJobMaintenanceQueryResponse.class)
+                .withName("ExecuteAuraDataframeJobMaintenanceQuery")
+                .withUri("/v2/workspaces/{workspace_id}/aura-dataframe-jobs/{job_id}/maintenance-query")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("workspace_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExecuteAuraDataframeJobMaintenanceQueryRequest::getWorkspaceId,
+                ExecuteAuraDataframeJobMaintenanceQueryRequest::setWorkspaceId));
+        builder.<String>withRequestField("job_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ExecuteAuraDataframeJobMaintenanceQueryRequest::getJobId,
+                ExecuteAuraDataframeJobMaintenanceQueryRequest::setJobId));
+        builder.<DataframeJobMaintenanceQueryRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(DataframeJobMaintenanceQueryRequestBody.class),
+            f -> f.withMarshaller(ExecuteAuraDataframeJobMaintenanceQueryRequest::getBody,
+                ExecuteAuraDataframeJobMaintenanceQueryRequest::setBody));
+
+        // response
+        builder.<String>withResponseField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ExecuteAuraDataframeJobMaintenanceQueryResponse::getBody,
+                ExecuteAuraDataframeJobMaintenanceQueryResponse::setBody));
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListAuraDataframeJobRequest, ListAuraDataframeJobResponse> listAuraDataframeJob =
         genForListAuraDataframeJob();
 
@@ -2277,6 +2325,18 @@ public class AIDataLakeMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListAuraStatementRecordsRequest::getEndTime,
                 ListAuraStatementRecordsRequest::setEndTime));
+        builder.<Integer>withRequestField("start_time_before",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAuraStatementRecordsRequest::getStartTimeBefore,
+                ListAuraStatementRecordsRequest::setStartTimeBefore));
+        builder.<Integer>withRequestField("start_time_after",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListAuraStatementRecordsRequest::getStartTimeAfter,
+                ListAuraStatementRecordsRequest::setStartTimeAfter));
         builder.<String>withRequestField("marker",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -2289,6 +2349,12 @@ public class AIDataLakeMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListAuraStatementRecordsRequest::getLimit,
                 ListAuraStatementRecordsRequest::setLimit));
+        builder.<ListAuraStatementRecordsRequest.StatementTypeEnum>withRequestField("statement_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListAuraStatementRecordsRequest.StatementTypeEnum.class),
+            f -> f.withMarshaller(ListAuraStatementRecordsRequest::getStatementType,
+                ListAuraStatementRecordsRequest::setStatementType));
 
         // response
 

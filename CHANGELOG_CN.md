@@ -1,3 +1,904 @@
+# 3.1.226 2026-12-10
+
+### HuaweiCloud SDK AIDataLake
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 支持接口`ExecuteAuraDataframeJobMaintenanceQuery`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListAuraStatementRecords**
+    - 请求参数变更
+      - `+ start_time_before`
+      - `+ start_time_after`
+      - `+ statement_type`
+    - 响应参数变更
+      - `+ records.tuple_processed`
+      - `+ records.statement_type`
+      - `+ records.statement_name`
+      - `+ records.wait_timeout`
+      - `+ records.max_retry_times`
+      - `+ records.priority`
+      - `+ records.source`
+      - `+ records.error`
+  - **CreateAuraDataframeJob**
+    - 请求参数变更
+      - `+ worker_group_names`
+
+### HuaweiCloud SDK CSS
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowClusterDetail**
+    - 响应参数变更
+      - `+ instances.created`
+  - **ListClustersDetails**
+    - 响应参数变更
+      - `+ clusters.instances.created`
+
+### HuaweiCloud SDK DataArtsStudio
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 支持接口`ListDataServiceApprovers`
+- _解决问题_
+  - 无
+- _特性变更_
+  - 无
+
+### HuaweiCloud SDK DC
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowQuotas**
+    - 响应参数变更
+      - `+ request_id`
+  - **BindGlobalEips**
+    - 响应参数变更
+      - `* global_eips: object<ListBindingGeip> -> list<ListBindingGeip>`
+  - **UnbindGlobalEips**
+    - 响应参数变更
+      - `* global_eips: object<ListBindingGeip> -> list<ListBindingGeip>`
+  - **ListDirectConnectLocations**
+    - 响应参数变更
+      - `+ direct_connect_locations.location_type`
+      - `+ direct_connect_locations.city`
+      - `+ direct_connect_locations.support_region_type`
+  - **ShowDirectConnectLocation**
+    - 响应参数变更
+      - `+ direct_connect_location.location_type`
+      - `+ direct_connect_location.city`
+      - `+ direct_connect_location.support_region_type`
+
+### HuaweiCloud SDK GaussDB
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - 移除接口`ShowMigrateInfo`
+  - **ShowBackupRestoreTime**
+    - 请求参数变更
+      - `- date`
+
+### HuaweiCloud SDK GaussDBforNoSQL
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 支持接口`BatchDeleteEnlargeFailedNodes`、`ShowColdVolume`
+- _解决问题_
+  - 无
+- _特性变更_
+  - 无
+
+### HuaweiCloud SDK IAM
+
+- _接口版本_
+  - V5
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListPoliciesV5**
+    - 响应参数变更
+      - `- policies.tags`
+  - **CreatePolicyV5**
+    - 响应参数变更
+      - `- policy.tags`
+  - **GetPolicyV5**
+    - 响应参数变更
+      - `* policy: object<Policy> -> object<PolicyWithTags>`
+
+### HuaweiCloud SDK IMS
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - 废弃以下接口：
+    - `DeleteImageTag`
+    - `ListTags`
+    - `CreateOrUpdateTags`
+    - `AddImageTag`
+    - `BatchDeleteTags`
+
+### HuaweiCloud SDK IoTEdge
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowPoints**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ShowEdgeNodeSoftwareVersion**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ShowProductConfig**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ListRoutes**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ListPropertyActiveControls**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ShowEdgeNodeHostsInfo**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+
+### HuaweiCloud SDK IoTEdge
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListAppInstances**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ListClusterNamespaces**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+  - **ListClusterNodes**
+    - 请求参数变更
+      - `+ limit`
+      - `+ offset`
+
+### HuaweiCloud SDK LakeFormation
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **UpdateRoles**
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+  - **ShowDatabase**
+    - 响应参数变更
+      - `+ access_policy_source`
+      - `+ version_id`
+      - `+ permission_connection_name`
+      - `+ catalog_id`
+      - `+ connection_name`
+      - `+ database_type`
+      - `+ external_database_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ database_status`
+      - `+ data_statistic_enable`
+  - **UpdateDatabase**
+    - 响应参数变更
+      - `+ access_policy_source`
+      - `+ version_id`
+      - `+ permission_connection_name`
+      - `+ catalog_id`
+      - `+ connection_name`
+      - `+ database_type`
+      - `+ external_database_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ database_status`
+      - `+ data_statistic_enable`
+  - **ListCatalogs**
+    - 响应参数变更
+      - `+ create_time`
+      - `+ version_id`
+      - `+ type`
+      - `+ catalog_id`
+      - `+ update_time`
+  - **CreateCatalog**
+    - 响应参数变更
+      - `+ create_time`
+      - `+ version_id`
+      - `+ type`
+      - `+ catalog_id`
+      - `+ update_time`
+  - **ShowCatalog**
+    - 响应参数变更
+      - `+ create_time`
+      - `+ version_id`
+      - `+ type`
+      - `+ catalog_id`
+      - `+ update_time`
+  - **UpdateCatalog**
+    - 响应参数变更
+      - `+ create_time`
+      - `+ version_id`
+      - `+ type`
+      - `+ catalog_id`
+      - `+ update_time`
+  - **ShowRole**
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+  - **UpdateRole**
+    - 请求参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+  - **ListUserRoles**
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+      - `+ roles.external_role_id`
+      - `+ roles.parameters`
+  - **CreateDatabase**
+    - 响应参数变更
+      - `+ access_policy_source`
+      - `+ version_id`
+      - `+ permission_connection_name`
+      - `+ catalog_id`
+      - `+ connection_name`
+      - `+ database_type`
+      - `+ external_database_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ database_status`
+      - `+ data_statistic_enable`
+  - **ListDatabases**
+    - 响应参数变更
+      - `+ access_policy_source`
+      - `+ version_id`
+      - `+ permission_connection_name`
+      - `+ catalog_id`
+      - `+ connection_name`
+      - `+ database_type`
+      - `+ external_database_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ database_status`
+      - `+ data_statistic_enable`
+      - `+ databases.access_policy_source`
+      - `+ databases.catalog_id`
+      - `+ databases.connection_name`
+      - `+ databases.data_statistic_enable`
+      - `+ databases.database_id`
+      - `+ databases.database_status`
+      - `+ databases.database_type`
+      - `+ databases.external_database_id`
+      - `+ databases.permission_connection_name`
+      - `+ databases.update_time`
+      - `+ databases.version_id`
+  - **ShowFunction**
+    - 响应参数变更
+      - `+ version_id`
+      - `+ catalog_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ function_id`
+      - `+ parameters`
+  - **UpdateFunction**
+    - 响应参数变更
+      - `+ version_id`
+      - `+ catalog_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ function_id`
+      - `+ parameters`
+  - **CreateRole**
+    - 请求参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+  - **ListRoles**
+    - 响应参数变更
+      - `+ external_role_id`
+      - `+ parameters`
+      - `+ roles.external_role_id`
+      - `+ roles.parameters`
+  - **ListTableMeta**
+    - 响应参数变更
+      - `+ table_metas.external_table_id`
+  - **BatchCheckPermission**
+    - 请求参数变更
+      - `+ access_request.resource.model`
+    - 响应参数变更
+      - `+ data_filters`
+      - `+ data_masks`
+  - **BatchDeletePartition**
+    - 响应参数变更
+      - `+ catalog_id`
+      - `+ database_id`
+      - `+ partition_id`
+      - `+ table_id`
+      - `+ update_time`
+  - **BatchListPartitionByValues**
+    - 响应参数变更
+      - `+ catalog_id`
+      - `+ database_id`
+      - `+ partition_id`
+      - `+ table_id`
+      - `+ update_time`
+  - **ListAllFunctions**
+    - 响应参数变更
+      - `+ version_id`
+      - `+ catalog_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ function_id`
+      - `+ parameters`
+      - `+ functions.catalog_id`
+      - `+ functions.database_id`
+      - `+ functions.function_id`
+      - `+ functions.parameters`
+      - `+ functions.update_time`
+      - `+ functions.version_id`
+  - **CreateFunction**
+    - 响应参数变更
+      - `+ version_id`
+      - `+ catalog_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ function_id`
+      - `+ parameters`
+  - **ListFunctions**
+    - 响应参数变更
+      - `+ version_id`
+      - `+ catalog_id`
+      - `+ update_time`
+      - `+ database_id`
+      - `+ function_id`
+      - `+ parameters`
+      - `+ functions.catalog_id`
+      - `+ functions.database_id`
+      - `+ functions.function_id`
+      - `+ functions.parameters`
+      - `+ functions.update_time`
+      - `+ functions.version_id`
+  - **ListPartitions**
+    - 响应参数变更
+      - `+ partitions.catalog_id`
+      - `+ partitions.database_id`
+      - `+ partitions.partition_id`
+      - `+ partitions.table_id`
+      - `+ partitions.update_time`
+  - **AddPartitions**
+    - 请求参数变更
+      - `+ use_table_column`
+    - 响应参数变更
+      - `+ catalog_id`
+      - `+ database_id`
+      - `+ partition_id`
+      - `+ table_id`
+      - `+ update_time`
+  - **BatchUpdatePartition**
+    - 响应参数变更
+      - `+ catalog_id`
+      - `+ database_id`
+      - `+ partition_id`
+      - `+ table_id`
+      - `+ update_time`
+  - **CreateTable**
+    - 请求参数变更
+      - `+ external_table_id`
+      - `+ owner_auth_source_type`
+      - `+ create_open_table_format_input.create_iceberg_table_input.schema.fields.initial_default`
+  - **BatchCancelAuthorizationInterface**
+    - 请求参数变更
+      - `+ data_mask_type`
+      - `+ parameters`
+      - `+ resource.catalogs.models`
+  - **BatchAuthorizeInterface**
+    - 请求参数变更
+      - `+ data_mask_type`
+      - `+ parameters`
+      - `+ resource.catalogs.models`
+    - 响应参数变更
+      - `+ policies.access_policy_type`
+      - `+ policies.obs_access_label`
+      - `+ policies.parameters`
+      - `+ policies.resource.catalogs.models`
+  - **ListInterfaces**
+    - 响应参数变更
+      - `+ policies.access_policy_type`
+      - `+ policies.obs_access_label`
+      - `+ policies.parameters`
+      - `+ policies.resource.catalogs.models`
+
+### HuaweiCloud SDK ModelArts
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 支持以下接口：
+    - `ShowWorkspaceUserRolesDetail`
+    - `ListAsset`
+    - `CreateAsset`
+    - `ShowAsset`
+    - `UpdateAsset`
+    - `DeleteAsset`
+    - `ShowAssetResource`
+    - `ShowAssetExtendMessage`
+    - `ShowAssetByCodeAndVersion`
+    - `ShowAssetTagsInfo`
+    - `ListAssetFile`
+    - `ListAssetOperationRecords`
+    - `CreateAssetFileDownLoadPath`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowFtMetrics**
+    - 响应参数变更
+      - `+ data.metrics.tabs`
+      - `+ data.metrics.i18n`
+
+### HuaweiCloud SDK RDS
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 支持接口`ListAvailableManagementIpCidr`
+- _解决问题_
+  - 无
+- _特性变更_
+  - 无
+
+### HuaweiCloud SDK SWR
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 支持接口`ShowRepoTagConfig`、`ListResourcesTagsByProjectId`、`ShowInstanceArtifactManifest`、`ShowInstanceTag`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowShareFeatureGates**
+    - 响应参数变更
+      - `+ enable_customize_validity_period`
+      - `+ enable_cosign_signature`
+      - `+ enable_enterprise_edition_link`
+      - `+ swr_util_download_url`
+  - **ShowInstance**
+    - 响应参数变更
+      - `+ tags`
+      - `+ status: enum value [Frozen,DeploymentAbnormal,PartiallyUnavailable,CoreDialFailed]`
+  - **ShowInstanceRepository**
+    - 响应参数变更
+      - `+ tags`
+  - **ListFeatureGates**
+    - 响应参数变更
+      - `+ enableArtifactMetadata`
+      - `+ enableNamespaceTag`
+      - `+ enableRepositoryTag`
+  - **ListGlobalFeatureGates**
+    - 响应参数变更
+      - `+ enableV5CustomAgency`
+      - `+ enableConsoleAgency`
+      - `+ agencyName`
+  - **ListInstance**
+    - 请求参数变更
+      - `+ status: enum value [Frozen,DeploymentAbnormal,PartiallyUnavailable,CoreDialFailed]`
+    - 响应参数变更
+      - `+ tags`
+      - `+ instances.tags`
+      - `+ instances.status: enum value [Frozen,DeploymentAbnormal,PartiallyUnavailable,CoreDialFailed]`
+  - **ListInstanceRepositories**
+    - 请求参数变更
+      - `+ name`
+      - `+ with_tag`
+      - `+ tags`
+      - `+ namespace_ids`
+    - 响应参数变更
+      - `+ tags`
+      - `+ repositories.tags`
+  - **ListNamespaceRepositories**
+    - 响应参数变更
+      - `+ tags`
+      - `+ repositories.tags`
+  - **ListAllInstanceRepositories**
+    - 响应参数变更
+      - `+ tags`
+      - `+ repositories.tags`
+  - **ListInstanceRetentionPolicyExecSubTasks**
+    - 响应参数变更
+      - `* sub_tasks.job_id: int32 -> string`
+  - **StopGcTask**
+    - 请求参数变更
+      - `* gc_id: int32 -> string`
+  - **ShowGcTask**
+    - 请求参数变更
+      - `* gc_id: int32 -> string`
+  - **ShowInstanceNamespace**
+    - 响应参数变更
+      - `+ tags`
+  - **ShowInstanceReplicationPolicy**
+    - 响应参数变更
+      - `+ dest_namespace_replace_count`
+  - **ListInstanceArtifacts**
+    - 响应参数变更
+      - `+ artifacts.extra_attrs`
+      - `+ artifacts.references`
+  - **ListInstanceAllArtifacts**
+    - 响应参数变更
+      - `+ artifacts.extra_attrs`
+      - `+ artifacts.references`
+  - **CreateInstanceNamespace**
+    - 请求参数变更
+      - `+ tags`
+  - **ListInstanceNamespaces**
+    - 响应参数变更
+      - `+ tags`
+      - `+ namespaces.tags`
+  - **CreateInstanceReplicationPolicy**
+    - 请求参数变更
+      - `+ dest_namespace_replace_count`
+  - **ListInstanceReplicationPolicies**
+    - 响应参数变更
+      - `+ dest_namespace_replace_count`
+      - `+ policies.dest_namespace_replace_count`
+  - **ShowInstanceArtifact**
+    - 响应参数变更
+      - `+ references`
+      - `+ extra_attrs`
+
+### HuaweiCloud SDK VPC
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListTrafficMirrorSessions**
+    - 请求参数变更
+      - `- created_at`
+      - `- updated_at`
+  - **BatchCreateSubNetworkInterface**
+    - 请求参数变更
+      - `+ sub_network_interface.tags`
+  - **ListTrafficMirrorFilters**
+    - 请求参数变更
+      - `- created_at`
+      - `- updated_at`
+
+### HuaweiCloud SDK Workspace
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 支持以下接口：
+    - `ListSkillInstallations`
+    - `ListSkillInstallationEvents`
+    - `DeleteUpgradeRecordDetails`
+    - `RetryUpgradeRecordDetail`
+    - `UpdateCustomVersionConfig`
+    - `ListDesktopProcesses`
+    - `BatchStopDesktopProcesses`
+    - `BatchMoveDesktops`
+    - `ExportImages`
+    - `CountImagesByAgentVersionAndOsType`
+    - `ListAssistAuthConfigs`
+    - `BatchDeleteAssistAuthConfigs`
+    - `CheckStatus`
+    - `ShowSpeedLimitQuotas`
+    - `UpdateSpeedLimitQuotas`
+    - `ListClientVersionStatistics`
+    - `ListClientVersionUsers`
+    - `ExportClientVersionUsers`
+    - `CreateAssistAuthMethodConfig`
+- _解决问题_
+  - 无
+- _特性变更_
+  - 移除接口`ExportDesktopListNew`、`ListSecurityGroups`、`ListVpcInfo`、`ListSubnets`
+  - **ListInstanceStatistics**
+    - 请求参数变更
+      - `+ offset`
+      - `+ limit`
+  - **ExecuteTriggerUpgrade**
+    - 请求参数变更
+      - `+ image_ids`
+  - **ListInconsistentStatics**
+    - 响应参数变更
+      - `+ disk_type`
+  - **SendEmail**
+    - 请求参数变更
+      - `+ site_ids`
+  - **ListImChannels**
+    - 请求参数变更
+      - `+ offset`
+      - `+ limit`
+  - **CreateUpgradeScheduleTask**
+    - 请求参数变更
+      - `+ apply_objects.object_type: enum value [IMAGE]`
+  - **UpdateUpgradeTask**
+    - 请求参数变更
+      - `+ apply_objects.object_type: enum value [IMAGE]`
+  - **ListTenantVersionConfig**
+    - 响应参数变更
+      - `+ records.origin_version_download_url`
+  - **ShowDesktopPoolDetail**
+    - 响应参数变更
+      - `+ site_type`
+      - `+ backup_vault_id`
+  - **UpdateDesktopPool**
+    - 请求参数变更
+      - `+ backup_vault_id`
+  - **ListDesktopVersion**
+    - 响应参数变更
+      - `+ desktops.desktop_pool_id`
+  - **ListImages**
+    - 响应参数变更
+      - `+ images.tags`
+  - **ShowAssistAuthConfigApplyObjects**
+    - 请求参数变更
+      - `+ config_id`
+      - `+ keyword`
+    - 响应参数变更
+      - `+ objects.effect_type`
+      - `+ objects.config_id`
+      - `* objects: list<ApplyObjects> -> list<ApplyObjectsForStrategy>`
+  - **UpdateAssistAuthConfigApplyObjects**
+    - 请求参数变更
+      - `+ config_id`
+      - `+ add.effect_type`
+      - `+ add.config_id`
+      - `* add: list<ApplyObjects> -> list<ApplyObjectsForStrategy>`
+  - **ListMetrics**
+    - 请求参数变更
+      - `* start_time: required -> optional`
+      - `* end_time: required -> optional`
+    - 响应参数变更
+      - `+ string_value`
+  - **ListAgentInstances**
+    - 响应参数变更
+      - `+ agent_instances.project_id`
+  - **ListProviderTemplates**
+    - 请求参数变更
+      - `+ offset`
+      - `+ limit`
+    - 响应参数变更
+      - `+ total`
+  - **CreateDesktopPool**
+    - 请求参数变更
+      - `+ backup_vault_id`
+  - **ListDesktopPools**
+    - 响应参数变更
+      - `+ site_type`
+      - `+ backup_vault_id`
+      - `+ desktop_pools.site_type`
+      - `+ desktop_pools.backup_vault_id`
+  - **CreateDesktop**
+    - 请求参数变更
+      - `+ disable_scheduled_stop_vm`
+      - `+ backup_vault_id`
+      - `+ backup_id`
+  - **ListAccessPolicies**
+    - 响应参数变更
+      - `+ policies.blacklist_type: enum value [DEDICATED]`
+  - **CreateAccessPolicy**
+    - 请求参数变更
+      - `+ policy.blacklist_type: enum value [DEDICATED]`
+  - **ListVolumeProductInfo**
+    - 响应参数变更
+      - `+ volumes.support_mode`
+  - **ShowAssistAuthConfig**
+    - 请求参数变更
+      - `+ config_id`
+    - 响应参数变更
+      - `+ auth_type`
+      - `+ config_id`
+      - `+ name`
+      - `+ description`
+      - `+ priority`
+      - `+ access_mode`
+      - `+ enabled`
+  - **UpdateAssistAuthMethodConfig**
+    - 请求参数变更
+      - `+ config_id`
+      - `+ name`
+      - `+ priority`
+      - `+ access_mode`
+      - `+ description`
+      - `+ enabled`
+      - `+ auth_type: enum value [SMS_MFA]`
+  - **ListNatMappingConfigs**
+    - 响应参数变更
+      - `+ internet_port_enabled`
+  - **ListWorkspaces**
+    - 请求参数变更
+      - `+ language`
+  - **ListMetricsTrend**
+    - 响应参数变更
+      - `+ metrics.string_value`
+  - **ListDesktopUsageMetric**
+    - 响应参数变更
+      - `+ items.metric.string_value`
+  - **ListUserUsageMetric**
+    - 响应参数变更
+      - `+ items.metric.string_value`
+  - **ListPoolDesktopsDetail**
+    - 请求参数变更
+      - `+ agent_version`
+      - `+ inconsistent_type: enum value [DISK_TYPE]`
+    - 响应参数变更
+      - `+ inconsistent_type: enum value [disk_type]`
+      - `+ pool_desktops.desktop_pool_type`
+  - **ShowDesktopDetail**
+    - 响应参数变更
+      - `+ desktop.desktop_pool_type`
+  - **ListDesktopsDetail**
+    - 响应参数变更
+      - `+ desktops.desktop_pool_type`
+  - **CreateDesktopOrder**
+    - 请求参数变更
+      - `+ hour_package_resources.create_desktops.disable_scheduled_stop_vm`
+      - `+ hour_package_resources.create_desktops.backup_vault_id`
+      - `+ hour_package_resources.create_desktops.backup_id`
+  - **ShowAuthConfig**
+    - 响应参数变更
+      - `+ third_gateway_config`
+      - `+ ad_emergency_mode`
+      - `+ saml2_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.ldap_configs.platform_auth_enabled`
+  - **UpdateAuthMethodConfig**
+    - 请求参数变更
+      - `+ third_gateway_config`
+      - `+ ad_emergency_mode`
+      - `+ auth_type: enum value [KERBEROS_THIRD_SSO]`
+      - `+ saml2_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.ldap_configs.platform_auth_enabled`
+  - **ValidateConfig**
+    - 请求参数变更
+      - `+ third_gateway_config`
+      - `+ ad_emergency_mode`
+      - `+ auth_type: enum value [KERBEROS_THIRD_SSO]`
+      - `+ saml2_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.platform_auth_enabled`
+      - `+ third_party_auth_config.ldap_configs.platform_auth_enabled`
+  - **ListSiteConfigs**
+    - 响应参数变更
+      - `+ site_infos.net_flag`
+  - **CreateOrder**
+    - 请求参数变更
+      - `+ resources.create_desktops.disable_scheduled_stop_vm`
+      - `+ resources.create_desktops.backup_vault_id`
+      - `+ resources.create_desktops.backup_id`
+      - `+ resources.create_desktop_pool.backup_vault_id`
+  - **ListPoliciesOfPolicyGroup**
+    - 响应参数变更
+      - `+ policies.file_and_clipboard.file_transfer_enable`
+      - `+ policies.record_audit.obs_location`
+  - **UpdatePoliciesOfPolicyGroup**
+    - 请求参数变更
+      - `+ policies.file_and_clipboard.file_transfer_enable`
+      - `+ policies.record_audit.obs_location`
+    - 响应参数变更
+      - `+ policies.file_and_clipboard.file_transfer_enable`
+      - `+ policies.record_audit.obs_location`
+  - **ListOriginalPolicyInfo**
+    - 响应参数变更
+      - `+ policies.file_and_clipboard.file_transfer_enable`
+      - `+ policies.record_audit.obs_location`
+  - **CreatePolicyGroup**
+    - 请求参数变更
+      - `+ policy_group.policies.file_and_clipboard.file_transfer_enable`
+      - `+ policy_group.policies.record_audit.obs_location`
+  - **ListPolicyDetailInfoById**
+    - 响应参数变更
+      - `+ policy_group.policies.file_and_clipboard.file_transfer_enable`
+      - `+ policy_group.policies.record_audit.obs_location`
+  - **UpdatePolicyGroup**
+    - 请求参数变更
+      - `+ policy_group.policies.file_and_clipboard.file_transfer_enable`
+      - `+ policy_group.policies.record_audit.obs_location`
+  - **ListPolicyGroupInfo**
+    - 响应参数变更
+      - `+ policy_groups.policies.file_and_clipboard.file_transfer_enable`
+      - `+ policy_groups.policies.record_audit.obs_location`
+
+### HuaweiCloud SDK WorkspaceApp
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 支持接口`BatchUpdateSid`、`ExportServerHdaDetails`、`CountServerByHdaVersion`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListSubJobs**
+    - 响应参数变更
+      - `+ items.job_type: enum value [UPDATE_SERVER_SID]`
+      - `+ items.job_resource_info.cloud_service_type`
+      - `+ items.job_resource_info.resource_type`
+      - `+ items.job_resource_info.resource_spec_code`
+      - `+ items.job_resource_info.spec_type`
+      - `+ items.job_resource_info.spec_size`
+      - `+ items.job_resource_info.measure`
+      - `+ items.job_resource_info.processed_time`
+      - `+ items.job_resource_info.is_main_resource`
+      - `+ items.job_resource_info.main_resources`
+      - `+ items.job_resource_info.extend_params`
+      - `+ items.job_resource_info.old_resource_id`
+      - `+ items.job_resource_info.old_cloud_service_type`
+      - `+ items.job_resource_info.old_resource_type`
+      - `* items.job_resource_info: object<ApsJobResourceInfo> -> object<JobResourceInfo>`
+  - **ShowServer**
+    - 响应参数变更
+      - `+ job_type: enum value [UPDATE_SERVER_SID]`
+  - **ListServerHdaDetails**
+    - 请求参数变更
+      - `+ server_id`
+      - `+ agent_version`
+      - `+ os_type`
+    - 响应参数变更
+      - `+ items.os_type`
+  - **ListVolumeType**
+    - 响应参数变更
+      - `+ volume_types.support_mode`
+  - **ListServers**
+    - 响应参数变更
+      - `+ items.job_type: enum value [UPDATE_SERVER_SID]`
+  - **ShowJobDetail**
+    - 响应参数变更
+      - `+ job_type: enum value [UPDATE_SERVER_SID]`
+
+
 # 3.1.225 2026-11-19
 
 ### HuaweiCloud SDK AIDataLake

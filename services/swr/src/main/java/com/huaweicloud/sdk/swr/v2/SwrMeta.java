@@ -255,6 +255,8 @@ import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagsRequest;
 import com.huaweicloud.sdk.swr.v2.model.ListRepositoryTagsResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListResourceInstancesRequestBody;
+import com.huaweicloud.sdk.swr.v2.model.ListResourcesTagsByProjectIdRequest;
+import com.huaweicloud.sdk.swr.v2.model.ListResourcesTagsByProjectIdResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionHistoriesRequest;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionHistoriesResponse;
 import com.huaweicloud.sdk.swr.v2.model.ListRetentionsRequest;
@@ -288,6 +290,8 @@ import com.huaweicloud.sdk.swr.v2.model.ShowGcTaskRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowGcTaskResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactAdditionRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactAdditionResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactManifestRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactManifestResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceArtifactResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceConfigurationRequest;
@@ -314,6 +318,8 @@ import com.huaweicloud.sdk.swr.v2.model.ShowInstanceRetentionPolicyRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceRetentionPolicyResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceSignPolicyRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceSignPolicyResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceTagRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowInstanceTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceWebhookRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowInstanceWebhookResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceAuthRequest;
@@ -321,6 +327,8 @@ import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceAuthResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowNamespaceResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepoDomainsResponse;
+import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagConfigRequest;
+import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagConfigResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagRequest;
 import com.huaweicloud.sdk.swr.v2.model.ShowRepoTagResponse;
 import com.huaweicloud.sdk.swr.v2.model.ShowReposResp;
@@ -2013,6 +2021,39 @@ public class SwrMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowRepoTagRequest::getTag, ShowRepoTagRequest::setTag));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowRepoTagConfigRequest, ShowRepoTagConfigResponse> showRepoTagConfig =
+        genForShowRepoTagConfig();
+
+    private static HttpRequestDef<ShowRepoTagConfigRequest, ShowRepoTagConfigResponse> genForShowRepoTagConfig() {
+        // basic
+        HttpRequestDef.Builder<ShowRepoTagConfigRequest, ShowRepoTagConfigResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowRepoTagConfigRequest.class, ShowRepoTagConfigResponse.class)
+                .withName("ShowRepoTagConfig")
+                .withUri("/v2/manage/namespaces/{namespace}/repos/{repository}/tags/{tag}/config")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("namespace",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowRepoTagConfigRequest::getNamespace, ShowRepoTagConfigRequest::setNamespace));
+        builder.<String>withRequestField("repository",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowRepoTagConfigRequest::getRepository, ShowRepoTagConfigRequest::setRepository));
+        builder.<String>withRequestField("tag",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowRepoTagConfigRequest::getTag, ShowRepoTagConfigRequest::setTag));
 
         // response
 
@@ -4686,6 +4727,28 @@ public class SwrMeta {
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListInstanceRepositoriesRequest::getNamespaceId,
                 ListInstanceRepositoriesRequest::setNamespaceId));
+        builder.<String>withRequestField("name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInstanceRepositoriesRequest::getName, ListInstanceRepositoriesRequest::setName));
+        builder.<Boolean>withRequestField("with_tag",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Boolean.class),
+            f -> f.withMarshaller(ListInstanceRepositoriesRequest::getWithTag,
+                ListInstanceRepositoriesRequest::setWithTag));
+        builder.<String>withRequestField("tags",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInstanceRepositoriesRequest::getTags, ListInstanceRepositoriesRequest::setTags));
+        builder.<String>withRequestField("namespace_ids",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInstanceRepositoriesRequest::getNamespaceIds,
+                ListInstanceRepositoriesRequest::setNamespaceIds));
 
         // response
 
@@ -5583,6 +5646,51 @@ public class SwrMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListResourcesTagsByProjectIdRequest, ListResourcesTagsByProjectIdResponse> listResourcesTagsByProjectId =
+        genForListResourcesTagsByProjectId();
+
+    private static HttpRequestDef<ListResourcesTagsByProjectIdRequest, ListResourcesTagsByProjectIdResponse> genForListResourcesTagsByProjectId() {
+        // basic
+        HttpRequestDef.Builder<ListResourcesTagsByProjectIdRequest, ListResourcesTagsByProjectIdResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListResourcesTagsByProjectIdRequest.class,
+                    ListResourcesTagsByProjectIdResponse.class)
+                .withName("ListResourcesTagsByProjectId")
+                .withUri("/v2/{project_id}/{resource_type}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ListResourcesTagsByProjectIdRequest.ResourceTypeEnum>withRequestField("resource_type",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListResourcesTagsByProjectIdRequest.ResourceTypeEnum.class),
+            f -> f.withMarshaller(ListResourcesTagsByProjectIdRequest::getResourceType,
+                ListResourcesTagsByProjectIdRequest::setResourceType));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListResourcesTagsByProjectIdRequest::getOffset,
+                ListResourcesTagsByProjectIdRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListResourcesTagsByProjectIdRequest::getLimit,
+                ListResourcesTagsByProjectIdRequest::setLimit));
+        builder.<String>withRequestField("instance_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListResourcesTagsByProjectIdRequest::getInstanceId,
+                ListResourcesTagsByProjectIdRequest::setInstanceId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListSubResourceInstancesRequest, ListSubResourceInstancesResponse> listSubResourceInstances =
         genForListSubResourceInstances();
 
@@ -5718,10 +5826,10 @@ public class SwrMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowGcTaskRequest::getInstanceId, ShowGcTaskRequest::setInstanceId));
-        builder.<Integer>withRequestField("gc_id",
+        builder.<String>withRequestField("gc_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(Integer.class),
+            TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowGcTaskRequest::getGcId, ShowGcTaskRequest::setGcId));
 
         // response
@@ -5846,6 +5954,52 @@ public class SwrMeta {
             TypeCasts.uncheckedConversion(ShowInstanceArtifactAdditionRequest.AdditionEnum.class),
             f -> f.withMarshaller(ShowInstanceArtifactAdditionRequest::getAddition,
                 ShowInstanceArtifactAdditionRequest::setAddition));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowInstanceArtifactManifestRequest, ShowInstanceArtifactManifestResponse> showInstanceArtifactManifest =
+        genForShowInstanceArtifactManifest();
+
+    private static HttpRequestDef<ShowInstanceArtifactManifestRequest, ShowInstanceArtifactManifestResponse> genForShowInstanceArtifactManifest() {
+        // basic
+        HttpRequestDef.Builder<ShowInstanceArtifactManifestRequest, ShowInstanceArtifactManifestResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ShowInstanceArtifactManifestRequest.class,
+                    ShowInstanceArtifactManifestResponse.class)
+                .withName("ShowInstanceArtifactManifest")
+                .withUri(
+                    "/v2/{project_id}/instances/{instance_id}/namespaces/{namespace_name}/repositories/{repository_name}/artifacts/{reference}/manifest")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceArtifactManifestRequest::getInstanceId,
+                ShowInstanceArtifactManifestRequest::setInstanceId));
+        builder.<String>withRequestField("namespace_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceArtifactManifestRequest::getNamespaceName,
+                ShowInstanceArtifactManifestRequest::setNamespaceName));
+        builder.<String>withRequestField("repository_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceArtifactManifestRequest::getRepositoryName,
+                ShowInstanceArtifactManifestRequest::setRepositoryName));
+        builder.<String>withRequestField("reference",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceArtifactManifestRequest::getReference,
+                ShowInstanceArtifactManifestRequest::setReference));
 
         // response
 
@@ -6202,6 +6356,46 @@ public class SwrMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowInstanceTagRequest, ShowInstanceTagResponse> showInstanceTag =
+        genForShowInstanceTag();
+
+    private static HttpRequestDef<ShowInstanceTagRequest, ShowInstanceTagResponse> genForShowInstanceTag() {
+        // basic
+        HttpRequestDef.Builder<ShowInstanceTagRequest, ShowInstanceTagResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowInstanceTagRequest.class, ShowInstanceTagResponse.class)
+            .withName("ShowInstanceTag")
+            .withUri(
+                "/v2/instances/{instance_id}/namespaces/{namespace_name}/repositories/{repository_name}/tags/{tag_name}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceTagRequest::getInstanceId, ShowInstanceTagRequest::setInstanceId));
+        builder.<String>withRequestField("namespace_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceTagRequest::getNamespaceName, ShowInstanceTagRequest::setNamespaceName));
+        builder.<String>withRequestField("repository_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceTagRequest::getRepositoryName,
+                ShowInstanceTagRequest::setRepositoryName));
+        builder.<String>withRequestField("tag_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInstanceTagRequest::getTagName, ShowInstanceTagRequest::setTagName));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowInstanceWebhookRequest, ShowInstanceWebhookResponse> showInstanceWebhook =
         genForShowInstanceWebhook();
 
@@ -6341,10 +6535,10 @@ public class SwrMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(StopGcTaskRequest::getInstanceId, StopGcTaskRequest::setInstanceId));
-        builder.<Integer>withRequestField("gc_id",
+        builder.<String>withRequestField("gc_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(Integer.class),
+            TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(StopGcTaskRequest::getGcId, StopGcTaskRequest::setGcId));
 
         // response

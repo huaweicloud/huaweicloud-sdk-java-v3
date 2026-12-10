@@ -30,6 +30,11 @@ public class ListServerlessAssetRequest {
 
     private String category;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "protect_status")
+
+    private String protectStatus;
+
     public ListServerlessAssetRequest withEnterpriseProjectId(String enterpriseProjectId) {
         this.enterpriseProjectId = enterpriseProjectId;
         return this;
@@ -53,7 +58,7 @@ public class ListServerlessAssetRequest {
     }
 
     /**
-     * **参数解释**： 每页显示数量，默认10 **约束限制**： 不涉及 **取值范围**： 整数取值[10,200] **默认取值**： 10 
+     * **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
      * minimum: 10
      * maximum: 200
      * @return limit
@@ -72,7 +77,7 @@ public class ListServerlessAssetRequest {
     }
 
     /**
-     * **参数解释**： 偏移量：指定返回记录的开始位置，必须为数字，取值范围为大于或等于0，默认0 **约束限制**： 不涉及 **取值范围**： 取值[0,2000000] **默认取值**： 0 
+     * **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
      * minimum: 0
      * maximum: 2000000
      * @return offset
@@ -102,6 +107,23 @@ public class ListServerlessAssetRequest {
         this.category = category;
     }
 
+    public ListServerlessAssetRequest withProtectStatus(String protectStatus) {
+        this.protectStatus = protectStatus;
+        return this;
+    }
+
+    /**
+     * **参数解释**: 防护状态 **取值范围**: 字符长度0-32位，包含如下取值   - unprotect：未防护   - protecting：防护中   - abnormal_protection：防护异常   - degradation_protection：防护降级   - interruption_protection：防护中断  **默认取值**: 不涉及 
+     * @return protectStatus
+     */
+    public String getProtectStatus() {
+        return protectStatus;
+    }
+
+    public void setProtectStatus(String protectStatus) {
+        this.protectStatus = protectStatus;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -113,12 +135,12 @@ public class ListServerlessAssetRequest {
         ListServerlessAssetRequest that = (ListServerlessAssetRequest) obj;
         return Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
             && Objects.equals(this.limit, that.limit) && Objects.equals(this.offset, that.offset)
-            && Objects.equals(this.category, that.category);
+            && Objects.equals(this.category, that.category) && Objects.equals(this.protectStatus, that.protectStatus);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(enterpriseProjectId, limit, offset, category);
+        return Objects.hash(enterpriseProjectId, limit, offset, category, protectStatus);
     }
 
     @Override
@@ -129,6 +151,7 @@ public class ListServerlessAssetRequest {
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("    category: ").append(toIndentedString(category)).append("\n");
+        sb.append("    protectStatus: ").append(toIndentedString(protectStatus)).append("\n");
         sb.append("}");
         return sb.toString();
     }

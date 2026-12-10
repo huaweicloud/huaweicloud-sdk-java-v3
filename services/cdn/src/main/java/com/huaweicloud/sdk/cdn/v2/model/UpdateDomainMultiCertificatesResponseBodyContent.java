@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.cdn.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -61,13 +63,23 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
 
     private Long expirationTime;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "certificate_category")
+
+    private Integer certificateCategory;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "certificates")
+
+    private List<MultiCertificateBatchVo> certificates = null;
+
     public UpdateDomainMultiCertificatesResponseBodyContent withDomainName(String domainName) {
         this.domainName = domainName;
         return this;
     }
 
     /**
-     * 域名列表。
+     * **参数解释：** 域名列表 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return domainName
      */
     public String getDomainName() {
@@ -179,7 +191,7 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
     }
 
     /**
-     * 证书名称。
+     * **参数解释：** 证书名称 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return certName
      */
     public String getCertName() {
@@ -196,7 +208,7 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
     }
 
     /**
-     * 证书内容。
+     * **参数解释：** 证书内容 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return certificate
      */
     public String getCertificate() {
@@ -230,7 +242,7 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
     }
 
     /**
-     * 证书过期时间。
+     * **参数解释：** 证书最近过期时间，Unix时间戳格式，单位为毫秒 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return expirationTime
      */
     public Long getExpirationTime() {
@@ -239,6 +251,59 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
 
     public void setExpirationTime(Long expirationTime) {
         this.expirationTime = expirationTime;
+    }
+
+    public UpdateDomainMultiCertificatesResponseBodyContent withCertificateCategory(Integer certificateCategory) {
+        this.certificateCategory = certificateCategory;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 证书类型 **约束限制：** 不涉及 **取值范围：** - 0: 国际证书 - 1: 国密证书  **默认取值：** 不涉及
+     * @return certificateCategory
+     */
+    public Integer getCertificateCategory() {
+        return certificateCategory;
+    }
+
+    public void setCertificateCategory(Integer certificateCategory) {
+        this.certificateCategory = certificateCategory;
+    }
+
+    public UpdateDomainMultiCertificatesResponseBodyContent withCertificates(
+        List<MultiCertificateBatchVo> certificates) {
+        this.certificates = certificates;
+        return this;
+    }
+
+    public UpdateDomainMultiCertificatesResponseBodyContent addCertificatesItem(
+        MultiCertificateBatchVo certificatesItem) {
+        if (this.certificates == null) {
+            this.certificates = new ArrayList<>();
+        }
+        this.certificates.add(certificatesItem);
+        return this;
+    }
+
+    public UpdateDomainMultiCertificatesResponseBodyContent withCertificates(
+        Consumer<List<MultiCertificateBatchVo>> certificatesSetter) {
+        if (this.certificates == null) {
+            this.certificates = new ArrayList<>();
+        }
+        certificatesSetter.accept(this.certificates);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 双证书场景下的证书列表 **约束限制：** 不涉及
+     * @return certificates
+     */
+    public List<MultiCertificateBatchVo> getCertificates() {
+        return certificates;
+    }
+
+    public void setCertificates(List<MultiCertificateBatchVo> certificates) {
+        this.certificates = certificates;
     }
 
     @Override
@@ -257,7 +322,9 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
             && Objects.equals(this.http2, that.http2) && Objects.equals(this.certName, that.certName)
             && Objects.equals(this.certificate, that.certificate)
             && Objects.equals(this.certificateType, that.certificateType)
-            && Objects.equals(this.expirationTime, that.expirationTime);
+            && Objects.equals(this.expirationTime, that.expirationTime)
+            && Objects.equals(this.certificateCategory, that.certificateCategory)
+            && Objects.equals(this.certificates, that.certificates);
     }
 
     @Override
@@ -271,7 +338,9 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
             certName,
             certificate,
             certificateType,
-            expirationTime);
+            expirationTime,
+            certificateCategory,
+            certificates);
     }
 
     @Override
@@ -288,6 +357,8 @@ public class UpdateDomainMultiCertificatesResponseBodyContent {
         sb.append("    certificate: ").append(toIndentedString(certificate)).append("\n");
         sb.append("    certificateType: ").append(toIndentedString(certificateType)).append("\n");
         sb.append("    expirationTime: ").append(toIndentedString(expirationTime)).append("\n");
+        sb.append("    certificateCategory: ").append(toIndentedString(certificateCategory)).append("\n");
+        sb.append("    certificates: ").append(toIndentedString(certificates)).append("\n");
         sb.append("}");
         return sb.toString();
     }

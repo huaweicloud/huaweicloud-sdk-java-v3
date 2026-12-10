@@ -199,13 +199,18 @@ public class Domains {
 
     private List<EpResourceTag> tags = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "origin_protocol")
+
+    private String originProtocol;
+
     public Domains withId(String id) {
         this.id = id;
         return this;
     }
 
     /**
-     * 加速域名ID。
+     * **参数解释：** 加速域名ID。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return id
      */
     public String getId() {
@@ -222,7 +227,7 @@ public class Domains {
     }
 
     /**
-     * 加速域名。
+     * **参数解释：** 加速域名。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return domainName
      */
     public String getDomainName() {
@@ -273,7 +278,7 @@ public class Domains {
     }
 
     /**
-     * 加速域名对应的CNAME。
+     * **参数解释：** 加速域名对应的CNAME。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return cname
      */
     public String getCname() {
@@ -366,7 +371,7 @@ public class Domains {
     }
 
     /**
-     * 域名创建时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。
+     * **参数解释：** 域名创建时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return createTime
      */
     public Long getCreateTime() {
@@ -383,7 +388,7 @@ public class Domains {
     }
 
     /**
-     * 域名修改时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。
+     * **参数解释：** 域名修改时间，相对于UTC 1970-01-01到当前时间相隔的毫秒数。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return modifyTime
      */
     public Long getModifyTime() {
@@ -519,7 +524,7 @@ public class Domains {
     }
 
     /**
-     * 域名禁用原因。
+     * **参数解释：** 域名禁用原因。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return bannedReason
      */
     public String getBannedReason() {
@@ -536,7 +541,7 @@ public class Domains {
     }
 
     /**
-     * 域名锁定原因。
+     * **参数解释：** 域名锁定原因。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return lockedReason
      */
     public String getLockedReason() {
@@ -553,7 +558,7 @@ public class Domains {
     }
 
     /**
-     * 当用户开启企业项目功能时，该参数生效，表示查询资源所属项目，不传表示查询默认项目。注意：当使用子帐号调用接口时，该参数必传。  您可以通过调用企业项目管理服务（EPS）的查询企业项目列表接口（ListEnterpriseProject）查询企业项目id。
+     * **参数解释：** 企业项目ID。 您可以通过调用企业项目管理服务（EPS）的查询企业项目列表接口（ListEnterpriseProject）查询企业项目id。 **约束限制：** 不涉及 **取值范围：** 不涉及
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -597,6 +602,23 @@ public class Domains {
         this.tags = tags;
     }
 
+    public Domains withOriginProtocol(String originProtocol) {
+        this.originProtocol = originProtocol;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 指定CDN回源时的请求协议 **约束限制：** 不涉及 **取值范围：** - follow: 协议跟随 - http: http协议 - https: https协议  **默认取值：** http: http协议
+     * @return originProtocol
+     */
+    public String getOriginProtocol() {
+        return originProtocol;
+    }
+
+    public void setOriginProtocol(String originProtocol) {
+        this.originProtocol = originProtocol;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -621,7 +643,7 @@ public class Domains {
             && Objects.equals(this.bannedReason, that.bannedReason)
             && Objects.equals(this.lockedReason, that.lockedReason)
             && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
-            && Objects.equals(this.tags, that.tags);
+            && Objects.equals(this.tags, that.tags) && Objects.equals(this.originProtocol, that.originProtocol);
     }
 
     @Override
@@ -646,7 +668,8 @@ public class Domains {
             bannedReason,
             lockedReason,
             enterpriseProjectId,
-            tags);
+            tags,
+            originProtocol);
     }
 
     @Override
@@ -674,6 +697,7 @@ public class Domains {
         sb.append("    lockedReason: ").append(toIndentedString(lockedReason)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    originProtocol: ").append(toIndentedString(originProtocol)).append("\n");
         sb.append("}");
         return sb.toString();
     }

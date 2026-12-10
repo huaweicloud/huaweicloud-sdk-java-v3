@@ -12,12 +12,12 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 授权声明匹配值配置。
+ * **参数解释：** 授权声明匹配值配置，定义如何匹配声明值。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayAuthorizingClaimMatchValue {
 
     /**
-     * 匹配操作符。
+     * **参数解释：** 匹配操作符。 **约束限制：** 不涉及。 **取值范围：** - `equals`: 精确匹配 - `contains`: 包含指定值 - `contains_any`: 包含任意一个指定值 **默认取值：** 不涉及。 
      */
     public static final class MatchOperatorEnum {
 
@@ -108,7 +108,7 @@ public class CoreGatewayAuthorizingClaimMatchValue {
     }
 
     /**
-     * 匹配操作符。
+     * **参数解释：** 匹配操作符。 **约束限制：** 不涉及。 **取值范围：** - `equals`: 精确匹配 - `contains`: 包含指定值 - `contains_any`: 包含任意一个指定值 **默认取值：** 不涉及。 
      * @return matchOperator
      */
     public MatchOperatorEnum getMatchOperator() {

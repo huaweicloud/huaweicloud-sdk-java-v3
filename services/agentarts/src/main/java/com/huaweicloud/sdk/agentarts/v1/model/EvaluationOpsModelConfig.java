@@ -138,8 +138,8 @@ public class EvaluationOpsModelConfig {
 
     /**
      * **参数解释：**   频率惩罚系数，降低内容重复倾向。 **取值范围：**   -2.0到2.0。 
-     * minimum: -2
-     * maximum: 2
+     * minimum: -2.0
+     * maximum: 2.0
      * @return frequencyPenalty
      */
     public Float getFrequencyPenalty() {

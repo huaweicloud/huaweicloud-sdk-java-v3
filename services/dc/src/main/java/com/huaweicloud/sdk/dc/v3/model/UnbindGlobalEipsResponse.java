@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -20,7 +22,7 @@ public class UnbindGlobalEipsResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "global_eips")
 
-    private ListBindingGeip globalEips;
+    private List<ListBindingGeip> globalEips = null;
 
     public UnbindGlobalEipsResponse withRequestId(String requestId) {
         this.requestId = requestId;
@@ -39,17 +41,24 @@ public class UnbindGlobalEipsResponse extends SdkResponse {
         this.requestId = requestId;
     }
 
-    public UnbindGlobalEipsResponse withGlobalEips(ListBindingGeip globalEips) {
+    public UnbindGlobalEipsResponse withGlobalEips(List<ListBindingGeip> globalEips) {
         this.globalEips = globalEips;
         return this;
     }
 
-    public UnbindGlobalEipsResponse withGlobalEips(Consumer<ListBindingGeip> globalEipsSetter) {
+    public UnbindGlobalEipsResponse addGlobalEipsItem(ListBindingGeip globalEipsItem) {
         if (this.globalEips == null) {
-            this.globalEips = new ListBindingGeip();
-            globalEipsSetter.accept(this.globalEips);
+            this.globalEips = new ArrayList<>();
         }
+        this.globalEips.add(globalEipsItem);
+        return this;
+    }
 
+    public UnbindGlobalEipsResponse withGlobalEips(Consumer<List<ListBindingGeip>> globalEipsSetter) {
+        if (this.globalEips == null) {
+            this.globalEips = new ArrayList<>();
+        }
+        globalEipsSetter.accept(this.globalEips);
         return this;
     }
 
@@ -57,11 +66,11 @@ public class UnbindGlobalEipsResponse extends SdkResponse {
      * Get globalEips
      * @return globalEips
      */
-    public ListBindingGeip getGlobalEips() {
+    public List<ListBindingGeip> getGlobalEips() {
         return globalEips;
     }
 
-    public void setGlobalEips(ListBindingGeip globalEips) {
+    public void setGlobalEips(List<ListBindingGeip> globalEips) {
         this.globalEips = globalEips;
     }
 

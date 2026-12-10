@@ -69,6 +69,21 @@ public class CoreRunRuntimeVersion {
 
     private CoreHealthCheckConfig healthConfig;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enable_restricted_credentials")
+
+    private Boolean enableRestrictedCredentials;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "lifecycle_config")
+
+    private CoreRunLifecycleConfig lifecycleConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "specs")
+
+    private CoreRuntimeSpecsResp specs;
+
     public CoreRunRuntimeVersion withVersion(String version) {
         this.version = version;
         return this;
@@ -327,6 +342,75 @@ public class CoreRunRuntimeVersion {
         this.healthConfig = healthConfig;
     }
 
+    public CoreRunRuntimeVersion withEnableRestrictedCredentials(Boolean enableRestrictedCredentials) {
+        this.enableRestrictedCredentials = enableRestrictedCredentials;
+        return this;
+    }
+
+    /**
+     * **参数解释**: 凭证防盗取开关。true表示运行时凭证仅限当前VPC网络环境内使用，凭证脱离绑定VPC后被下游云服务鉴权直接阻断；false表示不绑定。 **取值范围**: - true：开启凭证防盗取，凭证绑定当前VPC - false：不开启，凭证可在任意网络使用 **默认取值**: false
+     * @return enableRestrictedCredentials
+     */
+    public Boolean getEnableRestrictedCredentials() {
+        return enableRestrictedCredentials;
+    }
+
+    public void setEnableRestrictedCredentials(Boolean enableRestrictedCredentials) {
+        this.enableRestrictedCredentials = enableRestrictedCredentials;
+    }
+
+    public CoreRunRuntimeVersion withLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+        return this;
+    }
+
+    public CoreRunRuntimeVersion withLifecycleConfig(Consumer<CoreRunLifecycleConfig> lifecycleConfigSetter) {
+        if (this.lifecycleConfig == null) {
+            this.lifecycleConfig = new CoreRunLifecycleConfig();
+            lifecycleConfigSetter.accept(this.lifecycleConfig);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get lifecycleConfig
+     * @return lifecycleConfig
+     */
+    public CoreRunLifecycleConfig getLifecycleConfig() {
+        return lifecycleConfig;
+    }
+
+    public void setLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+    }
+
+    public CoreRunRuntimeVersion withSpecs(CoreRuntimeSpecsResp specs) {
+        this.specs = specs;
+        return this;
+    }
+
+    public CoreRunRuntimeVersion withSpecs(Consumer<CoreRuntimeSpecsResp> specsSetter) {
+        if (this.specs == null) {
+            this.specs = new CoreRuntimeSpecsResp();
+            specsSetter.accept(this.specs);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get specs
+     * @return specs
+     */
+    public CoreRuntimeSpecsResp getSpecs() {
+        return specs;
+    }
+
+    public void setSpecs(CoreRuntimeSpecsResp specs) {
+        this.specs = specs;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -344,7 +428,9 @@ public class CoreRunRuntimeVersion {
             && Objects.equals(this.invokeConfig, that.invokeConfig)
             && Objects.equals(this.observability, that.observability)
             && Objects.equals(this.storageConfig, that.storageConfig)
-            && Objects.equals(this.healthConfig, that.healthConfig);
+            && Objects.equals(this.healthConfig, that.healthConfig)
+            && Objects.equals(this.enableRestrictedCredentials, that.enableRestrictedCredentials)
+            && Objects.equals(this.lifecycleConfig, that.lifecycleConfig) && Objects.equals(this.specs, that.specs);
     }
 
     @Override
@@ -359,7 +445,10 @@ public class CoreRunRuntimeVersion {
             invokeConfig,
             observability,
             storageConfig,
-            healthConfig);
+            healthConfig,
+            enableRestrictedCredentials,
+            lifecycleConfig,
+            specs);
     }
 
     @Override
@@ -377,6 +466,11 @@ public class CoreRunRuntimeVersion {
         sb.append("    observability: ").append(toIndentedString(observability)).append("\n");
         sb.append("    storageConfig: ").append(toIndentedString(storageConfig)).append("\n");
         sb.append("    healthConfig: ").append(toIndentedString(healthConfig)).append("\n");
+        sb.append("    enableRestrictedCredentials: ")
+            .append(toIndentedString(enableRestrictedCredentials))
+            .append("\n");
+        sb.append("    lifecycleConfig: ").append(toIndentedString(lifecycleConfig)).append("\n");
+        sb.append("    specs: ").append(toIndentedString(specs)).append("\n");
         sb.append("}");
         return sb.toString();
     }

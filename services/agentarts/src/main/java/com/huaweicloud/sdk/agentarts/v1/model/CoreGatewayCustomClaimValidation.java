@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 自定义声明验证配置。
+ * **参数解释：** 自定义声明验证配置，用于验证入站令牌中的声明值。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayCustomClaimValidation {
 
@@ -22,7 +22,7 @@ public class CoreGatewayCustomClaimValidation {
     private String inboundTokenClaimName;
 
     /**
-     * 入站令牌声明值类型。
+     * **参数解释：** 入站令牌声明值类型。 **约束限制：** 不涉及。 **取值范围：** - `string`: 字符串类型 - `string_array`: 字符串数组类型 **默认取值：** 不涉及。 
      */
     public static final class InboundTokenClaimValueTypeEnum {
 
@@ -109,7 +109,7 @@ public class CoreGatewayCustomClaimValidation {
     }
 
     /**
-     * 声明名称。
+     * **参数解释：** 声明名称。 **约束限制：** 不涉及。 **取值范围：** 长度为1-255个字符，由字母、数字、下划线、点、短横线或冒号组成的一个或多个字符的完整字符串，符合正则条件^[A-Za-z0-9_.\\-:]+$。 **默认取值：** 不涉及。 
      * @return inboundTokenClaimName
      */
     public String getInboundTokenClaimName() {
@@ -127,7 +127,7 @@ public class CoreGatewayCustomClaimValidation {
     }
 
     /**
-     * 入站令牌声明值类型。
+     * **参数解释：** 入站令牌声明值类型。 **约束限制：** 不涉及。 **取值范围：** - `string`: 字符串类型 - `string_array`: 字符串数组类型 **默认取值：** 不涉及。 
      * @return inboundTokenClaimValueType
      */
     public InboundTokenClaimValueTypeEnum getInboundTokenClaimValueType() {

@@ -51,7 +51,7 @@ public class ListCoreGatewaysResponse extends SdkResponse {
     }
 
     /**
-     * 网关列表。
+     * **参数解释：** 网关列表。 **取值范围：** 数组长度为 0-100。 
      * @return gateways
      */
     public List<CoreGatewaySummary> getGateways() {
@@ -68,7 +68,7 @@ public class ListCoreGatewaysResponse extends SdkResponse {
     }
 
     /**
-     * 当前页返回的网关数量。
+     * **参数解释：** 当前页返回的网关数量。 **取值范围：** 取值 0-100。 
      * minimum: 0
      * maximum: 100
      * @return size
@@ -87,7 +87,7 @@ public class ListCoreGatewaysResponse extends SdkResponse {
     }
 
     /**
-     * 网关总数。
+     * **参数解释：** 网关总数。 **取值范围：** 取值 0-1000000。 
      * minimum: 0
      * maximum: 1000000
      * @return total

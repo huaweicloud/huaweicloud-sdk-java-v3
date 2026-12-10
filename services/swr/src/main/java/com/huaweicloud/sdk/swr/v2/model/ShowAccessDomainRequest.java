@@ -65,7 +65,7 @@ public class ShowAccessDomainRequest {
     }
 
     /**
-     * 共享帐号
+     * 共享账号
      * @return accessDomain
      */
     public String getAccessDomain() {

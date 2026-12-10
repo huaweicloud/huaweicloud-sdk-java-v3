@@ -71,6 +71,11 @@ public class ServerlessAssetBaseInfo {
     private String podIp;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "protect_status")
+
+    private String protectStatus;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "image_id")
 
     private String imageId;
@@ -294,6 +299,23 @@ public class ServerlessAssetBaseInfo {
         this.podIp = podIp;
     }
 
+    public ServerlessAssetBaseInfo withProtectStatus(String protectStatus) {
+        this.protectStatus = protectStatus;
+        return this;
+    }
+
+    /**
+     * **参数解释**: 防护状态 **取值范围**: - unprotect：未防护 - protecting：防护中 - abnormal_protection：防护异常 - degradation_protection：防护降级 - interruption_protection：防护中断 
+     * @return protectStatus
+     */
+    public String getProtectStatus() {
+        return protectStatus;
+    }
+
+    public void setProtectStatus(String protectStatus) {
+        this.protectStatus = protectStatus;
+    }
+
     public ServerlessAssetBaseInfo withImageId(String imageId) {
         this.imageId = imageId;
         return this;
@@ -380,9 +402,9 @@ public class ServerlessAssetBaseInfo {
             && Objects.equals(this.workloadType, that.workloadType) && Objects.equals(this.clusterId, that.clusterId)
             && Objects.equals(this.clusterName, that.clusterName) && Objects.equals(this.namespace, that.namespace)
             && Objects.equals(this.podId, that.podId) && Objects.equals(this.podName, that.podName)
-            && Objects.equals(this.podIp, that.podIp) && Objects.equals(this.imageId, that.imageId)
-            && Objects.equals(this.imageName, that.imageName) && Objects.equals(this.createTime, that.createTime)
-            && Objects.equals(this.labels, that.labels);
+            && Objects.equals(this.podIp, that.podIp) && Objects.equals(this.protectStatus, that.protectStatus)
+            && Objects.equals(this.imageId, that.imageId) && Objects.equals(this.imageName, that.imageName)
+            && Objects.equals(this.createTime, that.createTime) && Objects.equals(this.labels, that.labels);
     }
 
     @Override
@@ -399,6 +421,7 @@ public class ServerlessAssetBaseInfo {
             podId,
             podName,
             podIp,
+            protectStatus,
             imageId,
             imageName,
             createTime,
@@ -421,6 +444,7 @@ public class ServerlessAssetBaseInfo {
         sb.append("    podId: ").append(toIndentedString(podId)).append("\n");
         sb.append("    podName: ").append(toIndentedString(podName)).append("\n");
         sb.append("    podIp: ").append(toIndentedString(podIp)).append("\n");
+        sb.append("    protectStatus: ").append(toIndentedString(protectStatus)).append("\n");
         sb.append("    imageId: ").append(toIndentedString(imageId)).append("\n");
         sb.append("    imageName: ").append(toIndentedString(imageName)).append("\n");
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");

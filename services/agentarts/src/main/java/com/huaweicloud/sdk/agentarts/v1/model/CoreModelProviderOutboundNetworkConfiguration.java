@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 public class CoreModelProviderOutboundNetworkConfiguration {
 
     /**
-     * 网络模式。
+     * **参数解释：** 网络模式。 **约束限制：** 不涉及。 **取值范围：** - `public`: 使用公网访问 - `vpc`: 使用VPC网络访问（需配置vpc_config） **默认取值：** public。 
      */
     public static final class NetworkModeEnum {
 
@@ -102,7 +102,7 @@ public class CoreModelProviderOutboundNetworkConfiguration {
     }
 
     /**
-     * 网络模式。
+     * **参数解释：** 网络模式。 **约束限制：** 不涉及。 **取值范围：** - `public`: 使用公网访问 - `vpc`: 使用VPC网络访问（需配置vpc_config） **默认取值：** public。 
      * @return networkMode
      */
     public NetworkModeEnum getNetworkMode() {

@@ -15,6 +15,16 @@ public class ShowProductConfigRequest {
 
     private String protocolType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "limit")
+
+    private Integer limit;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "offset")
+
+    private Integer offset;
+
     public ShowProductConfigRequest withProtocolType(String protocolType) {
         this.protocolType = protocolType;
         return this;
@@ -32,6 +42,44 @@ public class ShowProductConfigRequest {
         this.protocolType = protocolType;
     }
 
+    public ShowProductConfigRequest withLimit(Integer limit) {
+        this.limit = limit;
+        return this;
+    }
+
+    /**
+     * 每页记录数，默认值为10，取值区间为1-1000
+     * minimum: 1
+     * maximum: 1000
+     * @return limit
+     */
+    public Integer getLimit() {
+        return limit;
+    }
+
+    public void setLimit(Integer limit) {
+        this.limit = limit;
+    }
+
+    public ShowProductConfigRequest withOffset(Integer offset) {
+        this.offset = offset;
+        return this;
+    }
+
+    /**
+     * 查询的起始位置，取值范围为非负整数，默认为0
+     * minimum: 0
+     * maximum: 1000000
+     * @return offset
+     */
+    public Integer getOffset() {
+        return offset;
+    }
+
+    public void setOffset(Integer offset) {
+        this.offset = offset;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +89,13 @@ public class ShowProductConfigRequest {
             return false;
         }
         ShowProductConfigRequest that = (ShowProductConfigRequest) obj;
-        return Objects.equals(this.protocolType, that.protocolType);
+        return Objects.equals(this.protocolType, that.protocolType) && Objects.equals(this.limit, that.limit)
+            && Objects.equals(this.offset, that.offset);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(protocolType);
+        return Objects.hash(protocolType, limit, offset);
     }
 
     @Override
@@ -54,6 +103,8 @@ public class ShowProductConfigRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowProductConfigRequest {\n");
         sb.append("    protocolType: ").append(toIndentedString(protocolType)).append("\n");
+        sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+        sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("}");
         return sb.toString();
     }

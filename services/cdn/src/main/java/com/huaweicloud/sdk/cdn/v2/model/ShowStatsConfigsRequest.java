@@ -31,7 +31,7 @@ public class ShowStatsConfigsRequest {
     }
 
     /**
-     * **参数解释：** 配置类型 **约束限制：** 不涉及 **取值范围：** - 0：热点统计 - 1：ces上报 **默认取值：** 不涉及
+     * **参数解释：** 配置类型 **约束限制：** 不涉及 **取值范围：** - 0：热点统计 - 1：ces上报  **默认取值：** 不涉及
      * @return configType
      */
     public Integer getConfigType() {

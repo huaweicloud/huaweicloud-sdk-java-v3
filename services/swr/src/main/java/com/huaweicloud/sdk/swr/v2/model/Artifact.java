@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -72,6 +74,16 @@ public class Artifact {
     @JsonProperty(value = "tags")
 
     private List<ArtifactTag> tags = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "extra_attrs")
+
+    private Map<String, Object> extraAttrs = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "references")
+
+    private List<Reference> references = null;
 
     public Artifact withDigest(String digest) {
         this.digest = digest;
@@ -293,6 +305,72 @@ public class Artifact {
         this.tags = tags;
     }
 
+    public Artifact withExtraAttrs(Map<String, Object> extraAttrs) {
+        this.extraAttrs = extraAttrs;
+        return this;
+    }
+
+    public Artifact putExtraAttrsItem(String key, Object extraAttrsItem) {
+        if (this.extraAttrs == null) {
+            this.extraAttrs = new HashMap<>();
+        }
+        this.extraAttrs.put(key, extraAttrsItem);
+        return this;
+    }
+
+    public Artifact withExtraAttrs(Consumer<Map<String, Object>> extraAttrsSetter) {
+        if (this.extraAttrs == null) {
+            this.extraAttrs = new HashMap<>();
+        }
+        extraAttrsSetter.accept(this.extraAttrs);
+        return this;
+    }
+
+    /**
+     * 制品的一些额外属性，比如制品的构建时间(created)、支持的操作系统(os)、支持CPU架构(architecture)等信息。
+     * @return extraAttrs
+     */
+    public Map<String, Object> getExtraAttrs() {
+        return extraAttrs;
+    }
+
+    public void setExtraAttrs(Map<String, Object> extraAttrs) {
+        this.extraAttrs = extraAttrs;
+    }
+
+    public Artifact withReferences(List<Reference> references) {
+        this.references = references;
+        return this;
+    }
+
+    public Artifact addReferencesItem(Reference referencesItem) {
+        if (this.references == null) {
+            this.references = new ArrayList<>();
+        }
+        this.references.add(referencesItem);
+        return this;
+    }
+
+    public Artifact withReferences(Consumer<List<Reference>> referencesSetter) {
+        if (this.references == null) {
+            this.references = new ArrayList<>();
+        }
+        referencesSetter.accept(this.references);
+        return this;
+    }
+
+    /**
+     * 当制品为多架构镜像索引时，显示其引用的所有子制品。
+     * @return references
+     */
+    public List<Reference> getReferences() {
+        return references;
+    }
+
+    public void setReferences(List<Reference> references) {
+        this.references = references;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -308,7 +386,8 @@ public class Artifact {
             && Objects.equals(this.namespaceId, that.namespaceId) && Objects.equals(this.mediaType, that.mediaType)
             && Objects.equals(this.manifestMediaType, that.manifestMediaType)
             && Objects.equals(this.pullTime, that.pullTime) && Objects.equals(this.pushTime, that.pushTime)
-            && Objects.equals(this.size, that.size) && Objects.equals(this.tags, that.tags);
+            && Objects.equals(this.size, that.size) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.extraAttrs, that.extraAttrs) && Objects.equals(this.references, that.references);
     }
 
     @Override
@@ -324,7 +403,9 @@ public class Artifact {
             pullTime,
             pushTime,
             size,
-            tags);
+            tags,
+            extraAttrs,
+            references);
     }
 
     @Override
@@ -343,6 +424,8 @@ public class Artifact {
         sb.append("    pushTime: ").append(toIndentedString(pushTime)).append("\n");
         sb.append("    size: ").append(toIndentedString(size)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    extraAttrs: ").append(toIndentedString(extraAttrs)).append("\n");
+        sb.append("    references: ").append(toIndentedString(references)).append("\n");
         sb.append("}");
         return sb.toString();
     }

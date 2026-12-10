@@ -1,13 +1,13 @@
 package com.huaweicloud.sdk.workspace.v2.model;
 
-import com.huaweicloud.sdk.core.SdkResponse;
+import com.huaweicloud.sdk.core.SdkStreamResponse;
 
 import java.util.Objects;
 
 /**
  * Response Object
  */
-public class ExportTerminalsBindingDesktopsTemplateResponse extends SdkResponse {
+public class ExportTerminalsBindingDesktopsTemplateResponse extends SdkStreamResponse {
 
     @Override
     public boolean equals(java.lang.Object obj) {

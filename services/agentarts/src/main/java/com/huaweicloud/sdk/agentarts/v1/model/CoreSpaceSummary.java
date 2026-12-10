@@ -128,6 +128,11 @@ public class CoreSpaceSummary {
     private Integer memoryStrategyCount;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "message_ttl_hours")
+
+    private Integer messageTtlHours;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "message_ttl_days")
 
     private Integer messageTtlDays;
@@ -153,7 +158,7 @@ public class CoreSpaceSummary {
     }
 
     /**
-     * **参数解释：** 记忆库 ID，唯一标识一个记忆库，可通过\"创建Space\"接口获取。 **取值范围：** 不涉及。 
+     * **参数解释：** 记忆库ID，唯一标识一个记忆库，可通过“创建Space”接口获取。 **取值范围：** 不涉及。 
      * @return id
      */
     public UUID getId() {
@@ -234,6 +239,25 @@ public class CoreSpaceSummary {
         this.memoryStrategyCount = memoryStrategyCount;
     }
 
+    public CoreSpaceSummary withMessageTtlHours(Integer messageTtlHours) {
+        this.messageTtlHours = messageTtlHours;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 短期记忆过期时间（小时）。 **取值范围：** 不涉及。 
+     * minimum: 1
+     * maximum: 8760
+     * @return messageTtlHours
+     */
+    public Integer getMessageTtlHours() {
+        return messageTtlHours;
+    }
+
+    public void setMessageTtlHours(Integer messageTtlHours) {
+        this.messageTtlHours = messageTtlHours;
+    }
+
     public CoreSpaceSummary withMessageTtlDays(Integer messageTtlDays) {
         this.messageTtlDays = messageTtlDays;
         return this;
@@ -275,7 +299,7 @@ public class CoreSpaceSummary {
     }
 
     /**
-     * **参数解释：** 库标签列表。 **取值范围：** 不涉及。 
+     * **参数解释：** 记忆库标签列表。 **取值范围：** 不涉及。 
      * @return tags
      */
     public List<CoreSpaceTag> getTags() {
@@ -332,14 +356,23 @@ public class CoreSpaceSummary {
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
             && Objects.equals(this.description, that.description) && Objects.equals(this.status, that.status)
             && Objects.equals(this.memoryStrategyCount, that.memoryStrategyCount)
+            && Objects.equals(this.messageTtlHours, that.messageTtlHours)
             && Objects.equals(this.messageTtlDays, that.messageTtlDays) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(id, name, description, status, memoryStrategyCount, messageTtlDays, tags, createdAt, updatedAt);
+        return Objects.hash(id,
+            name,
+            description,
+            status,
+            memoryStrategyCount,
+            messageTtlHours,
+            messageTtlDays,
+            tags,
+            createdAt,
+            updatedAt);
     }
 
     @Override
@@ -351,6 +384,7 @@ public class CoreSpaceSummary {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    memoryStrategyCount: ").append(toIndentedString(memoryStrategyCount)).append("\n");
+        sb.append("    messageTtlHours: ").append(toIndentedString(messageTtlHours)).append("\n");
         sb.append("    messageTtlDays: ").append(toIndentedString(messageTtlDays)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

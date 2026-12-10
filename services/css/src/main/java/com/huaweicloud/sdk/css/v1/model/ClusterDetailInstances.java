@@ -3,6 +3,7 @@ package com.huaweicloud.sdk.css.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -60,6 +61,11 @@ public class ClusterDetailInstances {
     @JsonProperty(value = "subnetId")
 
     private String subnetId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "created")
+
+    private OffsetDateTime created;
 
     public ClusterDetailInstances withStatus(String status) {
         this.status = status;
@@ -240,6 +246,23 @@ public class ClusterDetailInstances {
         this.subnetId = subnetId;
     }
 
+    public ClusterDetailInstances withCreated(OffsetDateTime created) {
+        this.created = created;
+        return this;
+    }
+
+    /**
+     * Get created
+     * @return created
+     */
+    public OffsetDateTime getCreated() {
+        return created;
+    }
+
+    public void setCreated(OffsetDateTime created) {
+        this.created = created;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -253,12 +276,13 @@ public class ClusterDetailInstances {
             && Objects.equals(this.type, that.type) && Objects.equals(this.id, that.id)
             && Objects.equals(this.name, that.name) && Objects.equals(this.specCode, that.specCode)
             && Objects.equals(this.azCode, that.azCode) && Objects.equals(this.ip, that.ip)
-            && Objects.equals(this.volume, that.volume) && Objects.equals(this.subnetId, that.subnetId);
+            && Objects.equals(this.volume, that.volume) && Objects.equals(this.subnetId, that.subnetId)
+            && Objects.equals(this.created, that.created);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(status, resourceId, type, id, name, specCode, azCode, ip, volume, subnetId);
+        return Objects.hash(status, resourceId, type, id, name, specCode, azCode, ip, volume, subnetId, created);
     }
 
     @Override
@@ -275,6 +299,7 @@ public class ClusterDetailInstances {
         sb.append("    ip: ").append(toIndentedString(ip)).append("\n");
         sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
         sb.append("    subnetId: ").append(toIndentedString(subnetId)).append("\n");
+        sb.append("    created: ").append(toIndentedString(created)).append("\n");
         sb.append("}");
         return sb.toString();
     }

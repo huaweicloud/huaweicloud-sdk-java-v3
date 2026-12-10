@@ -29,7 +29,7 @@ public class UpdateCoreSpaceMemoryStrategyRequestBody {
     }
 
     /**
-     * **参数解释：**  策略名称，用于标识和区分不同的记忆策略。 **约束限制：**  仅支持字母、数字和中划线。 **取值范围：**  长度1-48字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 策略名称，用于标识和区分不同的记忆策略。 **约束限制：** 不涉及。 **取值范围：** 只能由字母、数字和中划线组成，长度1-48字符。 **默认取值：** 不涉及。 
      * @return name
      */
     public String getName() {
@@ -63,7 +63,7 @@ public class UpdateCoreSpaceMemoryStrategyRequestBody {
     }
 
     /**
-     * **参数解释：** 更新已有步骤。 **约束限制：** 数组长度0-20个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆策略步骤列表，用于定义策略的执行流程。每个步骤为CoreSpaceMemoryStrategyStepRequestBody对象，包含步骤执行顺序、步骤类型和执行指令等信息。更新时采用全量替换语义，传入的steps将完全替代现有步骤。 **约束限制：** 数组长度0-20个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
      * @return steps
      */
     public List<CoreSpaceMemoryStrategyStepRequestBody> getSteps() {

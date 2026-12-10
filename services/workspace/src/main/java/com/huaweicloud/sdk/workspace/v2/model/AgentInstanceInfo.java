@@ -40,6 +40,11 @@ public class AgentInstanceInfo {
     private String regionId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "project_id")
+
+    private String projectId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "ai_agent_type")
 
     private String aiAgentType;
@@ -217,6 +222,23 @@ public class AgentInstanceInfo {
 
     public void setRegionId(String regionId) {
         this.regionId = regionId;
+    }
+
+    public AgentInstanceInfo withProjectId(String projectId) {
+        this.projectId = projectId;
+        return this;
+    }
+
+    /**
+     * 项目 ID
+     * @return projectId
+     */
+    public String getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
     }
 
     public AgentInstanceInfo withAiAgentType(String aiAgentType) {
@@ -587,8 +609,8 @@ public class AgentInstanceInfo {
         AgentInstanceInfo that = (AgentInstanceInfo) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.instanceId, that.instanceId)
             && Objects.equals(this.instanceName, that.instanceName) && Objects.equals(this.desktopId, that.desktopId)
-            && Objects.equals(this.regionId, that.regionId) && Objects.equals(this.aiAgentType, that.aiAgentType)
-            && Objects.equals(this.agentStatus, that.agentStatus)
+            && Objects.equals(this.regionId, that.regionId) && Objects.equals(this.projectId, that.projectId)
+            && Objects.equals(this.aiAgentType, that.aiAgentType) && Objects.equals(this.agentStatus, that.agentStatus)
             && Objects.equals(this.desktopStatus, that.desktopStatus)
             && Objects.equals(this.desktopConnection, that.desktopConnection)
             && Objects.equals(this.modelConfigStatus, that.modelConfigStatus)
@@ -610,6 +632,7 @@ public class AgentInstanceInfo {
             instanceName,
             desktopId,
             regionId,
+            projectId,
             aiAgentType,
             agentStatus,
             desktopStatus,
@@ -640,6 +663,7 @@ public class AgentInstanceInfo {
         sb.append("    instanceName: ").append(toIndentedString(instanceName)).append("\n");
         sb.append("    desktopId: ").append(toIndentedString(desktopId)).append("\n");
         sb.append("    regionId: ").append(toIndentedString(regionId)).append("\n");
+        sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    aiAgentType: ").append(toIndentedString(aiAgentType)).append("\n");
         sb.append("    agentStatus: ").append(toIndentedString(agentStatus)).append("\n");
         sb.append("    desktopStatus: ").append(toIndentedString(desktopStatus)).append("\n");

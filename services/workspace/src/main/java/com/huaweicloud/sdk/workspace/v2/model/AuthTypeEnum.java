@@ -47,6 +47,11 @@ public class AuthTypeEnum {
      */
     public static final AuthTypeEnum SAML2 = new AuthTypeEnum("SAML2");
 
+    /**
+     * Enum KERBEROS_THIRD_SSO for value: "KERBEROS_THIRD_SSO"
+     */
+    public static final AuthTypeEnum KERBEROS_THIRD_SSO = new AuthTypeEnum("KERBEROS_THIRD_SSO");
+
     private static final Map<String, AuthTypeEnum> STATIC_FIELDS = createStaticFields();
 
     private static Map<String, AuthTypeEnum> createStaticFields() {
@@ -58,6 +63,7 @@ public class AuthTypeEnum {
         map.put("USER_PASSWORD", USER_PASSWORD);
         map.put("FINGER", FINGER);
         map.put("SAML2", SAML2);
+        map.put("KERBEROS_THIRD_SSO", KERBEROS_THIRD_SSO);
         return Collections.unmodifiableMap(map);
     }
 

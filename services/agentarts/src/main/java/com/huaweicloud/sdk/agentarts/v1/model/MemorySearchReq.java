@@ -22,7 +22,7 @@ public class MemorySearchReq {
     private String query;
 
     /**
-     * **参数解释：** 按策略类型过滤。semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **约束限制：** 不涉及。 **取值范围：** - semantic - summary - user_preference - episodic - event - custom **默认取值：** 不涉及。 
+     * **参数解释：** 按策略类型过滤，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 **默认取值：** 不涉及。 
      */
     public static final class StrategyTypeEnum {
 
@@ -47,14 +47,9 @@ public class MemorySearchReq {
         public static final StrategyTypeEnum EPISODIC = new StrategyTypeEnum("episodic");
 
         /**
-         * Enum EVENT for value: "event"
+         * Enum PROCEDURAL for value: "procedural"
          */
-        public static final StrategyTypeEnum EVENT = new StrategyTypeEnum("event");
-
-        /**
-         * Enum CUSTOM for value: "custom"
-         */
-        public static final StrategyTypeEnum CUSTOM = new StrategyTypeEnum("custom");
+        public static final StrategyTypeEnum PROCEDURAL = new StrategyTypeEnum("procedural");
 
         private static final Map<String, StrategyTypeEnum> STATIC_FIELDS = createStaticFields();
 
@@ -64,8 +59,7 @@ public class MemorySearchReq {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
-            map.put("event", EVENT);
-            map.put("custom", CUSTOM);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -138,10 +132,10 @@ public class MemorySearchReq {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "session_id")
 
-    private UUID sessionId;
+    private String sessionId;
 
     /**
-     * **参数解释：**  按记忆类型过滤。 **约束限制：**  不涉及。 **取值范围：**  - memory - episode - reflection **默认取值：**  memory（一般记忆）用于存储一般的记忆信息；episode（事件记忆）用于存储特定事件；reflection（反思记忆）用于存储反思和总结。 
+     * **参数解释：** 按记忆类型过滤，决定检索的记忆类别。 **约束限制：** 不涉及。 **取值范围：** - memory: 一般记忆，用于存储一般的记忆信息 - episode: 事件记忆，用于存储特定事件 - reflection: 反思记忆，用于存储反思和总结 **默认取值：** 不涉及。 
      */
     public static final class MemoryTypeEnum {
 
@@ -241,6 +235,16 @@ public class MemorySearchReq {
 
     private Float minScore;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "only_actived")
+
+    private Boolean onlyActived;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "rerank")
+
+    private Boolean rerank;
+
     public MemorySearchReq withQuery(String query) {
         this.query = query;
         return this;
@@ -264,7 +268,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：** 按策略类型过滤。semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **约束限制：** 不涉及。 **取值范围：** - semantic - summary - user_preference - episodic - event - custom **默认取值：** 不涉及。 
+     * **参数解释：** 按策略类型过滤，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 **默认取值：** 不涉及。 
      * @return strategyType
      */
     public StrategyTypeEnum getStrategyType() {
@@ -281,7 +285,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按策略实例 ID 过滤，仅返回指定策略实例关联的记录。策略实例 ID 可通过查询策略接口获取。 **约束限制：**  不涉及。 **取值范围：**  长度36-36字符。 **默认取值：**  不涉及。 
+     * **参数解释：** 按策略实例 ID 过滤，仅返回指定策略实例关联的记录，可通过\"ListCoreSpaceMemories\"接口获取。 **约束限制：** 不涉及。 **取值范围：** 长度36-36字符。 **默认取值：** 不涉及。 
      * @return strategyId
      */
     public UUID getStrategyId() {
@@ -298,7 +302,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按 Actor ID 过滤，仅返回指定 Actor 关联的记录。Actor ID 用于标识对话参与者。 **约束限制：**  不涉及。 **取值范围：** 长度0-64字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 按 Actor ID 过滤，仅返回指定 Actor 关联的记录。Actor ID 用于标识对话参与者。 **约束限制：** 不涉及。 **取值范围：** 长度1-64字符。 **默认取值：** 不涉及。 
      * @return actorId
      */
     public String getActorId() {
@@ -315,7 +319,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按 Assistant ID 过滤，仅返回指定 Assistant 关联的记录。Assistant ID 用于标识 AI 助手。 **约束限制：**  不涉及。 **取值范围：** 长度0-64字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 按 Assistant ID 过滤，仅返回指定 Assistant 关联的记录。Assistant ID 用于标识 AI 助手。 **约束限制：** 不涉及。 **取值范围：** 长度1-64字符。 **默认取值：** 不涉及。 
      * @return assistantId
      */
     public String getAssistantId() {
@@ -326,20 +330,20 @@ public class MemorySearchReq {
         this.assistantId = assistantId;
     }
 
-    public MemorySearchReq withSessionId(UUID sessionId) {
+    public MemorySearchReq withSessionId(String sessionId) {
         this.sessionId = sessionId;
         return this;
     }
 
     /**
-     * **参数解释：**  按 Session ID 过滤，仅返回指定 Session 关联的记录。 **约束限制：**  不涉及。 **取值范围：**  长度36-36字符。 **默认取值：**  不涉及。 
+     * **参数解释：** 按 Session ID 过滤，支持逗号分隔多值（如 session_id=uuid1,uuid2），最多 100 个。 **约束限制：** 不涉及。 **取值范围：** 长度1-6500字符。 **默认取值：** 不涉及。 
      * @return sessionId
      */
-    public UUID getSessionId() {
+    public String getSessionId() {
         return sessionId;
     }
 
-    public void setSessionId(UUID sessionId) {
+    public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
     }
 
@@ -349,7 +353,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按记忆类型过滤。 **约束限制：**  不涉及。 **取值范围：**  - memory - episode - reflection **默认取值：**  memory（一般记忆）用于存储一般的记忆信息；episode（事件记忆）用于存储特定事件；reflection（反思记忆）用于存储反思和总结。 
+     * **参数解释：** 按记忆类型过滤，决定检索的记忆类别。 **约束限制：** 不涉及。 **取值范围：** - memory: 一般记忆，用于存储一般的记忆信息 - episode: 事件记忆，用于存储特定事件 - reflection: 反思记忆，用于存储反思和总结 **默认取值：** 不涉及。 
      * @return memoryType
      */
     public MemoryTypeEnum getMemoryType() {
@@ -366,7 +370,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按创建时间过滤的起始时间（毫秒时间戳，包含），仅返回创建时间大于等于此时间的记录。 **约束限制：**  不涉及。 **取值范围：**  0-253402300799999 **默认取值：**  0-253402300799999 
+     * **参数解释：** 按创建时间过滤的起始时间（毫秒时间戳，包含），用于指定检索的时间范围起点。 **约束限制：** 不涉及。 **取值范围：** 0-253402300799999。 **默认取值：** 不涉及。 
      * minimum: 0
      * maximum: 253402300799999
      * @return startTime
@@ -385,7 +389,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  按创建时间过滤的结束时间（毫秒时间戳，包含），仅返回创建时间小于等于此时间的记录。 **约束限制：**  不涉及。 **取值范围：**  0-253402300799999 **默认取值：**  0-253402300799999 
+     * **参数解释：** 按创建时间过滤的结束时间（毫秒时间戳，包含），用于指定检索的时间范围终点。 **约束限制：** 不涉及。 **取值范围：** 0-253402300799999。 **默认取值：** 不涉及。 
      * minimum: 0
      * maximum: 253402300799999
      * @return endTime
@@ -404,9 +408,9 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：** 返回相似度最高的前 K 个结果，用于控制检索返回数量。 **约束限制：** 不涉及。 **取值范围：** 1-100 **默认取值：** 10 
+     * **参数解释：** 返回相似度最高的前 K 个结果，用于控制检索返回数量。 **约束限制：** 不涉及。 **取值范围：** 1-200。 **默认取值：** 10。 
      * minimum: 1
-     * maximum: 100
+     * maximum: 200
      * @return topK
      */
     public Integer getTopK() {
@@ -423,7 +427,7 @@ public class MemorySearchReq {
     }
 
     /**
-     * **参数解释：**  最小向量相似度分数阈值（基于 OpenSearch 向量检索分数过滤，Rerank 前生效）。 **约束限制：**  不涉及。 **取值范围：**  0.0-1.0 **默认取值：**  不涉及。 
+     * **参数解释：** 最小向量相似度分数阈值（基于 OpenSearch 向量检索分数过滤，Rerank 前生效）。不传时使用服务端配置默认值。 **约束限制：** 不涉及。 **取值范围：** 0.0-1.0。 **默认取值：** 不涉及。 
      * minimum: 0
      * maximum: 1
      * @return minScore
@@ -434,6 +438,40 @@ public class MemorySearchReq {
 
     public void setMinScore(Float minScore) {
         this.minScore = minScore;
+    }
+
+    public MemorySearchReq withOnlyActived(Boolean onlyActived) {
+        this.onlyActived = onlyActived;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 搜索记忆是否只召回active状态的记忆，默认是关闭。 **约束限制：** 不涉及。 **取值范围：** - true: 只会召回 active 状态的记忆 - false: 会召回所有状态的记忆 **默认取值：** false。 
+     * @return onlyActived
+     */
+    public Boolean getOnlyActived() {
+        return onlyActived;
+    }
+
+    public void setOnlyActived(Boolean onlyActived) {
+        this.onlyActived = onlyActived;
+    }
+
+    public MemorySearchReq withRerank(Boolean rerank) {
+        this.rerank = rerank;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 搜索记忆是否开启重排序，开启会增加API时延。默认开启。 **约束限制：** 不涉及。 **取值范围：** - true: 开启 - false: 关闭 **默认取值：** 不涉及。 
+     * @return rerank
+     */
+    public Boolean getRerank() {
+        return rerank;
+    }
+
+    public void setRerank(Boolean rerank) {
+        this.rerank = rerank;
     }
 
     @Override
@@ -450,7 +488,8 @@ public class MemorySearchReq {
             && Objects.equals(this.assistantId, that.assistantId) && Objects.equals(this.sessionId, that.sessionId)
             && Objects.equals(this.memoryType, that.memoryType) && Objects.equals(this.startTime, that.startTime)
             && Objects.equals(this.endTime, that.endTime) && Objects.equals(this.topK, that.topK)
-            && Objects.equals(this.minScore, that.minScore);
+            && Objects.equals(this.minScore, that.minScore) && Objects.equals(this.onlyActived, that.onlyActived)
+            && Objects.equals(this.rerank, that.rerank);
     }
 
     @Override
@@ -465,7 +504,9 @@ public class MemorySearchReq {
             startTime,
             endTime,
             topK,
-            minScore);
+            minScore,
+            onlyActived,
+            rerank);
     }
 
     @Override
@@ -483,6 +524,8 @@ public class MemorySearchReq {
         sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
         sb.append("    topK: ").append(toIndentedString(topK)).append("\n");
         sb.append("    minScore: ").append(toIndentedString(minScore)).append("\n");
+        sb.append("    onlyActived: ").append(toIndentedString(onlyActived)).append("\n");
+        sb.append("    rerank: ").append(toIndentedString(rerank)).append("\n");
         sb.append("}");
         return sb.toString();
     }

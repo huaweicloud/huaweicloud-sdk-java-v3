@@ -66,16 +66,6 @@ public class ListTrafficMirrorSessionsRequest {
     private String type;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "created_at")
-
-    private String createdAt;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "updated_at")
-
-    private String updatedAt;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "limit")
 
     private Integer limit;
@@ -272,40 +262,6 @@ public class ListTrafficMirrorSessionsRequest {
         this.type = type;
     }
 
-    public ListTrafficMirrorSessionsRequest withCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-        return this;
-    }
-
-    /**
-     * 使用创建时间戳排序
-     * @return createdAt
-     */
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public ListTrafficMirrorSessionsRequest withUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-        return this;
-    }
-
-    /**
-     * 使用更新时间戳排序
-     * @return updatedAt
-     */
-    public String getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
     public ListTrafficMirrorSessionsRequest withLimit(Integer limit) {
         this.limit = limit;
         return this;
@@ -357,7 +313,6 @@ public class ListTrafficMirrorSessionsRequest {
             && Objects.equals(this.virtualNetworkId, that.virtualNetworkId)
             && Objects.equals(this.packetLength, that.packetLength) && Objects.equals(this.priority, that.priority)
             && Objects.equals(this.enabled, that.enabled) && Objects.equals(this.type, that.type)
-            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt)
             && Objects.equals(this.limit, that.limit) && Objects.equals(this.marker, that.marker);
     }
 
@@ -374,8 +329,6 @@ public class ListTrafficMirrorSessionsRequest {
             priority,
             enabled,
             type,
-            createdAt,
-            updatedAt,
             limit,
             marker);
     }
@@ -395,8 +348,6 @@ public class ListTrafficMirrorSessionsRequest {
         sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
         sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
-        sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-        sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    marker: ").append(toIndentedString(marker)).append("\n");
         sb.append("}");

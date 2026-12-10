@@ -45,6 +45,11 @@ public class IcebergStructField {
 
     private String writeDefault;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "initial_default")
+
+    private String initialDefault;
+
     public IcebergStructField withId(Integer id) {
         this.id = id;
         return this;
@@ -166,6 +171,23 @@ public class IcebergStructField {
         this.writeDefault = writeDefault;
     }
 
+    public IcebergStructField withInitialDefault(String initialDefault) {
+        this.initialDefault = initialDefault;
+        return this;
+    }
+
+    /**
+     * 字段初始默认值, 用于为列创建前已存在的行返回的值，设置后不可更改。仅在Iceberg format-version 3及以上版本支持。
+     * @return initialDefault
+     */
+    public String getInitialDefault() {
+        return initialDefault;
+    }
+
+    public void setInitialDefault(String initialDefault) {
+        this.initialDefault = initialDefault;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -178,12 +200,13 @@ public class IcebergStructField {
         return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
             && Objects.equals(this.type, that.type) && Objects.equals(this.typeJson, that.typeJson)
             && Objects.equals(this.required, that.required) && Objects.equals(this.doc, that.doc)
-            && Objects.equals(this.writeDefault, that.writeDefault);
+            && Objects.equals(this.writeDefault, that.writeDefault)
+            && Objects.equals(this.initialDefault, that.initialDefault);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, type, typeJson, required, doc, writeDefault);
+        return Objects.hash(id, name, type, typeJson, required, doc, writeDefault, initialDefault);
     }
 
     @Override
@@ -197,6 +220,7 @@ public class IcebergStructField {
         sb.append("    required: ").append(toIndentedString(required)).append("\n");
         sb.append("    doc: ").append(toIndentedString(doc)).append("\n");
         sb.append("    writeDefault: ").append(toIndentedString(writeDefault)).append("\n");
+        sb.append("    initialDefault: ").append(toIndentedString(initialDefault)).append("\n");
         sb.append("}");
         return sb.toString();
     }

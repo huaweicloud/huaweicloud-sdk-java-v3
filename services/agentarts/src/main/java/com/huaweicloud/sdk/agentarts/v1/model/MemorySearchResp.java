@@ -50,7 +50,7 @@ public class MemorySearchResp {
     }
 
     /**
-     * **参数解释：** 检索结果（按 Rerank 分数降序）。 **约束限制：** 不涉及。 **取值范围：** 0-100个。 **默认取值：** 不涉及。 
+     * **参数解释：** 检索记忆结果。 **取值范围：** 0-200个。 
      * @return results
      */
     public List<MemorySearchRespResults> getResults() {
@@ -67,7 +67,7 @@ public class MemorySearchResp {
     }
 
     /**
-     * **参数解释：**  原始查询文本，与请求中的 query 参数一致。 **约束限制：**  不涉及。 **取值范围：** 长度0-2000字符。 **默认取值：** 0-2000 字符。 
+     * **参数解释：** 原始查询，搜索时使用的检索文本。 **取值范围：** 长度0-2000字符。 
      * @return query
      */
     public String getQuery() {
@@ -84,7 +84,7 @@ public class MemorySearchResp {
     }
 
     /**
-     * **参数解释：**  符合条件的搜索结果总数，用于计算总页数。 **约束限制：**  不涉及。 **取值范围：**  0-2147483647 **默认取值：**  0-2147483647 
+     * **参数解释：** 符合条件的搜索结果总数（单位：条），用于计算总页数。 **取值范围：** 0-2147483647。 
      * minimum: 0
      * maximum: 2147483647
      * @return total

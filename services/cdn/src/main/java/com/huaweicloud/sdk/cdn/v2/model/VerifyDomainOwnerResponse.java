@@ -17,6 +17,11 @@ public class VerifyDomainOwnerResponse extends SdkResponse {
     private Boolean result;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "status")
+
+    private String status;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "X-Request-Id")
 
     private String xRequestId;
@@ -36,6 +41,23 @@ public class VerifyDomainOwnerResponse extends SdkResponse {
 
     public void setResult(Boolean result) {
         this.result = result;
+    }
+
+    public VerifyDomainOwnerResponse withStatus(String status) {
+        this.status = status;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 域名校验状态，表示当前账号下是否存在该域名 **约束限制：** 不涉及 **取值范围：** - DomainExist: 该域名已存在 - DomainNotExist: 该域名不存在  **默认取值：** 不涉及
+     * @return status
+     */
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public VerifyDomainOwnerResponse withXRequestId(String xRequestId) {
@@ -66,12 +88,13 @@ public class VerifyDomainOwnerResponse extends SdkResponse {
             return false;
         }
         VerifyDomainOwnerResponse that = (VerifyDomainOwnerResponse) obj;
-        return Objects.equals(this.result, that.result) && Objects.equals(this.xRequestId, that.xRequestId);
+        return Objects.equals(this.result, that.result) && Objects.equals(this.status, that.status)
+            && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(result, xRequestId);
+        return Objects.hash(result, status, xRequestId);
     }
 
     @Override
@@ -79,6 +102,7 @@ public class VerifyDomainOwnerResponse extends SdkResponse {
         StringBuilder sb = new StringBuilder();
         sb.append("class VerifyDomainOwnerResponse {\n");
         sb.append("    result: ").append(toIndentedString(result)).append("\n");
+        sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();

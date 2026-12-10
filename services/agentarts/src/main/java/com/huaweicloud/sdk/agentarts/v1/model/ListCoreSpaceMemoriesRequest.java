@@ -22,7 +22,7 @@ public class ListCoreSpaceMemoriesRequest {
     private UUID spaceId;
 
     /**
-     * **参数解释：** 按策略类型过滤。semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **约束限制：** 不涉及。 **取值范围：** - semantic - summary - user_preference - episodic - event - custom **默认取值：** 不涉及。 
+     * **参数解释：** 按策略类型过滤，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 **默认取值：** 不涉及。 
      */
     public static final class StrategyTypeEnum {
 
@@ -47,14 +47,9 @@ public class ListCoreSpaceMemoriesRequest {
         public static final StrategyTypeEnum EPISODIC = new StrategyTypeEnum("episodic");
 
         /**
-         * Enum EVENT for value: "event"
+         * Enum PROCEDURAL for value: "procedural"
          */
-        public static final StrategyTypeEnum EVENT = new StrategyTypeEnum("event");
-
-        /**
-         * Enum CUSTOM for value: "custom"
-         */
-        public static final StrategyTypeEnum CUSTOM = new StrategyTypeEnum("custom");
+        public static final StrategyTypeEnum PROCEDURAL = new StrategyTypeEnum("procedural");
 
         private static final Map<String, StrategyTypeEnum> STATIC_FIELDS = createStaticFields();
 
@@ -64,8 +59,7 @@ public class ListCoreSpaceMemoriesRequest {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
-            map.put("event", EVENT);
-            map.put("custom", CUSTOM);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -138,7 +132,7 @@ public class ListCoreSpaceMemoriesRequest {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "session_id")
 
-    private UUID sessionId;
+    private String sessionId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "start_time")
@@ -151,7 +145,7 @@ public class ListCoreSpaceMemoriesRequest {
     private Long endTime;
 
     /**
-     * **参数解释：**  排序字段，指定按哪个字段对结果进行排序。 **约束限制：**  不涉及。 **取值范围：** created_at（按创建时间排序）根据记录的创建时间进行排序；updated_at（按更新时间排序）根据记录的最近更新时间进行排序。 **默认取值：** created_at 
+     * **参数解释：** 排序字段，指定列表的排序依据。 **约束限制：** 不涉及。 **取值范围：** - created_at: 按创建时间排序，根据记录的创建时间进行排序 - updated_at: 按更新时间排序，根据记录的最近更新时间进行排序 **默认取值：** created_at。 
      */
     public static final class SortByEnum {
 
@@ -226,7 +220,7 @@ public class ListCoreSpaceMemoriesRequest {
     private SortByEnum sortBy;
 
     /**
-     * **参数解释：**  排序方向，指定按升序还是降序排列结果。 **约束限制：**  不涉及。 **取值范围：** asc（升序）按从小到大顺序排序；desc（降序）按从大到小顺序排序。 **默认取值：** desc 
+     * **参数解释：** 排序方向，指定列表的排序顺序。 **约束限制：** 不涉及。 **取值范围：** - asc: 升序，按从小到大顺序排序 - desc: 降序，按从大到小顺序排序 **默认取值：** desc。 
      */
     public static final class SortOrderEnum {
 
@@ -316,7 +310,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  记忆库 ID，唯一标识一个记忆库，可以通过AgentArts智能体记忆库控制台或者记忆库查询接口获取。 **约束限制：** 仅支持字母、数字和中划线。 **取值范围：** 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$。 **默认取值：** 不涉及。 
+     * **参数解释：** Space ID是记忆空间的唯一标识，可通过\"创建Space\"获取。 **约束限制：** 不涉及。 **取值范围：** UUID格式。示例：123e4567-e89b-12d3-a456-426614174001。 **默认取值：** 不涉及。 
      * @return spaceId
      */
     public UUID getSpaceId() {
@@ -333,7 +327,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：** 按策略类型过滤。semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **约束限制：** 不涉及。 **取值范围：** - semantic - summary - user_preference - episodic - event - custom **默认取值：** 不涉及。 
+     * **参数解释：** 按策略类型过滤，决定记忆的存储和使用方式。 **约束限制：** 不涉及。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 **默认取值：** 不涉及。 
      * @return strategyType
      */
     public StrategyTypeEnum getStrategyType() {
@@ -350,7 +344,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：** 按策略实例 ID 过滤。 **约束限制：** 不涉及。 **取值范围：** 长度36-36字符。  **默认取值：** 不涉及。 
+     * **参数解释：** 按策略实例 ID 过滤，仅返回指定策略实例关联的记录，可通过\"ListCoreSpaceMemories\"接口获取。 **约束限制：** 不涉及。 **取值范围：** UUID格式。示例：123e4567-e89b-12d3-a456-426614174001。 **默认取值：** 不涉及。 
      * @return strategyId
      */
     public UUID getStrategyId() {
@@ -367,7 +361,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  按 Actor ID 过滤，仅返回指定 Actor 关联的记录。Actor ID 用于标识对话参与者。 **约束限制：**  不涉及。 **取值范围：** 长度范围 1-64 字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 按 Actor ID 过滤，仅返回指定 Actor 关联的记录。 **约束限制：** 不涉及。 **取值范围：** 长度1-64字符。 **默认取值：** 不涉及。 
      * @return actorId
      */
     public String getActorId() {
@@ -384,7 +378,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  按 Assistant ID 过滤，仅返回指定 Assistant 关联的记录。Assistant ID 用于标识 AI 助手。 **约束限制：**  不涉及。 **取值范围：** 长度范围 1-64 字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 按 Assistant ID 过滤，仅返回指定 Assistant 关联的记录。 **约束限制：** 不涉及。 **取值范围：** 长度1-64字符。 **默认取值：** 不涉及。 
      * @return assistantId
      */
     public String getAssistantId() {
@@ -395,20 +389,20 @@ public class ListCoreSpaceMemoriesRequest {
         this.assistantId = assistantId;
     }
 
-    public ListCoreSpaceMemoriesRequest withSessionId(UUID sessionId) {
+    public ListCoreSpaceMemoriesRequest withSessionId(String sessionId) {
         this.sessionId = sessionId;
         return this;
     }
 
     /**
-     * **参数解释：**  按 Session ID 过滤，仅返回指定 Session 关联的记录。 **约束限制：**  不涉及。 **取值范围：** 长度36-36字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 按 Session ID 过滤，支持逗号分隔多值（如 session_id=uuid1,uuid2），最多 100 个。 **约束限制：** 不涉及。 **取值范围：** 长度0-6500字符。 **默认取值：** 不涉及。 
      * @return sessionId
      */
-    public UUID getSessionId() {
+    public String getSessionId() {
         return sessionId;
     }
 
-    public void setSessionId(UUID sessionId) {
+    public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
     }
 
@@ -418,7 +412,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  按创建时间过滤的起始时间（毫秒时间戳，包含），仅返回创建时间大于等于此时间的记录。 **约束限制：**  不涉及。 **取值范围：**  0-253402300799999 **默认取值：** 不涉及。 
+     * **参数解释：** 按创建时间过滤的起始时间（毫秒时间戳，包含），用于指定检索的时间范围起点。 **约束限制：** 不涉及。 **取值范围：** 0-253402300799999。 **默认取值：** 不涉及。 
      * minimum: 0
      * maximum: 253402300799999
      * @return startTime
@@ -437,7 +431,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  按创建时间过滤的结束时间（毫秒时间戳，包含），仅返回创建时间小于等于此时间的记录。 **约束限制：**  不涉及。 **取值范围：**  0-253402300799999 **默认取值：** 不涉及。 
+     * **参数解释：** 按创建时间过滤的结束时间（毫秒时间戳，包含），用于指定检索的时间范围终点。 **约束限制：** 不涉及。 **取值范围：** 0-253402300799999。 **默认取值：** 不涉及。 
      * minimum: 0
      * maximum: 253402300799999
      * @return endTime
@@ -456,7 +450,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  排序字段，指定按哪个字段对结果进行排序。 **约束限制：**  不涉及。 **取值范围：** created_at（按创建时间排序）根据记录的创建时间进行排序；updated_at（按更新时间排序）根据记录的最近更新时间进行排序。 **默认取值：** created_at 
+     * **参数解释：** 排序字段，指定列表的排序依据。 **约束限制：** 不涉及。 **取值范围：** - created_at: 按创建时间排序，根据记录的创建时间进行排序 - updated_at: 按更新时间排序，根据记录的最近更新时间进行排序 **默认取值：** created_at。 
      * @return sortBy
      */
     public SortByEnum getSortBy() {
@@ -473,7 +467,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：**  排序方向，指定按升序还是降序排列结果。 **约束限制：**  不涉及。 **取值范围：** asc（升序）按从小到大顺序排序；desc（降序）按从大到小顺序排序。 **默认取值：** desc 
+     * **参数解释：** 排序方向，指定列表的排序顺序。 **约束限制：** 不涉及。 **取值范围：** - asc: 升序，按从小到大顺序排序 - desc: 降序，按从大到小顺序排序 **默认取值：** desc。 
      * @return sortOrder
      */
     public SortOrderEnum getSortOrder() {
@@ -490,9 +484,9 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：** 限制数量。 **约束限制：** 不涉及。 **取值范围：** 正整数，最大值100。 **默认取值：** 100。
+     * **参数解释：** 分页查询时每页返回的记录数量，用于控制单次查询返回的数据量。 **约束限制：** 不涉及。 **取值范围：** 正整数，取值范围为1-1000。 **默认取值：** 1000。
      * minimum: 1
-     * maximum: 100
+     * maximum: 1000
      * @return limit
      */
     public Integer getLimit() {
@@ -509,7 +503,7 @@ public class ListCoreSpaceMemoriesRequest {
     }
 
     /**
-     * **参数解释：** 返回结果偏移量。 **约束限制：** 必须为非负整数。 **取值范围：** 0-100000。 **默认取值：** 0。 
+     * **参数解释：** 返回结果偏移量。 用于分页查询时指定返回结果的起始位置，表示从第几条记录开始返回。 **约束限制：** 必须为非负整数。 **取值范围：** 0-100000。 **默认取值：** 0。 
      * minimum: 0
      * maximum: 100000
      * @return offset

@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释：** OpenAPI 规范目标配置，支持内联文档或从 OBS 获取规范文档。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+ * **参数解释：** OpenAPI 规范目标配置，支持内联文档或从 OBS 获取规范文档。 
  */
 public class CoreGatewayOpenApiTargetConfiguration {
 

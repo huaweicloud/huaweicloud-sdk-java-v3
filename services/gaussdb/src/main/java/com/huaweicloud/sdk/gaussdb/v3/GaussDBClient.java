@@ -459,8 +459,6 @@ import com.huaweicloud.sdk.gaussdb.v3.model.ShowLockWaitSessionRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLockWaitSessionResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLtsConfigsRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowLtsConfigsResponse;
-import com.huaweicloud.sdk.gaussdb.v3.model.ShowMigrateInfoRequest;
-import com.huaweicloud.sdk.gaussdb.v3.model.ShowMigrateInfoResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowMultiTenantRequest;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowMultiTenantResponse;
 import com.huaweicloud.sdk.gaussdb.v3.model.ShowProxyConfigurationsRequest;
@@ -5539,35 +5537,6 @@ public class GaussDBClient {
     public SyncInvoker<ShowLtsConfigsRequest, ShowLtsConfigsResponse> showLtsConfigsInvoker(
         ShowLtsConfigsRequest request) {
         return new SyncInvoker<>(request, GaussDBMeta.showLtsConfigs, hcClient);
-    }
-
-    /**
-     * 查询一键迁移信息
-     *
-     * 查询一键迁移到TaurusDB企业版的迁移信息。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowMigrateInfoRequest 请求对象
-     * @return ShowMigrateInfoResponse
-     */
-    public ShowMigrateInfoResponse showMigrateInfo(ShowMigrateInfoRequest request) {
-        return hcClient.syncInvokeHttp(request, GaussDBMeta.showMigrateInfo);
-    }
-
-    /**
-     * 查询一键迁移信息
-     *
-     * 查询一键迁移到TaurusDB企业版的迁移信息。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowMigrateInfoRequest 请求对象
-     * @return SyncInvoker<ShowMigrateInfoRequest, ShowMigrateInfoResponse>
-     */
-    public SyncInvoker<ShowMigrateInfoRequest, ShowMigrateInfoResponse> showMigrateInfoInvoker(
-        ShowMigrateInfoRequest request) {
-        return new SyncInvoker<>(request, GaussDBMeta.showMigrateInfo, hcClient);
     }
 
     /**

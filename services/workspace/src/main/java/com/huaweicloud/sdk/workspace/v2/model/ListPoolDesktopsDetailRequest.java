@@ -24,7 +24,7 @@ public class ListPoolDesktopsDetailRequest {
     private String poolId;
 
     /**
-     * 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面
+     * 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面 - DISK_TYPE: 查找磁盘类型与桌面池配置不一致的桌面
      */
     public static final class InconsistentTypeEnum {
 
@@ -49,6 +49,11 @@ public class ListPoolDesktopsDetailRequest {
         public static final InconsistentTypeEnum DISK_SIZE = new InconsistentTypeEnum("DISK_SIZE");
 
         /**
+         * Enum DISK_TYPE for value: "DISK_TYPE"
+         */
+        public static final InconsistentTypeEnum DISK_TYPE = new InconsistentTypeEnum("DISK_TYPE");
+
+        /**
          * Enum AUTO_ISOLATION for value: "AUTO_ISOLATION"
          */
         public static final InconsistentTypeEnum AUTO_ISOLATION = new InconsistentTypeEnum("AUTO_ISOLATION");
@@ -61,6 +66,7 @@ public class ListPoolDesktopsDetailRequest {
             map.put("IMAGE_ID", IMAGE_ID);
             map.put("DISK_NUM", DISK_NUM);
             map.put("DISK_SIZE", DISK_SIZE);
+            map.put("DISK_TYPE", DISK_TYPE);
             map.put("AUTO_ISOLATION", AUTO_ISOLATION);
             return Collections.unmodifiableMap(map);
         }
@@ -452,6 +458,11 @@ public class ListPoolDesktopsDetailRequest {
 
     private Boolean isolated;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "agent_version")
+
+    private String agentVersion;
+
     public ListPoolDesktopsDetailRequest withPoolId(String poolId) {
         this.poolId = poolId;
         return this;
@@ -475,7 +486,7 @@ public class ListPoolDesktopsDetailRequest {
     }
 
     /**
-     * 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面
+     * 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面 - DISK_TYPE: 查找磁盘类型与桌面池配置不一致的桌面
      * @return inconsistentType
      */
     public InconsistentTypeEnum getInconsistentType() {
@@ -948,6 +959,23 @@ public class ListPoolDesktopsDetailRequest {
         this.isolated = isolated;
     }
 
+    public ListPoolDesktopsDetailRequest withAgentVersion(String agentVersion) {
+        this.agentVersion = agentVersion;
+        return this;
+    }
+
+    /**
+     * agent版本。
+     * @return agentVersion
+     */
+    public String getAgentVersion() {
+        return agentVersion;
+    }
+
+    public void setAgentVersion(String agentVersion) {
+        this.agentVersion = agentVersion;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -972,7 +1000,7 @@ public class ListPoolDesktopsDetailRequest {
             && Objects.equals(this.isShareDesktop, that.isShareDesktop) && Objects.equals(this.subnetId, that.subnetId)
             && Objects.equals(this.isSupportInternet, that.isSupportInternet)
             && Objects.equals(this.availabilityZone, that.availabilityZone)
-            && Objects.equals(this.isolated, that.isolated);
+            && Objects.equals(this.isolated, that.isolated) && Objects.equals(this.agentVersion, that.agentVersion);
     }
 
     @Override
@@ -1002,7 +1030,8 @@ public class ListPoolDesktopsDetailRequest {
             subnetId,
             isSupportInternet,
             availabilityZone,
-            isolated);
+            isolated,
+            agentVersion);
     }
 
     @Override
@@ -1035,6 +1064,7 @@ public class ListPoolDesktopsDetailRequest {
         sb.append("    isSupportInternet: ").append(toIndentedString(isSupportInternet)).append("\n");
         sb.append("    availabilityZone: ").append(toIndentedString(availabilityZone)).append("\n");
         sb.append("    isolated: ").append(toIndentedString(isolated)).append("\n");
+        sb.append("    agentVersion: ").append(toIndentedString(agentVersion)).append("\n");
         sb.append("}");
         return sb.toString();
     }

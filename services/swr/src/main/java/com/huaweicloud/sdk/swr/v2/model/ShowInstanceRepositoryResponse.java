@@ -4,7 +4,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Response Object
@@ -60,6 +63,11 @@ public class ShowInstanceRepositoryResponse extends SdkResponse {
     @JsonProperty(value = "updated_at")
 
     private String updatedAt;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "tags")
+
+    private List<ResourceTag> tags = null;
 
     public ShowInstanceRepositoryResponse withId(Integer id) {
         this.id = id;
@@ -231,6 +239,39 @@ public class ShowInstanceRepositoryResponse extends SdkResponse {
         this.updatedAt = updatedAt;
     }
 
+    public ShowInstanceRepositoryResponse withTags(List<ResourceTag> tags) {
+        this.tags = tags;
+        return this;
+    }
+
+    public ShowInstanceRepositoryResponse addTagsItem(ResourceTag tagsItem) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        this.tags.add(tagsItem);
+        return this;
+    }
+
+    public ShowInstanceRepositoryResponse withTags(Consumer<List<ResourceTag>> tagsSetter) {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        tagsSetter.accept(this.tags);
+        return this;
+    }
+
+    /**
+     * 标签列表
+     * @return tags
+     */
+    public List<ResourceTag> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<ResourceTag> tags) {
+        this.tags = tags;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -245,7 +286,7 @@ public class ShowInstanceRepositoryResponse extends SdkResponse {
             && Objects.equals(this.namespaceId, that.namespaceId) && Objects.equals(this.tagCount, that.tagCount)
             && Objects.equals(this.pullCount, that.pullCount) && Objects.equals(this.artifactCount, that.artifactCount)
             && Objects.equals(this.description, that.description) && Objects.equals(this.createdAt, that.createdAt)
-            && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.updatedAt, that.updatedAt) && Objects.equals(this.tags, that.tags);
     }
 
     @Override
@@ -259,7 +300,8 @@ public class ShowInstanceRepositoryResponse extends SdkResponse {
             artifactCount,
             description,
             createdAt,
-            updatedAt);
+            updatedAt,
+            tags);
     }
 
     @Override
@@ -276,6 +318,7 @@ public class ShowInstanceRepositoryResponse extends SdkResponse {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("}");
         return sb.toString();
     }

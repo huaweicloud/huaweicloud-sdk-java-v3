@@ -26,7 +26,7 @@ public class CoreToolsMetricsObservabilityConfig {
     }
 
     /**
-     * **参数解释：** 是否开启自定义指标采集。 **约束限制：** 不涉及。 **取值范围：** - true 开启。 - false 关闭。 **默认取值：** false。
+     * **参数解释：** 是否开启自定义指标采集，默认为false即关闭。 **约束限制：** 不涉及。 **取值范围：** - true：开启自定义指标采集； - false：关闭自定义指标采集。  **默认取值：** false。
      * @return enabled
      */
     public Boolean getEnabled() {

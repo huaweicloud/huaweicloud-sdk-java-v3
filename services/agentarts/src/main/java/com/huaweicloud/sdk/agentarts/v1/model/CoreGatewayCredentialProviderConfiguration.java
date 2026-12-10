@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 public class CoreGatewayCredentialProviderConfiguration {
 
     /**
-     * **参数解释：** 凭证提供者类型。 **约束限制：** 不涉及。 **取值范围：** - `iam`: 使用网关 IAM 角色（目前暂不支持） - `oauth`: 使用 OAuth 2.0 - `api_key`: 使用 API 密钥 - `none`: 无认证 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证提供者类型。 **约束限制：** 不涉及。 **取值范围：** - `iam`: 使用网关 IAM 角色，当target_type取值为openapi时，不支持。 - `oauth`: 使用 OAuth 2.0，当target_type取值为dedicated_gateway_api以及cloud_service_open_api时，不支持。 - `api_key`: 使用 API 密钥，当target_type取值为dedicated_gateway_api以及cloud_service_open_api时，不支持。 - `none`: 无认证 **默认取值：** 不涉及。 
      */
     public static final class CredentialProviderTypeEnum {
 
@@ -110,7 +110,7 @@ public class CoreGatewayCredentialProviderConfiguration {
     }
 
     /**
-     * **参数解释：** 凭证提供者类型。 **约束限制：** 不涉及。 **取值范围：** - `iam`: 使用网关 IAM 角色（目前暂不支持） - `oauth`: 使用 OAuth 2.0 - `api_key`: 使用 API 密钥 - `none`: 无认证 **默认取值：** 不涉及。 
+     * **参数解释：** 凭证提供者类型。 **约束限制：** 不涉及。 **取值范围：** - `iam`: 使用网关 IAM 角色，当target_type取值为openapi时，不支持。 - `oauth`: 使用 OAuth 2.0，当target_type取值为dedicated_gateway_api以及cloud_service_open_api时，不支持。 - `api_key`: 使用 API 密钥，当target_type取值为dedicated_gateway_api以及cloud_service_open_api时，不支持。 - `none`: 无认证 **默认取值：** 不涉及。 
      * @return credentialProviderType
      */
     public CredentialProviderTypeEnum getCredentialProviderType() {

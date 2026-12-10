@@ -3,6 +3,7 @@ package com.huaweicloud.sdk.agentarts.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 /**
@@ -18,7 +19,7 @@ public class CoreRunVersionWeight {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "weight")
 
-    private Float weight;
+    private BigDecimal weight;
 
     public CoreRunVersionWeight withVersionName(String versionName) {
         this.versionName = versionName;
@@ -37,22 +38,22 @@ public class CoreRunVersionWeight {
         this.versionName = versionName;
     }
 
-    public CoreRunVersionWeight withWeight(Float weight) {
+    public CoreRunVersionWeight withWeight(BigDecimal weight) {
         this.weight = weight;
         return this;
     }
 
     /**
-     * **参数解释**: 流量权重比例 (0.0 - 1.0)。 
+     * **参数解释**: 流量权重比例 (0 - 100)。 **约束限制**: 两个version_name对应weight参数之和固定为100 **取值范围**: [0, 100] **默认取值**: 不涉及。 
      * minimum: 0
-     * maximum: 1
+     * maximum: 100
      * @return weight
      */
-    public Float getWeight() {
+    public BigDecimal getWeight() {
         return weight;
     }
 
-    public void setWeight(Float weight) {
+    public void setWeight(BigDecimal weight) {
         this.weight = weight;
     }
 

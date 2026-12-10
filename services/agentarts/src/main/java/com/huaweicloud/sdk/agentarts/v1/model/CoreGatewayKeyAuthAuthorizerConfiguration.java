@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * API 密钥认证配置。
+ * **参数解释：** API 密钥认证配置，支持多个 API 密钥同时生效（用于密钥轮换）。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayKeyAuthAuthorizerConfiguration {
 
@@ -41,7 +41,7 @@ public class CoreGatewayKeyAuthAuthorizerConfiguration {
     }
 
     /**
-     * API 密钥列表。
+     * **参数解释：** API 密钥列表。 **约束限制：** - 支持多个 API 密钥同时有效（用于密钥轮换） - 每个密钥为独立对象，包含密钥值和可选的名称 注意：数组为空时系统将自动生成1个有效的 API 密钥。 **取值范围：** 数组长度为 0-10。 **默认取值：** 不涉及。 
      * @return apiKeys
      */
     public List<CoreGatewayApiKeyConfiguration> getApiKeys() {

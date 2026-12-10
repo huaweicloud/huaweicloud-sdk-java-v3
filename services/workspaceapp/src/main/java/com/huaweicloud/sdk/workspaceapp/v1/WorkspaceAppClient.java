@@ -53,6 +53,8 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStartServerRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStartServerResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStopServerRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchStopServerResponse;
+import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateSidRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateSidResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateTsviRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpdateTsviResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.BatchUpgradeHdaVersionRequest;
@@ -71,6 +73,8 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.CheckQuotaRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CheckQuotaResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountImageSubJobsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountImageSubJobsResponse;
+import com.huaweicloud.sdk.workspaceapp.v1.model.CountServerByHdaVersionRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.CountServerByHdaVersionResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountSubJobsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CountSubJobsResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.CreateAppGroupRequest;
@@ -143,6 +147,8 @@ import com.huaweicloud.sdk.workspaceapp.v1.model.DisassociateAppGroupRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.DisassociateAppGroupResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportAppConnectionRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportAppConnectionResponse;
+import com.huaweicloud.sdk.workspaceapp.v1.model.ExportServerHdaDetailsRequest;
+import com.huaweicloud.sdk.workspaceapp.v1.model.ExportServerHdaDetailsResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportSessionsRequest;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportSessionsResponse;
 import com.huaweicloud.sdk.workspaceapp.v1.model.ExportUserConnectionRequest;
@@ -1445,7 +1451,6 @@ public class WorkspaceAppClient {
      * @param request ShowSessionTypesRequest 请求对象
      * @return ShowSessionTypesResponse
      */
-    @Deprecated
     public ShowSessionTypesResponse showSessionTypes(ShowSessionTypesRequest request) {
         return hcClient.syncInvokeHttp(request, WorkspaceAppMeta.showSessionTypes);
     }
@@ -1460,7 +1465,6 @@ public class WorkspaceAppClient {
      * @param request ShowSessionTypesRequest 请求对象
      * @return SyncInvoker<ShowSessionTypesRequest, ShowSessionTypesResponse>
      */
-    @Deprecated
     public SyncInvoker<ShowSessionTypesRequest, ShowSessionTypesResponse> showSessionTypesInvoker(
         ShowSessionTypesRequest request) {
         return new SyncInvoker<>(request, WorkspaceAppMeta.showSessionTypes, hcClient);
@@ -2685,7 +2689,6 @@ public class WorkspaceAppClient {
      * @param request ShowJobRequest 请求对象
      * @return ShowJobResponse
      */
-    @Deprecated
     public ShowJobResponse showJob(ShowJobRequest request) {
         return hcClient.syncInvokeHttp(request, WorkspaceAppMeta.showJob);
     }
@@ -2702,7 +2705,6 @@ public class WorkspaceAppClient {
      * @param request ShowJobRequest 请求对象
      * @return SyncInvoker<ShowJobRequest, ShowJobResponse>
      */
-    @Deprecated
     public SyncInvoker<ShowJobRequest, ShowJobResponse> showJobInvoker(ShowJobRequest request) {
         return new SyncInvoker<>(request, WorkspaceAppMeta.showJob, hcClient);
     }
@@ -4258,6 +4260,37 @@ public class WorkspaceAppClient {
     }
 
     /**
+     * 批量更新服务器SID
+     *
+     * 批量更新服务器SID。
+     * 该接口为异步接口，可通过返回的job_id查询任务执行状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchUpdateSidRequest 请求对象
+     * @return BatchUpdateSidResponse
+     */
+    public BatchUpdateSidResponse batchUpdateSid(BatchUpdateSidRequest request) {
+        return hcClient.syncInvokeHttp(request, WorkspaceAppMeta.batchUpdateSid);
+    }
+
+    /**
+     * 批量更新服务器SID
+     *
+     * 批量更新服务器SID。
+     * 该接口为异步接口，可通过返回的job_id查询任务执行状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchUpdateSidRequest 请求对象
+     * @return SyncInvoker<BatchUpdateSidRequest, BatchUpdateSidResponse>
+     */
+    public SyncInvoker<BatchUpdateSidRequest, BatchUpdateSidResponse> batchUpdateSidInvoker(
+        BatchUpdateSidRequest request) {
+        return new SyncInvoker<>(request, WorkspaceAppMeta.batchUpdateSid, hcClient);
+    }
+
+    /**
      * 批量更新服务器虚拟会话IP配置
      *
      * 批量更新服务器虚拟会话IP配置，按需重启机器。
@@ -4347,6 +4380,35 @@ public class WorkspaceAppClient {
     }
 
     /**
+     * 按HDA版本统计云应用服务器数量
+     *
+     * 根据传入的HDA版本号和操作系统类型列表，统计每个版本和操作系统类型组合下的云应用服务器数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CountServerByHdaVersionRequest 请求对象
+     * @return CountServerByHdaVersionResponse
+     */
+    public CountServerByHdaVersionResponse countServerByHdaVersion(CountServerByHdaVersionRequest request) {
+        return hcClient.syncInvokeHttp(request, WorkspaceAppMeta.countServerByHdaVersion);
+    }
+
+    /**
+     * 按HDA版本统计云应用服务器数量
+     *
+     * 根据传入的HDA版本号和操作系统类型列表，统计每个版本和操作系统类型组合下的云应用服务器数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CountServerByHdaVersionRequest 请求对象
+     * @return SyncInvoker<CountServerByHdaVersionRequest, CountServerByHdaVersionResponse>
+     */
+    public SyncInvoker<CountServerByHdaVersionRequest, CountServerByHdaVersionResponse> countServerByHdaVersionInvoker(
+        CountServerByHdaVersionRequest request) {
+        return new SyncInvoker<>(request, WorkspaceAppMeta.countServerByHdaVersion, hcClient);
+    }
+
+    /**
      * 创建云服务器
      *
      * 创建云服务器接口。
@@ -4404,6 +4466,35 @@ public class WorkspaceAppClient {
     }
 
     /**
+     * 导出服务器的HDA相关信息
+     *
+     * 导出服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤，通过language参数指定导出语言。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportServerHdaDetailsRequest 请求对象
+     * @return ExportServerHdaDetailsResponse
+     */
+    public ExportServerHdaDetailsResponse exportServerHdaDetails(ExportServerHdaDetailsRequest request) {
+        return hcClient.syncInvokeHttp(request, WorkspaceAppMeta.exportServerHdaDetails);
+    }
+
+    /**
+     * 导出服务器的HDA相关信息
+     *
+     * 导出服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤，通过language参数指定导出语言。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ExportServerHdaDetailsRequest 请求对象
+     * @return SyncInvoker<ExportServerHdaDetailsRequest, ExportServerHdaDetailsResponse>
+     */
+    public SyncInvoker<ExportServerHdaDetailsRequest, ExportServerHdaDetailsResponse> exportServerHdaDetailsInvoker(
+        ExportServerHdaDetailsRequest request) {
+        return new SyncInvoker<>(request, WorkspaceAppMeta.exportServerHdaDetails, hcClient);
+    }
+
+    /**
      * 查询租户的所有HDA最新版本
      *
      * 查询租户的所有HDA最新版本。
@@ -4436,7 +4527,7 @@ public class WorkspaceAppClient {
     /**
      * 查询服务器的HDA相关信息
      *
-     * 查询服务器的HDA相关信息。
+     * 查询服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -4450,7 +4541,7 @@ public class WorkspaceAppClient {
     /**
      * 查询服务器的HDA相关信息
      *
-     * 查询服务器的HDA相关信息。
+     * 查询服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *

@@ -3,7 +3,10 @@ package com.huaweicloud.sdk.lakeformation.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * 角色信息
@@ -19,6 +22,16 @@ public class AlterRoleInput {
     @JsonProperty(value = "role_name")
 
     private String roleName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "external_role_id")
+
+    private String externalRoleId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parameters")
+
+    private Map<String, String> parameters = null;
 
     public AlterRoleInput withDescription(String description) {
         this.description = description;
@@ -54,6 +67,56 @@ public class AlterRoleInput {
         this.roleName = roleName;
     }
 
+    public AlterRoleInput withExternalRoleId(String externalRoleId) {
+        this.externalRoleId = externalRoleId;
+        return this;
+    }
+
+    /**
+     * 用户端角色id，创建时指定，不可修改。
+     * @return externalRoleId
+     */
+    public String getExternalRoleId() {
+        return externalRoleId;
+    }
+
+    public void setExternalRoleId(String externalRoleId) {
+        this.externalRoleId = externalRoleId;
+    }
+
+    public AlterRoleInput withParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+        return this;
+    }
+
+    public AlterRoleInput putParametersItem(String key, String parametersItem) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        this.parameters.put(key, parametersItem);
+        return this;
+    }
+
+    public AlterRoleInput withParameters(Consumer<Map<String, String>> parametersSetter) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        parametersSetter.accept(this.parameters);
+        return this;
+    }
+
+    /**
+     * 参数。
+     * @return parameters
+     */
+    public Map<String, String> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -63,12 +126,14 @@ public class AlterRoleInput {
             return false;
         }
         AlterRoleInput that = (AlterRoleInput) obj;
-        return Objects.equals(this.description, that.description) && Objects.equals(this.roleName, that.roleName);
+        return Objects.equals(this.description, that.description) && Objects.equals(this.roleName, that.roleName)
+            && Objects.equals(this.externalRoleId, that.externalRoleId)
+            && Objects.equals(this.parameters, that.parameters);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(description, roleName);
+        return Objects.hash(description, roleName, externalRoleId, parameters);
     }
 
     @Override
@@ -77,6 +142,8 @@ public class AlterRoleInput {
         sb.append("class AlterRoleInput {\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    roleName: ").append(toIndentedString(roleName)).append("\n");
+        sb.append("    externalRoleId: ").append(toIndentedString(externalRoleId)).append("\n");
+        sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("}");
         return sb.toString();
     }

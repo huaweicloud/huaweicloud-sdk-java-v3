@@ -493,6 +493,16 @@ public class IoTEdgeMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowEdgeNodeHostsInfoRequest::getEdgeNodeId,
                 ShowEdgeNodeHostsInfoRequest::setEdgeNodeId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowEdgeNodeHostsInfoRequest::getLimit, ShowEdgeNodeHostsInfoRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowEdgeNodeHostsInfoRequest::getOffset, ShowEdgeNodeHostsInfoRequest::setOffset));
 
         // response
 
@@ -609,6 +619,18 @@ public class IoTEdgeMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowEdgeNodeSoftwareVersionRequest::getEdgeNodeId,
                 ShowEdgeNodeSoftwareVersionRequest::setEdgeNodeId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowEdgeNodeSoftwareVersionRequest::getLimit,
+                ShowEdgeNodeSoftwareVersionRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowEdgeNodeSoftwareVersionRequest::getOffset,
+                ShowEdgeNodeSoftwareVersionRequest::setOffset));
 
         // response
 
@@ -756,6 +778,18 @@ public class IoTEdgeMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListPropertyActiveControlsRequest::getProperty,
                 ListPropertyActiveControlsRequest::setProperty));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListPropertyActiveControlsRequest::getLimit,
+                ListPropertyActiveControlsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListPropertyActiveControlsRequest::getOffset,
+                ListPropertyActiveControlsRequest::setOffset));
 
         // response
 
@@ -919,6 +953,16 @@ public class IoTEdgeMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowProductConfigRequest::getProtocolType,
                 ShowProductConfigRequest::setProtocolType));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowProductConfigRequest::getLimit, ShowProductConfigRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowProductConfigRequest::getOffset, ShowProductConfigRequest::setOffset));
 
         // response
 
@@ -2388,6 +2432,16 @@ public class IoTEdgeMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Boolean.class),
             f -> f.withMarshaller(ListRoutesRequest::getParsed, ListRoutesRequest::setParsed));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListRoutesRequest::getLimit, ListRoutesRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListRoutesRequest::getOffset, ListRoutesRequest::setOffset));
 
         // response
 
@@ -2623,6 +2677,16 @@ public class IoTEdgeMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowPointsRequest::getDsId, ShowPointsRequest::setDsId));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowPointsRequest::getLimit, ShowPointsRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowPointsRequest::getOffset, ShowPointsRequest::setOffset));
 
         // response
 

@@ -33,7 +33,7 @@ public class MemoryRecord {
     private UUID strategyId;
 
     /**
-     * **参数解释：**  策略类型，决定记忆的存储和使用方式。 **取值范围：**  semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **默认取值：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 
      */
     public static final class StrategyTypeEnum {
 
@@ -58,14 +58,9 @@ public class MemoryRecord {
         public static final StrategyTypeEnum EPISODIC = new StrategyTypeEnum("episodic");
 
         /**
-         * Enum EVENT for value: "event"
+         * Enum PROCEDURAL for value: "procedural"
          */
-        public static final StrategyTypeEnum EVENT = new StrategyTypeEnum("event");
-
-        /**
-         * Enum CUSTOM for value: "custom"
-         */
-        public static final StrategyTypeEnum CUSTOM = new StrategyTypeEnum("custom");
+        public static final StrategyTypeEnum PROCEDURAL = new StrategyTypeEnum("procedural");
 
         private static final Map<String, StrategyTypeEnum> STATIC_FIELDS = createStaticFields();
 
@@ -75,8 +70,7 @@ public class MemoryRecord {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
-            map.put("event", EVENT);
-            map.put("custom", CUSTOM);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -144,7 +138,7 @@ public class MemoryRecord {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "session_id")
 
-    private UUID sessionId;
+    private String sessionId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "content")
@@ -152,7 +146,7 @@ public class MemoryRecord {
     private String content;
 
     /**
-     * **参数解释：**  记忆类型，标识记忆的存储形式。 **取值范围：** memory（一般记忆）用于存储一般的记忆信息；episode（事件记忆）用于存储特定事件；reflection（反思记忆）用于存储反思和总结。 
+     * **参数解释：** 记忆类型，标识该记忆的分类。 **取值范围：** - memory: 一般记忆，用于存储一般的记忆信息 - episode: 事件记忆，用于存储特定事件 - reflection: 反思记忆，用于存储反思和总结 
      */
     public static final class MemoryTypeEnum {
 
@@ -233,7 +227,7 @@ public class MemoryRecord {
     private MemoryTypeEnum memoryType;
 
     /**
-     * **参数解释：**  记忆隔离级别，控制记忆的可见范围。 **取值范围：**  actor（Actor 隔离）记忆只能在 Actor 内部共享；session（Session 隔离）记忆只能在 Session 内部共享。 不涉及。 
+     * **参数解释：** 记忆隔离级别，决定记忆的共享范围。 **取值范围：** - actor: Actor 隔离，记忆只能在 Actor 内部共享 - session: Session 隔离，记忆只能在 Session 内部共享 
      */
     public static final class IsolationLevelEnum {
 
@@ -317,13 +311,18 @@ public class MemoryRecord {
 
     private OffsetDateTime updatedAt;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "meta")
+
+    private Object meta;
+
     public MemoryRecord withId(UUID id) {
         this.id = id;
         return this;
     }
 
     /**
-     * **参数解释：**  记忆记录 ID，唯一标识一条记忆记录，创建记忆时由系统自动生成。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆记录 ID，唯一标识一条记忆记录，可通过\"创建记忆\"接口获取。 **取值范围：** 长度36-36字符。 
      * @return id
      */
     public UUID getId() {
@@ -340,7 +339,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  所属 Space ID，标识该记录所属的记忆库。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 所属 Space ID，标识该记录所属的记忆空间，可通过\"创建Space\"接口获取。 **取值范围：** 长度36-36字符。 
      * @return spaceId
      */
     public UUID getSpaceId() {
@@ -357,7 +356,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  来源策略 ID，标识该记忆记录由哪个策略生成，可通过查询策略接口获取。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 来源策略 ID，标识该记忆记录由哪个策略生成，可通过\"查询策略详情\"接口获取。 **取值范围：** 长度36-36字符。 
      * @return strategyId
      */
     public UUID getStrategyId() {
@@ -374,7 +373,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  策略类型，决定记忆的存储和使用方式。 **取值范围：**  semantic（语义记忆）用于存储语义化的信息；summary（摘要记忆）用于对话总结；user_preference（用户偏好）用于存储用户偏好设置；episodic（事件记忆）用于存储特定事件；event（事件记忆）与episodic相同，用于存储特定事件；custom（自定义记忆）用于用户自定义的记忆类型。 **默认取值：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆的存储和使用方式。 **取值范围：** - semantic: 语义记忆，用于存储语义化的信息 - summary: 摘要记忆，用于对话总结 - user_preference: 用户偏好，用于存储用户偏好设置 - episodic: 事件记忆，用于存储特定事件 - procedural: 程序化记忆, 用于存储可复用的多步骤操作流程 
      * @return strategyType
      */
     public StrategyTypeEnum getStrategyType() {
@@ -391,7 +390,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  归属 Actor ID，标识该记忆记录所属的 Actor，实现 Actor 级记忆隔离。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 归属 Actor ID，标识该记忆记录所属的 Actor，实现 Actor 级记忆隔离。 **取值范围：** 长度1-64字符。 
      * @return actorId
      */
     public String getActorId() {
@@ -408,7 +407,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  归属 Assistant ID，标识该记录所属的 AI 助手。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 归属 Assistant ID，标识该记录所属的 AI 助手。 **取值范围：** 长度1-64字符。 
      * @return assistantId
      */
     public String getAssistantId() {
@@ -419,20 +418,20 @@ public class MemoryRecord {
         this.assistantId = assistantId;
     }
 
-    public MemoryRecord withSessionId(UUID sessionId) {
+    public MemoryRecord withSessionId(String sessionId) {
         this.sessionId = sessionId;
         return this;
     }
 
     /**
-     * **参数解释：**  来源会话 ID，标识该记忆记录关联的会话，实现 Session 级记忆隔离。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 来源会话 ID，标识该记忆记录关联的会话，可通过\"创建Session\"接口获取，实现 Session 级记忆隔离。 **取值范围：** 长度1-64字符。 
      * @return sessionId
      */
-    public UUID getSessionId() {
+    public String getSessionId() {
         return sessionId;
     }
 
-    public void setSessionId(UUID sessionId) {
+    public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
     }
 
@@ -442,7 +441,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  记忆内容，存储具体的记忆信息文本，如用户偏好、重要事实等。 **取值范围：** 1-10000 字符。 **默认取值：** 不涉及。 
+     * **参数解释：** 记忆内容，存储具体的记忆信息文本，如用户偏好、重要事实等。 **取值范围：** 长度1-16000字符。 
      * @return content
      */
     public String getContent() {
@@ -459,7 +458,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  记忆类型，标识记忆的存储形式。 **取值范围：** memory（一般记忆）用于存储一般的记忆信息；episode（事件记忆）用于存储特定事件；reflection（反思记忆）用于存储反思和总结。 
+     * **参数解释：** 记忆类型，标识该记忆的分类。 **取值范围：** - memory: 一般记忆，用于存储一般的记忆信息 - episode: 事件记忆，用于存储特定事件 - reflection: 反思记忆，用于存储反思和总结 
      * @return memoryType
      */
     public MemoryTypeEnum getMemoryType() {
@@ -476,7 +475,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  记忆隔离级别，控制记忆的可见范围。 **取值范围：**  actor（Actor 隔离）记忆只能在 Actor 内部共享；session（Session 隔离）记忆只能在 Session 内部共享。 不涉及。 
+     * **参数解释：** 记忆隔离级别，决定记忆的共享范围。 **取值范围：** - actor: Actor 隔离，记忆只能在 Actor 内部共享 - session: Session 隔离，记忆只能在 Session 内部共享 
      * @return isolationLevel
      */
     public IsolationLevelEnum getIsolationLevel() {
@@ -493,7 +492,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  记录的创建时间，由系统自动生成，格式为 ISO 8601。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记录的创建时间，由系统自动生成。 **取值范围：** 格式为 ISO 8601（YYYY-MM-DDTHH:mm:ssZ）。 
      * @return createdAt
      */
     public OffsetDateTime getCreatedAt() {
@@ -510,7 +509,7 @@ public class MemoryRecord {
     }
 
     /**
-     * **参数解释：**  记录的最近更新时间，由系统自动更新，格式为 ISO 8601。 **取值范围：**  不涉及。 **默认取值：** 不涉及。 
+     * **参数解释：** 记录的最近更新时间，由系统自动更新。 **取值范围：** 格式为 ISO 8601（YYYY-MM-DDTHH:mm:ssZ）。 
      * @return updatedAt
      */
     public OffsetDateTime getUpdatedAt() {
@@ -519,6 +518,23 @@ public class MemoryRecord {
 
     public void setUpdatedAt(OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public MemoryRecord withMeta(Object meta) {
+        this.meta = meta;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 用户自定义元数据。 **取值范围：** 长度0-4096字符。 
+     * @return meta
+     */
+    public Object getMeta() {
+        return meta;
+    }
+
+    public void setMeta(Object meta) {
+        this.meta = meta;
     }
 
     @Override
@@ -536,7 +552,8 @@ public class MemoryRecord {
             && Objects.equals(this.sessionId, that.sessionId) && Objects.equals(this.content, that.content)
             && Objects.equals(this.memoryType, that.memoryType)
             && Objects.equals(this.isolationLevel, that.isolationLevel)
-            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt);
+            && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt)
+            && Objects.equals(this.meta, that.meta);
     }
 
     @Override
@@ -552,7 +569,8 @@ public class MemoryRecord {
             memoryType,
             isolationLevel,
             createdAt,
-            updatedAt);
+            updatedAt,
+            meta);
     }
 
     @Override
@@ -571,6 +589,7 @@ public class MemoryRecord {
         sb.append("    isolationLevel: ").append(toIndentedString(isolationLevel)).append("\n");
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+        sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -56,6 +56,16 @@ public class AuthMethodConfigRequest {
 
     private LoginCaptchaConfig loginCaptcha;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "third_gateway_config")
+
+    private ThirdGatewayConfigInfo thirdGatewayConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "ad_emergency_mode")
+
+    private String adEmergencyMode;
+
     public AuthMethodConfigRequest withId(String id) {
         this.id = id;
         return this;
@@ -245,6 +255,49 @@ public class AuthMethodConfigRequest {
         this.loginCaptcha = loginCaptcha;
     }
 
+    public AuthMethodConfigRequest withThirdGatewayConfig(ThirdGatewayConfigInfo thirdGatewayConfig) {
+        this.thirdGatewayConfig = thirdGatewayConfig;
+        return this;
+    }
+
+    public AuthMethodConfigRequest withThirdGatewayConfig(Consumer<ThirdGatewayConfigInfo> thirdGatewayConfigSetter) {
+        if (this.thirdGatewayConfig == null) {
+            this.thirdGatewayConfig = new ThirdGatewayConfigInfo();
+            thirdGatewayConfigSetter.accept(this.thirdGatewayConfig);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get thirdGatewayConfig
+     * @return thirdGatewayConfig
+     */
+    public ThirdGatewayConfigInfo getThirdGatewayConfig() {
+        return thirdGatewayConfig;
+    }
+
+    public void setThirdGatewayConfig(ThirdGatewayConfigInfo thirdGatewayConfig) {
+        this.thirdGatewayConfig = thirdGatewayConfig;
+    }
+
+    public AuthMethodConfigRequest withAdEmergencyMode(String adEmergencyMode) {
+        this.adEmergencyMode = adEmergencyMode;
+        return this;
+    }
+
+    /**
+     * AD应急模式（0-非应急，1-强制应急，2-自适应）。
+     * @return adEmergencyMode
+     */
+    public String getAdEmergencyMode() {
+        return adEmergencyMode;
+    }
+
+    public void setAdEmergencyMode(String adEmergencyMode) {
+        this.adEmergencyMode = adEmergencyMode;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -262,7 +315,9 @@ public class AuthMethodConfigRequest {
             && Objects.equals(this.emergencyLoginMode, that.emergencyLoginMode)
             && Objects.equals(this.saml2AuthConfig, that.saml2AuthConfig)
             && Objects.equals(this.smsLoginEnabled, that.smsLoginEnabled)
-            && Objects.equals(this.loginCaptcha, that.loginCaptcha);
+            && Objects.equals(this.loginCaptcha, that.loginCaptcha)
+            && Objects.equals(this.thirdGatewayConfig, that.thirdGatewayConfig)
+            && Objects.equals(this.adEmergencyMode, that.adEmergencyMode);
     }
 
     @Override
@@ -275,7 +330,9 @@ public class AuthMethodConfigRequest {
             emergencyLoginMode,
             saml2AuthConfig,
             smsLoginEnabled,
-            loginCaptcha);
+            loginCaptcha,
+            thirdGatewayConfig,
+            adEmergencyMode);
     }
 
     @Override
@@ -293,6 +350,8 @@ public class AuthMethodConfigRequest {
         sb.append("    saml2AuthConfig: ").append(toIndentedString(saml2AuthConfig)).append("\n");
         sb.append("    smsLoginEnabled: ").append(toIndentedString(smsLoginEnabled)).append("\n");
         sb.append("    loginCaptcha: ").append(toIndentedString(loginCaptcha)).append("\n");
+        sb.append("    thirdGatewayConfig: ").append(toIndentedString(thirdGatewayConfig)).append("\n");
+        sb.append("    adEmergencyMode: ").append(toIndentedString(adEmergencyMode)).append("\n");
         sb.append("}");
         return sb.toString();
     }

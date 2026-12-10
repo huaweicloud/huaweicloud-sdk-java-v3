@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 配额使用详情
+ * **参数解释：** 配额使用详情
  */
 public class ShowQuotasResponseBodyQuotas {
 
@@ -40,7 +40,7 @@ public class ShowQuotasResponseBodyQuotas {
     }
 
     /**
-     * 不同资源配额使用详情列表
+     * **参数解释：** 不同资源配额使用详情列表
      * @return resources
      */
     public List<Info> getResources() {

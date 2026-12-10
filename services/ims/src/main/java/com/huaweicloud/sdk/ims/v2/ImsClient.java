@@ -129,6 +129,7 @@ public class ImsClient {
      * @param request AddImageTagRequest 请求对象
      * @return AddImageTagResponse
      */
+    @Deprecated
     public AddImageTagResponse addImageTag(AddImageTagRequest request) {
         return hcClient.syncInvokeHttp(request, ImsMeta.addImageTag);
     }
@@ -143,6 +144,7 @@ public class ImsClient {
      * @param request AddImageTagRequest 请求对象
      * @return SyncInvoker<AddImageTagRequest, AddImageTagResponse>
      */
+    @Deprecated
     public SyncInvoker<AddImageTagRequest, AddImageTagResponse> addImageTagInvoker(AddImageTagRequest request) {
         return new SyncInvoker<>(request, ImsMeta.addImageTag, hcClient);
     }
@@ -248,6 +250,7 @@ public class ImsClient {
      * @param request BatchDeleteTagsRequest 请求对象
      * @return BatchDeleteTagsResponse
      */
+    @Deprecated
     public BatchDeleteTagsResponse batchDeleteTags(BatchDeleteTagsRequest request) {
         return hcClient.syncInvokeHttp(request, ImsMeta.batchDeleteTags);
     }
@@ -262,6 +265,7 @@ public class ImsClient {
      * @param request BatchDeleteTagsRequest 请求对象
      * @return SyncInvoker<BatchDeleteTagsRequest, BatchDeleteTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<BatchDeleteTagsRequest, BatchDeleteTagsResponse> batchDeleteTagsInvoker(
         BatchDeleteTagsRequest request) {
         return new SyncInvoker<>(request, ImsMeta.batchDeleteTags, hcClient);
@@ -562,6 +566,7 @@ public class ImsClient {
      * @param request CreateOrUpdateTagsRequest 请求对象
      * @return CreateOrUpdateTagsResponse
      */
+    @Deprecated
     public CreateOrUpdateTagsResponse createOrUpdateTags(CreateOrUpdateTagsRequest request) {
         return hcClient.syncInvokeHttp(request, ImsMeta.createOrUpdateTags);
     }
@@ -576,6 +581,7 @@ public class ImsClient {
      * @param request CreateOrUpdateTagsRequest 请求对象
      * @return SyncInvoker<CreateOrUpdateTagsRequest, CreateOrUpdateTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<CreateOrUpdateTagsRequest, CreateOrUpdateTagsResponse> createOrUpdateTagsInvoker(
         CreateOrUpdateTagsRequest request) {
         return new SyncInvoker<>(request, ImsMeta.createOrUpdateTags, hcClient);
@@ -620,6 +626,7 @@ public class ImsClient {
      * @param request DeleteImageTagRequest 请求对象
      * @return DeleteImageTagResponse
      */
+    @Deprecated
     public DeleteImageTagResponse deleteImageTag(DeleteImageTagRequest request) {
         return hcClient.syncInvokeHttp(request, ImsMeta.deleteImageTag);
     }
@@ -634,6 +641,7 @@ public class ImsClient {
      * @param request DeleteImageTagRequest 请求对象
      * @return SyncInvoker<DeleteImageTagRequest, DeleteImageTagResponse>
      */
+    @Deprecated
     public SyncInvoker<DeleteImageTagRequest, DeleteImageTagResponse> deleteImageTagInvoker(
         DeleteImageTagRequest request) {
         return new SyncInvoker<>(request, ImsMeta.deleteImageTag, hcClient);
@@ -946,6 +954,7 @@ public class ImsClient {
      * @param request ListTagsRequest 请求对象
      * @return ListTagsResponse
      */
+    @Deprecated
     public ListTagsResponse listTags(ListTagsRequest request) {
         return hcClient.syncInvokeHttp(request, ImsMeta.listTags);
     }
@@ -960,6 +969,7 @@ public class ImsClient {
      * @param request ListTagsRequest 请求对象
      * @return SyncInvoker<ListTagsRequest, ListTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<ListTagsRequest, ListTagsResponse> listTagsInvoker(ListTagsRequest request) {
         return new SyncInvoker<>(request, ImsMeta.listTags, hcClient);
     }

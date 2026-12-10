@@ -58,6 +58,16 @@ public class UpdateCoreRuntimeRequestBody {
 
     private String executionAgencyName;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "lifecycle_config")
+
+    private CoreRunLifecycleConfig lifecycleConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "specs")
+
+    private CoreRuntimeSpecsReq specs;
+
     public UpdateCoreRuntimeRequestBody withVersion(String version) {
         this.version = version;
         return this;
@@ -143,7 +153,7 @@ public class UpdateCoreRuntimeRequestBody {
     }
 
     /**
-     * **参数解释**: 环境变量配置列表，用于配置运行时环境变量。 **约束限制**: 总大小约束2MB。 **取值范围**: 支持0 - 1024个元素。 **默认取值**: 不涉及。 
+     * **参数解释**: 环境变量配置列表，用于配置运行时环境变量。 **约束限制**: 总大小约束2MB。 **取值范围**: 支持0 - 500个元素。 **默认取值**: 不涉及。 
      * @return environmentVariables
      */
     public List<CoreRunEnvironmentVariable> getEnvironmentVariables() {
@@ -282,6 +292,58 @@ public class UpdateCoreRuntimeRequestBody {
         this.executionAgencyName = executionAgencyName;
     }
 
+    public UpdateCoreRuntimeRequestBody withLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+        return this;
+    }
+
+    public UpdateCoreRuntimeRequestBody withLifecycleConfig(Consumer<CoreRunLifecycleConfig> lifecycleConfigSetter) {
+        if (this.lifecycleConfig == null) {
+            this.lifecycleConfig = new CoreRunLifecycleConfig();
+            lifecycleConfigSetter.accept(this.lifecycleConfig);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get lifecycleConfig
+     * @return lifecycleConfig
+     */
+    public CoreRunLifecycleConfig getLifecycleConfig() {
+        return lifecycleConfig;
+    }
+
+    public void setLifecycleConfig(CoreRunLifecycleConfig lifecycleConfig) {
+        this.lifecycleConfig = lifecycleConfig;
+    }
+
+    public UpdateCoreRuntimeRequestBody withSpecs(CoreRuntimeSpecsReq specs) {
+        this.specs = specs;
+        return this;
+    }
+
+    public UpdateCoreRuntimeRequestBody withSpecs(Consumer<CoreRuntimeSpecsReq> specsSetter) {
+        if (this.specs == null) {
+            this.specs = new CoreRuntimeSpecsReq();
+            specsSetter.accept(this.specs);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get specs
+     * @return specs
+     */
+    public CoreRuntimeSpecsReq getSpecs() {
+        return specs;
+    }
+
+    public void setSpecs(CoreRuntimeSpecsReq specs) {
+        this.specs = specs;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -297,7 +359,8 @@ public class UpdateCoreRuntimeRequestBody {
             && Objects.equals(this.invokeConfig, that.invokeConfig)
             && Objects.equals(this.observability, that.observability)
             && Objects.equals(this.storageConfig, that.storageConfig) && Objects.equals(this.tags, that.tags)
-            && Objects.equals(this.executionAgencyName, that.executionAgencyName);
+            && Objects.equals(this.executionAgencyName, that.executionAgencyName)
+            && Objects.equals(this.lifecycleConfig, that.lifecycleConfig) && Objects.equals(this.specs, that.specs);
     }
 
     @Override
@@ -310,7 +373,9 @@ public class UpdateCoreRuntimeRequestBody {
             observability,
             storageConfig,
             tags,
-            executionAgencyName);
+            executionAgencyName,
+            lifecycleConfig,
+            specs);
     }
 
     @Override
@@ -326,6 +391,8 @@ public class UpdateCoreRuntimeRequestBody {
         sb.append("    storageConfig: ").append(toIndentedString(storageConfig)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    executionAgencyName: ").append(toIndentedString(executionAgencyName)).append("\n");
+        sb.append("    lifecycleConfig: ").append(toIndentedString(lifecycleConfig)).append("\n");
+        sb.append("    specs: ").append(toIndentedString(specs)).append("\n");
         sb.append("}");
         return sb.toString();
     }

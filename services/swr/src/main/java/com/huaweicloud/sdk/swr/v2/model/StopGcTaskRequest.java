@@ -18,7 +18,7 @@ public class StopGcTaskRequest {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "gc_id")
 
-    private Integer gcId;
+    private String gcId;
 
     public StopGcTaskRequest withInstanceId(String instanceId) {
         this.instanceId = instanceId;
@@ -37,7 +37,7 @@ public class StopGcTaskRequest {
         this.instanceId = instanceId;
     }
 
-    public StopGcTaskRequest withGcId(Integer gcId) {
+    public StopGcTaskRequest withGcId(String gcId) {
         this.gcId = gcId;
         return this;
     }
@@ -46,11 +46,11 @@ public class StopGcTaskRequest {
      * 任务ID
      * @return gcId
      */
-    public Integer getGcId() {
+    public String getGcId() {
         return gcId;
     }
 
-    public void setGcId(Integer gcId) {
+    public void setGcId(String gcId) {
         this.gcId = gcId;
     }
 

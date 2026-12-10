@@ -379,7 +379,7 @@ public class ShowRepositoryResponse extends SdkResponse {
     }
 
     /**
-     * 帐号ID
+     * 账号ID
      * @return domainId
      */
     public String getDomainId() {

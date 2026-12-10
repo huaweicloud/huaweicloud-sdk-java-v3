@@ -84,7 +84,7 @@ public class CoreRunVpcConfig {
     }
 
     /**
-     * **参数解释**: VPC关联的安全组ID列表。可以通过VPC的控制台页面或者VPC查询接口获取。 **约束限制**: 不涉及。 **取值范围**: 元素个数0-10个，每个安全组值的长度为 1 - 36 个字符。。 **默认取值**: 不涉及。 
+     * **参数解释**: VPC关联的安全组ID列表。可以通过VPC的控制台页面或者VPC查询接口获取。 **约束限制**: 不涉及。 **取值范围**: 元素个数0-10个，每个安全组值的长度为 1 - 36 个字符。 **默认取值**: 不涉及。 
      * @return securityGroupIds
      */
     public List<String> getSecurityGroupIds() {

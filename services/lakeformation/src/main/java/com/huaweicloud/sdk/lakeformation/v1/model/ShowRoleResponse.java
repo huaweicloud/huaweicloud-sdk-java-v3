@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Response Object
@@ -125,6 +126,16 @@ public class ShowRoleResponse extends SdkResponse {
 
     private PrincipalSourceEnum principalSource;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "external_role_id")
+
+    private String externalRoleId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parameters")
+
+    private Map<String, String> parameters = null;
+
     public ShowRoleResponse withRoleName(String roleName) {
         this.roleName = roleName;
         return this;
@@ -176,6 +187,56 @@ public class ShowRoleResponse extends SdkResponse {
         this.principalSource = principalSource;
     }
 
+    public ShowRoleResponse withExternalRoleId(String externalRoleId) {
+        this.externalRoleId = externalRoleId;
+        return this;
+    }
+
+    /**
+     * 用户端角色id，创建时指定，不可修改。
+     * @return externalRoleId
+     */
+    public String getExternalRoleId() {
+        return externalRoleId;
+    }
+
+    public void setExternalRoleId(String externalRoleId) {
+        this.externalRoleId = externalRoleId;
+    }
+
+    public ShowRoleResponse withParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+        return this;
+    }
+
+    public ShowRoleResponse putParametersItem(String key, String parametersItem) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        this.parameters.put(key, parametersItem);
+        return this;
+    }
+
+    public ShowRoleResponse withParameters(Consumer<Map<String, String>> parametersSetter) {
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+        parametersSetter.accept(this.parameters);
+        return this;
+    }
+
+    /**
+     * 参数。
+     * @return parameters
+     */
+    public Map<String, String> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, String> parameters) {
+        this.parameters = parameters;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -186,12 +247,14 @@ public class ShowRoleResponse extends SdkResponse {
         }
         ShowRoleResponse that = (ShowRoleResponse) obj;
         return Objects.equals(this.roleName, that.roleName) && Objects.equals(this.description, that.description)
-            && Objects.equals(this.principalSource, that.principalSource);
+            && Objects.equals(this.principalSource, that.principalSource)
+            && Objects.equals(this.externalRoleId, that.externalRoleId)
+            && Objects.equals(this.parameters, that.parameters);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(roleName, description, principalSource);
+        return Objects.hash(roleName, description, principalSource, externalRoleId, parameters);
     }
 
     @Override
@@ -201,6 +264,8 @@ public class ShowRoleResponse extends SdkResponse {
         sb.append("    roleName: ").append(toIndentedString(roleName)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    principalSource: ").append(toIndentedString(principalSource)).append("\n");
+        sb.append("    externalRoleId: ").append(toIndentedString(externalRoleId)).append("\n");
+        sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
         sb.append("}");
         return sb.toString();
     }

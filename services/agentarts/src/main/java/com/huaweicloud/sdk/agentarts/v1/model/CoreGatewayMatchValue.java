@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 匹配值。
+ * **参数解释：** 匹配值，支持单个字符串或字符串列表。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
  */
 public class CoreGatewayMatchValue {
 
@@ -29,7 +29,7 @@ public class CoreGatewayMatchValue {
     }
 
     /**
-     * 单个匹配值。
+     * **参数解释：** 单个匹配值。 **约束限制：** 不涉及。 **取值范围：** 长度为 1-255 个字符，由字母、数字、下划线、点或短横线组成的一个或多个字符的完整字符串，符合正则条件^[A-Za-z0-9_.\\-]+$。 **默认取值：** 不涉及。 
      * @return matchValueString
      */
     public String getMatchValueString() {
@@ -62,7 +62,7 @@ public class CoreGatewayMatchValue {
     }
 
     /**
-     * 匹配值列表。
+     * **参数解释：** 匹配值列表。 **约束限制：** 不涉及。 **取值范围：** 数组长度为 1-20。 **默认取值：** 不涉及。 
      * @return matchValueStringList
      */
     public List<String> getMatchValueStringList() {

@@ -30,7 +30,7 @@ public class CoreSpaceBuiltinMemoryStrategy {
     private String name;
 
     /**
-     * **参数解释：** 策略名称，用于标识和区分不同的记忆策略。 - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） **取值范围：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆策略的处理方式和执行流程。 - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） - **procedural**：程序性记忆提取（extraction → consolidation） **取值范围：** 不涉及。 
      */
     public static final class TypeEnum {
 
@@ -54,6 +54,11 @@ public class CoreSpaceBuiltinMemoryStrategy {
          */
         public static final TypeEnum EPISODIC = new TypeEnum("episodic");
 
+        /**
+         * Enum PROCEDURAL for value: "procedural"
+         */
+        public static final TypeEnum PROCEDURAL = new TypeEnum("procedural");
+
         private static final Map<String, TypeEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, TypeEnum> createStaticFields() {
@@ -62,6 +67,7 @@ public class CoreSpaceBuiltinMemoryStrategy {
             map.put("summary", SUMMARY);
             map.put("user_preference", USER_PREFERENCE);
             map.put("episodic", EPISODIC);
+            map.put("procedural", PROCEDURAL);
             return Collections.unmodifiableMap(map);
         }
 
@@ -161,7 +167,7 @@ public class CoreSpaceBuiltinMemoryStrategy {
     }
 
     /**
-     * **参数解释：** 策略名称，用于标识和区分不同的记忆策略。 - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） **取值范围：** 不涉及。 
+     * **参数解释：** 策略类型，决定记忆策略的处理方式和执行流程。 - **semantic**：语义记忆提取（extraction → consolidation） - **user_preference**：用户偏好提取（extraction → consolidation） - **summary**：会话摘要生成（consolidation） - **episodic**：情景记忆提取（extraction → consolidation → reflection） - **procedural**：程序性记忆提取（extraction → consolidation） **取值范围：** 不涉及。 
      * @return type
      */
     public TypeEnum getType() {
@@ -194,7 +200,7 @@ public class CoreSpaceBuiltinMemoryStrategy {
     }
 
     /**
-     * **参数解释：** 策略步骤列表，按 step_order 顺序执行。 **取值范围：** 不涉及。 
+     * **参数解释：** 策略步骤列表，数组长度0-10个，按 step_order 顺序执行。 
      * @return steps
      */
     public List<CoreSpaceBuiltinMemoryStrategyStep> getSteps() {

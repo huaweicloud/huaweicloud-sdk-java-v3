@@ -759,7 +759,7 @@ public class OpsModelTuningTask {
     /**
      * **参数解释：** 任务进度，单位：%。  **取值范围：** 0.0到100.0之间的浮点数。
      * minimum: 1
-     * maximum: 1E+2
+     * maximum: 100
      * @return progress
      */
     public Double getProgress() {
