@@ -5,10 +5,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * **参数解释**：实例存储信息。
@@ -194,6 +197,11 @@ public class VolumeRes {
 
     private String mountType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "mount_options")
+
+    private List<String> mountOptions = null;
+
     public VolumeRes withCapacity(Integer capacity) {
         this.capacity = capacity;
         return this;
@@ -217,7 +225,7 @@ public class VolumeRes {
     }
 
     /**
-     * **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section5)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super)。 **取值范围**：枚举类型，取值如下： - SFS：弹性文件服务 - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统 - EFS：弹性文件服务（SFS Turbo）
+     * **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **取值范围**：枚举类型，取值如下： - SFS：弹性文件服务 - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统 - EFS：弹性文件服务（SFS Turbo）
      * @return category
      */
     public String getCategory() {
@@ -381,6 +389,39 @@ public class VolumeRes {
         this.mountType = mountType;
     }
 
+    public VolumeRes withMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+        return this;
+    }
+
+    public VolumeRes addMountOptionsItem(String mountOptionsItem) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        this.mountOptions.add(mountOptionsItem);
+        return this;
+    }
+
+    public VolumeRes withMountOptions(Consumer<List<String>> mountOptionsSetter) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        mountOptionsSetter.accept(this.mountOptions);
+        return this;
+    }
+
+    /**
+     * **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+     * @return mountOptions
+     */
+    public List<String> getMountOptions() {
+        return mountOptions;
+    }
+
+    public void setMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -395,7 +436,7 @@ public class VolumeRes {
             && Objects.equals(this.status, that.status) && Objects.equals(this.id, that.id)
             && Objects.equals(this.readOnly, that.readOnly) && Objects.equals(this.dewSecretName, that.dewSecretName)
             && Objects.equals(this.evsSkuCode, that.evsSkuCode) && Objects.equals(this.uri, that.uri)
-            && Objects.equals(this.mountType, that.mountType);
+            && Objects.equals(this.mountType, that.mountType) && Objects.equals(this.mountOptions, that.mountOptions);
     }
 
     @Override
@@ -410,7 +451,8 @@ public class VolumeRes {
             dewSecretName,
             evsSkuCode,
             uri,
-            mountType);
+            mountType,
+            mountOptions);
     }
 
     @Override
@@ -428,6 +470,7 @@ public class VolumeRes {
         sb.append("    evsSkuCode: ").append(toIndentedString(evsSkuCode)).append("\n");
         sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
         sb.append("    mountType: ").append(toIndentedString(mountType)).append("\n");
+        sb.append("    mountOptions: ").append(toIndentedString(mountOptions)).append("\n");
         sb.append("}");
         return sb.toString();
     }

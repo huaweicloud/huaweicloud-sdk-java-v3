@@ -50,6 +50,11 @@ public class ServicePodResponse {
 
     private String podRoleName;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "pod_ip")
+
+    private String podIp;
+
     public ServicePodResponse withPodId(String podId) {
         this.podId = podId;
         return this;
@@ -186,6 +191,23 @@ public class ServicePodResponse {
         this.podRoleName = podRoleName;
     }
 
+    public ServicePodResponse withPodIp(String podIp) {
+        this.podIp = podIp;
+        return this;
+    }
+
+    /**
+     * **参数解释：** pod IP地址。 **取值范围：** 不涉及。
+     * @return podIp
+     */
+    public String getPodIp() {
+        return podIp;
+    }
+
+    public void setPodIp(String podIp) {
+        this.podIp = podIp;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -198,12 +220,13 @@ public class ServicePodResponse {
         return Objects.equals(this.podId, that.podId) && Objects.equals(this.podName, that.podName)
             && Objects.equals(this.podNodeIp, that.podNodeIp) && Objects.equals(this.podNodeName, that.podNodeName)
             && Objects.equals(this.podRole, that.podRole) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.updateTime, that.updateTime) && Objects.equals(this.podRoleName, that.podRoleName);
+            && Objects.equals(this.updateTime, that.updateTime) && Objects.equals(this.podRoleName, that.podRoleName)
+            && Objects.equals(this.podIp, that.podIp);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(podId, podName, podNodeIp, podNodeName, podRole, status, updateTime, podRoleName);
+        return Objects.hash(podId, podName, podNodeIp, podNodeName, podRole, status, updateTime, podRoleName, podIp);
     }
 
     @Override
@@ -218,6 +241,7 @@ public class ServicePodResponse {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
         sb.append("    podRoleName: ").append(toIndentedString(podRoleName)).append("\n");
+        sb.append("    podIp: ").append(toIndentedString(podIp)).append("\n");
         sb.append("}");
         return sb.toString();
     }

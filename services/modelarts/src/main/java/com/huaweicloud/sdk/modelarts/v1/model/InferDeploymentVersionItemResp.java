@@ -3,7 +3,6 @@ package com.huaweicloud.sdk.modelarts.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
@@ -34,17 +33,32 @@ public class InferDeploymentVersionItemResp {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_at")
 
-    private OffsetDateTime createAt;
+    private Long createAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "update_at")
 
-    private OffsetDateTime updateAt;
+    private Long updateAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "deploy_type")
 
     private String deployType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "status")
+
+    private String status;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "async_scheduling")
+
+    private Boolean asyncScheduling;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "scheduler_order")
+
+    private String schedulerOrder;
 
     public InferDeploymentVersionItemResp withInferName(String inferName) {
         this.inferName = inferName;
@@ -114,7 +128,7 @@ public class InferDeploymentVersionItemResp {
         this.description = description;
     }
 
-    public InferDeploymentVersionItemResp withCreateAt(OffsetDateTime createAt) {
+    public InferDeploymentVersionItemResp withCreateAt(Long createAt) {
         this.createAt = createAt;
         return this;
     }
@@ -123,15 +137,15 @@ public class InferDeploymentVersionItemResp {
      * **参数解释：** 创建时间 **取值范围：** 不涉及。
      * @return createAt
      */
-    public OffsetDateTime getCreateAt() {
+    public Long getCreateAt() {
         return createAt;
     }
 
-    public void setCreateAt(OffsetDateTime createAt) {
+    public void setCreateAt(Long createAt) {
         this.createAt = createAt;
     }
 
-    public InferDeploymentVersionItemResp withUpdateAt(OffsetDateTime updateAt) {
+    public InferDeploymentVersionItemResp withUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
         return this;
     }
@@ -140,11 +154,11 @@ public class InferDeploymentVersionItemResp {
      * **参数解释：** 更新时间 **取值范围：** 不涉及。
      * @return updateAt
      */
-    public OffsetDateTime getUpdateAt() {
+    public Long getUpdateAt() {
         return updateAt;
     }
 
-    public void setUpdateAt(OffsetDateTime updateAt) {
+    public void setUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
     }
 
@@ -165,6 +179,57 @@ public class InferDeploymentVersionItemResp {
         this.deployType = deployType;
     }
 
+    public InferDeploymentVersionItemResp withStatus(String status) {
+        this.status = status;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 此部署版本号下部署的状态。 **取值范围：** 不涉及。
+     * @return status
+     */
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public InferDeploymentVersionItemResp withAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+     * @return asyncScheduling
+     */
+    public Boolean getAsyncScheduling() {
+        return asyncScheduling;
+    }
+
+    public void setAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+    }
+
+    public InferDeploymentVersionItemResp withSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+     * @return schedulerOrder
+     */
+    public String getSchedulerOrder() {
+        return schedulerOrder;
+    }
+
+    public void setSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -177,12 +242,23 @@ public class InferDeploymentVersionItemResp {
         return Objects.equals(this.inferName, that.inferName) && Objects.equals(this.version, that.version)
             && Objects.equals(this.versionStatus, that.versionStatus)
             && Objects.equals(this.description, that.description) && Objects.equals(this.createAt, that.createAt)
-            && Objects.equals(this.updateAt, that.updateAt) && Objects.equals(this.deployType, that.deployType);
+            && Objects.equals(this.updateAt, that.updateAt) && Objects.equals(this.deployType, that.deployType)
+            && Objects.equals(this.status, that.status) && Objects.equals(this.asyncScheduling, that.asyncScheduling)
+            && Objects.equals(this.schedulerOrder, that.schedulerOrder);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(inferName, version, versionStatus, description, createAt, updateAt, deployType);
+        return Objects.hash(inferName,
+            version,
+            versionStatus,
+            description,
+            createAt,
+            updateAt,
+            deployType,
+            status,
+            asyncScheduling,
+            schedulerOrder);
     }
 
     @Override
@@ -196,6 +272,9 @@ public class InferDeploymentVersionItemResp {
         sb.append("    createAt: ").append(toIndentedString(createAt)).append("\n");
         sb.append("    updateAt: ").append(toIndentedString(updateAt)).append("\n");
         sb.append("    deployType: ").append(toIndentedString(deployType)).append("\n");
+        sb.append("    status: ").append(toIndentedString(status)).append("\n");
+        sb.append("    asyncScheduling: ").append(toIndentedString(asyncScheduling)).append("\n");
+        sb.append("    schedulerOrder: ").append(toIndentedString(schedulerOrder)).append("\n");
         sb.append("}");
         return sb.toString();
     }

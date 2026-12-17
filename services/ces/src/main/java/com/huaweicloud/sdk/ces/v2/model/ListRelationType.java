@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * **参数解释**： 屏蔽告警通知的实现方式。 **约束限制**： 不涉及。 **取值范围**： 枚举值，长度为[1,32]个字符，取值为: - ALARM_RULE：通过告警规则屏蔽告警通知。 - RESOURCE：通过资源屏蔽告警通知。使用方式：《告警屏蔽》页面点击《创建告警屏蔽》按钮，选择资源屏蔽。 - RESOURCE_POLICY_NOTIFICATION：通过告警策略屏蔽告警通知。使用方式：《告警屏蔽》页面点击《创建告警屏蔽》按钮，选择策略屏蔽。 - EVENT.SYS：屏蔽事件类告警通知。使用方式：《告警屏蔽》页面点击《创建告警屏蔽》按钮，选择事件屏蔽。 - RESOURCE_POLICY_ALARM：（已废弃，不推荐使用）通过屏蔽告警计算来屏蔽告警通知。 - DEFAULT：（已废弃，不推荐使用）默认包含RESOURCE、RESOURCE_POLICY_NOTIFICATION、EVENT.SYS **默认取值**： 不涉及。 
+ * **参数解释**： 屏蔽告警通知的实现方式。 **约束限制**： 不涉及。 **取值范围**： - ALARM_RULE：通过告警规则屏蔽告警通知。 - RESOURCE：通过资源屏蔽告警通知。使用方式：“告警屏蔽”页面单击“创建告警屏蔽”按钮，选择资源屏蔽。 - RESOURCE_POLICY_NOTIFICATION：通过告警策略屏蔽告警通知。使用方式：“告警屏蔽”页面单击“创建告警屏蔽“按钮，选择策略屏蔽。 - EVENT.SYS：屏蔽事件类告警通知。使用方式：“告警屏蔽”页面单击“创建告警屏蔽”按钮，选择事件屏蔽。 - RESOURCE_POLICY_ALARM：（**已废弃**，不推荐使用）通过屏蔽告警计算来屏蔽告警通知。 - DEFAULT：（**已废弃**，不推荐使用）默认包含RESOURCE、RESOURCE_POLICY_NOTIFICATION、EVENT.SYS。 **默认取值**： 不涉及。 
  */
 public class ListRelationType {
 
@@ -34,6 +34,11 @@ public class ListRelationType {
     public static final ListRelationType RESOURCE_POLICY_ALARM = new ListRelationType("RESOURCE_POLICY_ALARM");
 
     /**
+     * Enum EVENT_SYS for value: "EVENT.SYS"
+     */
+    public static final ListRelationType EVENT_SYS = new ListRelationType("EVENT.SYS");
+
+    /**
      * Enum DEFAULT for value: "DEFAULT"
      */
     public static final ListRelationType DEFAULT = new ListRelationType("DEFAULT");
@@ -46,6 +51,7 @@ public class ListRelationType {
         map.put("RESOURCE", RESOURCE);
         map.put("RESOURCE_POLICY_NOTIFICATION", RESOURCE_POLICY_NOTIFICATION);
         map.put("RESOURCE_POLICY_ALARM", RESOURCE_POLICY_ALARM);
+        map.put("EVENT.SYS", EVENT_SYS);
         map.put("DEFAULT", DEFAULT);
         return Collections.unmodifiableMap(map);
     }

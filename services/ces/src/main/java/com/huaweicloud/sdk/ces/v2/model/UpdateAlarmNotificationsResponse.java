@@ -50,7 +50,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     private String effectiveTimezone;
 
     /**
-     * **参数解释**： 告警的通知方式 **取值范围**： - NOTIFICATION_GROUP: 通知组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略 
+     * **参数解释**： 告警的通知方式，若返回值为空则表示为联系组或主题订阅 **取值范围**： - NOTIFICATION_GROUP: 联系组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略 
      */
     public static final class NotificationMannerEnum {
 
@@ -178,7 +178,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 触发告警时，通知组/主题订阅的信息。 
+     * **参数解释**： 触发告警时，联系组/主题订阅的信息。 
      * @return alarmNotifications
      */
     public List<NotificationResp> getAlarmNotifications() {
@@ -212,7 +212,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警恢复时，通知组/主题订阅的信息。 
+     * **参数解释**： 告警恢复时，联系组/主题订阅的信息。 
      * @return okNotifications
      */
     public List<NotificationResp> getOkNotifications() {
@@ -229,7 +229,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警通知开启时间。如 00:00    **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。 
+     * **参数解释**： 告警通知开启时间，如：00:00。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。 
      * @return notificationBeginTime
      */
     public String getNotificationBeginTime() {
@@ -246,7 +246,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警通知关闭时间。如 08:00   **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。 
+     * **参数解释**： 告警通知关闭时间。如 08:00   **取值范围**： 只能包含数字、“:”，长度为1到64个字符。 
      * @return notificationEndTime
      */
     public String getNotificationEndTime() {
@@ -263,7 +263,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **取值范围**： 长度为[1,16]个字符。 
+     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **取值范围**： 长度为1到16个字符。 
      * @return effectiveTimezone
      */
     public String getEffectiveTimezone() {
@@ -280,7 +280,7 @@ public class UpdateAlarmNotificationsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警的通知方式 **取值范围**： - NOTIFICATION_GROUP: 通知组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略 
+     * **参数解释**： 告警的通知方式，若返回值为空则表示为联系组或主题订阅 **取值范围**： - NOTIFICATION_GROUP: 联系组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略 
      * @return notificationManner
      */
     public NotificationMannerEnum getNotificationManner() {

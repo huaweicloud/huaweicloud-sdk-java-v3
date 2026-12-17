@@ -51,7 +51,7 @@ public class InferDeploymentItemResponseData {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "mirror_traffic_weight")
 
-    private String mirrorTrafficWeight;
+    private Integer mirrorTrafficWeight;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "weight")
@@ -92,6 +92,16 @@ public class InferDeploymentItemResponseData {
     @JsonProperty(value = "frozen_infos")
 
     private List<FrozenInfo> frozenInfos = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "async_scheduling")
+
+    private Boolean asyncScheduling;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "scheduler_order")
+
+    private String schedulerOrder;
 
     public InferDeploymentItemResponseData withId(String id) {
         this.id = id;
@@ -212,7 +222,7 @@ public class InferDeploymentItemResponseData {
         this.mirrorTrafficEnable = mirrorTrafficEnable;
     }
 
-    public InferDeploymentItemResponseData withMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public InferDeploymentItemResponseData withMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
         return this;
     }
@@ -221,11 +231,11 @@ public class InferDeploymentItemResponseData {
      * **参数解释：** 镜像流量权重。 **取值范围：** 50。
      * @return mirrorTrafficWeight
      */
-    public String getMirrorTrafficWeight() {
+    public Integer getMirrorTrafficWeight() {
         return mirrorTrafficWeight;
     }
 
-    public void setMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public void setMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
     }
 
@@ -381,6 +391,40 @@ public class InferDeploymentItemResponseData {
         this.frozenInfos = frozenInfos;
     }
 
+    public InferDeploymentItemResponseData withAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+     * @return asyncScheduling
+     */
+    public Boolean getAsyncScheduling() {
+        return asyncScheduling;
+    }
+
+    public void setAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+    }
+
+    public InferDeploymentItemResponseData withSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+     * @return schedulerOrder
+     */
+    public String getSchedulerOrder() {
+        return schedulerOrder;
+    }
+
+    public void setSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -399,7 +443,9 @@ public class InferDeploymentItemResponseData {
             && Objects.equals(this.weight, that.weight) && Objects.equals(this.trafficRatio, that.trafficRatio)
             && Objects.equals(this.poolId, that.poolId) && Objects.equals(this.version, that.version)
             && Objects.equals(this.deployType, that.deployType) && Objects.equals(this.createAt, that.createAt)
-            && Objects.equals(this.updateAt, that.updateAt) && Objects.equals(this.frozenInfos, that.frozenInfos);
+            && Objects.equals(this.updateAt, that.updateAt) && Objects.equals(this.frozenInfos, that.frozenInfos)
+            && Objects.equals(this.asyncScheduling, that.asyncScheduling)
+            && Objects.equals(this.schedulerOrder, that.schedulerOrder);
     }
 
     @Override
@@ -419,7 +465,9 @@ public class InferDeploymentItemResponseData {
             deployType,
             createAt,
             updateAt,
-            frozenInfos);
+            frozenInfos,
+            asyncScheduling,
+            schedulerOrder);
     }
 
     @Override
@@ -442,6 +490,8 @@ public class InferDeploymentItemResponseData {
         sb.append("    createAt: ").append(toIndentedString(createAt)).append("\n");
         sb.append("    updateAt: ").append(toIndentedString(updateAt)).append("\n");
         sb.append("    frozenInfos: ").append(toIndentedString(frozenInfos)).append("\n");
+        sb.append("    asyncScheduling: ").append(toIndentedString(asyncScheduling)).append("\n");
+        sb.append("    schedulerOrder: ").append(toIndentedString(schedulerOrder)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -41,7 +41,7 @@ public class ListInstancesResponse extends SdkResponse {
     }
 
     /**
-     * 返回查询到的解析量资源实例。
+     * **参数解释：** 返回查询到的解析量资源实例。 该字段为数组，每个元素包含公网域名ID、公网记录集ID及VPC ID等。
      * @return instances
      */
     public List<ResolutionInstances> getInstances() {

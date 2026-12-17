@@ -56,6 +56,7 @@ public class CesClient {
      * 批量创建Agent任务
      *
      * 批量创建Agent任务
+     * [目前拉美-布宜诺斯艾利斯一、拉美-利马一2个局点不支持该接口。该接口仅支持查询3个月内的Agent任务列表](tag:hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -70,6 +71,7 @@ public class CesClient {
      * 批量创建Agent任务
      *
      * 批量创建Agent任务
+     * [目前拉美-布宜诺斯艾利斯一、拉美-利马一2个局点不支持该接口。该接口仅支持查询3个月内的Agent任务列表](tag:hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -85,6 +87,7 @@ public class CesClient {
      * 查询Agent任务列表
      *
      * 查询Agent任务列表
+     * [目前拉美-布宜诺斯艾利斯一、拉美-利马一2个局点不支持该接口。该接口仅支持查询3个月内的Agent任务列表](tag:hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -99,6 +102,7 @@ public class CesClient {
      * 查询Agent任务列表
      *
      * 查询Agent任务列表
+     * [目前拉美-布宜诺斯艾利斯一、拉美-利马一2个局点不支持该接口。该接口仅支持查询3个月内的Agent任务列表](tag:hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *

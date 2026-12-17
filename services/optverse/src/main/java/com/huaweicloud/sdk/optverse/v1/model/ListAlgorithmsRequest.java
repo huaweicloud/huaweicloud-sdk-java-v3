@@ -15,10 +15,80 @@ import java.util.Objects;
  */
 public class ListAlgorithmsRequest {
 
+    /**
+     * **参数解释**： 排序规则，目前默认创建时间降序。 **约束限制**： 不涉及 **取值范围**： - DESC：降序 - ASC：升序 **默认取值**： DESC 
+     */
+    public static final class OrderEnum {
+
+        /**
+         * Enum ASC for value: "asc"
+         */
+        public static final OrderEnum ASC = new OrderEnum("asc");
+
+        /**
+         * Enum DESC for value: "desc"
+         */
+        public static final OrderEnum DESC = new OrderEnum("desc");
+
+        private static final Map<String, OrderEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, OrderEnum> createStaticFields() {
+            Map<String, OrderEnum> map = new HashMap<>();
+            map.put("asc", ASC);
+            map.put("desc", DESC);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        OrderEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static OrderEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new OrderEnum(value));
+        }
+
+        public static OrderEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof OrderEnum) {
+                return this.value.equals(((OrderEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "order")
 
-    private String order;
+    private OrderEnum order;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "limit")
@@ -135,7 +205,7 @@ public class ListAlgorithmsRequest {
 
     private Long createTimeEnd;
 
-    public ListAlgorithmsRequest withOrder(String order) {
+    public ListAlgorithmsRequest withOrder(OrderEnum order) {
         this.order = order;
         return this;
     }
@@ -144,11 +214,11 @@ public class ListAlgorithmsRequest {
      * **参数解释**： 排序规则，目前默认创建时间降序。 **约束限制**： 不涉及 **取值范围**： - DESC：降序 - ASC：升序 **默认取值**： DESC 
      * @return order
      */
-    public String getOrder() {
+    public OrderEnum getOrder() {
         return order;
     }
 
-    public void setOrder(String order) {
+    public void setOrder(OrderEnum order) {
         this.order = order;
     }
 

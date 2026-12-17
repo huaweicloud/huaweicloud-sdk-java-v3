@@ -1722,6 +1722,11 @@ public class DnsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListPrivateZonesRequest::getRouterId, ListPrivateZonesRequest::setRouterId));
+        builder.<String>withRequestField("shared_status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListPrivateZonesRequest::getSharedStatus, ListPrivateZonesRequest::setSharedStatus));
 
         // response
 
@@ -1893,6 +1898,12 @@ public class DnsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListResolverRulesRequest::getMarker, ListResolverRulesRequest::setMarker));
+        builder.<String>withRequestField("shared_status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListResolverRulesRequest::getSharedStatus,
+                ListResolverRulesRequest::setSharedStatus));
 
         // response
 

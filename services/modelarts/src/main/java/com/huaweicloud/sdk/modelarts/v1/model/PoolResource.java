@@ -90,6 +90,16 @@ public class PoolResource {
 
     private Os os;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "autoRecovery")
+
+    private IdleAutoRecovery autoRecovery;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "variant")
+
+    private String variant;
+
     public PoolResource withFlavor(String flavor) {
         this.flavor = flavor;
         return this;
@@ -486,6 +496,49 @@ public class PoolResource {
         this.os = os;
     }
 
+    public PoolResource withAutoRecovery(IdleAutoRecovery autoRecovery) {
+        this.autoRecovery = autoRecovery;
+        return this;
+    }
+
+    public PoolResource withAutoRecovery(Consumer<IdleAutoRecovery> autoRecoverySetter) {
+        if (this.autoRecovery == null) {
+            this.autoRecovery = new IdleAutoRecovery();
+            autoRecoverySetter.accept(this.autoRecovery);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get autoRecovery
+     * @return autoRecovery
+     */
+    public IdleAutoRecovery getAutoRecovery() {
+        return autoRecovery;
+    }
+
+    public void setAutoRecovery(IdleAutoRecovery autoRecovery) {
+        this.autoRecovery = autoRecovery;
+    }
+
+    public PoolResource withVariant(String variant) {
+        this.variant = variant;
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源规格对应芯片的版本（如 a5-e），取自 ResourceFlavor 的 XPU.Variant。 **约束限制**：仅用于接口返回展示，不落 CR；创建/更新节点池请求中传入会被忽略。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @return variant
+     */
+    public String getVariant() {
+        return variant;
+    }
+
+    public void setVariant(String variant) {
+        this.variant = variant;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -502,7 +555,8 @@ public class PoolResource {
             && Objects.equals(this.network, that.network) && Objects.equals(this.extendParams, that.extendParams)
             && Objects.equals(this.creatingStep, that.creatingStep) && Objects.equals(this.rootVolume, that.rootVolume)
             && Objects.equals(this.dataVolumes, that.dataVolumes)
-            && Objects.equals(this.volumeGroupConfigs, that.volumeGroupConfigs) && Objects.equals(this.os, that.os);
+            && Objects.equals(this.volumeGroupConfigs, that.volumeGroupConfigs) && Objects.equals(this.os, that.os)
+            && Objects.equals(this.autoRecovery, that.autoRecovery) && Objects.equals(this.variant, that.variant);
     }
 
     @Override
@@ -521,7 +575,9 @@ public class PoolResource {
             rootVolume,
             dataVolumes,
             volumeGroupConfigs,
-            os);
+            os,
+            autoRecovery,
+            variant);
     }
 
     @Override
@@ -543,6 +599,8 @@ public class PoolResource {
         sb.append("    dataVolumes: ").append(toIndentedString(dataVolumes)).append("\n");
         sb.append("    volumeGroupConfigs: ").append(toIndentedString(volumeGroupConfigs)).append("\n");
         sb.append("    os: ").append(toIndentedString(os)).append("\n");
+        sb.append("    autoRecovery: ").append(toIndentedString(autoRecovery)).append("\n");
+        sb.append("    variant: ").append(toIndentedString(variant)).append("\n");
         sb.append("}");
         return sb.toString();
     }

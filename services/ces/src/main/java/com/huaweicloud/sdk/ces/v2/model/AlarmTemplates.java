@@ -42,7 +42,7 @@ public class AlarmTemplates {
     }
 
     /**
-     * **参数解释**： 告警模板的ID。     **约束限制**： 不涉及。 **取值范围**： 以at开头，后跟字母、数字，长度为[2,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为2到64个字符。 
      * @return templateId
      */
     public String getTemplateId() {
@@ -59,7 +59,7 @@ public class AlarmTemplates {
     }
 
     /**
-     * **参数解释**： 告警模板的名称。 **约束限制**： 不涉及。 **取值范围**： 以字母或汉字开头，可包含字母、数字、汉字、_、-，长度为[1,128]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警模板的名称。 **取值范围**： 可包含字母、数字、汉字、_、-、(、)、.、空格，长度为1到128个字符。 
      * @return templateName
      */
     public String getTemplateName() {
@@ -93,7 +93,7 @@ public class AlarmTemplates {
     }
 
     /**
-     * **参数解释**： 告警模板的创建时间 **取值范围**： 不涉及。 
+     * **参数解释**： 告警模板的创建时间 2006-01-02T15:04:05.000Z **取值范围**： 不涉及。 
      * @return createTime
      */
     public OffsetDateTime getCreateTime() {
@@ -110,7 +110,7 @@ public class AlarmTemplates {
     }
 
     /**
-     * **参数解释**： 告警模板的描述     **约束限制**： 不涉及。 **取值范围**： 长度范围[0,256]。          **默认取值**： 空字符串。 
+     * **参数解释**： 告警模板的描述。 **取值范围**： 长度范围0到256。 
      * @return templateDescription
      */
     public String getTemplateDescription() {

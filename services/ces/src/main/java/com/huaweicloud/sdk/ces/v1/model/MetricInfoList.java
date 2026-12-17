@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释** 指标信息 
+ * **参数解释**： 指标信息 
  */
 public class MetricInfoList {
 
@@ -55,7 +55,7 @@ public class MetricInfoList {
     }
 
     /**
-     * **参数解释** 指标维度 
+     * **参数解释**： 指标维度 
      * @return dimensions
      */
     public List<MetricsDimensionResp> getDimensions() {
@@ -72,7 +72,7 @@ public class MetricInfoList {
     }
 
     /**
-     * **参数解释** 指标名称 **取值范围** 不涉及 
+     * **参数解释**： 指标名称 **取值范围**： 不涉及 
      * @return metricName
      */
     public String getMetricName() {
@@ -89,7 +89,7 @@ public class MetricInfoList {
     }
 
     /**
-     * **参数解释** 服务命名空间 **取值范围** 不涉及 
+     * **参数解释**： 服务命名空间 **取值范围**： 不涉及 
      * @return namespace
      */
     public String getNamespace() {
@@ -106,7 +106,7 @@ public class MetricInfoList {
     }
 
     /**
-     * **参数解释** 指标单位 **取值范围** 不涉及 
+     * **参数解释**： 指标单位 **取值范围**： 不涉及 
      * @return unit
      */
     public String getUnit() {

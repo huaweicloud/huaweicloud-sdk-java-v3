@@ -64,6 +64,8 @@ public class ListModelServiceTasksResponse extends SdkResponse {
 
     /**
      * **参数解释**： 供应商模型个数。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
+     * minimum: 0
+     * maximum: 2147483647
      * @return count
      */
     public Integer getCount() {

@@ -9,26 +9,26 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * BatchHandTags
+ * **参数解释：** 批量操作标签请求体，包含待操作的标签列表及操作类型。 **约束限制：** 不涉及。
  */
 public class BatchHandTags {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "action")
 
     private String action;
 
-    public BatchHandTags withTags(List<Tag> tags) {
+    public BatchHandTags withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public BatchHandTags addTagsItem(Tag tagsItem) {
+    public BatchHandTags addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -36,7 +36,7 @@ public class BatchHandTags {
         return this;
     }
 
-    public BatchHandTags withTags(Consumer<List<Tag>> tagsSetter) {
+    public BatchHandTags withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -45,14 +45,14 @@ public class BatchHandTags {
     }
 
     /**
-     * 标签列表。删除时tags结构体不能缺失。
+     * **参数解释：** 标签列表。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 删除时tags结构体不能缺失。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 
@@ -62,7 +62,7 @@ public class BatchHandTags {
     }
 
     /**
-     * 操作标识（区分大小写）：create（创建）、delete（删除）。
+     * **参数解释：** 操作标识（区分大小写）。 **约束限制：** 不涉及。 **取值范围：** - create：创建 - delete：删除  **默认取值：** 不涉及。
      * @return action
      */
     public String getAction() {

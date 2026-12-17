@@ -45,7 +45,7 @@ public class ShowZoneNameServerResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 是否全部为华为云DNS服务器地址。 **取值范围：** 不涉及。
+     * **参数解释：** 是否全部为华为云DNS服务器地址。 **取值范围：** - true：全部为华为云DNS服务器地址。 - false：不全部为华为云DNS服务器地址。
      * @return allHwDns
      */
     public Boolean getAllHwDns() {
@@ -62,7 +62,7 @@ public class ShowZoneNameServerResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 是否包含华为云DNS服务器地址。  **取值范围：** 不涉及。
+     * **参数解释：** 是否包含华为云DNS服务器地址。 **取值范围：** - true：包含华为云DNS服务器地址。 - false：不包含华为云DNS服务器地址。
      * @return includeHwDns
      */
     public Boolean getIncludeHwDns() {
@@ -95,7 +95,7 @@ public class ShowZoneNameServerResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** DNS服务器地址。 **取值范围：** 不涉及。
+     * **参数解释：** DNS服务器地址。 该字段为字符串数组，每个元素为一个DNS服务器地址。
      * @return dnsServers
      */
     public List<String> getDnsServers() {
@@ -128,7 +128,7 @@ public class ShowZoneNameServerResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 期望的DNS服务器地址。 **取值范围：** 不涉及。
+     * **参数解释：** 期望的DNS服务器地址。 该字段为字符串数组，每个元素为一个期望的DNS服务器地址。
      * @return expectedDnsServers
      */
     public List<String> getExpectedDnsServers() {

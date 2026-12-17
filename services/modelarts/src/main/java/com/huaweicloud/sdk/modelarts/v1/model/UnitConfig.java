@@ -442,7 +442,7 @@ public class UnitConfig {
     }
 
     /**
-     * **参数解释：** 表示是否启用绑核加速。 **取值范围：** - true：启用绑核加速。 - false：不启用绑核加速。
+     * **参数解释：** 表示是否启用绑核加速。 **约束限制：** 启用绑核加速仅支持A2/A3系列专属池，且卡数为8的倍数。 **取值范围：** - true：启用绑核加速。 - false：不启用绑核加速。 **默认取值：** false。
      * @return cpuAffinity
      */
     public Boolean getCpuAffinity() {

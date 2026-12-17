@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * sqlserverTDE开关信息
+ * TDE开关信息
  */
 public class UpdateTdeStatusRequestBody {
 

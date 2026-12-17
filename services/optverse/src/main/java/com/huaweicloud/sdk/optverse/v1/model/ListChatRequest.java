@@ -1,8 +1,13 @@
 package com.huaweicloud.sdk.optverse.v1.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -20,20 +25,166 @@ public class ListChatRequest {
 
     private Integer offset;
 
+    /**
+     * **参数解释**： 排序规则。 **约束限制**： 不涉及 **取值范围**： - DESC：降序。 - ASC：升序。 **默认取值**： DESC 
+     */
+    public static final class SortDirEnum {
+
+        /**
+         * Enum ASC for value: "asc"
+         */
+        public static final SortDirEnum ASC = new SortDirEnum("asc");
+
+        /**
+         * Enum DESC for value: "desc"
+         */
+        public static final SortDirEnum DESC = new SortDirEnum("desc");
+
+        private static final Map<String, SortDirEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, SortDirEnum> createStaticFields() {
+            Map<String, SortDirEnum> map = new HashMap<>();
+            map.put("asc", ASC);
+            map.put("desc", DESC);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        SortDirEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SortDirEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SortDirEnum(value));
+        }
+
+        public static SortDirEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof SortDirEnum) {
+                return this.value.equals(((SortDirEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "sort_dir")
 
-    private String sortDir;
+    private SortDirEnum sortDir;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "title")
 
     private String title;
 
+    /**
+     * **参数解释**： 对话名称，支持模糊搜索。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * demand：需求助手 **默认取值**： 不涉及 
+     */
+    public static final class AgentTypeEnum {
+
+        /**
+         * Enum OPTVERSE for value: "optverse"
+         */
+        public static final AgentTypeEnum OPTVERSE = new AgentTypeEnum("optverse");
+
+        /**
+         * Enum PREDICT for value: "predict"
+         */
+        public static final AgentTypeEnum PREDICT = new AgentTypeEnum("predict");
+
+        /**
+         * Enum DEMAND for value: "demand"
+         */
+        public static final AgentTypeEnum DEMAND = new AgentTypeEnum("demand");
+
+        private static final Map<String, AgentTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AgentTypeEnum> createStaticFields() {
+            Map<String, AgentTypeEnum> map = new HashMap<>();
+            map.put("optverse", OPTVERSE);
+            map.put("predict", PREDICT);
+            map.put("demand", DEMAND);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AgentTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AgentTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AgentTypeEnum(value));
+        }
+
+        public static AgentTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AgentTypeEnum) {
+                return this.value.equals(((AgentTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "agent_type")
 
-    private String agentType;
+    private AgentTypeEnum agentType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "domain_type")
@@ -88,7 +239,7 @@ public class ListChatRequest {
         this.offset = offset;
     }
 
-    public ListChatRequest withSortDir(String sortDir) {
+    public ListChatRequest withSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
         return this;
     }
@@ -97,11 +248,11 @@ public class ListChatRequest {
      * **参数解释**： 排序规则。 **约束限制**： 不涉及 **取值范围**： - DESC：降序。 - ASC：升序。 **默认取值**： DESC 
      * @return sortDir
      */
-    public String getSortDir() {
+    public SortDirEnum getSortDir() {
         return sortDir;
     }
 
-    public void setSortDir(String sortDir) {
+    public void setSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
     }
 
@@ -122,7 +273,7 @@ public class ListChatRequest {
         this.title = title;
     }
 
-    public ListChatRequest withAgentType(String agentType) {
+    public ListChatRequest withAgentType(AgentTypeEnum agentType) {
         this.agentType = agentType;
         return this;
     }
@@ -131,11 +282,11 @@ public class ListChatRequest {
      * **参数解释**： 对话名称，支持模糊搜索。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * demand：需求助手 **默认取值**： 不涉及 
      * @return agentType
      */
-    public String getAgentType() {
+    public AgentTypeEnum getAgentType() {
         return agentType;
     }
 
-    public void setAgentType(String agentType) {
+    public void setAgentType(AgentTypeEnum agentType) {
         this.agentType = agentType;
     }
 

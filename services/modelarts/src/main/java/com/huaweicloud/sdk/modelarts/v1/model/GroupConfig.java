@@ -192,7 +192,7 @@ public class GroupConfig {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "mirror_traffic_weight")
 
-    private String mirrorTrafficWeight;
+    private Integer mirrorTrafficWeight;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "version_count")
@@ -218,6 +218,16 @@ public class GroupConfig {
     @JsonProperty(value = "advanced_config")
 
     private AdvancedConfig advancedConfig;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "async_scheduling")
+
+    private Boolean asyncScheduling;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "agency_name")
+
+    private String agencyName;
 
     public GroupConfig withId(String id) {
         this.id = id;
@@ -259,7 +269,7 @@ public class GroupConfig {
     }
 
     /**
-     * **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return poolId
      */
     public String getPoolId() {
@@ -445,7 +455,7 @@ public class GroupConfig {
     }
 
     /**
-     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
      * @return version
      */
     public String getVersion() {
@@ -558,7 +568,7 @@ public class GroupConfig {
         this.mirrorTrafficEnable = mirrorTrafficEnable;
     }
 
-    public GroupConfig withMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public GroupConfig withMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
         return this;
     }
@@ -567,11 +577,11 @@ public class GroupConfig {
      * **参数解释：** 镜像流量权重。 **取值范围：** 50。
      * @return mirrorTrafficWeight
      */
-    public String getMirrorTrafficWeight() {
+    public Integer getMirrorTrafficWeight() {
         return mirrorTrafficWeight;
     }
 
-    public void setMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public void setMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
     }
 
@@ -678,6 +688,40 @@ public class GroupConfig {
         this.advancedConfig = advancedConfig;
     }
 
+    public GroupConfig withAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。参数不传默认为false。 **取值范围：** 不涉及。
+     * @return asyncScheduling
+     */
+    public Boolean getAsyncScheduling() {
+        return asyncScheduling;
+    }
+
+    public void setAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+    }
+
+    public GroupConfig withAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问（OBS/SWR 临时凭据、STS5 委托等）； 为空则回退至操作人个人委托。 **约束限制：** 字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return agencyName
+     */
+    public String getAgencyName() {
+        return agencyName;
+    }
+
+    public void setAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -702,7 +746,9 @@ public class GroupConfig {
             && Objects.equals(this.mirrorTrafficWeight, that.mirrorTrafficWeight)
             && Objects.equals(this.versionCount, that.versionCount)
             && Objects.equals(this.workloadType, that.workloadType) && Objects.equals(this.updateAt, that.updateAt)
-            && Objects.equals(this.model, that.model) && Objects.equals(this.advancedConfig, that.advancedConfig);
+            && Objects.equals(this.model, that.model) && Objects.equals(this.advancedConfig, that.advancedConfig)
+            && Objects.equals(this.asyncScheduling, that.asyncScheduling)
+            && Objects.equals(this.agencyName, that.agencyName);
     }
 
     @Override
@@ -731,7 +777,9 @@ public class GroupConfig {
             workloadType,
             updateAt,
             model,
-            advancedConfig);
+            advancedConfig,
+            asyncScheduling,
+            agencyName);
     }
 
     @Override
@@ -763,6 +811,8 @@ public class GroupConfig {
         sb.append("    updateAt: ").append(toIndentedString(updateAt)).append("\n");
         sb.append("    model: ").append(toIndentedString(model)).append("\n");
         sb.append("    advancedConfig: ").append(toIndentedString(advancedConfig)).append("\n");
+        sb.append("    asyncScheduling: ").append(toIndentedString(asyncScheduling)).append("\n");
+        sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

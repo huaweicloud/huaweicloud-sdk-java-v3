@@ -32,7 +32,7 @@ public class UpdateNotificationMasksRequestBody {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "relation_type")
 
-    private RelationType relationType;
+    private RelationTypeWithoutAlarmRule relationType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "metric_names")
@@ -45,7 +45,7 @@ public class UpdateNotificationMasksRequestBody {
     private List<ProductMetric> productMetrics = null;
 
     /**
-     * **参数解释** [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源层级。 **约束限制**： 不涉及。 **取值范围**： 枚举值，取值为dimension、product - dimension: 子维度 - product: 云产品 **默认取值**： 不涉及。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源层级。 **约束限制**： 不涉及。 **取值范围**： - dimension: 子维度 - product: 云产品 **默认取值**： 不涉及。 
      */
     public static final class ResourceLevelEnum {
 
@@ -127,7 +127,7 @@ public class UpdateNotificationMasksRequestBody {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resources")
 
-    private List<Resource> resources = null;
+    private List<UpdateNotificationMasksRequestBodyResources> resources = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "mask_type")
@@ -165,7 +165,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 屏蔽规则名称。    **约束限制**： 不涉及。 **取值范围**： 只能为字母、数字、汉字、-、_，长度为[1,64]个字符。      **默认取值**： 不涉及。 
+     * **参数解释**： 屏蔽规则名称。    **约束限制**： 不涉及。 **取值范围**： 只能为字母、数字、汉字、-、_，长度为1到64个字符；relation_type为ALARM_RULE且mask_name未设置参数值时，会将其默认为ces-alarm-auto-mask-{relation_id}，如：ces-alarm-auto-mask-al260110T163723S8DUtBVrM    **默认取值**： 不涉及。 
      * @return maskName
      */
     public String getMaskName() {
@@ -198,7 +198,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 关联ID，为告警规则ID或者告警策略ID    **约束限制**： 包含的关联ID数量为[1,100]个。 relation_type为RESOURCE_POLICY_NOTIFICATION时填屏蔽的告警策略ID。 
+     * **参数解释**： 关联ID，为告警规则ID或者告警策略ID。 **约束限制**： 数组长度为1到100。 relation_type为ALARM_RULE时填屏蔽的告警规则ID；relation_type为RESOURCE_POLICY_NOTIFICATION、RESOURCE_POLICY_ALARM时填屏蔽的告警策略ID；relation_type为RESOURCE时传入空数组。 
      * @return relationIds
      */
     public List<String> getRelationIds() {
@@ -209,7 +209,7 @@ public class UpdateNotificationMasksRequestBody {
         this.relationIds = relationIds;
     }
 
-    public UpdateNotificationMasksRequestBody withRelationType(RelationType relationType) {
+    public UpdateNotificationMasksRequestBody withRelationType(RelationTypeWithoutAlarmRule relationType) {
         this.relationType = relationType;
         return this;
     }
@@ -218,11 +218,11 @@ public class UpdateNotificationMasksRequestBody {
      * Get relationType
      * @return relationType
      */
-    public RelationType getRelationType() {
+    public RelationTypeWithoutAlarmRule getRelationType() {
         return relationType;
     }
 
-    public void setRelationType(RelationType relationType) {
+    public void setRelationType(RelationTypeWithoutAlarmRule relationType) {
         this.relationType = relationType;
     }
 
@@ -248,7 +248,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释** 关联指标名称列表。 **约束限制**： relation_type为RESOURCE可选填，不填视为对资源所有指标进行告警屏蔽。包含的指标名称最多为50个，最少为0个。 
+     * **参数解释**： 关联指标名称列表。 **约束限制**： relation_type为RESOURCE可选填，不填视为对资源所有指标进行告警屏蔽。包含的指标名称最多为50个，最少为0个。 
      * @return metricNames
      */
     public List<String> getMetricNames() {
@@ -281,7 +281,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释** [天翼云、移动云不支持该字段。](tag:ctc,cmcc)按云产品维度屏蔽时的指标信息。 **约束限制**：| 包含的指标信息最多为50个，最少为0个。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)按云产品维度屏蔽时的指标信息。 **约束限制**： 包含的指标信息最多为50个，最少为0个。 
      * @return productMetrics
      */
     public List<ProductMetric> getProductMetrics() {
@@ -298,7 +298,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释** [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源层级。 **约束限制**： 不涉及。 **取值范围**： 枚举值，取值为dimension、product - dimension: 子维度 - product: 云产品 **默认取值**： 不涉及。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源层级。 **约束限制**： 不涉及。 **取值范围**： - dimension: 子维度 - product: 云产品 **默认取值**： 不涉及。 
      * @return resourceLevel
      */
     public ResourceLevelEnum getResourceLevel() {
@@ -315,7 +315,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释** [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源为云产品时的云产品名称。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,128]个字符。 **默认取值**： 不涉及。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)资源为云产品时的云产品名称。 **约束限制**： 不涉及。 **取值范围**： 长度为0到128个字符。 **默认取值**： 不涉及。 
      * @return productName
      */
     public String getProductName() {
@@ -326,12 +326,14 @@ public class UpdateNotificationMasksRequestBody {
         this.productName = productName;
     }
 
-    public UpdateNotificationMasksRequestBody withResources(List<Resource> resources) {
+    public UpdateNotificationMasksRequestBody withResources(
+        List<UpdateNotificationMasksRequestBodyResources> resources) {
         this.resources = resources;
         return this;
     }
 
-    public UpdateNotificationMasksRequestBody addResourcesItem(Resource resourcesItem) {
+    public UpdateNotificationMasksRequestBody addResourcesItem(
+        UpdateNotificationMasksRequestBodyResources resourcesItem) {
         if (this.resources == null) {
             this.resources = new ArrayList<>();
         }
@@ -339,7 +341,8 @@ public class UpdateNotificationMasksRequestBody {
         return this;
     }
 
-    public UpdateNotificationMasksRequestBody withResources(Consumer<List<Resource>> resourcesSetter) {
+    public UpdateNotificationMasksRequestBody withResources(
+        Consumer<List<UpdateNotificationMasksRequestBodyResources>> resourcesSetter) {
         if (this.resources == null) {
             this.resources = new ArrayList<>();
         }
@@ -348,14 +351,14 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 关联资源。           **约束限制**： 数组长度为[1,100] 
+     * **参数解释**： 关联资源。           **约束限制**： 数组长度为[1,500] 
      * @return resources
      */
-    public List<Resource> getResources() {
+    public List<UpdateNotificationMasksRequestBodyResources> getResources() {
         return resources;
     }
 
-    public void setResources(List<Resource> resources) {
+    public void setResources(List<UpdateNotificationMasksRequestBodyResources> resources) {
         this.resources = resources;
     }
 
@@ -382,7 +385,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 屏蔽起始日期。           **约束限制**： 不涉及。 **取值范围**： 字符长度为10，格式为：yyyy-MM-dd           **默认取值**： 不涉及。 
+     * **参数解释**： 屏蔽起始日期。 **约束限制**： 不涉及。 **取值范围**： 字符长度为10，格式为：yyyy-MM-dd。 **默认取值**： 不涉及。 
      * @return startDate
      */
     public LocalDate getStartDate() {
@@ -399,7 +402,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 屏蔽起始时间。          **约束限制**： 不涉及。 **取值范围**： 字符长度为8，格式为：HH:mm:ss         **默认取值**： 不涉及。 
+     * **参数解释**： 屏蔽起始时间。 **约束限制**： 不涉及。 **取值范围**： 字符长度为8，格式为：HH:mm:ss。 **默认取值**： 不涉及。 
      * @return startTime
      */
     public String getStartTime() {
@@ -416,7 +419,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 屏蔽截止日期。           **约束限制**： 不涉及。 **取值范围**： 字符长度为10，格式为：yyyy-MM-dd           **默认取值**： 不涉及。 
+     * **参数解释**： 屏蔽截止日期。 **约束限制**： 不涉及。 **取值范围**： 字符长度为10，格式为：yyyy-MM-dd。 **默认取值**： 不涉及。 
      * @return endDate
      */
     public LocalDate getEndDate() {
@@ -433,7 +436,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 屏蔽截止时间。          **约束限制**： 不涉及。 **取值范围**： 字符长度为8，格式为：HH:mm:ss         **默认取值**： 不涉及。 
+     * **参数解释**： 屏蔽截止时间。          **约束限制**： 不涉及。 **取值范围**： 字符长度为8，格式为：HH:mm:ss。 **默认取值**： 不涉及。 
      * @return endTime
      */
     public String getEndTime() {
@@ -450,7 +453,7 @@ public class UpdateNotificationMasksRequestBody {
     }
 
     /**
-     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **约束限制**： 不涉及。 **取值范围**： 长度为[1,16]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **约束限制**： 不涉及。 **取值范围**： 长度为1到16个字符。           **默认取值**： 不涉及。 
      * @return effectiveTimezone
      */
     public String getEffectiveTimezone() {

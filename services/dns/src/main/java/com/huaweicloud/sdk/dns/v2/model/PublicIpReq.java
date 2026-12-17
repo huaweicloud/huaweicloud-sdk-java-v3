@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * PublicIpReq
+ * **参数解释：** 弹性公网IP请求，包含弹性公网IP的ID及所在区域。 **约束限制：** 不涉及。
  */
 public class PublicIpReq {
 
@@ -26,7 +26,7 @@ public class PublicIpReq {
     }
 
     /**
-     * 弹性公网IP（EIP）所属的区域。
+     * **参数解释：** 弹性公网IP（EIP）所属的区域。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return region
      */
     public String getRegion() {
@@ -43,7 +43,7 @@ public class PublicIpReq {
     }
 
     /**
-     * 弹性公网IP（EIP）的ID。
+     * **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return id
      */
     public String getId() {

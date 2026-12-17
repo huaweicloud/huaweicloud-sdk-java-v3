@@ -20,6 +20,11 @@ public class ListCentralNetworkQuotasResponse extends SdkResponse {
     private String requestId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "page_info")
+
+    private PageInfo pageInfo;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "quotas")
 
     private List<CentralNetworkQuota> quotas = null;
@@ -39,6 +44,32 @@ public class ListCentralNetworkQuotasResponse extends SdkResponse {
 
     public void setRequestId(String requestId) {
         this.requestId = requestId;
+    }
+
+    public ListCentralNetworkQuotasResponse withPageInfo(PageInfo pageInfo) {
+        this.pageInfo = pageInfo;
+        return this;
+    }
+
+    public ListCentralNetworkQuotasResponse withPageInfo(Consumer<PageInfo> pageInfoSetter) {
+        if (this.pageInfo == null) {
+            this.pageInfo = new PageInfo();
+            pageInfoSetter.accept(this.pageInfo);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get pageInfo
+     * @return pageInfo
+     */
+    public PageInfo getPageInfo() {
+        return pageInfo;
+    }
+
+    public void setPageInfo(PageInfo pageInfo) {
+        this.pageInfo = pageInfo;
     }
 
     public ListCentralNetworkQuotasResponse withQuotas(List<CentralNetworkQuota> quotas) {
@@ -83,12 +114,13 @@ public class ListCentralNetworkQuotasResponse extends SdkResponse {
             return false;
         }
         ListCentralNetworkQuotasResponse that = (ListCentralNetworkQuotasResponse) obj;
-        return Objects.equals(this.requestId, that.requestId) && Objects.equals(this.quotas, that.quotas);
+        return Objects.equals(this.requestId, that.requestId) && Objects.equals(this.pageInfo, that.pageInfo)
+            && Objects.equals(this.quotas, that.quotas);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(requestId, quotas);
+        return Objects.hash(requestId, pageInfo, quotas);
     }
 
     @Override
@@ -96,6 +128,7 @@ public class ListCentralNetworkQuotasResponse extends SdkResponse {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListCentralNetworkQuotasResponse {\n");
         sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
+        sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
         sb.append("    quotas: ").append(toIndentedString(quotas)).append("\n");
         sb.append("}");
         return sb.toString();

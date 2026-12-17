@@ -5,10 +5,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * VolumeResponse
@@ -280,6 +283,16 @@ public class VolumeResponse {
 
     private MountTypeEnum mountType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "mount_options")
+
+    private List<String> mountOptions = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "read_only")
+
+    private Boolean readOnly;
+
     public VolumeResponse withCategory(CategoryEnum category) {
         this.category = category;
         return this;
@@ -365,6 +378,56 @@ public class VolumeResponse {
         this.mountType = mountType;
     }
 
+    public VolumeResponse withMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+        return this;
+    }
+
+    public VolumeResponse addMountOptionsItem(String mountOptionsItem) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        this.mountOptions.add(mountOptionsItem);
+        return this;
+    }
+
+    public VolumeResponse withMountOptions(Consumer<List<String>> mountOptionsSetter) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        mountOptionsSetter.accept(this.mountOptions);
+        return this;
+    }
+
+    /**
+     * **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+     * @return mountOptions
+     */
+    public List<String> getMountOptions() {
+        return mountOptions;
+    }
+
+    public void setMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+    }
+
+    public VolumeResponse withReadOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+        return this;
+    }
+
+    /**
+     * **参数解释**：是否只读。 **取值范围**：true：只读，false：读写。
+     * @return readOnly
+     */
+    public Boolean getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -376,12 +439,13 @@ public class VolumeResponse {
         VolumeResponse that = (VolumeResponse) obj;
         return Objects.equals(this.category, that.category) && Objects.equals(this.mountPath, that.mountPath)
             && Objects.equals(this.url, that.url) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.mountType, that.mountType);
+            && Objects.equals(this.mountType, that.mountType) && Objects.equals(this.mountOptions, that.mountOptions)
+            && Objects.equals(this.readOnly, that.readOnly);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(category, mountPath, url, status, mountType);
+        return Objects.hash(category, mountPath, url, status, mountType, mountOptions, readOnly);
     }
 
     @Override
@@ -393,6 +457,8 @@ public class VolumeResponse {
         sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    mountType: ").append(toIndentedString(mountType)).append("\n");
+        sb.append("    mountOptions: ").append(toIndentedString(mountOptions)).append("\n");
+        sb.append("    readOnly: ").append(toIndentedString(readOnly)).append("\n");
         sb.append("}");
         return sb.toString();
     }

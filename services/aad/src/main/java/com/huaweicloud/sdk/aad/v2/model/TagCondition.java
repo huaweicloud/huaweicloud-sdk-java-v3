@@ -29,7 +29,7 @@ public class TagCondition {
     }
 
     /**
-     * 防护动作
+     * 用户标识字段，其值固定为referer。
      * @return category
      */
     public String getCategory() {
@@ -62,7 +62,7 @@ public class TagCondition {
     }
 
     /**
-     * 字段内容
+     * 用户标识字段内容。
      * @return contents
      */
     public List<String> getContents() {

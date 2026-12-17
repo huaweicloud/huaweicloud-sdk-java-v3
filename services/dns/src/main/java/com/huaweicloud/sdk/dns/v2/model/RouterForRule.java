@@ -21,7 +21,7 @@ public class RouterForRule {
     }
 
     /**
-     * Router(VPC)所属VPC的ID。
+     * **参数解释：** Router(VPC)所属VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return routerId
      */
     public String getRouterId() {

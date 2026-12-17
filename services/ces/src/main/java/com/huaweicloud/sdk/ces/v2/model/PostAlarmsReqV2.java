@@ -54,6 +54,11 @@ public class PostAlarmsReqV2 {
     private AlarmType type;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "rule_type")
+
+    private RuleType ruleType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "alarm_notifications")
 
     private List<Notification> alarmNotifications = null;
@@ -89,6 +94,16 @@ public class PostAlarmsReqV2 {
     private Boolean enabled;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "ignore_insufficient_data")
+
+    private Boolean ignoreInsufficientData;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "no_data_processing_mode")
+
+    private NoDataProcessingMode noDataProcessingMode;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "notification_enabled")
 
     private Boolean notificationEnabled;
@@ -109,7 +124,7 @@ public class PostAlarmsReqV2 {
     private String productName;
 
     /**
-     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，需要指定的资源层级。 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - product：云产品类型。 - dimension：子维度类型。 **默认取值**： 子维度。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，需要指定的资源层级。 **约束限制**： 不涉及。 **取值范围**： - product：云产品类型。 - dimension：子维度类型。 **默认取值**： 子维度。 
      */
     public static final class ResourceLevelEnum {
 
@@ -189,7 +204,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警名称。 **约束限制**： 不涉及。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度[1，128]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则名称。 **约束限制**： 不涉及。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度1到128个字符。           **默认取值**： 不涉及。 
      * @return name
      */
     public String getName() {
@@ -206,7 +221,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警描述。     **约束限制**： 不涉及。 **取值范围**： 长度为[0,256]个字符。        **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则描述信息。     **约束限制**： 不涉及。 **取值范围**： 长度为0到256个字符。        **默认取值**： 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -223,7 +238,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。    **约束限制**： 不涉及。 **取值范围**： 格式为service.item；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度在 0 到 32个字符之间。        **默认取值**： 不涉及。 
+     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。    **约束限制**： 不涉及。 **取值范围**： 格式为service.item，如SYS.ECS（弹性云服务器）；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度在 0 到 32个字符之间。        **默认取值**： 不涉及。 
      * @return namespace
      */
     public String getNamespace() {
@@ -240,7 +255,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 资源分组ID     **约束限制**： 不涉及。  **取值范围**： 以rg开头，后跟22位由字母或数字组成的字符串。长度为[2,24]个字符。       **默认取值**： 不涉及。 
+     * **参数解释**： 资源分组ID，通过[[查询资源分组列表](https://support.huaweicloud.com/api-ces/ListResourceGroups.html)](tag:hc)[[查询资源分组列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ListResourceGroups.html)](tag:hk)[[查询资源分组列表](https://support.huaweicloud.com/eu/api-ces/ListResourceGroups.html)](tag:hws_eu)[[查询资源分组列表](ListResourceGroups.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)接口获取资源分组ID。 **约束限制**： 不涉及。  **取值范围**： 以rg开头，后跟22位由字母或数字组成的字符串。长度为2到24个字符。       **默认取值**： 不涉及。 
      * @return resourceGroupId
      */
     public String getResourceGroupId() {
@@ -273,7 +288,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 资源列表。 **约束限制**： 告警规则类型为全部资源、资源分组时，资源维度值传空；告警规则类型为指定资源时，资源维度值必填，可以同时指定监控多个资源。 最多可以指定1000个资源维度。 
+     * **参数解释**： 资源列表。 **约束限制**： - 告警规则类型为全部资源时，资源维度值传空。 - 告警规则类型为资源分组时，资源维度值必填。 - 告警规则类型为指定资源时，资源维度值必填，可以同时指定监控多个资源。最多可以指定1000个资源维度。 
      * @return resources
      */
     public List<List<Dimension>> getResources() {
@@ -306,7 +321,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警策略。 **约束限制**： 当alarm_template_id字段为空时必填，不为空时不填。最多包含50个策略，最少为0个。 
+     * **参数解释**： 告警策略。 **约束限制**： 当alarm_template_id字段为空时必填，不为空时不填。最多包含50个策略，最少为0个。当policies不为空时，policy中的必填项不能为空。 
      * @return policies
      */
     public List<AlarmRulePolicy> getPolicies() {
@@ -334,6 +349,23 @@ public class PostAlarmsReqV2 {
         this.type = type;
     }
 
+    public PostAlarmsReqV2 withRuleType(RuleType ruleType) {
+        this.ruleType = ruleType;
+        return this;
+    }
+
+    /**
+     * Get ruleType
+     * @return ruleType
+     */
+    public RuleType getRuleType() {
+        return ruleType;
+    }
+
+    public void setRuleType(RuleType ruleType) {
+        this.ruleType = ruleType;
+    }
+
     public PostAlarmsReqV2 withAlarmNotifications(List<Notification> alarmNotifications) {
         this.alarmNotifications = alarmNotifications;
         return this;
@@ -356,7 +388,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 触发告警时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 触发告警时，联系组/主题订阅的信息。 **约束限制**： 包含的通知信息的数量最多为10个，最少为0个，当notification_enabled字段为true时，该字段和ok_notifications至少其中一个字段不为0个。 
      * @return alarmNotifications
      */
     public List<Notification> getAlarmNotifications() {
@@ -389,7 +421,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警恢复时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 告警恢复时，联系组/主题订阅的信息。 **约束限制**： 包含的通知信息的数量最多为10个，最少为0个，当notification_enabled字段为true时，该字段和alarm_notifications至少其中一个字段不为0个。 
      * @return okNotifications
      */
     public List<Notification> getOkNotifications() {
@@ -406,7 +438,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警通知开启时间。如 00:00    **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知开启时间，如：00:00。 **约束限制**： 当notification_enabled字段为true时，该字段必填。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。           **默认取值**： 不涉及。 
      * @return notificationBeginTime
      */
     public String getNotificationBeginTime() {
@@ -423,7 +455,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警通知关闭时间。如 08:00  **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知关闭时间。如 08:00  **约束限制**： 当notification_enabled字段为true时，该字段必填。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。           **默认取值**： 不涉及。 
      * @return notificationEndTime
      */
     public String getNotificationEndTime() {
@@ -440,7 +472,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **约束限制**： 不涉及。 **取值范围**： 长度为[1,16]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **约束限制**： 不涉及。 **取值范围**： 长度为1到16个字符。           **默认取值**： 不涉及。 
      * @return effectiveTimezone
      */
     public String getEffectiveTimezone() {
@@ -457,7 +489,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 企业项目ID。     **约束限制**： 不涉及。 **取值范围**： 只能包含小写字母、数字、“-”。0 代表默认企业项目ID         **默认取值**： 不涉及。 
+     * **参数解释**： 企业项目ID。如何查询企业项目ID，请参考[[获取企业项目ID](https://support.huaweicloud.com/api-ces/ces_03_0061.html)](tag:hc)[[获取企业项目ID](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0061.html)](tag:hk)[[获取企业项目ID](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0061.html)](tag:hws_eu)[[获取企业项目ID](ces_03_0061.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。     **约束限制**： 不涉及。 **取值范围**： 只能包含小写字母、数字、“-”。0 代表默认企业项目ID。 **默认取值**： 不涉及。 
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -474,7 +506,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 是否开启告警规则。     **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警规则。     **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： false 
      * @return enabled
      */
     public Boolean getEnabled() {
@@ -485,13 +517,47 @@ public class PostAlarmsReqV2 {
         this.enabled = enabled;
     }
 
+    public PostAlarmsReqV2 withIgnoreInsufficientData(Boolean ignoreInsufficientData) {
+        this.ignoreInsufficientData = ignoreInsufficientData;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 指标无数据上报时无数据处理方法，是否忽略数据不足状态的告警（废弃字段，请使用新参数no_data_processing_mode）。 **约束限制**： 不涉及 **取值范围**： - true：忽略，不产生无数据告警。 - false：不忽略，产生无数据告警。 **默认取值**： false 
+     * @return ignoreInsufficientData
+     */
+    public Boolean getIgnoreInsufficientData() {
+        return ignoreInsufficientData;
+    }
+
+    public void setIgnoreInsufficientData(Boolean ignoreInsufficientData) {
+        this.ignoreInsufficientData = ignoreInsufficientData;
+    }
+
+    public PostAlarmsReqV2 withNoDataProcessingMode(NoDataProcessingMode noDataProcessingMode) {
+        this.noDataProcessingMode = noDataProcessingMode;
+        return this;
+    }
+
+    /**
+     * Get noDataProcessingMode
+     * @return noDataProcessingMode
+     */
+    public NoDataProcessingMode getNoDataProcessingMode() {
+        return noDataProcessingMode;
+    }
+
+    public void setNoDataProcessingMode(NoDataProcessingMode noDataProcessingMode) {
+        this.noDataProcessingMode = noDataProcessingMode;
+    }
+
     public PostAlarmsReqV2 withNotificationEnabled(Boolean notificationEnabled) {
         this.notificationEnabled = notificationEnabled;
         return this;
     }
 
     /**
-     * **参数解释**： 是否开启告警通知。说明：若notification_enabled为true，对应的alarm_notifications、ok_notifications至少有一个不能为空。    **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警通知。   **约束限制**： 若notification_enabled为true，对应的alarm_notifications、ok_notifications至少有一个不能为空。若notification_enabled为false，对应的alarm_notifications、ok_notifications都为空。  **取值范围**： - true：开启。 - false：关闭。 **默认取值**： true 
      * @return notificationEnabled
      */
     public Boolean getNotificationEnabled() {
@@ -508,7 +574,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： 告警规则关联告警模板ID     **约束限制**： 如果传了，告警规则关联的策略会和告警模板策略联动变化。 **取值范围**： 以at开头，只包含字母、数字，长度为[2,64]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则关联告警模板ID，通过[[查询告警模板列表](https://support.huaweicloud.com/api-ces/ListAlarmTemplates.html)](tag:hc)[[查询告警模板列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ListAlarmTemplates.html)](tag:hk)[[查询告警模板列表](https://support.huaweicloud.com/eu/api-ces/ListAlarmTemplates.html)](tag:hws_eu)[[查询告警模板列表](ListAlarmTemplates.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)接口获取告警模板ID。 **约束限制**： 如果传了，告警规则关联的策略会和告警模板策略联动变化。 **取值范围**： 以at开头，只包含字母、数字，长度为2到64个字符。          **默认取值**： 不涉及。 
      * @return alarmTemplateId
      */
     public String getAlarmTemplateId() {
@@ -558,7 +624,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，资源层级为云产品时，需要指明规则的云产品名称，一般由\"服务命名空间,服务首层维度名称\"组成，如\"SYS.ECS,instance_id\"。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,128]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，资源层级为云产品时，需要指明规则的云产品名称，一般由\"服务命名空间,服务首层维度名称\"组成，如\"SYS.ECS,instance_id\"。 **约束限制**： 不涉及。 **取值范围**： 长度为0到128个字符。 **默认取值**： 不涉及。 
      * @return productName
      */
     public String getProductName() {
@@ -575,7 +641,7 @@ public class PostAlarmsReqV2 {
     }
 
     /**
-     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，需要指定的资源层级。 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - product：云产品类型。 - dimension：子维度类型。 **默认取值**： 子维度。 
+     * **参数解释**： [天翼云、移动云不支持该字段。](tag:ctc,cmcc)创建告警规则，需要指定的资源层级。 **约束限制**： 不涉及。 **取值范围**： - product：云产品类型。 - dimension：子维度类型。 **默认取值**： 子维度。 
      * @return resourceLevel
      */
     public ResourceLevelEnum getResourceLevel() {
@@ -599,13 +665,16 @@ public class PostAlarmsReqV2 {
             && Objects.equals(this.namespace, that.namespace)
             && Objects.equals(this.resourceGroupId, that.resourceGroupId)
             && Objects.equals(this.resources, that.resources) && Objects.equals(this.policies, that.policies)
-            && Objects.equals(this.type, that.type) && Objects.equals(this.alarmNotifications, that.alarmNotifications)
+            && Objects.equals(this.type, that.type) && Objects.equals(this.ruleType, that.ruleType)
+            && Objects.equals(this.alarmNotifications, that.alarmNotifications)
             && Objects.equals(this.okNotifications, that.okNotifications)
             && Objects.equals(this.notificationBeginTime, that.notificationBeginTime)
             && Objects.equals(this.notificationEndTime, that.notificationEndTime)
             && Objects.equals(this.effectiveTimezone, that.effectiveTimezone)
             && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
             && Objects.equals(this.enabled, that.enabled)
+            && Objects.equals(this.ignoreInsufficientData, that.ignoreInsufficientData)
+            && Objects.equals(this.noDataProcessingMode, that.noDataProcessingMode)
             && Objects.equals(this.notificationEnabled, that.notificationEnabled)
             && Objects.equals(this.alarmTemplateId, that.alarmTemplateId) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.productName, that.productName)
@@ -621,6 +690,7 @@ public class PostAlarmsReqV2 {
             resources,
             policies,
             type,
+            ruleType,
             alarmNotifications,
             okNotifications,
             notificationBeginTime,
@@ -628,6 +698,8 @@ public class PostAlarmsReqV2 {
             effectiveTimezone,
             enterpriseProjectId,
             enabled,
+            ignoreInsufficientData,
+            noDataProcessingMode,
             notificationEnabled,
             alarmTemplateId,
             tags,
@@ -646,6 +718,7 @@ public class PostAlarmsReqV2 {
         sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
         sb.append("    policies: ").append(toIndentedString(policies)).append("\n");
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
+        sb.append("    ruleType: ").append(toIndentedString(ruleType)).append("\n");
         sb.append("    alarmNotifications: ").append(toIndentedString(alarmNotifications)).append("\n");
         sb.append("    okNotifications: ").append(toIndentedString(okNotifications)).append("\n");
         sb.append("    notificationBeginTime: ").append(toIndentedString(notificationBeginTime)).append("\n");
@@ -653,6 +726,8 @@ public class PostAlarmsReqV2 {
         sb.append("    effectiveTimezone: ").append(toIndentedString(effectiveTimezone)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
         sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+        sb.append("    ignoreInsufficientData: ").append(toIndentedString(ignoreInsufficientData)).append("\n");
+        sb.append("    noDataProcessingMode: ").append(toIndentedString(noDataProcessingMode)).append("\n");
         sb.append("    notificationEnabled: ").append(toIndentedString(notificationEnabled)).append("\n");
         sb.append("    alarmTemplateId: ").append(toIndentedString(alarmTemplateId)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");

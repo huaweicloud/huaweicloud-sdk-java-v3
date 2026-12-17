@@ -46,7 +46,7 @@ public class CreatePublicZoneReq {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     public CreatePublicZoneReq withName(String name) {
         this.name = name;
@@ -88,7 +88,7 @@ public class CreatePublicZoneReq {
     }
 
     /**
-     * **参数解释：** 域名类型。 **约束限制：** 不涉及。 **取值范围：** public：公网域名 **默认取值：** 不涉及。
+     * **参数解释：** 域名类型。 **约束限制：** 不涉及。 **取值范围：** - public：公网域名  **默认取值：** 不涉及。
      * @return zoneType
      */
     public String getZoneType() {
@@ -139,7 +139,7 @@ public class CreatePublicZoneReq {
     }
 
     /**
-     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
+     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -150,12 +150,12 @@ public class CreatePublicZoneReq {
         this.enterpriseProjectId = enterpriseProjectId;
     }
 
-    public CreatePublicZoneReq withTags(List<Tag> tags) {
+    public CreatePublicZoneReq withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public CreatePublicZoneReq addTagsItem(Tag tagsItem) {
+    public CreatePublicZoneReq addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -163,7 +163,7 @@ public class CreatePublicZoneReq {
         return this;
     }
 
-    public CreatePublicZoneReq withTags(Consumer<List<Tag>> tagsSetter) {
+    public CreatePublicZoneReq withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -172,14 +172,14 @@ public class CreatePublicZoneReq {
     }
 
     /**
-     * **参数解释：** 资源标签。 **取值范围：** 不涉及。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 最多可以添加20个标签。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 

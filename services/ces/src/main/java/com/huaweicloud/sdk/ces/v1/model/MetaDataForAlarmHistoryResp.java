@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * **参数解释** 查询告警历史返回的总条数。 
+ * **参数解释**： 查询告警历史返回的总条数。 
  */
 public class MetaDataForAlarmHistoryResp {
 
@@ -21,7 +21,7 @@ public class MetaDataForAlarmHistoryResp {
     }
 
     /**
-     * **参数解释** 查询告警历史返回的总条数。 **取值范围**： 不涉及。 
+     * **参数解释**： 查询告警历史返回的总条数。 **取值范围**： 不涉及 
      * minimum: 0
      * maximum: 99999999
      * @return total

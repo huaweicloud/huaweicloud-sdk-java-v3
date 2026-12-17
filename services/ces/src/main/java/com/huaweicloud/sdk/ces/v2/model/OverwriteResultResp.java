@@ -26,7 +26,7 @@ public class OverwriteResultResp {
     }
 
     /**
-     * **参数解释**：已覆盖的模板ID值。 **取值范围**：长度为[2,64]个字符。 
+     * **参数解释**： 已覆盖的模板ID值。 **取值范围**： 长度为2到64个字符。 
      * @return successIds
      */
     public String getSuccessIds() {
@@ -43,7 +43,7 @@ public class OverwriteResultResp {
     }
 
     /**
-     * **参数解释**：未覆盖的模板ID值。 **取值范围**：长度为[2,64]个字符。 
+     * **参数解释**： 未覆盖的模板ID值。 **取值范围**： 长度为2到64个字符。 
      * @return failedIds
      */
     public String getFailedIds() {

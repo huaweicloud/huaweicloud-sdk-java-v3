@@ -19,34 +19,24 @@ public class FrequencyControlRule {
     private String id;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "producer")
-
-    private Integer producer;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "name")
 
     private String name;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "url")
-
-    private String url;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "limit_num")
 
-    private String limitNum;
+    private Integer limitNum;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "limit_period")
 
-    private String limitPeriod;
+    private Integer limitPeriod;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "lock_time")
 
-    private String lockTime;
+    private Integer lockTime;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tag_type")
@@ -69,14 +59,9 @@ public class FrequencyControlRule {
     private ActionInfo action;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "mode")
-
-    private String mode;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "conditions")
 
-    private List<Condition> conditions = null;
+    private List<FrequencyControlCondition> conditions = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "unlock_num")
@@ -120,30 +105,13 @@ public class FrequencyControlRule {
         this.id = id;
     }
 
-    public FrequencyControlRule withProducer(Integer producer) {
-        this.producer = producer;
-        return this;
-    }
-
-    /**
-     * 判断是否是智能cc生成的规则
-     * @return producer
-     */
-    public Integer getProducer() {
-        return producer;
-    }
-
-    public void setProducer(Integer producer) {
-        this.producer = producer;
-    }
-
     public FrequencyControlRule withName(String name) {
         this.name = name;
         return this;
     }
 
     /**
-     * 规则名称
+     * 规则名称。
      * @return name
      */
     public String getName() {
@@ -154,71 +122,60 @@ public class FrequencyControlRule {
         this.name = name;
     }
 
-    public FrequencyControlRule withUrl(String url) {
-        this.url = url;
-        return this;
-    }
-
-    /**
-     * 规则应用的url
-     * @return url
-     */
-    public String getUrl() {
-        return url;
-    }
-
-    public void setUrl(String url) {
-        this.url = url;
-    }
-
-    public FrequencyControlRule withLimitNum(String limitNum) {
+    public FrequencyControlRule withLimitNum(Integer limitNum) {
         this.limitNum = limitNum;
         return this;
     }
 
     /**
-     * 限速频率，单位为次，范围为1~2147483647
+     * 限制频率。
+     * minimum: 1
+     * maximum: 2147483647
      * @return limitNum
      */
-    public String getLimitNum() {
+    public Integer getLimitNum() {
         return limitNum;
     }
 
-    public void setLimitNum(String limitNum) {
+    public void setLimitNum(Integer limitNum) {
         this.limitNum = limitNum;
     }
 
-    public FrequencyControlRule withLimitPeriod(String limitPeriod) {
+    public FrequencyControlRule withLimitPeriod(Integer limitPeriod) {
         this.limitPeriod = limitPeriod;
         return this;
     }
 
     /**
-     * 限速周期，单位为秒，范围1~3600
+     * 限速周期。
+     * minimum: 1
+     * maximum: 3600
      * @return limitPeriod
      */
-    public String getLimitPeriod() {
+    public Integer getLimitPeriod() {
         return limitPeriod;
     }
 
-    public void setLimitPeriod(String limitPeriod) {
+    public void setLimitPeriod(Integer limitPeriod) {
         this.limitPeriod = limitPeriod;
     }
 
-    public FrequencyControlRule withLockTime(String lockTime) {
+    public FrequencyControlRule withLockTime(Integer lockTime) {
         this.lockTime = lockTime;
         return this;
     }
 
     /**
-     * 阻断时间，单位为秒，范围为0~65535
+     * 阻断时长。
+     * minimum: 0
+     * maximum: 65535
      * @return lockTime
      */
-    public String getLockTime() {
+    public Integer getLockTime() {
         return lockTime;
     }
 
-    public void setLockTime(String lockTime) {
+    public void setLockTime(Integer lockTime) {
         this.lockTime = lockTime;
     }
 
@@ -228,7 +185,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 限速模式：ip、cookie、header、other、policy、domain、url。 源限速：ip：IP限速，根据IP区分单个Web访问者。cookie：用户限速，根据Cookie键值区分单个Web访问者。header：用户限速，根据Header区分单个Web访问者。other：根据Referer（自定义请求访问的来源）字段区分单个Web访问者。-目的限速：policy: 策略限速、domain: 域名限速、url: url限速
+     * 限速模式：源限速、目的限速。 源限速： - ip：IP限速，根据IP区分单个Web访问者。 - cookie：用户限速，根据Cookie键值区分单个Web访问者。 - header：用户限速，根据Header区分单个Web访问者。 - other：根据Referer（自定义请求访问的来源）字段区分单个Web访问者。  目的限速： - policy：策略限速。 - domain：域名限速。 - url：url限速。
      * @return tagType
      */
     public String getTagType() {
@@ -245,7 +202,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 用户标识，当限速模式为用户限速(cookie或header)时
+     * 用户标识，当限速模式为用户限速（cookie或header）时。 选择cookie时，为cookie字段名。 选择header时，为需要防护的自定义HTTP首部。
      * @return tagIndex
      */
     public String getTagIndex() {
@@ -308,29 +265,12 @@ public class FrequencyControlRule {
         this.action = action;
     }
 
-    public FrequencyControlRule withMode(String mode) {
-        this.mode = mode;
-        return this;
-    }
-
-    /**
-     * cc规则防护模式，0：标准(老版本)，只支持对域名的防护路径做限制。1：高级(新版本)，支持对路径、IP、Cookie、Header、Params字段做限制。修改CC规则时必须传mode
-     * @return mode
-     */
-    public String getMode() {
-        return mode;
-    }
-
-    public void setMode(String mode) {
-        this.mode = mode;
-    }
-
-    public FrequencyControlRule withConditions(List<Condition> conditions) {
+    public FrequencyControlRule withConditions(List<FrequencyControlCondition> conditions) {
         this.conditions = conditions;
         return this;
     }
 
-    public FrequencyControlRule addConditionsItem(Condition conditionsItem) {
+    public FrequencyControlRule addConditionsItem(FrequencyControlCondition conditionsItem) {
         if (this.conditions == null) {
             this.conditions = new ArrayList<>();
         }
@@ -338,7 +278,7 @@ public class FrequencyControlRule {
         return this;
     }
 
-    public FrequencyControlRule withConditions(Consumer<List<Condition>> conditionsSetter) {
+    public FrequencyControlRule withConditions(Consumer<List<FrequencyControlCondition>> conditionsSetter) {
         if (this.conditions == null) {
             this.conditions = new ArrayList<>();
         }
@@ -347,14 +287,14 @@ public class FrequencyControlRule {
     }
 
     /**
-     * cc规则防护规则限速条件
+     * 限速条件。
      * @return conditions
      */
-    public List<Condition> getConditions() {
+    public List<FrequencyControlCondition> getConditions() {
         return conditions;
     }
 
-    public void setConditions(List<Condition> conditions) {
+    public void setConditions(List<FrequencyControlCondition> conditions) {
         this.conditions = conditions;
     }
 
@@ -364,9 +304,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 放行频率，单位为次，范围为0~2147483647
-     * minimum: 0
-     * maximum: 2147483647
+     * 放行频率。
      * @return unlockNum
      */
     public Integer getUnlockNum() {
@@ -383,7 +321,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 域名聚合统计
+     * 域名聚合统计。
      * @return domainAggregation
      */
     public Boolean getDomainAggregation() {
@@ -400,7 +338,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 全局计数
+     * 全局计数。
      * @return regionAggregation
      */
     public Boolean getRegionAggregation() {
@@ -417,7 +355,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 锁定验证时间
+     * 锁定验证。
      * minimum: 0
      * maximum: 3600
      * @return captchaLockTime
@@ -436,7 +374,7 @@ public class FrequencyControlRule {
     }
 
     /**
-     * 是否灰度生效
+     * 是否灰度生效。 - false：立即生效。
      * @return grayscaleTime
      */
     public Boolean getGrayscaleTime() {
@@ -456,13 +394,12 @@ public class FrequencyControlRule {
             return false;
         }
         FrequencyControlRule that = (FrequencyControlRule) obj;
-        return Objects.equals(this.id, that.id) && Objects.equals(this.producer, that.producer)
-            && Objects.equals(this.name, that.name) && Objects.equals(this.url, that.url)
+        return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
             && Objects.equals(this.limitNum, that.limitNum) && Objects.equals(this.limitPeriod, that.limitPeriod)
             && Objects.equals(this.lockTime, that.lockTime) && Objects.equals(this.tagType, that.tagType)
             && Objects.equals(this.tagIndex, that.tagIndex) && Objects.equals(this.tagCondition, that.tagCondition)
-            && Objects.equals(this.action, that.action) && Objects.equals(this.mode, that.mode)
-            && Objects.equals(this.conditions, that.conditions) && Objects.equals(this.unlockNum, that.unlockNum)
+            && Objects.equals(this.action, that.action) && Objects.equals(this.conditions, that.conditions)
+            && Objects.equals(this.unlockNum, that.unlockNum)
             && Objects.equals(this.domainAggregation, that.domainAggregation)
             && Objects.equals(this.regionAggregation, that.regionAggregation)
             && Objects.equals(this.captchaLockTime, that.captchaLockTime)
@@ -472,9 +409,7 @@ public class FrequencyControlRule {
     @Override
     public int hashCode() {
         return Objects.hash(id,
-            producer,
             name,
-            url,
             limitNum,
             limitPeriod,
             lockTime,
@@ -482,7 +417,6 @@ public class FrequencyControlRule {
             tagIndex,
             tagCondition,
             action,
-            mode,
             conditions,
             unlockNum,
             domainAggregation,
@@ -496,9 +430,7 @@ public class FrequencyControlRule {
         StringBuilder sb = new StringBuilder();
         sb.append("class FrequencyControlRule {\n");
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
-        sb.append("    producer: ").append(toIndentedString(producer)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
-        sb.append("    url: ").append(toIndentedString(url)).append("\n");
         sb.append("    limitNum: ").append(toIndentedString(limitNum)).append("\n");
         sb.append("    limitPeriod: ").append(toIndentedString(limitPeriod)).append("\n");
         sb.append("    lockTime: ").append(toIndentedString(lockTime)).append("\n");
@@ -506,7 +438,6 @@ public class FrequencyControlRule {
         sb.append("    tagIndex: ").append(toIndentedString(tagIndex)).append("\n");
         sb.append("    tagCondition: ").append(toIndentedString(tagCondition)).append("\n");
         sb.append("    action: ").append(toIndentedString(action)).append("\n");
-        sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
         sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
         sb.append("    unlockNum: ").append(toIndentedString(unlockNum)).append("\n");
         sb.append("    domainAggregation: ").append(toIndentedString(domainAggregation)).append("\n");

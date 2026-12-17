@@ -176,7 +176,7 @@ public class UpdateV2TenantImageVersionResponse extends SdkResponse {
     private V2ImageSnapshotInfo imageSnapshot;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "X-request-id")
+    @JsonProperty(value = "X-Request-Id")
 
     private String xRequestId;
 
@@ -521,7 +521,7 @@ public class UpdateV2TenantImageVersionResponse extends SdkResponse {
      * @return xRequestId
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "X-request-id")
+    @JsonProperty(value = "X-Request-Id")
     public String getXRequestId() {
         return xRequestId;
     }

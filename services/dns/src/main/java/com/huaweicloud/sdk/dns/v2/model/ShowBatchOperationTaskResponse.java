@@ -106,7 +106,7 @@ public class ShowBatchOperationTaskResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 任务的创建时间。 格式：yyyy-MM-dd HH:mm:ss。 **取值范围：** 不涉及。
+     * **参数解释：** 任务的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -174,7 +174,7 @@ public class ShowBatchOperationTaskResponse extends SdkResponse {
     }
 
     /**
-     * 批量操作任务列表。
+     * **参数解释：** 批量操作任务中失败条目的列表。 该字段为数组，每个元素为一条批量操作失败的错误条目。
      * @return errorItems
      */
     public List<ShowBatchOperationTaskErrorItem> getErrorItems() {

@@ -29,6 +29,11 @@ public class ListAuraStatementRecordsResponse extends SdkResponse {
 
     private List<StatementRecord> records = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+
+    private String xRequestId;
+
     public ListAuraStatementRecordsResponse withCurrentCount(Integer currentCount) {
         this.currentCount = currentCount;
         return this;
@@ -98,6 +103,25 @@ public class ListAuraStatementRecordsResponse extends SdkResponse {
         this.records = records;
     }
 
+    public ListAuraStatementRecordsResponse withXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+        return this;
+    }
+
+    /**
+     * Get xRequestId
+     * @return xRequestId
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+    public String getXRequestId() {
+        return xRequestId;
+    }
+
+    public void setXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -108,12 +132,12 @@ public class ListAuraStatementRecordsResponse extends SdkResponse {
         }
         ListAuraStatementRecordsResponse that = (ListAuraStatementRecordsResponse) obj;
         return Objects.equals(this.currentCount, that.currentCount) && Objects.equals(this.nextMarker, that.nextMarker)
-            && Objects.equals(this.records, that.records);
+            && Objects.equals(this.records, that.records) && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(currentCount, nextMarker, records);
+        return Objects.hash(currentCount, nextMarker, records, xRequestId);
     }
 
     @Override
@@ -123,6 +147,7 @@ public class ListAuraStatementRecordsResponse extends SdkResponse {
         sb.append("    currentCount: ").append(toIndentedString(currentCount)).append("\n");
         sb.append("    nextMarker: ").append(toIndentedString(nextMarker)).append("\n");
         sb.append("    records: ").append(toIndentedString(records)).append("\n");
+        sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

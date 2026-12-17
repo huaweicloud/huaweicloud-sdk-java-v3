@@ -30,7 +30,7 @@ public class ListFrequencyControlRuleResponse extends SdkResponse {
     }
 
     /**
-     * total
+     * 总数。
      * @return total
      */
     public Integer getTotal() {
@@ -63,7 +63,7 @@ public class ListFrequencyControlRuleResponse extends SdkResponse {
     }
 
     /**
-     * items
+     * 项目。
      * @return items
      */
     public List<FrequencyControlRule> getItems() {

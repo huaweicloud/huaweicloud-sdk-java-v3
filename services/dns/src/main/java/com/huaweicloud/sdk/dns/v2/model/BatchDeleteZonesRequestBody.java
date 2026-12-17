@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * BatchDeleteZonesRequestBody
+ * **参数解释：** 批量删除域名请求，包含待删除域名的类型及域名ID列表。 **约束限制：** 不涉及。
  */
 public class BatchDeleteZonesRequestBody {
 
@@ -62,7 +62,7 @@ public class BatchDeleteZonesRequestBody {
     }
 
     /**
-     * **参数解释：** 待删除域名ID列表。 **约束限制：** 最多支持50个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 待删除域名ID列表。该字段为字符串数组，每个元素为一个域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 最多支持50个。
      * @return zoneIds
      */
     public List<String> getZoneIds() {

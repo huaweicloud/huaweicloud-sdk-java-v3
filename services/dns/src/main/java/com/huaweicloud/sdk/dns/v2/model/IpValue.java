@@ -21,7 +21,7 @@ public class IpValue {
     }
 
     /**
-     * IP地址信息。
+     * **参数解释：** IP地址信息。 **取值范围：** 不涉及。
      * @return ip
      */
     public String getIp() {

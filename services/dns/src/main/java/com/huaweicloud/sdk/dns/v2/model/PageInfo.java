@@ -65,7 +65,7 @@ public class PageInfo {
     }
 
     /**
-     * **参数解释：** 页面数量。 **取值范围：** 不涉及。
+     * **参数解释：** 当前页返回的资源数量。 **取值范围：** 不涉及。
      * @return currentCount
      */
     public Integer getCurrentCount() {

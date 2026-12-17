@@ -21,7 +21,7 @@ public class CombResourceName {
     private String resourceName;
 
     /**
-     * **参数解释** 实例操作符，含义是真实资源的名称与资源名称条件值的运算关系。 **约束限制** 不涉及 **取值范围** - include: 表示包含 - prefix: 表示前缀 - suffix: 表示后缀 - notInclude: 表示不包含 - equal: 表示相等 **默认取值** 不涉及 
+     * **参数解释**： 实例操作符，含义是真实资源的名称与资源名称条件值的运算关系。 **约束限制**： 不涉及。 **取值范围**： - include：表示包含。 - prefix：表示前缀。 - suffix：表示后缀。 - notInclude：表示不包含。 - equal：表示相等。 **默认取值**： 不涉及。 
      */
     public static final class OperatorEnum {
 
@@ -124,7 +124,7 @@ public class CombResourceName {
     }
 
     /**
-     * **参数解释** 资源名称条件值 **约束限制** 不涉及 **取值范围** 长度[1,128]个字符 **默认取值** 不涉及 
+     * **参数解释**： 资源名称条件值。 **约束限制**： 不涉及。 **取值范围**： 长度1到128个字符。 **默认取值**： 不涉及。 
      * @return resourceName
      */
     public String getResourceName() {
@@ -141,7 +141,7 @@ public class CombResourceName {
     }
 
     /**
-     * **参数解释** 实例操作符，含义是真实资源的名称与资源名称条件值的运算关系。 **约束限制** 不涉及 **取值范围** - include: 表示包含 - prefix: 表示前缀 - suffix: 表示后缀 - notInclude: 表示不包含 - equal: 表示相等 **默认取值** 不涉及 
+     * **参数解释**： 实例操作符，含义是真实资源的名称与资源名称条件值的运算关系。 **约束限制**： 不涉及。 **取值范围**： - include：表示包含。 - prefix：表示前缀。 - suffix：表示后缀。 - notInclude：表示不包含。 - equal：表示相等。 **默认取值**： 不涉及。 
      * @return operator
      */
     public OperatorEnum getOperator() {
@@ -158,7 +158,7 @@ public class CombResourceName {
     }
 
     /**
-     * **参数解释** 资源名称忽略大小写 **约束限制** 不涉及 **取值范围** - true: 名称忽略大小写 - false: 名称不忽略大小写 **默认取值** false 
+     * **参数解释**： 资源名称忽略大小写。 **约束限制**： 不涉及。 **取值范围**： - true: 名称忽略大小写。 - false: 名称不忽略大小写。 **默认取值**： false 
      * @return resourceNameIsIgnoreCase
      */
     public Boolean getResourceNameIsIgnoreCase() {

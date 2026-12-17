@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * UpdatePtrRequestBody
+ * **参数解释：** 修改反向解析记录请求，包含弹性公网IP及待修改的解析记录值等信息。 **约束限制：** 不涉及。
  */
 public class UpdatePtrRequestBody {
 
@@ -50,7 +50,7 @@ public class UpdatePtrRequestBody {
     }
 
     /**
-     * 反向解析记录对应的域名列表，最大个数不超过10个。
+     * **参数解释：** 反向解析记录对应的域名列表。 该字段为字符串数组，每个元素为一个反向解析记录的域名。 **约束限制：** 最大个数不超过10个。
      * @return ptrdnames
      */
     public List<String> getPtrdnames() {
@@ -67,7 +67,7 @@ public class UpdatePtrRequestBody {
     }
 
     /**
-     * 对反向解析记录的描述。
+     * **参数解释：** 对反向解析记录的描述。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -84,7 +84,7 @@ public class UpdatePtrRequestBody {
     }
 
     /**
-     * 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。取值范围：1～2147483647
+     * **参数解释：** 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 **约束限制：** 不涉及。 **取值范围：** 1~2147483647。 **默认取值：** 不涉及。
      * @return ttl
      */
     public Integer getTtl() {

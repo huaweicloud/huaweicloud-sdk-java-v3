@@ -11,12 +11,12 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * **参数解释** 看板相关拓展信息 
+ * **参数解释**： 看板相关拓展信息 
  */
 public class ExtendInfoResp {
 
     /**
-     * **参数解释** 表示指标聚合方式 **取值范围** 枚举值： - average 平均值 - min 最小值 - max 最大值 - sum 求和值 
+     * **参数解释**： 表示指标聚合方式。 **取值范围**： - average：平均值 - min：最小值 - max：最大值 - sum：求和值 
      */
     public static final class FilterEnum {
 
@@ -108,7 +108,7 @@ public class ExtendInfoResp {
     private String period;
 
     /**
-     * **参数解释** 展示时间 **取值范围** 枚举值： - 0 自定义时间 - 5 5分钟 - 15 15分钟 - 30 30分钟 - 60 1小时 - 120 2小时 - 180 3小时 - 720 12小时 - 1440 24小时 - 10080 7天 - 43200 30天 
+     * **参数解释**： 展示时间。 **取值范围**： - 0：自定义时间 - 5：5分钟 - 15：15分钟 - 30：30分钟 - 60：1小时 - 120：2小时 - 180：3小时 - 720：12小时 - 1440：24小时 - 10080：7天 - 43200：30天 
      */
     public static final class DisplayTimeEnum {
 
@@ -237,7 +237,7 @@ public class ExtendInfoResp {
     private DisplayTimeEnum displayTime;
 
     /**
-     * **参数解释** 刷新时间 **取值范围** 枚举值： - 0 不刷新 - 10 10秒 - 60 1分钟 - 300 5分钟 - 1200 20分钟 
+     * **参数解释**： 刷新时间。 **取值范围**： - 0：不刷新 - 10：10秒 - 60：1分钟 - 300：5分钟 - 1200：20分钟 
      */
     public static final class RefreshTimeEnum {
 
@@ -350,7 +350,7 @@ public class ExtendInfoResp {
     private Boolean enableScreenAutoPlay;
 
     /**
-     * **参数解释**  监控大屏自动切换时间间隔  **取值范围**  枚举值：  - 10000 10秒  - 30000 30秒  - 60000 1分钟 
+     * **参数解释**： 监控大屏自动切换时间间隔。 **取值范围**： - 10000：10秒 - 30000：30秒 - 60000：1分钟 
      */
     public static final class TimeIntervalEnum {
 
@@ -446,7 +446,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 表示指标聚合方式 **取值范围** 枚举值： - average 平均值 - min 最小值 - max 最大值 - sum 求和值 
+     * **参数解释**： 表示指标聚合方式。 **取值范围**： - average：平均值 - min：最小值 - max：最大值 - sum：求和值 
      * @return filter
      */
     public FilterEnum getFilter() {
@@ -463,7 +463,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 表示指标聚合周期 **取值范围** - 1 原始值 - 60 一分钟 - 300 5分钟 - 1200 20分钟 - 3600 1小时 - 14400 4小时 - 86400 1天 
+     * **参数解释**： 表示指标聚合周期。 **取值范围**： - 1：原始值 - 60：一分钟 - 300：5分钟 - 1200：20分钟 - 3600：1小时 - 14400：4小时 - 86400：1天 
      * @return period
      */
     public String getPeriod() {
@@ -480,7 +480,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 展示时间 **取值范围** 枚举值： - 0 自定义时间 - 5 5分钟 - 15 15分钟 - 30 30分钟 - 60 1小时 - 120 2小时 - 180 3小时 - 720 12小时 - 1440 24小时 - 10080 7天 - 43200 30天 
+     * **参数解释**： 展示时间。 **取值范围**： - 0：自定义时间 - 5：5分钟 - 15：15分钟 - 30：30分钟 - 60：1小时 - 120：2小时 - 180：3小时 - 720：12小时 - 1440：24小时 - 10080：7天 - 43200：30天 
      * @return displayTime
      */
     public DisplayTimeEnum getDisplayTime() {
@@ -497,7 +497,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 刷新时间 **取值范围** 枚举值： - 0 不刷新 - 10 10秒 - 60 1分钟 - 300 5分钟 - 1200 20分钟 
+     * **参数解释**： 刷新时间。 **取值范围**： - 0：不刷新 - 10：10秒 - 60：1分钟 - 300：5分钟 - 1200：20分钟 
      * @return refreshTime
      */
     public RefreshTimeEnum getRefreshTime() {
@@ -514,7 +514,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 开始时间 **取值范围** 时间戳取值为[0,9999999999999] 
+     * **参数解释**： 开始时间。 **取值范围**： 时间戳取值为0到9999999999999。 
      * minimum: 0
      * maximum: 9999999999999
      * @return from
@@ -533,7 +533,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 结束时间 **取值范围** 时间戳取值为[0,9999999999999] 
+     * **参数解释**： 结束时间。 **取值范围**： 时间戳取值为0到9999999999999。 
      * minimum: 0
      * maximum: 9999999999999
      * @return to
@@ -552,7 +552,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 监控大屏背景颜色 **取值范围** 背景颜色长度最长为100个字符 
+     * **参数解释**： 监控大屏背景颜色。 **取值范围**： 背景颜色长度最长为100个字符。 
      * @return screenColor
      */
     public String getScreenColor() {
@@ -569,7 +569,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 监控大屏是否自动切换 **取值范围** - true 是 - false 否 
+     * **参数解释**： 监控大屏是否自动切换。 **取值范围**： - true：是 - false：否 
      * @return enableScreenAutoPlay
      */
     public Boolean getEnableScreenAutoPlay() {
@@ -586,7 +586,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释**  监控大屏自动切换时间间隔  **取值范围**  枚举值：  - 10000 10秒  - 30000 30秒  - 60000 1分钟 
+     * **参数解释**： 监控大屏自动切换时间间隔。 **取值范围**： - 10000：10秒 - 30000：30秒 - 60000：1分钟 
      * @return timeInterval
      */
     public TimeIntervalEnum getTimeInterval() {
@@ -603,7 +603,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 是否开启图例 **取值范围** - true 是 - false 否 
+     * **参数解释**： 是否开启图例。 **取值范围**： - true：是 - false：否 
      * @return enableLegend
      */
     public Boolean getEnableLegend() {
@@ -620,7 +620,7 @@ public class ExtendInfoResp {
     }
 
     /**
-     * **参数解释** 大屏展示视图数量 **取值范围** 视图数量为[0,65535] 
+     * **参数解释**： 大屏展示视图数量。 **取值范围**： 视图数量为0到65535。 
      * minimum: 0
      * maximum: 65535
      * @return fullScreenWidgetNum

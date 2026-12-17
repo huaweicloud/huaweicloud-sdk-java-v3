@@ -94,7 +94,7 @@ public class ShowBatchCreateRecordSetsTaskResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 任务的创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 任务的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -111,7 +111,7 @@ public class ShowBatchCreateRecordSetsTaskResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 任务的更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 任务的更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {
@@ -198,7 +198,7 @@ public class ShowBatchCreateRecordSetsTaskResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记录集创建失败的条目。 **取值范围：** 不涉及。
+     * **参数解释：** 记录集创建失败的条目。 该字段为数组，每个元素包含创建失败的记录集、错误码及错误信息等。
      * @return errorItems
      */
     public List<ShowBatchCreateRecordSetsTaskErrorItem> getErrorItems() {

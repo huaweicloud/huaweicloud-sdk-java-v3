@@ -24,6 +24,11 @@ public class ListAuraDataframeJobResponse extends SdkResponse {
 
     private Integer total;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+
+    private String xRequestId;
+
     public ListAuraDataframeJobResponse withJobList(List<ShowDataframeJobResp> jobList) {
         this.jobList = jobList;
         return this;
@@ -74,6 +79,25 @@ public class ListAuraDataframeJobResponse extends SdkResponse {
         this.total = total;
     }
 
+    public ListAuraDataframeJobResponse withXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+        return this;
+    }
+
+    /**
+     * Get xRequestId
+     * @return xRequestId
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+    public String getXRequestId() {
+        return xRequestId;
+    }
+
+    public void setXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -83,12 +107,13 @@ public class ListAuraDataframeJobResponse extends SdkResponse {
             return false;
         }
         ListAuraDataframeJobResponse that = (ListAuraDataframeJobResponse) obj;
-        return Objects.equals(this.jobList, that.jobList) && Objects.equals(this.total, that.total);
+        return Objects.equals(this.jobList, that.jobList) && Objects.equals(this.total, that.total)
+            && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(jobList, total);
+        return Objects.hash(jobList, total, xRequestId);
     }
 
     @Override
@@ -97,6 +122,7 @@ public class ListAuraDataframeJobResponse extends SdkResponse {
         sb.append("class ListAuraDataframeJobResponse {\n");
         sb.append("    jobList: ").append(toIndentedString(jobList)).append("\n");
         sb.append("    total: ").append(toIndentedString(total)).append("\n");
+        sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

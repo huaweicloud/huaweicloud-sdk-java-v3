@@ -40,6 +40,11 @@ public class CentralNetworkErInstance {
 
     private String siteCode;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "state")
+
+    private CentralNetworkErInstanceStateEnum state;
+
     public CentralNetworkErInstance withId(String id) {
         this.id = id;
         return this;
@@ -144,6 +149,23 @@ public class CentralNetworkErInstance {
         this.siteCode = siteCode;
     }
 
+    public CentralNetworkErInstance withState(CentralNetworkErInstanceStateEnum state) {
+        this.state = state;
+        return this;
+    }
+
+    /**
+     * Get state
+     * @return state
+     */
+    public CentralNetworkErInstanceStateEnum getState() {
+        return state;
+    }
+
+    public void setState(CentralNetworkErInstanceStateEnum state) {
+        this.state = state;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -155,12 +177,13 @@ public class CentralNetworkErInstance {
         CentralNetworkErInstance that = (CentralNetworkErInstance) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.enterpriseRouterId, that.enterpriseRouterId)
             && Objects.equals(this.projectId, that.projectId) && Objects.equals(this.regionId, that.regionId)
-            && Objects.equals(this.asn, that.asn) && Objects.equals(this.siteCode, that.siteCode);
+            && Objects.equals(this.asn, that.asn) && Objects.equals(this.siteCode, that.siteCode)
+            && Objects.equals(this.state, that.state);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, enterpriseRouterId, projectId, regionId, asn, siteCode);
+        return Objects.hash(id, enterpriseRouterId, projectId, regionId, asn, siteCode, state);
     }
 
     @Override
@@ -173,6 +196,7 @@ public class CentralNetworkErInstance {
         sb.append("    regionId: ").append(toIndentedString(regionId)).append("\n");
         sb.append("    asn: ").append(toIndentedString(asn)).append("\n");
         sb.append("    siteCode: ").append(toIndentedString(siteCode)).append("\n");
+        sb.append("    state: ").append(toIndentedString(state)).append("\n");
         sb.append("}");
         return sb.toString();
     }

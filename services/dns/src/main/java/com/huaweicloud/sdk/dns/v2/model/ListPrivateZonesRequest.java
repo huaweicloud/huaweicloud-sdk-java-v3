@@ -75,13 +75,18 @@ public class ListPrivateZonesRequest {
 
     private String routerId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "shared_status")
+
+    private String sharedStatus;
+
     public ListPrivateZonesRequest withType(String type) {
         this.type = type;
         return this;
     }
 
     /**
-     * **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** private：内网域名 **默认取值：** 不涉及。
+     * **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** - private：内网域名  **默认取值：** 不涉及。
      * @return type
      */
     public String getType() {
@@ -115,7 +120,7 @@ public class ListPrivateZonesRequest {
     }
 
     /**
-     * **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return marker
      */
     public String getMarker() {
@@ -149,7 +154,7 @@ public class ListPrivateZonesRequest {
     }
 
     /**
-     * **参数解释：** 内网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&ast;开头时，则按照&ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * **参数解释：** 内网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&ast;开头时，则按照&ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return tags
      */
     public String getTags() {
@@ -183,7 +188,7 @@ public class ListPrivateZonesRequest {
     }
 
     /**
-     * **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -268,7 +273,7 @@ public class ListPrivateZonesRequest {
     }
 
     /**
-     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **约束限制：** 不涉及。             **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
+     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -285,7 +290,7 @@ public class ListPrivateZonesRequest {
     }
 
     /**
-     * **参数解释：** 关联VPC的ID。  **约束限制：** 不涉及。             **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 关联VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return routerId
      */
     public String getRouterId() {
@@ -294,6 +299,23 @@ public class ListPrivateZonesRequest {
 
     public void setRouterId(String routerId) {
         this.routerId = routerId;
+    }
+
+    public ListPrivateZonesRequest withSharedStatus(String sharedStatus) {
+        this.sharedStatus = sharedStatus;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 查询共享状态的过滤条件，用于按资源归属筛选内网域名。 **约束限制：** - 当该参数传空或不传时，默认查询本账号创建的内网域名。 - 使用该参数可查询共享的内网域名列表或与ID（id）参数配合使用查询具体的内网域名。 - 使用该参数过滤时，仅支持以limit和marker参数进行分页查询。  **取值范围：** - sharedwithme：查询其他账号共享给本账号的内网域名。  **默认取值：** 不涉及。
+     * @return sharedStatus
+     */
+    public String getSharedStatus() {
+        return sharedStatus;
+    }
+
+    public void setSharedStatus(String sharedStatus) {
+        this.sharedStatus = sharedStatus;
     }
 
     @Override
@@ -312,7 +334,7 @@ public class ListPrivateZonesRequest {
             && Objects.equals(this.searchMode, that.searchMode) && Objects.equals(this.sortKey, that.sortKey)
             && Objects.equals(this.sortDir, that.sortDir)
             && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
-            && Objects.equals(this.routerId, that.routerId);
+            && Objects.equals(this.routerId, that.routerId) && Objects.equals(this.sharedStatus, that.sharedStatus);
     }
 
     @Override
@@ -329,7 +351,8 @@ public class ListPrivateZonesRequest {
             sortKey,
             sortDir,
             enterpriseProjectId,
-            routerId);
+            routerId,
+            sharedStatus);
     }
 
     @Override
@@ -349,6 +372,7 @@ public class ListPrivateZonesRequest {
         sb.append("    sortDir: ").append(toIndentedString(sortDir)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
         sb.append("    routerId: ").append(toIndentedString(routerId)).append("\n");
+        sb.append("    sharedStatus: ").append(toIndentedString(sharedStatus)).append("\n");
         sb.append("}");
         return sb.toString();
     }

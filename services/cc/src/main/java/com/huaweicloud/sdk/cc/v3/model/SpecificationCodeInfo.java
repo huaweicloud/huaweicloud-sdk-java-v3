@@ -26,9 +26,9 @@ public class SpecificationCodeInfo {
     private Long maxBandwidth;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "mim_bandwidth")
+    @JsonProperty(value = "min_bandwidth")
 
-    private Long mimBandwidth;
+    private Long minBandwidth;
 
     public SpecificationCodeInfo withSpecCode(String specCode) {
         this.specCode = specCode;
@@ -83,8 +83,8 @@ public class SpecificationCodeInfo {
         this.maxBandwidth = maxBandwidth;
     }
 
-    public SpecificationCodeInfo withMimBandwidth(Long mimBandwidth) {
-        this.mimBandwidth = mimBandwidth;
+    public SpecificationCodeInfo withMinBandwidth(Long minBandwidth) {
+        this.minBandwidth = minBandwidth;
         return this;
     }
 
@@ -92,14 +92,14 @@ public class SpecificationCodeInfo {
      * 最小带宽。
      * minimum: 0
      * maximum: 200000
-     * @return mimBandwidth
+     * @return minBandwidth
      */
-    public Long getMimBandwidth() {
-        return mimBandwidth;
+    public Long getMinBandwidth() {
+        return minBandwidth;
     }
 
-    public void setMimBandwidth(Long mimBandwidth) {
-        this.mimBandwidth = mimBandwidth;
+    public void setMinBandwidth(Long minBandwidth) {
+        this.minBandwidth = minBandwidth;
     }
 
     @Override
@@ -113,12 +113,12 @@ public class SpecificationCodeInfo {
         SpecificationCodeInfo that = (SpecificationCodeInfo) obj;
         return Objects.equals(this.specCode, that.specCode) && Objects.equals(this.billingMode, that.billingMode)
             && Objects.equals(this.maxBandwidth, that.maxBandwidth)
-            && Objects.equals(this.mimBandwidth, that.mimBandwidth);
+            && Objects.equals(this.minBandwidth, that.minBandwidth);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(specCode, billingMode, maxBandwidth, mimBandwidth);
+        return Objects.hash(specCode, billingMode, maxBandwidth, minBandwidth);
     }
 
     @Override
@@ -128,7 +128,7 @@ public class SpecificationCodeInfo {
         sb.append("    specCode: ").append(toIndentedString(specCode)).append("\n");
         sb.append("    billingMode: ").append(toIndentedString(billingMode)).append("\n");
         sb.append("    maxBandwidth: ").append(toIndentedString(maxBandwidth)).append("\n");
-        sb.append("    mimBandwidth: ").append(toIndentedString(mimBandwidth)).append("\n");
+        sb.append("    minBandwidth: ").append(toIndentedString(minBandwidth)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -74,6 +74,11 @@ public class Workload {
     private WorkloadResourceRequirement resourceRequirement;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "resourceRequirementList")
+
+    private List<WorkloadResourceRequirement> resourceRequirementList = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "priority")
 
     private String priority;
@@ -326,6 +331,40 @@ public class Workload {
         this.resourceRequirement = resourceRequirement;
     }
 
+    public Workload withResourceRequirementList(List<WorkloadResourceRequirement> resourceRequirementList) {
+        this.resourceRequirementList = resourceRequirementList;
+        return this;
+    }
+
+    public Workload addResourceRequirementListItem(WorkloadResourceRequirement resourceRequirementListItem) {
+        if (this.resourceRequirementList == null) {
+            this.resourceRequirementList = new ArrayList<>();
+        }
+        this.resourceRequirementList.add(resourceRequirementListItem);
+        return this;
+    }
+
+    public Workload withResourceRequirementList(
+        Consumer<List<WorkloadResourceRequirement>> resourceRequirementListSetter) {
+        if (this.resourceRequirementList == null) {
+            this.resourceRequirementList = new ArrayList<>();
+        }
+        resourceRequirementListSetter.accept(this.resourceRequirementList);
+        return this;
+    }
+
+    /**
+     * **参数解释**：作业按照资源规格分组的资源请求量。
+     * @return resourceRequirementList
+     */
+    public List<WorkloadResourceRequirement> getResourceRequirementList() {
+        return resourceRequirementList;
+    }
+
+    public void setResourceRequirementList(List<WorkloadResourceRequirement> resourceRequirementList) {
+        this.resourceRequirementList = resourceRequirementList;
+    }
+
     public Workload withPriority(String priority) {
         this.priority = priority;
         return this;
@@ -494,6 +533,7 @@ public class Workload {
             && Objects.equals(this.flavor, that.flavor) && Objects.equals(this.status, that.status)
             && Objects.equals(this.userName, that.userName)
             && Objects.equals(this.resourceRequirement, that.resourceRequirement)
+            && Objects.equals(this.resourceRequirementList, that.resourceRequirementList)
             && Objects.equals(this.priority, that.priority)
             && Objects.equals(this.runningDuration, that.runningDuration)
             && Objects.equals(this.pendingDuration, that.pendingDuration)
@@ -516,6 +556,7 @@ public class Workload {
             status,
             userName,
             resourceRequirement,
+            resourceRequirementList,
             priority,
             runningDuration,
             pendingDuration,
@@ -542,6 +583,7 @@ public class Workload {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    userName: ").append(toIndentedString(userName)).append("\n");
         sb.append("    resourceRequirement: ").append(toIndentedString(resourceRequirement)).append("\n");
+        sb.append("    resourceRequirementList: ").append(toIndentedString(resourceRequirementList)).append("\n");
         sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
         sb.append("    runningDuration: ").append(toIndentedString(runningDuration)).append("\n");
         sb.append("    pendingDuration: ").append(toIndentedString(pendingDuration)).append("\n");

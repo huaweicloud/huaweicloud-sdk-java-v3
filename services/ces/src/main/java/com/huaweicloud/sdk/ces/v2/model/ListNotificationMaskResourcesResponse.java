@@ -46,7 +46,7 @@ public class ListNotificationMaskResourcesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 通知屏蔽资源列表 
+     * **参数解释**： 通知屏蔽资源列表。 
      * @return resources
      */
     public List<ResourceResp> getResources() {
@@ -63,7 +63,7 @@ public class ListNotificationMaskResourcesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 资源总数 **取值范围**： [0,100] 
+     * **参数解释**： 资源总数。 **取值范围**： 0到100之间的整数。 
      * minimum: 0
      * maximum: 100
      * @return count

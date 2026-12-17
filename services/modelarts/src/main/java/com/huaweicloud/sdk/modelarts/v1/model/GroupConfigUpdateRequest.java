@@ -118,6 +118,16 @@ public class GroupConfigUpdateRequest {
 
     private String scheduleStrategy;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "async_scheduling")
+
+    private Boolean asyncScheduling;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "agency_name")
+
+    private String agencyName;
+
     public GroupConfigUpdateRequest withId(String id) {
         this.id = id;
         return this;
@@ -518,6 +528,40 @@ public class GroupConfigUpdateRequest {
         this.scheduleStrategy = scheduleStrategy;
     }
 
+    public GroupConfigUpdateRequest withAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。注意：如果当前部署的状态是（运行中、告警、异常），则不允许修改该参数。 **取值范围：** 不涉及。
+     * @return asyncScheduling
+     */
+    public Boolean getAsyncScheduling() {
+        return asyncScheduling;
+    }
+
+    public void setAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+    }
+
+    public GroupConfigUpdateRequest withAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问；为空则回退至操作人个人委托。 **约束限制：** 不填保留原有值。字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return agencyName
+     */
+    public String getAgencyName() {
+        return agencyName;
+    }
+
+    public void setAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -541,7 +585,9 @@ public class GroupConfigUpdateRequest {
             && Objects.equals(this.mirrorTrafficWeight, that.mirrorTrafficWeight)
             && Objects.equals(this.status, that.status)
             && Objects.equals(this.deploymentTaskLimit, that.deploymentTaskLimit)
-            && Objects.equals(this.scheduleStrategy, that.scheduleStrategy);
+            && Objects.equals(this.scheduleStrategy, that.scheduleStrategy)
+            && Objects.equals(this.asyncScheduling, that.asyncScheduling)
+            && Objects.equals(this.agencyName, that.agencyName);
     }
 
     @Override
@@ -566,7 +612,9 @@ public class GroupConfigUpdateRequest {
             mirrorTrafficWeight,
             status,
             deploymentTaskLimit,
-            scheduleStrategy);
+            scheduleStrategy,
+            asyncScheduling,
+            agencyName);
     }
 
     @Override
@@ -594,6 +642,8 @@ public class GroupConfigUpdateRequest {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    deploymentTaskLimit: ").append(toIndentedString(deploymentTaskLimit)).append("\n");
         sb.append("    scheduleStrategy: ").append(toIndentedString(scheduleStrategy)).append("\n");
+        sb.append("    asyncScheduling: ").append(toIndentedString(asyncScheduling)).append("\n");
+        sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

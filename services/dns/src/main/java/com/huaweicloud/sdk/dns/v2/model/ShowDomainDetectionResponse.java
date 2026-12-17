@@ -32,7 +32,7 @@ public class ShowDomainDetectionResponse extends SdkResponse {
     }
 
     /**
-     * 待诊断记录集的名称。
+     * **参数解释：** 待诊断记录集的名称。 **取值范围：** 不涉及。
      * @return domainName
      */
     public String getDomainName() {

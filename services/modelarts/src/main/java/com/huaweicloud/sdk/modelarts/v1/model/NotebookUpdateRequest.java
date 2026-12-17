@@ -73,6 +73,11 @@ public class NotebookUpdateRequest {
 
     private PublicNetworkConfig publicNetworkConfig;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "volume")
+
+    private VolumeUpdateRequest volume;
+
     public NotebookUpdateRequest withDescription(String description) {
         this.description = description;
         return this;
@@ -345,6 +350,32 @@ public class NotebookUpdateRequest {
         this.publicNetworkConfig = publicNetworkConfig;
     }
 
+    public NotebookUpdateRequest withVolume(VolumeUpdateRequest volume) {
+        this.volume = volume;
+        return this;
+    }
+
+    public NotebookUpdateRequest withVolume(Consumer<VolumeUpdateRequest> volumeSetter) {
+        if (this.volume == null) {
+            this.volume = new VolumeUpdateRequest();
+            volumeSetter.accept(this.volume);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get volume
+     * @return volume
+     */
+    public VolumeUpdateRequest getVolume() {
+        return volume;
+    }
+
+    public void setVolume(VolumeUpdateRequest volume) {
+        this.volume = volume;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -360,7 +391,8 @@ public class NotebookUpdateRequest {
             && Objects.equals(this.storageNewSize, that.storageNewSize) && Objects.equals(this.hooks, that.hooks)
             && Objects.equals(this.affinity, that.affinity) && Objects.equals(this.dewSecretName, that.dewSecretName)
             && Objects.equals(this.dataVolumes, that.dataVolumes)
-            && Objects.equals(this.publicNetworkConfig, that.publicNetworkConfig);
+            && Objects.equals(this.publicNetworkConfig, that.publicNetworkConfig)
+            && Objects.equals(this.volume, that.volume);
     }
 
     @Override
@@ -376,7 +408,8 @@ public class NotebookUpdateRequest {
             affinity,
             dewSecretName,
             dataVolumes,
-            publicNetworkConfig);
+            publicNetworkConfig,
+            volume);
     }
 
     @Override
@@ -395,6 +428,7 @@ public class NotebookUpdateRequest {
         sb.append("    dewSecretName: ").append(toIndentedString(dewSecretName)).append("\n");
         sb.append("    dataVolumes: ").append(toIndentedString(dataVolumes)).append("\n");
         sb.append("    publicNetworkConfig: ").append(toIndentedString(publicNetworkConfig)).append("\n");
+        sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
         sb.append("}");
         return sb.toString();
     }

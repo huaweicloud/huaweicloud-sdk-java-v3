@@ -41,7 +41,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "policies")
 
-    private List<Policy> policies = null;
+    private List<PolicyInOneClickAlarm> policies = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resources")
@@ -49,7 +49,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     private List<List<Dimension>> resources = null;
 
     /**
-     * **参数解释**： 此字段已废弃。告警规则类型 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - ALL_INSTANCE：全部资源指标告警。 - RESOURCE_GROUP：资源分组指标告警。 - MULTI_INSTANCE：指定资源指标告警。 - EVENT.SYS：系统事件告警。 - EVENT.CUSTOM：自定义事件告警。 - DNSHealthCheck：健康检查告警。 **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。告警规则类型. **约束限制**： 不涉及。 **取值范围**： - ALL_INSTANCE：全部资源指标告警。 - RESOURCE_GROUP：资源分组指标告警。 - MULTI_INSTANCE：指定资源指标告警。 - EVENT.SYS：系统事件告警。 - EVENT.CUSTOM：自定义事件告警。 - DNSHealthCheck：健康检查告警。 **默认取值**： 不涉及。 
      */
     public static final class TypeEnum {
 
@@ -178,7 +178,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     private String notificationEndTime;
 
     /**
-     * **参数解释**： 此字段已废弃。通知方式。NOTIFICATION_POLICY表示通知策略，NOTIFICATION_GROUP表示通知组，TOPIC_SUBSCRIPTION表示主题订阅。一键告警是否开启告警通知，以外层notification_manner参数为准，内层字段废弃。 **约束限制**： 不涉及。 **取值范围**： 枚举值：NOTIFICATION_POLICY、NOTIFICATION_GROUP、TOPIC_SUBSCRIPTION。长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。通知方式。一键告警是否开启告警通知，以外层notification_manner参数为准，内层字段废弃。 **约束限制**： 不涉及。 **取值范围**： - NOTIFICATION_POLICY：通知策略 - NOTIFICATION_GROUP：联系组 - TOPIC_SUBSCRIPTION：主题订阅     **默认取值**： 不涉及。 
      */
     public static final class NotificationMannerEnum {
 
@@ -272,7 +272,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 告警规则id。     **约束限制**： 不涉及。 **取值范围**： 以al开头，后跟22个数字或字母。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则ID，通过[[查询告警规则列表（推荐）](https://support.huaweicloud.com/api-ces/ListAlarmRules.html)](tag:hc)[[查询告警规则列表（推荐）](https://support.huaweicloud.com/intl/zh-cn/api-ces/ListAlarmRules.html)](tag:hk)[[查询告警规则列表（推荐）](https://support.huaweicloud.com/eu/api-ces/ListAlarmRules.html)](tag:hws_eu)[[查询告警规则列表（推荐）](ListAlarmRules.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)接口获取告警规则ID。 **约束限制**： 不涉及。 **取值范围**： 以al开头，只能由大写字母、小写字母、数字组成，长度为24个字符。 **默认取值**： 不涉及。 
      * @return alarmId
      */
     public String getAlarmId() {
@@ -289,7 +289,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 此字段已废弃。告警名称。      **约束限制**： 不涉及。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度[1，128]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。告警规则名称。      **约束限制**： 不涉及。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度1到128个字符。           **默认取值**： 不涉及。 
      * @return name
      */
     public String getName() {
@@ -306,7 +306,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 此字段已废弃。告警描述。     **约束限制**： 不涉及。 **取值范围**： 长度为[0,256]个字符。        **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。告警规则描述信息。     **约束限制**： 不涉及。 **取值范围**： 长度为0到256个字符。        **默认取值**： 不涉及。 
      * @return description
      */
     public String getDescription() {
@@ -323,7 +323,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及。 **取值范围**： 格式为service.item；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在 0 到 32个字符之间。 **默认取值**： 不涉及。 
+     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及。 **取值范围**： 格式为service.item，如SYS.ECS（弹性云服务器）；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在0到32个字符之间。 **默认取值**： 不涉及。 
      * @return namespace
      */
     public String getNamespace() {
@@ -334,12 +334,12 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
         this.namespace = namespace;
     }
 
-    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms withPolicies(List<Policy> policies) {
+    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms withPolicies(List<PolicyInOneClickAlarm> policies) {
         this.policies = policies;
         return this;
     }
 
-    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms addPoliciesItem(Policy policiesItem) {
+    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms addPoliciesItem(PolicyInOneClickAlarm policiesItem) {
         if (this.policies == null) {
             this.policies = new ArrayList<>();
         }
@@ -347,7 +347,8 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
         return this;
     }
 
-    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms withPolicies(Consumer<List<Policy>> policiesSetter) {
+    public EnableOneClickAlarmRequestBodyOneClickUpdateAlarms withPolicies(
+        Consumer<List<PolicyInOneClickAlarm>> policiesSetter) {
         if (this.policies == null) {
             this.policies = new ArrayList<>();
         }
@@ -356,14 +357,14 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * 告警策略
+     * **参数解释**： 告警策略。 **约束限制**： 对象数量为1到100。 
      * @return policies
      */
-    public List<Policy> getPolicies() {
+    public List<PolicyInOneClickAlarm> getPolicies() {
         return policies;
     }
 
-    public void setPolicies(List<Policy> policies) {
+    public void setPolicies(List<PolicyInOneClickAlarm> policies) {
         this.policies = policies;
     }
 
@@ -390,7 +391,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * 此字段已废弃。资源列表，关联资源需要使用查询告警规则资源接口获取
+     * **参数解释**： 此字段**已废弃**。资源列表，关联资源需要使用查询告警规则资源接口获取。 **约束限制**： 对象数量为1到1000。 
      * @return resources
      */
     public List<List<Dimension>> getResources() {
@@ -407,7 +408,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 此字段已废弃。告警规则类型 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - ALL_INSTANCE：全部资源指标告警。 - RESOURCE_GROUP：资源分组指标告警。 - MULTI_INSTANCE：指定资源指标告警。 - EVENT.SYS：系统事件告警。 - EVENT.CUSTOM：自定义事件告警。 - DNSHealthCheck：健康检查告警。 **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。告警规则类型. **约束限制**： 不涉及。 **取值范围**： - ALL_INSTANCE：全部资源指标告警。 - RESOURCE_GROUP：资源分组指标告警。 - MULTI_INSTANCE：指定资源指标告警。 - EVENT.SYS：系统事件告警。 - EVENT.CUSTOM：自定义事件告警。 - DNSHealthCheck：健康检查告警。 **默认取值**： 不涉及。 
      * @return type
      */
     public TypeEnum getType() {
@@ -424,7 +425,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 是否开启告警规则。     **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警规则。     **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： false 
      * @return enabled
      */
     public Boolean getEnabled() {
@@ -441,7 +442,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 是否开启告警通知。说明：若notification_enabled为true，对应的alarm_notifications、ok_notifications至少有一个不能为空。    **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警通知。   **约束限制**： 若notification_enabled为true，对应的alarm_notifications、ok_notifications至少有一个不能为空。若notification_enabled为false，对应的alarm_notifications、ok_notifications都为空。  **取值范围**： - true：开启。 - false：关闭。 **默认取值**： true 
      * @return notificationEnabled
      */
     public Boolean getNotificationEnabled() {
@@ -477,7 +478,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 触发告警时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 触发告警时，联系组/主题订阅的信息。 **约束限制**： 包含的通知信息的数量最多为10个，最少为0个，当notification_enabled字段为true时，该字段和ok_notifications至少其中一个字段不为0个。 
      * @return alarmNotifications
      */
     public List<Notification> getAlarmNotifications() {
@@ -511,7 +512,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 告警恢复时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 告警恢复时，联系组/主题订阅的信息。 **约束限制**： 包含的通知信息的数量最多为10个，最少为0个，当notification_enabled字段为true时，该字段和alarm_notifications至少其中一个字段不为0个。 
      * @return okNotifications
      */
     public List<Notification> getOkNotifications() {
@@ -528,7 +529,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 告警通知开启时间。如 00:00    **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知开启时间，如：00:00。 **约束限制**： 当notification_enabled字段为true时，该字段必填。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。           **默认取值**： 不涉及。 
      * @return notificationBeginTime
      */
     public String getNotificationBeginTime() {
@@ -545,7 +546,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 告警通知关闭时间。如 08:00  **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知关闭时间。如 08:00  **约束限制**： 当notification_enabled字段为true时，该字段必填。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。           **默认取值**： 不涉及。 
      * @return notificationEndTime
      */
     public String getNotificationEndTime() {
@@ -563,7 +564,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 此字段已废弃。通知方式。NOTIFICATION_POLICY表示通知策略，NOTIFICATION_GROUP表示通知组，TOPIC_SUBSCRIPTION表示主题订阅。一键告警是否开启告警通知，以外层notification_manner参数为准，内层字段废弃。 **约束限制**： 不涉及。 **取值范围**： 枚举值：NOTIFICATION_POLICY、NOTIFICATION_GROUP、TOPIC_SUBSCRIPTION。长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。通知方式。一键告警是否开启告警通知，以外层notification_manner参数为准，内层字段废弃。 **约束限制**： 不涉及。 **取值范围**： - NOTIFICATION_POLICY：通知策略 - NOTIFICATION_GROUP：联系组 - TOPIC_SUBSCRIPTION：主题订阅     **默认取值**： 不涉及。 
      * @return notificationManner
      */
     public NotificationMannerEnum getNotificationManner() {
@@ -599,7 +600,7 @@ public class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     }
 
     /**
-     * **参数解释**： 此字段已废弃。关联的通知策略ID列表。一键告警是否开启告警通知，以外层notification_policy_ids参数为准，内层字段废弃。 **约束限制**： 不涉及。 **取值范围**： ^([a-z]|[A-Z]|[0-9]|-){2,64}$。长度为[2,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 此字段**已废弃**。关联的通知策略ID列表。一键告警是否开启告警通知，以外层notification_policy_ids参数为准，内层字段废弃。 **约束限制**： 列表长度为0到20个策略ID。 
      * @return notificationPolicyIds
      */
     public List<String> getNotificationPolicyIds() {

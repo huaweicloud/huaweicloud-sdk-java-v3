@@ -111,7 +111,7 @@ public class ListSupabaseApplicationFlavorsRequest {
     private Boolean isFree;
 
     /**
-     * Gets or Sets mode
+     * 部署模式。Single为单机，Ha为主备。
      */
     public static final class ModeEnum {
 
@@ -120,11 +120,17 @@ public class ListSupabaseApplicationFlavorsRequest {
          */
         public static final ModeEnum SINGLE = new ModeEnum("Single");
 
+        /**
+         * Enum HA for value: "Ha"
+         */
+        public static final ModeEnum HA = new ModeEnum("Ha");
+
         private static final Map<String, ModeEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, ModeEnum> createStaticFields() {
             Map<String, ModeEnum> map = new HashMap<>();
             map.put("Single", SINGLE);
+            map.put("Ha", HA);
             return Collections.unmodifiableMap(map);
         }
 
@@ -272,7 +278,7 @@ public class ListSupabaseApplicationFlavorsRequest {
     }
 
     /**
-     * Get mode
+     * 部署模式。Single为单机，Ha为主备。
      * @return mode
      */
     public ModeEnum getMode() {

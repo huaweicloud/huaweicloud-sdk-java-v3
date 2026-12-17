@@ -80,6 +80,11 @@ public class ShowAuraDataframeJobResponse extends SdkResponse {
 
     private List<DataframeJobSessionResp> sessions = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+
+    private String xRequestId;
+
     public ShowAuraDataframeJobResponse withId(String id) {
         this.id = id;
         return this;
@@ -344,6 +349,25 @@ public class ShowAuraDataframeJobResponse extends SdkResponse {
         this.sessions = sessions;
     }
 
+    public ShowAuraDataframeJobResponse withXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+        return this;
+    }
+
+    /**
+     * Get xRequestId
+     * @return xRequestId
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+    public String getXRequestId() {
+        return xRequestId;
+    }
+
+    public void setXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -359,7 +383,7 @@ public class ShowAuraDataframeJobResponse extends SdkResponse {
             && Objects.equals(this.createUser, that.createUser) && Objects.equals(this.createTime, that.createTime)
             && Objects.equals(this.startTime, that.startTime) && Objects.equals(this.endTime, that.endTime)
             && Objects.equals(this.executionResult, that.executionResult) && Objects.equals(this.error, that.error)
-            && Objects.equals(this.sessions, that.sessions);
+            && Objects.equals(this.sessions, that.sessions) && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
@@ -376,7 +400,8 @@ public class ShowAuraDataframeJobResponse extends SdkResponse {
             endTime,
             executionResult,
             error,
-            sessions);
+            sessions,
+            xRequestId);
     }
 
     @Override
@@ -396,6 +421,7 @@ public class ShowAuraDataframeJobResponse extends SdkResponse {
         sb.append("    executionResult: ").append(toIndentedString(executionResult)).append("\n");
         sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("    sessions: ").append(toIndentedString(sessions)).append("\n");
+        sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

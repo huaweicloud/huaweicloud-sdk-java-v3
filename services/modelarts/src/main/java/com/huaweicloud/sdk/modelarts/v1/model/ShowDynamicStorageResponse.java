@@ -6,10 +6,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Response Object
@@ -17,32 +20,20 @@ import java.util.Objects;
 public class ShowDynamicStorageResponse extends SdkResponse {
 
     /**
-     * **参数解释**：存储类型。可选值为OBS/OBSFS/EFS。 **取值范围**：不涉及。
+     * **参数解释**：存储类型。 **取值范围**：OBS/OBSFS。
      */
     public static final class CategoryEnum {
-
-        /**
-         * Enum OBS for value: "OBS"
-         */
-        public static final CategoryEnum OBS = new CategoryEnum("OBS");
 
         /**
          * Enum OBSFS for value: "OBSFS"
          */
         public static final CategoryEnum OBSFS = new CategoryEnum("OBSFS");
 
-        /**
-         * Enum EFS for value: "EFS"
-         */
-        public static final CategoryEnum EFS = new CategoryEnum("EFS");
-
         private static final Map<String, CategoryEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, CategoryEnum> createStaticFields() {
             Map<String, CategoryEnum> map = new HashMap<>();
-            map.put("OBS", OBS);
             map.put("OBSFS", OBSFS);
-            map.put("EFS", EFS);
             return Collections.unmodifiableMap(map);
         }
 
@@ -123,14 +114,24 @@ public class ShowDynamicStorageResponse extends SdkResponse {
     private String failureReason;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "mount_type")
+
+    private String mountType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "efs_id")
 
     private String efsId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "mount_type")
+    @JsonProperty(value = "mount_options")
 
-    private String mountType;
+    private List<String> mountOptions = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "read_only")
+
+    private Boolean readOnly;
 
     public ShowDynamicStorageResponse withCategory(CategoryEnum category) {
         this.category = category;
@@ -138,7 +139,7 @@ public class ShowDynamicStorageResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**：存储类型。可选值为OBS/OBSFS/EFS。 **取值范围**：不涉及。
+     * **参数解释**：存储类型。 **取值范围**：OBS/OBSFS。
      * @return category
      */
     public CategoryEnum getCategory() {
@@ -234,23 +235,6 @@ public class ShowDynamicStorageResponse extends SdkResponse {
         this.failureReason = failureReason;
     }
 
-    public ShowDynamicStorageResponse withEfsId(String efsId) {
-        this.efsId = efsId;
-        return this;
-    }
-
-    /**
-     * **参数解释**：EFS存储实例ID。 **取值范围**：不涉及。
-     * @return efsId
-     */
-    public String getEfsId() {
-        return efsId;
-    }
-
-    public void setEfsId(String efsId) {
-        this.efsId = efsId;
-    }
-
     public ShowDynamicStorageResponse withMountType(String mountType) {
         this.mountType = mountType;
         return this;
@@ -268,6 +252,73 @@ public class ShowDynamicStorageResponse extends SdkResponse {
         this.mountType = mountType;
     }
 
+    public ShowDynamicStorageResponse withEfsId(String efsId) {
+        this.efsId = efsId;
+        return this;
+    }
+
+    /**
+     * **参数解释**：EFS存储实例ID。 **取值范围**：不涉及。
+     * @return efsId
+     */
+    public String getEfsId() {
+        return efsId;
+    }
+
+    public void setEfsId(String efsId) {
+        this.efsId = efsId;
+    }
+
+    public ShowDynamicStorageResponse withMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+        return this;
+    }
+
+    public ShowDynamicStorageResponse addMountOptionsItem(String mountOptionsItem) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        this.mountOptions.add(mountOptionsItem);
+        return this;
+    }
+
+    public ShowDynamicStorageResponse withMountOptions(Consumer<List<String>> mountOptionsSetter) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        mountOptionsSetter.accept(this.mountOptions);
+        return this;
+    }
+
+    /**
+     * **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+     * @return mountOptions
+     */
+    public List<String> getMountOptions() {
+        return mountOptions;
+    }
+
+    public void setMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+    }
+
+    public ShowDynamicStorageResponse withReadOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+        return this;
+    }
+
+    /**
+     * **参数解释**：是否只读。 **取值范围**：不涉及。
+     * @return readOnly
+     */
+    public Boolean getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -280,12 +331,14 @@ public class ShowDynamicStorageResponse extends SdkResponse {
         return Objects.equals(this.category, that.category) && Objects.equals(this.id, that.id)
             && Objects.equals(this.mountPath, that.mountPath) && Objects.equals(this.status, that.status)
             && Objects.equals(this.uri, that.uri) && Objects.equals(this.failureReason, that.failureReason)
-            && Objects.equals(this.efsId, that.efsId) && Objects.equals(this.mountType, that.mountType);
+            && Objects.equals(this.mountType, that.mountType) && Objects.equals(this.efsId, that.efsId)
+            && Objects.equals(this.mountOptions, that.mountOptions) && Objects.equals(this.readOnly, that.readOnly);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(category, id, mountPath, status, uri, failureReason, efsId, mountType);
+        return Objects
+            .hash(category, id, mountPath, status, uri, failureReason, mountType, efsId, mountOptions, readOnly);
     }
 
     @Override
@@ -298,8 +351,10 @@ public class ShowDynamicStorageResponse extends SdkResponse {
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
         sb.append("    failureReason: ").append(toIndentedString(failureReason)).append("\n");
-        sb.append("    efsId: ").append(toIndentedString(efsId)).append("\n");
         sb.append("    mountType: ").append(toIndentedString(mountType)).append("\n");
+        sb.append("    efsId: ").append(toIndentedString(efsId)).append("\n");
+        sb.append("    mountOptions: ").append(toIndentedString(mountOptions)).append("\n");
+        sb.append("    readOnly: ").append(toIndentedString(readOnly)).append("\n");
         sb.append("}");
         return sb.toString();
     }

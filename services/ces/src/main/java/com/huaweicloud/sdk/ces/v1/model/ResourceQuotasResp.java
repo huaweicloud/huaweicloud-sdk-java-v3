@@ -46,7 +46,7 @@ public class ResourceQuotasResp {
     }
 
     /**
-     * **参数解释**： 配额类型。 **取值范围**： 枚举值说明：   - alarm：告警规则 
+     * **参数解释**： 配额类型。 **取值范围**：  alarm：告警规则 
      * @return type
      */
     public String getType() {
@@ -63,7 +63,7 @@ public class ResourceQuotasResp {
     }
 
     /**
-     * **参数解释**： 已使用配额数。 **取值范围**： 不涉及。 
+     * **参数解释**： 已使用配额数。 **取值范围**： 不涉及 
      * @return used
      */
     public Long getUsed() {
@@ -97,7 +97,7 @@ public class ResourceQuotasResp {
     }
 
     /**
-     * **参数解释**： 配额总数。 **取值范围**： 不涉及。 
+     * **参数解释**： 配额总数。 **取值范围**： 不涉及 
      * @return quota
      */
     public Long getQuota() {
@@ -114,7 +114,7 @@ public class ResourceQuotasResp {
     }
 
     /**
-     * **参数解释**： 最小值。 **取值范围**： 不涉及。 
+     * **参数解释**： 配额允许的最小值。 **取值范围**： 不涉及 
      * @return min
      */
     public Long getMin() {
@@ -131,7 +131,7 @@ public class ResourceQuotasResp {
     }
 
     /**
-     * **参数解释**： 最大值。 **取值范围**： 不涉及。 
+     * **参数解释**： 配额允许的最大值。 **取值范围**： 不涉及 
      * @return max
      */
     public Long getMax() {

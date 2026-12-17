@@ -39,7 +39,7 @@ public class ShowEventItemDetailResp {
     private String resourceName;
 
     /**
-     * **参数解释**： 事件状态。 **取值范围**： 枚举类型：normal\\warning\\incident。 - normal: 正常 - warning: 警告 - incident: 故障 
+     * **参数解释**： 事件状态。 **取值范围**： - normal: 正常 - warning: 警告 - incident: 故障 
      */
     public static final class EventStateEnum {
 
@@ -120,7 +120,7 @@ public class ShowEventItemDetailResp {
     private EventStateEnum eventState;
 
     /**
-     * **参数解释**： 事件级别。 **取值范围**： 枚举类型：Critical, Major, Minor, Info。 - Critical: 紧急 - Major: 重要 - Minor: 次要 - Info: 提示 
+     * **参数解释**： 事件级别。 **取值范围**： - Critical: 紧急 - Major: 重要 - Minor: 次要 - Info: 提示 
      */
     public static final class EventLevelEnum {
 
@@ -217,7 +217,7 @@ public class ShowEventItemDetailResp {
     private String eventType;
 
     /**
-     * **参数解释**： 事件子类。 **取值范围**： 枚举类型。 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
+     * **参数解释**： 事件子类。 **取值范围**： 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
      */
     public static final class SubEventTypeEnum {
 
@@ -308,7 +308,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件内容。 **取值范围**： 长度为[1,4096]个字符。 
+     * **参数解释**： 事件内容。 **取值范围**： 长度为1~4096个字符。 
      * @return content
      */
     public String getContent() {
@@ -342,7 +342,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 资源ID。 **取值范围**： 长度为[1,128]个字符。 
+     * **参数解释**： 资源ID。 **取值范围**： 长度为1~128个字符。 
      * @return resourceId
      */
     public String getResourceId() {
@@ -359,7 +359,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 资源名称。 **取值范围**： 长度为[1,128]个字符。 
+     * **参数解释**： 资源名称。 **取值范围**： 长度为1~128个字符。 
      * @return resourceName
      */
     public String getResourceName() {
@@ -376,7 +376,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件状态。 **取值范围**： 枚举类型：normal\\warning\\incident。 - normal: 正常 - warning: 警告 - incident: 故障 
+     * **参数解释**： 事件状态。 **取值范围**： - normal: 正常 - warning: 警告 - incident: 故障 
      * @return eventState
      */
     public EventStateEnum getEventState() {
@@ -393,7 +393,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件级别。 **取值范围**： 枚举类型：Critical, Major, Minor, Info。 - Critical: 紧急 - Major: 重要 - Minor: 次要 - Info: 提示 
+     * **参数解释**： 事件级别。 **取值范围**： - Critical: 紧急 - Major: 重要 - Minor: 次要 - Info: 提示 
      * @return eventLevel
      */
     public EventLevelEnum getEventLevel() {
@@ -410,7 +410,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件用户。 **取值范围**： 下划线、横线、斜杠、@ 符号或点号组成，长度为[0,64]个字符。 
+     * **参数解释**： 触发事件的用户。 **取值范围**： 下划线、横线、斜杠、@ 符号或点号组成，长度为[0,64]个字符。 
      * @return eventUser
      */
     public String getEventUser() {
@@ -427,7 +427,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件类型。 **取值范围**： 枚举类型：EVENT.SYS，EVENT.CUSTOM - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
+     * **参数解释**： 事件类型。 **取值范围**： - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
      * @return eventType
      */
     public String getEventType() {
@@ -444,7 +444,7 @@ public class ShowEventItemDetailResp {
     }
 
     /**
-     * **参数解释**： 事件子类。 **取值范围**： 枚举类型。 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
+     * **参数解释**： 事件子类。 **取值范围**： 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
      * @return subEventType
      */
     public SubEventTypeEnum getSubEventType() {

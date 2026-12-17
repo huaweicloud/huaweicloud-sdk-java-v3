@@ -46,7 +46,7 @@ public class ListMetricsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 指标信息列表 
+     * **参数解释**： 指标信息列表 
      * @return metrics
      */
     public List<MetricInfoList> getMetrics() {

@@ -21,7 +21,7 @@ public class DashBoardNameItemResp {
     }
 
     /**
-     * **参数解释** 自定义监控看板名称 **取值范围** 长度为[1,128]个字符，只允许中文、英文、数字0-9、_和- 
+     * **参数解释**： 自定义监控看板名称。 **取值范围**： 长度为1到128个字符，只允许中文、英文、数字0-9、_和-。 
      * @return dashboardName
      */
     public String getDashboardName() {

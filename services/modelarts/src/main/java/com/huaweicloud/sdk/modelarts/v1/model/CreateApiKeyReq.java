@@ -100,6 +100,11 @@ public class CreateApiKeyReq {
 
     private ScopeEnum scope;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "workspace_id")
+
+    private String workspaceId;
+
     public CreateApiKeyReq withName(String name) {
         this.name = name;
         return this;
@@ -151,6 +156,23 @@ public class CreateApiKeyReq {
         this.scope = scope;
     }
 
+    public CreateApiKeyReq withWorkspaceId(String workspaceId) {
+        this.workspaceId = workspaceId;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 工作空间ID。[获取方法请参见[查询工作空间列表](ListWorkspace.xml)。](tag:hc)未创建工作空间时默认值为\"0\"，存在创建并使用的工作空间，以实际取值为准。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** \"0\"。
+     * @return workspaceId
+     */
+    public String getWorkspaceId() {
+        return workspaceId;
+    }
+
+    public void setWorkspaceId(String workspaceId) {
+        this.workspaceId = workspaceId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -161,12 +183,12 @@ public class CreateApiKeyReq {
         }
         CreateApiKeyReq that = (CreateApiKeyReq) obj;
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
-            && Objects.equals(this.scope, that.scope);
+            && Objects.equals(this.scope, that.scope) && Objects.equals(this.workspaceId, that.workspaceId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, scope);
+        return Objects.hash(name, description, scope, workspaceId);
     }
 
     @Override
@@ -176,6 +198,7 @@ public class CreateApiKeyReq {
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+        sb.append("    workspaceId: ").append(toIndentedString(workspaceId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -36,7 +36,7 @@ public class ListAlarmTemplatesRequest {
     private String dimName;
 
     /**
-     * **参数解释**： 模板类型。 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - system：默认指标模板。 - custom： 自定义指标模板。    - system_event： 默认事件模板。 - custom_event： 自定义事件模板。    - system_custom_event： 全部事件模板。     **默认取值**： 不传返回全部指标模板。 
+     * **参数解释**： 模板类型。 **约束限制**： 不涉及。 **取值范围**： - system：默认指标模板。 - custom： 自定义指标模板。    - system_event： 默认事件模板。 - custom_event： 自定义事件模板。    - system_custom_event： 全部事件模板。     **默认取值**： 不传返回全部指标模板。 
      */
     public static final class TemplateTypeEnum {
 
@@ -133,18 +133,13 @@ public class ListAlarmTemplatesRequest {
 
     private String templateName;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "product_name")
-
-    private String productName;
-
     public ListAlarmTemplatesRequest withOffset(Integer offset) {
         this.offset = offset;
         return this;
     }
 
     /**
-     * **参数解释**： 分页偏移量 **约束限制**： 不涉及 **取值范围**： 整数，[0,10000] **默认取值**： 0 
+     * **参数解释**： 分页偏移量 **约束限制**： 不涉及 **取值范围**： 整数，0到10000。 **默认取值**： 0 
      * minimum: 0
      * maximum: 10000
      * @return offset
@@ -163,7 +158,7 @@ public class ListAlarmTemplatesRequest {
     }
 
     /**
-     * **参数解释**： 分页大小 **约束限制**： 不涉及 **取值范围**： 整数，[1,100] **默认取值**： 100 
+     * **参数解释**： 分页大小 **约束限制**： 不涉及 **取值范围**： 整数，1到100。 **默认取值**： 100 
      * minimum: 1
      * maximum: 100
      * @return limit
@@ -182,7 +177,7 @@ public class ListAlarmTemplatesRequest {
     }
 
     /**
-     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及。 **取值范围**： 格式为service.item；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在 3 到 32个字符之间。 **默认取值**： 不涉及。 
+     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及。 **取值范围**： 格式为service.item，如SYS.ECS（弹性云服务器）；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在 3 到 32个字符之间。 **默认取值**： 不涉及。 
      * @return namespace
      */
     public String getNamespace() {
@@ -216,7 +211,7 @@ public class ListAlarmTemplatesRequest {
     }
 
     /**
-     * **参数解释**： 模板类型。 **约束限制**： 不涉及。 **取值范围**： 枚举值。 - system：默认指标模板。 - custom： 自定义指标模板。    - system_event： 默认事件模板。 - custom_event： 自定义事件模板。    - system_custom_event： 全部事件模板。     **默认取值**： 不传返回全部指标模板。 
+     * **参数解释**： 模板类型。 **约束限制**： 不涉及。 **取值范围**： - system：默认指标模板。 - custom： 自定义指标模板。    - system_event： 默认事件模板。 - custom_event： 自定义事件模板。    - system_custom_event： 全部事件模板。     **默认取值**： 不传返回全部指标模板。 
      * @return templateType
      */
     public TemplateTypeEnum getTemplateType() {
@@ -233,7 +228,7 @@ public class ListAlarmTemplatesRequest {
     }
 
     /**
-     * 告警模板的名称，以字母或汉字开头，可包含字母、数字、汉字、_、-，长度范围[1,128]，支持模糊匹配
+     * **参数解释**： 告警模板的名称。 **约束限制**： 不涉及。 **取值范围**： 可包含字母、数字、汉字、_、-、(、)、.、空格，长度为1到128个字符。           **默认取值**： 不涉及。 
      * @return templateName
      */
     public String getTemplateName() {
@@ -242,23 +237,6 @@ public class ListAlarmTemplatesRequest {
 
     public void setTemplateName(String templateName) {
         this.templateName = templateName;
-    }
-
-    public ListAlarmTemplatesRequest withProductName(String productName) {
-        this.productName = productName;
-        return this;
-    }
-
-    /**
-     * **参数解释**： 产品层级跨维规则创建时需要指明的规则产品名称，一般由\"服务命名空间,服务首层维度名称\"组成，如\"SYS.ECS,instance_id\"。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,128]个字符。          **默认取值**： 不涉及。 
-     * @return productName
-     */
-    public String getProductName() {
-        return productName;
-    }
-
-    public void setProductName(String productName) {
-        this.productName = productName;
     }
 
     @Override
@@ -273,13 +251,12 @@ public class ListAlarmTemplatesRequest {
         return Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit)
             && Objects.equals(this.namespace, that.namespace) && Objects.equals(this.dimName, that.dimName)
             && Objects.equals(this.templateType, that.templateType)
-            && Objects.equals(this.templateName, that.templateName)
-            && Objects.equals(this.productName, that.productName);
+            && Objects.equals(this.templateName, that.templateName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(offset, limit, namespace, dimName, templateType, templateName, productName);
+        return Objects.hash(offset, limit, namespace, dimName, templateType, templateName);
     }
 
     @Override
@@ -292,7 +269,6 @@ public class ListAlarmTemplatesRequest {
         sb.append("    dimName: ").append(toIndentedString(dimName)).append("\n");
         sb.append("    templateType: ").append(toIndentedString(templateType)).append("\n");
         sb.append("    templateName: ").append(toIndentedString(templateName)).append("\n");
-        sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

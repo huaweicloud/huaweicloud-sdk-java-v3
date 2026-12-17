@@ -77,7 +77,7 @@ public class ListRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记录集列表信息。 **取值范围：** 不涉及。
+     * **参数解释：** 记录集列表信息。 该字段为数组，每个元素包含记录集ID、名称、类型、TTL及解析记录值列表等字段。
      * @return recordsets
      */
     public List<ListRecordSetsWithTags> getRecordsets() {

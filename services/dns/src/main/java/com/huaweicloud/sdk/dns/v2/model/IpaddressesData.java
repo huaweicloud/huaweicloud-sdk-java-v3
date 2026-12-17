@@ -68,7 +68,7 @@ public class IpaddressesData {
     }
 
     /**
-     * 终端节点的ID，UUID形式的一个资源标识。
+     * **参数解释：** 终端节点的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -85,7 +85,7 @@ public class IpaddressesData {
     }
 
     /**
-     * IP地址信息。
+     * **参数解释：** IP地址信息。 **取值范围：** 不涉及。
      * @return ip
      */
     public String getIp() {
@@ -102,7 +102,7 @@ public class IpaddressesData {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createTime
      */
     public String getCreateTime() {
@@ -119,7 +119,7 @@ public class IpaddressesData {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updateTime
      */
     public String getUpdateTime() {
@@ -136,7 +136,7 @@ public class IpaddressesData {
     }
 
     /**
-     * 子网ID。
+     * **参数解释：** IPv4子网ID。 **取值范围：** 不涉及。
      * @return subnetId
      */
     public String getSubnetId() {
@@ -153,7 +153,7 @@ public class IpaddressesData {
     }
 
     /**
-     * 错误信息。
+     * **参数解释：** 错误信息。 **取值范围：** 不涉及。
      * @return errorInfo
      */
     public String getErrorInfo() {

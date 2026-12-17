@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释**： 关联ID       **取值范围**： 取值为告警规则ID、告警策略ID。只能包含字母、数字、“-”，长度为[1,64]个字符。 
+ * **参数解释**： 关联ID。 **取值范围**： 取值为告警规则ID、告警策略ID。只能包含字母、数字、“-”，长度为1到64个字符。 
  */
 public class RelationIDResp {
 

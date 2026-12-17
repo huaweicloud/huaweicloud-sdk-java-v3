@@ -1,10 +1,15 @@
 package com.huaweicloud.sdk.modelarts.v1.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -62,6 +67,111 @@ public class ResourceFlavorSpec {
     @JsonProperty(value = "jobFlavors")
 
     private List<String> jobFlavors = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "dataVolumes")
+
+    private List<DataVolumeItem> dataVolumes = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "rootVolume")
+
+    private RootVolume rootVolume;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "nodeConfigTemplate")
+
+    private String nodeConfigTemplate;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "creatingSteps")
+
+    private List<FlavorCreatingStepVO> creatingSteps = null;
+
+    /**
+     * **参数解释**：裸金属服务器启动源。 **取值范围**：枚举值如下： - LocalDisk：本地盘 - Volume：云硬盘（快速发放）
+     */
+    public static final class FlavorBootTypeEnum {
+
+        /**
+         * Enum LOCALDISK for value: "LocalDisk"
+         */
+        public static final FlavorBootTypeEnum LOCALDISK = new FlavorBootTypeEnum("LocalDisk");
+
+        /**
+         * Enum VOLUME for value: "Volume"
+         */
+        public static final FlavorBootTypeEnum VOLUME = new FlavorBootTypeEnum("Volume");
+
+        private static final Map<String, FlavorBootTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, FlavorBootTypeEnum> createStaticFields() {
+            Map<String, FlavorBootTypeEnum> map = new HashMap<>();
+            map.put("LocalDisk", LOCALDISK);
+            map.put("Volume", VOLUME);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        FlavorBootTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static FlavorBootTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new FlavorBootTypeEnum(value));
+        }
+
+        public static FlavorBootTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof FlavorBootTypeEnum) {
+                return this.value.equals(((FlavorBootTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "flavorBootType")
+
+    private FlavorBootTypeEnum flavorBootType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "localDiskDetail")
+
+    private String localDiskDetail;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "attachableQuantity")
+
+    private AttachableQuantityVO attachableQuantity;
 
     public ResourceFlavorSpec withType(String type) {
         this.type = type;
@@ -299,6 +409,175 @@ public class ResourceFlavorSpec {
         this.jobFlavors = jobFlavors;
     }
 
+    public ResourceFlavorSpec withDataVolumes(List<DataVolumeItem> dataVolumes) {
+        this.dataVolumes = dataVolumes;
+        return this;
+    }
+
+    public ResourceFlavorSpec addDataVolumesItem(DataVolumeItem dataVolumesItem) {
+        if (this.dataVolumes == null) {
+            this.dataVolumes = new ArrayList<>();
+        }
+        this.dataVolumes.add(dataVolumesItem);
+        return this;
+    }
+
+    public ResourceFlavorSpec withDataVolumes(Consumer<List<DataVolumeItem>> dataVolumesSetter) {
+        if (this.dataVolumes == null) {
+            this.dataVolumes = new ArrayList<>();
+        }
+        dataVolumesSetter.accept(this.dataVolumes);
+        return this;
+    }
+
+    /**
+     * **参数解释**：规格内置的数据盘列表。
+     * @return dataVolumes
+     */
+    public List<DataVolumeItem> getDataVolumes() {
+        return dataVolumes;
+    }
+
+    public void setDataVolumes(List<DataVolumeItem> dataVolumes) {
+        this.dataVolumes = dataVolumes;
+    }
+
+    public ResourceFlavorSpec withRootVolume(RootVolume rootVolume) {
+        this.rootVolume = rootVolume;
+        return this;
+    }
+
+    public ResourceFlavorSpec withRootVolume(Consumer<RootVolume> rootVolumeSetter) {
+        if (this.rootVolume == null) {
+            this.rootVolume = new RootVolume();
+            rootVolumeSetter.accept(this.rootVolume);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get rootVolume
+     * @return rootVolume
+     */
+    public RootVolume getRootVolume() {
+        return rootVolume;
+    }
+
+    public void setRootVolume(RootVolume rootVolume) {
+        this.rootVolume = rootVolume;
+    }
+
+    public ResourceFlavorSpec withNodeConfigTemplate(String nodeConfigTemplate) {
+        this.nodeConfigTemplate = nodeConfigTemplate;
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源规格使用的节点配置模板。 **取值范围**：不涉及。
+     * @return nodeConfigTemplate
+     */
+    public String getNodeConfigTemplate() {
+        return nodeConfigTemplate;
+    }
+
+    public void setNodeConfigTemplate(String nodeConfigTemplate) {
+        this.nodeConfigTemplate = nodeConfigTemplate;
+    }
+
+    public ResourceFlavorSpec withCreatingSteps(List<FlavorCreatingStepVO> creatingSteps) {
+        this.creatingSteps = creatingSteps;
+        return this;
+    }
+
+    public ResourceFlavorSpec addCreatingStepsItem(FlavorCreatingStepVO creatingStepsItem) {
+        if (this.creatingSteps == null) {
+            this.creatingSteps = new ArrayList<>();
+        }
+        this.creatingSteps.add(creatingStepsItem);
+        return this;
+    }
+
+    public ResourceFlavorSpec withCreatingSteps(Consumer<List<FlavorCreatingStepVO>> creatingStepsSetter) {
+        if (this.creatingSteps == null) {
+            this.creatingSteps = new ArrayList<>();
+        }
+        creatingStepsSetter.accept(this.creatingSteps);
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源规格支持按步长创建节点的信息。
+     * @return creatingSteps
+     */
+    public List<FlavorCreatingStepVO> getCreatingSteps() {
+        return creatingSteps;
+    }
+
+    public void setCreatingSteps(List<FlavorCreatingStepVO> creatingSteps) {
+        this.creatingSteps = creatingSteps;
+    }
+
+    public ResourceFlavorSpec withFlavorBootType(FlavorBootTypeEnum flavorBootType) {
+        this.flavorBootType = flavorBootType;
+        return this;
+    }
+
+    /**
+     * **参数解释**：裸金属服务器启动源。 **取值范围**：枚举值如下： - LocalDisk：本地盘 - Volume：云硬盘（快速发放）
+     * @return flavorBootType
+     */
+    public FlavorBootTypeEnum getFlavorBootType() {
+        return flavorBootType;
+    }
+
+    public void setFlavorBootType(FlavorBootTypeEnum flavorBootType) {
+        this.flavorBootType = flavorBootType;
+    }
+
+    public ResourceFlavorSpec withLocalDiskDetail(String localDiskDetail) {
+        this.localDiskDetail = localDiskDetail;
+        return this;
+    }
+
+    /**
+     * **参数解释**：磁盘物理规格描述信息。 **取值范围**：不涉及。
+     * @return localDiskDetail
+     */
+    public String getLocalDiskDetail() {
+        return localDiskDetail;
+    }
+
+    public void setLocalDiskDetail(String localDiskDetail) {
+        this.localDiskDetail = localDiskDetail;
+    }
+
+    public ResourceFlavorSpec withAttachableQuantity(AttachableQuantityVO attachableQuantity) {
+        this.attachableQuantity = attachableQuantity;
+        return this;
+    }
+
+    public ResourceFlavorSpec withAttachableQuantity(Consumer<AttachableQuantityVO> attachableQuantitySetter) {
+        if (this.attachableQuantity == null) {
+            this.attachableQuantity = new AttachableQuantityVO();
+            attachableQuantitySetter.accept(this.attachableQuantity);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get attachableQuantity
+     * @return attachableQuantity
+     */
+    public AttachableQuantityVO getAttachableQuantity() {
+        return attachableQuantity;
+    }
+
+    public void setAttachableQuantity(AttachableQuantityVO attachableQuantity) {
+        this.attachableQuantity = attachableQuantity;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -312,12 +591,34 @@ public class ResourceFlavorSpec {
             && Objects.equals(this.cpu, that.cpu) && Objects.equals(this.memory, that.memory)
             && Objects.equals(this.gpu, that.gpu) && Objects.equals(this.npu, that.npu)
             && Objects.equals(this.dataVolume, that.dataVolume) && Objects.equals(this.billingModes, that.billingModes)
-            && Objects.equals(this.billingCode, that.billingCode) && Objects.equals(this.jobFlavors, that.jobFlavors);
+            && Objects.equals(this.billingCode, that.billingCode) && Objects.equals(this.jobFlavors, that.jobFlavors)
+            && Objects.equals(this.dataVolumes, that.dataVolumes) && Objects.equals(this.rootVolume, that.rootVolume)
+            && Objects.equals(this.nodeConfigTemplate, that.nodeConfigTemplate)
+            && Objects.equals(this.creatingSteps, that.creatingSteps)
+            && Objects.equals(this.flavorBootType, that.flavorBootType)
+            && Objects.equals(this.localDiskDetail, that.localDiskDetail)
+            && Objects.equals(this.attachableQuantity, that.attachableQuantity);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, cpuArch, cpu, memory, gpu, npu, dataVolume, billingModes, billingCode, jobFlavors);
+        return Objects.hash(type,
+            cpuArch,
+            cpu,
+            memory,
+            gpu,
+            npu,
+            dataVolume,
+            billingModes,
+            billingCode,
+            jobFlavors,
+            dataVolumes,
+            rootVolume,
+            nodeConfigTemplate,
+            creatingSteps,
+            flavorBootType,
+            localDiskDetail,
+            attachableQuantity);
     }
 
     @Override
@@ -334,6 +635,13 @@ public class ResourceFlavorSpec {
         sb.append("    billingModes: ").append(toIndentedString(billingModes)).append("\n");
         sb.append("    billingCode: ").append(toIndentedString(billingCode)).append("\n");
         sb.append("    jobFlavors: ").append(toIndentedString(jobFlavors)).append("\n");
+        sb.append("    dataVolumes: ").append(toIndentedString(dataVolumes)).append("\n");
+        sb.append("    rootVolume: ").append(toIndentedString(rootVolume)).append("\n");
+        sb.append("    nodeConfigTemplate: ").append(toIndentedString(nodeConfigTemplate)).append("\n");
+        sb.append("    creatingSteps: ").append(toIndentedString(creatingSteps)).append("\n");
+        sb.append("    flavorBootType: ").append(toIndentedString(flavorBootType)).append("\n");
+        sb.append("    localDiskDetail: ").append(toIndentedString(localDiskDetail)).append("\n");
+        sb.append("    attachableQuantity: ").append(toIndentedString(attachableQuantity)).append("\n");
         sb.append("}");
         return sb.toString();
     }

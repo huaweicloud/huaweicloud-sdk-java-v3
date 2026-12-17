@@ -69,7 +69,7 @@ public class MetaDataResp {
     }
 
     /**
-     * **参数解释**： 下一个开始的标记，用于分页。如本次查询10条数据，第十条alarm_id为al1441967036681YkazZ0deN，下次start配置为al1441967036681YkazZ0deN可从该alarm_id开始查询。 **取值范围**： 1 - 9999 
+     * **参数解释**： 下一页开始的标记（告警规则ID），用于分页。当前响应中的marker，作为下一个请求的start参数。 **取值范围**： 以al开头，后跟22个数字或字母。字符长度为24。 
      * @return marker
      */
     public String getMarker() {

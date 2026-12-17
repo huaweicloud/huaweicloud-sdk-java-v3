@@ -44,7 +44,7 @@ public class WidgetInfo {
     private Boolean thresholdEnabled;
 
     /**
-     * **参数解释** 监控视图图表类型 **取值范围** - bar:条形图 - line:折线图 - bar_chart:柱状图 - table:表格 - circular_bar:环形柱状图 - area_chart:面积图 - gauge:仪表盘 - stat:数字 
+     * **参数解释**： 监控视图图表类型。 **取值范围**： - bar：条形图 - line：折线图 - bar_chart：柱状图 - table：表格 - circular_bar：环形柱状图 - area_chart：面积图 - gauge：仪表盘 - stat：数字 
      */
     public static final class ViewEnum {
 
@@ -155,7 +155,7 @@ public class WidgetInfo {
     private ViewEnum view;
 
     /**
-     * **参数解释** 指标展示类型 **取值范围** - single:单指标展示 - multiple:多指标展示 
+     * **参数解释**： 指标展示类型。 **取值范围**： - single：单指标展示 - multiple：多指标展示 
      */
     public static final class MetricDisplayModeEnum {
 
@@ -255,7 +255,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 视图分组id **取值范围** 字符串必须以dg开头，包含22个字母和数字，长度为24个字符或者为default，default代表不分组 
+     * **参数解释**： 视图分组id。 **取值范围**： 字符串必须以dg开头，包含22个字母和数字，长度为24个字符或者为default，default代表不分组。 
      * @return groupId
      */
     public String getGroupId() {
@@ -288,7 +288,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 指标列表 
+     * **参数解释**： 指标列表。 
      * @return metrics
      */
     public List<WidgetMetricResp> getMetrics() {
@@ -305,7 +305,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 监控视图标题 **取值范围** 长度为[1,128]个字符，允许包括以下内容：1、中文汉字；2、拉丁字母；3、英文大小写字母；4、数字(0-9)；5、符号： ” \" ≤ < > & % _ : / ; “ ' ? + , ~ ， （ ） º ( ) [ . - 
+     * **参数解释**： 监控视图标题。 **取值范围**： 长度为1到128个字符，允许包括以下内容：1、中文汉字；2、拉丁字母；3、英文大小写字母；4、数字(0-9)；5、符号： ” \" ≤ < > & % _ : / ; “ ' ? + , ~ ， （ ） º ( ) [ . -。 
      * @return title
      */
     public String getTitle() {
@@ -322,7 +322,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 监控视图指标的阈值 **取值范围** 最小值为0，最大值为1.7976931348623157e+308 
+     * **参数解释**： 监控视图指标的阈值。 **取值范围**： 最小值为0，最大值为1.7976931348623157e+308。 
      * minimum: 0
      * maximum: 1.7976931348623157E+308
      * @return threshold
@@ -341,7 +341,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 阈值是否展示 **取值范围** - true:展示 - false:不展示 
+     * **参数解释**： 阈值是否展示。 **取值范围**： - true：展示 - false：不展示 
      * @return thresholdEnabled
      */
     public Boolean getThresholdEnabled() {
@@ -358,7 +358,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 监控视图图表类型 **取值范围** - bar:条形图 - line:折线图 - bar_chart:柱状图 - table:表格 - circular_bar:环形柱状图 - area_chart:面积图 - gauge:仪表盘 - stat:数字 
+     * **参数解释**： 监控视图图表类型。 **取值范围**： - bar：条形图 - line：折线图 - bar_chart：柱状图 - table：表格 - circular_bar：环形柱状图 - area_chart：面积图 - gauge：仪表盘 - stat：数字 
      * @return view
      */
     public ViewEnum getView() {
@@ -375,7 +375,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 指标展示类型 **取值范围** - single:单指标展示 - multiple:多指标展示 
+     * **参数解释**： 指标展示类型。 **取值范围**： - single：单指标展示 - multiple：多指标展示 
      * @return metricDisplayMode
      */
     public MetricDisplayModeEnum getMetricDisplayMode() {
@@ -444,7 +444,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 单位 **取值范围** 长度为[0,32]个字符 
+     * **参数解释**： 单位。 **取值范围**： 长度为0到32个字符。 
      * @return unit
      */
     public String getUnit() {
@@ -461,7 +461,7 @@ public class WidgetInfo {
     }
 
     /**
-     * **参数解释** 监控看板创建时间 **取值范围** 最小值为1111111111111，最大值为9999999999999 
+     * **参数解释**： 监控看板创建时间。 **取值范围**： 最小值为1111111111111，最大值为9999999999999。 
      * minimum: 1111111111111
      * maximum: 9999999999999
      * @return createTime

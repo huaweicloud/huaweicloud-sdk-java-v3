@@ -31,6 +31,8 @@ import com.huaweicloud.sdk.ces.v1.model.ListAlarmTemplatesRequest;
 import com.huaweicloud.sdk.ces.v1.model.ListAlarmTemplatesResponse;
 import com.huaweicloud.sdk.ces.v1.model.ListAlarmsRequest;
 import com.huaweicloud.sdk.ces.v1.model.ListAlarmsResponse;
+import com.huaweicloud.sdk.ces.v1.model.ListAllVersionRequest;
+import com.huaweicloud.sdk.ces.v1.model.ListAllVersionResponse;
 import com.huaweicloud.sdk.ces.v1.model.ListEventDetailRequest;
 import com.huaweicloud.sdk.ces.v1.model.ListEventDetailResponse;
 import com.huaweicloud.sdk.ces.v1.model.ListEventsRequest;
@@ -49,6 +51,8 @@ import com.huaweicloud.sdk.ces.v1.model.ShowQuotasRequest;
 import com.huaweicloud.sdk.ces.v1.model.ShowQuotasResponse;
 import com.huaweicloud.sdk.ces.v1.model.ShowResourceGroupRequest;
 import com.huaweicloud.sdk.ces.v1.model.ShowResourceGroupResponse;
+import com.huaweicloud.sdk.ces.v1.model.ShowSpecificVersionRequest;
+import com.huaweicloud.sdk.ces.v1.model.ShowSpecificVersionResponse;
 import com.huaweicloud.sdk.ces.v1.model.UpdateAlarmActionRequest;
 import com.huaweicloud.sdk.ces.v1.model.UpdateAlarmActionRequestBody;
 import com.huaweicloud.sdk.ces.v1.model.UpdateAlarmActionResponse;
@@ -985,6 +989,48 @@ public class CesMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UpdateResourceGroupRequestBody.class),
             f -> f.withMarshaller(UpdateResourceGroupRequest::getBody, UpdateResourceGroupRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListAllVersionRequest, ListAllVersionResponse> listAllVersion =
+        genForListAllVersion();
+
+    private static HttpRequestDef<ListAllVersionRequest, ListAllVersionResponse> genForListAllVersion() {
+        // basic
+        HttpRequestDef.Builder<ListAllVersionRequest, ListAllVersionResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListAllVersionRequest.class, ListAllVersionResponse.class)
+                .withName("ListAllVersion")
+                .withUri("/")
+                .withContentType("application/json");
+
+        // requests
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowSpecificVersionRequest, ShowSpecificVersionResponse> showSpecificVersion =
+        genForShowSpecificVersion();
+
+    private static HttpRequestDef<ShowSpecificVersionRequest, ShowSpecificVersionResponse> genForShowSpecificVersion() {
+        // basic
+        HttpRequestDef.Builder<ShowSpecificVersionRequest, ShowSpecificVersionResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowSpecificVersionRequest.class, ShowSpecificVersionResponse.class)
+                .withName("ShowSpecificVersion")
+                .withUri("/{api_version}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("api_version",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowSpecificVersionRequest::getApiVersion,
+                ShowSpecificVersionRequest::setApiVersion));
 
         // response
 

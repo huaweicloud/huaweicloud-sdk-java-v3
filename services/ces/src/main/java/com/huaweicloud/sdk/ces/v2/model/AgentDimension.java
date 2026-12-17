@@ -16,7 +16,7 @@ import java.util.Objects;
 public class AgentDimension {
 
     /**
-     * **参数解释**： 维度名称。 **取值范围**： 枚举类型，mount_point:挂载点，disk:磁盘，proc:进程，gpu:显卡，raid:RAID控制器。 
+     * **参数解释**： 维度名称。 **取值范围**： - mount_point:挂载点 - disk:磁盘 - proc:进程 - gpu:显卡 - raid:RAID控制器 
      */
     public static final class NameEnum {
 
@@ -124,7 +124,7 @@ public class AgentDimension {
     }
 
     /**
-     * **参数解释**： 维度名称。 **取值范围**： 枚举类型，mount_point:挂载点，disk:磁盘，proc:进程，gpu:显卡，raid:RAID控制器。 
+     * **参数解释**： 维度名称。 **取值范围**： - mount_point:挂载点 - disk:磁盘 - proc:进程 - gpu:显卡 - raid:RAID控制器 
      * @return name
      */
     public NameEnum getName() {
@@ -158,7 +158,7 @@ public class AgentDimension {
     }
 
     /**
-     * **参数解释**： 实际维度信息。 **取值范围** 字符串长度在 1 到 1024 之间。 
+     * **参数解释**： 实际维度信息。 **取值范围**： 字符串长度在 1 到 1024 之间。 
      * @return originValue
      */
     public String getOriginValue() {

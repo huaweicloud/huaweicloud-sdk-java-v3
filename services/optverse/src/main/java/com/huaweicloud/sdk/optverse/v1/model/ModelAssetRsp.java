@@ -3,7 +3,11 @@ package com.huaweicloud.sdk.optverse.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * 模型资产详情。
@@ -38,7 +42,7 @@ public class ModelAssetRsp {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "is_available")
 
-    private String isAvailable;
+    private Boolean isAvailable;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "asset_location")
@@ -73,17 +77,17 @@ public class ModelAssetRsp {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "asset_actions")
 
-    private String assetActions;
+    private List<String> assetActions = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "update_time")
 
-    private Long updateTime;
+    private OffsetDateTime updateTime;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_time")
 
-    private Long createTime;
+    private OffsetDateTime createTime;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "creator")
@@ -185,20 +189,20 @@ public class ModelAssetRsp {
         this.externalVersion = externalVersion;
     }
 
-    public ModelAssetRsp withIsAvailable(String isAvailable) {
+    public ModelAssetRsp withIsAvailable(Boolean isAvailable) {
         this.isAvailable = isAvailable;
         return this;
     }
 
     /**
-     * **参数解释**： 对外是否可见。 **约束限制**： 不涉及 **取值范围**： * 1：可见 * 0：不可见 **默认取值**： 不涉及 
+     * **参数解释**： 对外是否可见。 **约束限制**： 不涉及 **取值范围**： * true：可见 * false：不可见 **默认取值**： 不涉及 
      * @return isAvailable
      */
-    public String getIsAvailable() {
+    public Boolean getIsAvailable() {
         return isAvailable;
     }
 
-    public void setIsAvailable(String isAvailable) {
+    public void setIsAvailable(Boolean isAvailable) {
         this.isAvailable = isAvailable;
     }
 
@@ -304,54 +308,70 @@ public class ModelAssetRsp {
         this.assetSource = assetSource;
     }
 
-    public ModelAssetRsp withAssetActions(String assetActions) {
+    public ModelAssetRsp withAssetActions(List<String> assetActions) {
         this.assetActions = assetActions;
         return this;
     }
 
+    public ModelAssetRsp addAssetActionsItem(String assetActionsItem) {
+        if (this.assetActions == null) {
+            this.assetActions = new ArrayList<>();
+        }
+        this.assetActions.add(assetActionsItem);
+        return this;
+    }
+
+    public ModelAssetRsp withAssetActions(Consumer<List<String>> assetActionsSetter) {
+        if (this.assetActions == null) {
+            this.assetActions = new ArrayList<>();
+        }
+        assetActionsSetter.accept(this.assetActions);
+        return this;
+    }
+
     /**
-     * **参数解释**： 资产应用场景，多个场景以英文逗号分隔。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
+     * **参数解释**： 资产应用场景。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return assetActions
      */
-    public String getAssetActions() {
+    public List<String> getAssetActions() {
         return assetActions;
     }
 
-    public void setAssetActions(String assetActions) {
+    public void setAssetActions(List<String> assetActions) {
         this.assetActions = assetActions;
     }
 
-    public ModelAssetRsp withUpdateTime(Long updateTime) {
+    public ModelAssetRsp withUpdateTime(OffsetDateTime updateTime) {
         this.updateTime = updateTime;
         return this;
     }
 
     /**
-     * **参数解释**： 更新时间（毫秒时间戳）。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
+     * **参数解释**： 更新时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return updateTime
      */
-    public Long getUpdateTime() {
+    public OffsetDateTime getUpdateTime() {
         return updateTime;
     }
 
-    public void setUpdateTime(Long updateTime) {
+    public void setUpdateTime(OffsetDateTime updateTime) {
         this.updateTime = updateTime;
     }
 
-    public ModelAssetRsp withCreateTime(Long createTime) {
+    public ModelAssetRsp withCreateTime(OffsetDateTime createTime) {
         this.createTime = createTime;
         return this;
     }
 
     /**
-     * **参数解释**： 创建时间（毫秒时间戳）。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
+     * **参数解释**： 创建时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return createTime
      */
-    public Long getCreateTime() {
+    public OffsetDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Long createTime) {
+    public void setCreateTime(OffsetDateTime createTime) {
         this.createTime = createTime;
     }
 

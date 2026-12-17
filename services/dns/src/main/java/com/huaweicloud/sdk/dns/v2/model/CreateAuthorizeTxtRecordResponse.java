@@ -53,7 +53,7 @@ public class CreateAuthorizeTxtRecordResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 授权请求ID。 **取值范围：** 不涉及。
+     * **参数解释：** 授权请求ID，用于验证公网子域名授权。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -70,7 +70,7 @@ public class CreateAuthorizeTxtRecordResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 待创建的子域名。 **取值范围：** 不涉及。
+     * **参数解释：** 待创建的子域名。查询场景下返回已创建授权对应的公网域名，需为已存在的公网域名。 **取值范围：** 不涉及。
      * @return zoneName
      */
     public String getZoneName() {
@@ -113,7 +113,7 @@ public class CreateAuthorizeTxtRecordResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 授权状态。 **取值范围：** - CREATED：已创建 - VERIFIED：已验证
+     * **参数解释：** 授权状态。授权请求创建后为CREATED状态，完成域名验证后变为VERIFIED状态。 **取值范围：** - CREATED：已创建 - VERIFIED：已验证
      * @return status
      */
     public String getStatus() {
@@ -147,7 +147,7 @@ public class CreateAuthorizeTxtRecordResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -164,7 +164,7 @@ public class CreateAuthorizeTxtRecordResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {

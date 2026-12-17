@@ -21,7 +21,7 @@ public class ShowApiInfoRequest {
     }
 
     /**
-     * **参数解释：** 待查询版本号。 **约束限制：** 不涉及。 **取值范围：** v2。 **默认取值：** 不涉及。
+     * **参数解释：** 待查询版本号。 **约束限制：** 不涉及。 **取值范围：** - v2：当前API版本号。  **默认取值：** 不涉及。
      * @return version
      */
     public String getVersion() {

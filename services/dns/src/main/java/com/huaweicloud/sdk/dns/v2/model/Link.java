@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 指向当前资源的链接。
+ * **参数解释：** 指向当前资源的链接。 **取值范围：** 不涉及。
  */
 public class Link {
 
@@ -21,7 +21,7 @@ public class Link {
     }
 
     /**
-     * 当前资源的链接。
+     * **参数解释：** 当前资源的链接。 **取值范围：** 不涉及。
      * @return self
      */
     public String getSelf() {

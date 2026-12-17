@@ -31,7 +31,7 @@ public class ListAlarmRulePoliciesRequest {
     }
 
     /**
-     * **参数解释**： 告警规则ID。     **约束限制**： 不涉及。 **取值范围**： 以al开头，后跟22个数字或字母。字符长度为24 **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则ID，通过[[查询告警规则列表（推荐）](https://support.huaweicloud.com/api-ces/ListAlarmRules.html)](tag:hc)[[查询告警规则列表（推荐）](https://support.huaweicloud.com/intl/zh-cn/api-ces/ListAlarmRules.html)](tag:hk)[[查询告警规则列表（推荐）](https://support.huaweicloud.com/eu/api-ces/ListAlarmRules.html)](tag:hws_eu)[[查询告警规则列表（推荐）](ListAlarmRules.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)接口获取告警规则ID。     **约束限制**： 不涉及。 **取值范围**： 字符长度为24，以al开头，后跟22个数字或字母。 **默认取值**： 不涉及。 
      * @return alarmId
      */
     public String getAlarmId() {
@@ -48,7 +48,7 @@ public class ListAlarmRulePoliciesRequest {
     }
 
     /**
-     * **参数解释**： 分页偏移量。 **约束限制**： 不涉及。 **取值范围**： 0-10000 **默认取值**： 0 
+     * **参数解释**： 分页偏移量。 **约束限制**： 不涉及。 **取值范围**： 为0到10000之间的整数。 **默认取值**： 0 
      * minimum: 0
      * maximum: 10000
      * @return offset
@@ -67,7 +67,7 @@ public class ListAlarmRulePoliciesRequest {
     }
 
     /**
-     * **参数解释**： 分页大小。 **约束限制**： 不涉及。 **取值范围**： 1-100 **默认取值**： 10 
+     * **参数解释**： 分页大小。 **约束限制**： 不涉及。 **取值范围**： 为1到100之间的整数。 **默认取值**： 10 
      * minimum: 1
      * maximum: 100
      * @return limit

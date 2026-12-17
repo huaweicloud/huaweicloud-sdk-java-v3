@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * **参数解释** 聚合规则 **取值范围** - last:最新值 - max:最大值 - min:最小值 - average:平均值 - sum:求和值 
+ * **参数解释**： 聚合规则。 **取值范围**： - last：最新值 - max：最大值 - min：最小值 - average：平均值 - sum：求和值 
  */
 public class RollupFilterResp {
 

@@ -377,6 +377,11 @@ public class UpdateNotebookResponse extends SdkResponse {
 
     private List<TmsTagResponse> tags = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "pod_spec")
+
+    private PodSpecResp podSpec;
+
     public UpdateNotebookResponse withActionProgress(List<JobProgress> actionProgress) {
         this.actionProgress = actionProgress;
         return this;
@@ -449,7 +454,7 @@ public class UpdateNotebookResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**：本地IDE（如PyCharm、VS Code）或SSH客户端，通过SSH远程接入Notebook实例时需要的相关配置。
+     * **参数解释**：创建Jupyter或者Code-Server，本地IDE（如VS Code）或通过SSH远程接入Notebook实例时需要的相关配置
      * @return endpoints
      */
     public List<EndpointsRes> getEndpoints() {
@@ -732,7 +737,7 @@ public class UpdateNotebookResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - DEFAULT：CodeLab免费规格实例，每个用户最多只能创建一个。 - NOTEBOOK：计费规格实例。
+     * **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：计费规格实例。
      * @return feature
      */
     public String getFeature() {
@@ -1014,6 +1019,32 @@ public class UpdateNotebookResponse extends SdkResponse {
         this.tags = tags;
     }
 
+    public UpdateNotebookResponse withPodSpec(PodSpecResp podSpec) {
+        this.podSpec = podSpec;
+        return this;
+    }
+
+    public UpdateNotebookResponse withPodSpec(Consumer<PodSpecResp> podSpecSetter) {
+        if (this.podSpec == null) {
+            this.podSpec = new PodSpecResp();
+            podSpecSetter.accept(this.podSpec);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get podSpec
+     * @return podSpec
+     */
+    public PodSpecResp getPodSpec() {
+        return podSpec;
+    }
+
+    public void setPodSpec(PodSpecResp podSpec) {
+        this.podSpec = podSpec;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -1037,7 +1068,8 @@ public class UpdateNotebookResponse extends SdkResponse {
             && Objects.equals(this.dataVolumes, that.dataVolumes) && Objects.equals(this.ip, that.ip)
             && Objects.equals(this.userVpc, that.userVpc) && Objects.equals(this.userId, that.userId)
             && Objects.equals(this.isNeedCredentials, that.isNeedCredentials)
-            && Objects.equals(this.jupyterVersion, that.jupyterVersion) && Objects.equals(this.tags, that.tags);
+            && Objects.equals(this.jupyterVersion, that.jupyterVersion) && Objects.equals(this.tags, that.tags)
+            && Objects.equals(this.podSpec, that.podSpec);
     }
 
     @Override
@@ -1069,7 +1101,8 @@ public class UpdateNotebookResponse extends SdkResponse {
             userId,
             isNeedCredentials,
             jupyterVersion,
-            tags);
+            tags,
+            podSpec);
     }
 
     @Override
@@ -1104,6 +1137,7 @@ public class UpdateNotebookResponse extends SdkResponse {
         sb.append("    isNeedCredentials: ").append(toIndentedString(isNeedCredentials)).append("\n");
         sb.append("    jupyterVersion: ").append(toIndentedString(jupyterVersion)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    podSpec: ").append(toIndentedString(podSpec)).append("\n");
         sb.append("}");
         return sb.toString();
     }

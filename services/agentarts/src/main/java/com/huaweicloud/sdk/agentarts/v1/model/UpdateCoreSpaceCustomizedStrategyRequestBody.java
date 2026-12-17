@@ -3,6 +3,8 @@ package com.huaweicloud.sdk.agentarts.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -12,35 +14,64 @@ import java.util.function.Consumer;
 public class UpdateCoreSpaceCustomizedStrategyRequestBody {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "body")
+    @JsonProperty(value = "name")
 
-    private UpdateCoreSpaceMemoryStrategyRequestBody body;
+    private String name;
 
-    public UpdateCoreSpaceCustomizedStrategyRequestBody withBody(UpdateCoreSpaceMemoryStrategyRequestBody body) {
-        this.body = body;
-        return this;
-    }
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "steps")
 
-    public UpdateCoreSpaceCustomizedStrategyRequestBody withBody(
-        Consumer<UpdateCoreSpaceMemoryStrategyRequestBody> bodySetter) {
-        if (this.body == null) {
-            this.body = new UpdateCoreSpaceMemoryStrategyRequestBody();
-            bodySetter.accept(this.body);
-        }
+    private List<CoreSpaceMemoryStrategyStepRequestBody> steps = null;
 
+    public UpdateCoreSpaceCustomizedStrategyRequestBody withName(String name) {
+        this.name = name;
         return this;
     }
 
     /**
-     * Get body
-     * @return body
+     * **参数解释：** 策略名称，用于标识和区分不同的记忆策略。 **约束限制：** 不涉及。 **取值范围：** 只能由字母、数字和中划线组成，长度1-48字符。 **默认取值：** 不涉及。 
+     * @return name
      */
-    public UpdateCoreSpaceMemoryStrategyRequestBody getBody() {
-        return body;
+    public String getName() {
+        return name;
     }
 
-    public void setBody(UpdateCoreSpaceMemoryStrategyRequestBody body) {
-        this.body = body;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public UpdateCoreSpaceCustomizedStrategyRequestBody withSteps(List<CoreSpaceMemoryStrategyStepRequestBody> steps) {
+        this.steps = steps;
+        return this;
+    }
+
+    public UpdateCoreSpaceCustomizedStrategyRequestBody addStepsItem(CoreSpaceMemoryStrategyStepRequestBody stepsItem) {
+        if (this.steps == null) {
+            this.steps = new ArrayList<>();
+        }
+        this.steps.add(stepsItem);
+        return this;
+    }
+
+    public UpdateCoreSpaceCustomizedStrategyRequestBody withSteps(
+        Consumer<List<CoreSpaceMemoryStrategyStepRequestBody>> stepsSetter) {
+        if (this.steps == null) {
+            this.steps = new ArrayList<>();
+        }
+        stepsSetter.accept(this.steps);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 记忆策略步骤列表，用于定义策略的执行流程。每个步骤为CoreSpaceMemoryStrategyStepRequestBody对象，包含步骤执行顺序、步骤类型和执行指令等信息。更新时采用全量替换语义，传入的steps将完全替代现有步骤。 **约束限制：** 数组长度0-20个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。 
+     * @return steps
+     */
+    public List<CoreSpaceMemoryStrategyStepRequestBody> getSteps() {
+        return steps;
+    }
+
+    public void setSteps(List<CoreSpaceMemoryStrategyStepRequestBody> steps) {
+        this.steps = steps;
     }
 
     @Override
@@ -52,19 +83,20 @@ public class UpdateCoreSpaceCustomizedStrategyRequestBody {
             return false;
         }
         UpdateCoreSpaceCustomizedStrategyRequestBody that = (UpdateCoreSpaceCustomizedStrategyRequestBody) obj;
-        return Objects.equals(this.body, that.body);
+        return Objects.equals(this.name, that.name) && Objects.equals(this.steps, that.steps);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(body);
+        return Objects.hash(name, steps);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class UpdateCoreSpaceCustomizedStrategyRequestBody {\n");
-        sb.append("    body: ").append(toIndentedString(body)).append("\n");
+        sb.append("    name: ").append(toIndentedString(name)).append("\n");
+        sb.append("    steps: ").append(toIndentedString(steps)).append("\n");
         sb.append("}");
         return sb.toString();
     }

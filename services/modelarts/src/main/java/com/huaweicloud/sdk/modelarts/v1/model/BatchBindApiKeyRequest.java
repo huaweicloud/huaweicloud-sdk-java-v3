@@ -16,14 +16,14 @@ public class BatchBindApiKeyRequest {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "key_ids")
 
-    private List<BatchBindApiKeyRequestKeyIds> keyIds = null;
+    private List<String> keyIds = null;
 
-    public BatchBindApiKeyRequest withKeyIds(List<BatchBindApiKeyRequestKeyIds> keyIds) {
+    public BatchBindApiKeyRequest withKeyIds(List<String> keyIds) {
         this.keyIds = keyIds;
         return this;
     }
 
-    public BatchBindApiKeyRequest addKeyIdsItem(BatchBindApiKeyRequestKeyIds keyIdsItem) {
+    public BatchBindApiKeyRequest addKeyIdsItem(String keyIdsItem) {
         if (this.keyIds == null) {
             this.keyIds = new ArrayList<>();
         }
@@ -31,7 +31,7 @@ public class BatchBindApiKeyRequest {
         return this;
     }
 
-    public BatchBindApiKeyRequest withKeyIds(Consumer<List<BatchBindApiKeyRequestKeyIds>> keyIdsSetter) {
+    public BatchBindApiKeyRequest withKeyIds(Consumer<List<String>> keyIdsSetter) {
         if (this.keyIds == null) {
             this.keyIds = new ArrayList<>();
         }
@@ -43,11 +43,11 @@ public class BatchBindApiKeyRequest {
      * **参数解释：** 请求批量绑定的api-key的id数组。 **约束限制：** 请求批量绑定api-key的id个数不超过10个。
      * @return keyIds
      */
-    public List<BatchBindApiKeyRequestKeyIds> getKeyIds() {
+    public List<String> getKeyIds() {
         return keyIds;
     }
 
-    public void setKeyIds(List<BatchBindApiKeyRequestKeyIds> keyIds) {
+    public void setKeyIds(List<String> keyIds) {
         this.keyIds = keyIds;
     }
 

@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释** 多个指标名称 **取值范围** 长度为[1,1080]个字符，多个指标名称之间用逗号隔开 
+ * **参数解释**： 多个指标名称。 **取值范围**： 长度为1到1080个字符，多个指标名称之间用逗号隔开。 
  */
 public class MultiMetricNameResp {
 

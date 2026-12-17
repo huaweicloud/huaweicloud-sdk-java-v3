@@ -1,10 +1,15 @@
 package com.huaweicloud.sdk.optverse.v1.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -18,10 +23,92 @@ public class ListModelAssetsRequest {
 
     private String assetCode;
 
+    /**
+     * **参数解释**： 资产来源。 **约束限制**： 不涉及 **取值范围**： * Preset：预置 * AIGallery：订阅 * Import：导入 * Publish：发布 **默认取值**： 不涉及 
+     */
+    public static final class AssetSourceEnum {
+
+        /**
+         * Enum PRESET for value: "Preset"
+         */
+        public static final AssetSourceEnum PRESET = new AssetSourceEnum("Preset");
+
+        /**
+         * Enum AIGALLERY for value: "AIGallery"
+         */
+        public static final AssetSourceEnum AIGALLERY = new AssetSourceEnum("AIGallery");
+
+        /**
+         * Enum IMPORT for value: "Import"
+         */
+        public static final AssetSourceEnum IMPORT = new AssetSourceEnum("Import");
+
+        /**
+         * Enum PUBLISH for value: "Publish"
+         */
+        public static final AssetSourceEnum PUBLISH = new AssetSourceEnum("Publish");
+
+        private static final Map<String, AssetSourceEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, AssetSourceEnum> createStaticFields() {
+            Map<String, AssetSourceEnum> map = new HashMap<>();
+            map.put("Preset", PRESET);
+            map.put("AIGallery", AIGALLERY);
+            map.put("Import", IMPORT);
+            map.put("Publish", PUBLISH);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        AssetSourceEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static AssetSourceEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new AssetSourceEnum(value));
+        }
+
+        public static AssetSourceEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof AssetSourceEnum) {
+                return this.value.equals(((AssetSourceEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "asset_source")
 
-    private String assetSource;
+    private AssetSourceEnum assetSource;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "asset_type")
@@ -58,10 +145,80 @@ public class ListModelAssetsRequest {
 
     private Integer limit;
 
+    /**
+     * **参数解释**： 排序规则。 **约束限制**： 不涉及 **取值范围**： - DESC：降序。 - ASC：升序。 **默认取值**： DESC 
+     */
+    public static final class SortDirEnum {
+
+        /**
+         * Enum ASC for value: "asc"
+         */
+        public static final SortDirEnum ASC = new SortDirEnum("asc");
+
+        /**
+         * Enum DESC for value: "desc"
+         */
+        public static final SortDirEnum DESC = new SortDirEnum("desc");
+
+        private static final Map<String, SortDirEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, SortDirEnum> createStaticFields() {
+            Map<String, SortDirEnum> map = new HashMap<>();
+            map.put("asc", ASC);
+            map.put("desc", DESC);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        SortDirEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SortDirEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SortDirEnum(value));
+        }
+
+        public static SortDirEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof SortDirEnum) {
+                return this.value.equals(((SortDirEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "sort_dir")
 
-    private String sortDir;
+    private SortDirEnum sortDir;
 
     public ListModelAssetsRequest withAssetCode(String assetCode) {
         this.assetCode = assetCode;
@@ -80,7 +237,7 @@ public class ListModelAssetsRequest {
         this.assetCode = assetCode;
     }
 
-    public ListModelAssetsRequest withAssetSource(String assetSource) {
+    public ListModelAssetsRequest withAssetSource(AssetSourceEnum assetSource) {
         this.assetSource = assetSource;
         return this;
     }
@@ -89,11 +246,11 @@ public class ListModelAssetsRequest {
      * **参数解释**： 资产来源。 **约束限制**： 不涉及 **取值范围**： * Preset：预置 * AIGallery：订阅 * Import：导入 * Publish：发布 **默认取值**： 不涉及 
      * @return assetSource
      */
-    public String getAssetSource() {
+    public AssetSourceEnum getAssetSource() {
         return assetSource;
     }
 
-    public void setAssetSource(String assetSource) {
+    public void setAssetSource(AssetSourceEnum assetSource) {
         this.assetSource = assetSource;
     }
 
@@ -236,7 +393,7 @@ public class ListModelAssetsRequest {
         this.limit = limit;
     }
 
-    public ListModelAssetsRequest withSortDir(String sortDir) {
+    public ListModelAssetsRequest withSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
         return this;
     }
@@ -245,11 +402,11 @@ public class ListModelAssetsRequest {
      * **参数解释**： 排序规则。 **约束限制**： 不涉及 **取值范围**： - DESC：降序。 - ASC：升序。 **默认取值**： DESC 
      * @return sortDir
      */
-    public String getSortDir() {
+    public SortDirEnum getSortDir() {
         return sortDir;
     }
 
-    public void setSortDir(String sortDir) {
+    public void setSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
     }
 

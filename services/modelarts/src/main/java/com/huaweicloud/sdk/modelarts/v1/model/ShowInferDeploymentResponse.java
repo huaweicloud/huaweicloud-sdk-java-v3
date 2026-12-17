@@ -133,7 +133,7 @@ public class ShowInferDeploymentResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "advanced_config")
 
-    private AdvancedConfig advancedConfig;
+    private AdvancedConfigResponse advancedConfig;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "mirror_traffic_enable")
@@ -173,12 +173,22 @@ public class ShowInferDeploymentResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_at")
 
-    private OffsetDateTime createAt;
+    private Long createAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "update_at")
 
-    private OffsetDateTime updateAt;
+    private Long updateAt;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "async_scheduling")
+
+    private Boolean asyncScheduling;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "scheduler_order")
+
+    private String schedulerOrder;
 
     public ShowInferDeploymentResponse withId(String id) {
         this.id = id;
@@ -600,14 +610,14 @@ public class ShowInferDeploymentResponse extends SdkResponse {
         this.model = model;
     }
 
-    public ShowInferDeploymentResponse withAdvancedConfig(AdvancedConfig advancedConfig) {
+    public ShowInferDeploymentResponse withAdvancedConfig(AdvancedConfigResponse advancedConfig) {
         this.advancedConfig = advancedConfig;
         return this;
     }
 
-    public ShowInferDeploymentResponse withAdvancedConfig(Consumer<AdvancedConfig> advancedConfigSetter) {
+    public ShowInferDeploymentResponse withAdvancedConfig(Consumer<AdvancedConfigResponse> advancedConfigSetter) {
         if (this.advancedConfig == null) {
-            this.advancedConfig = new AdvancedConfig();
+            this.advancedConfig = new AdvancedConfigResponse();
             advancedConfigSetter.accept(this.advancedConfig);
         }
 
@@ -618,11 +628,11 @@ public class ShowInferDeploymentResponse extends SdkResponse {
      * Get advancedConfig
      * @return advancedConfig
      */
-    public AdvancedConfig getAdvancedConfig() {
+    public AdvancedConfigResponse getAdvancedConfig() {
         return advancedConfig;
     }
 
-    public void setAdvancedConfig(AdvancedConfig advancedConfig) {
+    public void setAdvancedConfig(AdvancedConfigResponse advancedConfig) {
         this.advancedConfig = advancedConfig;
     }
 
@@ -683,7 +693,7 @@ public class ShowInferDeploymentResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 委托名称。 **取值范围：** 不涉及。
+     * **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
      * @return agencyName
      */
     public String getAgencyName() {
@@ -771,7 +781,7 @@ public class ShowInferDeploymentResponse extends SdkResponse {
         this.frozenInfos = frozenInfos;
     }
 
-    public ShowInferDeploymentResponse withCreateAt(OffsetDateTime createAt) {
+    public ShowInferDeploymentResponse withCreateAt(Long createAt) {
         this.createAt = createAt;
         return this;
     }
@@ -780,15 +790,15 @@ public class ShowInferDeploymentResponse extends SdkResponse {
      * **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字
      * @return createAt
      */
-    public OffsetDateTime getCreateAt() {
+    public Long getCreateAt() {
         return createAt;
     }
 
-    public void setCreateAt(OffsetDateTime createAt) {
+    public void setCreateAt(Long createAt) {
         this.createAt = createAt;
     }
 
-    public ShowInferDeploymentResponse withUpdateAt(OffsetDateTime updateAt) {
+    public ShowInferDeploymentResponse withUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
         return this;
     }
@@ -797,12 +807,46 @@ public class ShowInferDeploymentResponse extends SdkResponse {
      * **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字。
      * @return updateAt
      */
-    public OffsetDateTime getUpdateAt() {
+    public Long getUpdateAt() {
         return updateAt;
     }
 
-    public void setUpdateAt(OffsetDateTime updateAt) {
+    public void setUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
+    }
+
+    public ShowInferDeploymentResponse withAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+     * @return asyncScheduling
+     */
+    public Boolean getAsyncScheduling() {
+        return asyncScheduling;
+    }
+
+    public void setAsyncScheduling(Boolean asyncScheduling) {
+        this.asyncScheduling = asyncScheduling;
+    }
+
+    public ShowInferDeploymentResponse withSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+     * @return schedulerOrder
+     */
+    public String getSchedulerOrder() {
+        return schedulerOrder;
+    }
+
+    public void setSchedulerOrder(String schedulerOrder) {
+        this.schedulerOrder = schedulerOrder;
     }
 
     @Override
@@ -835,7 +879,9 @@ public class ShowInferDeploymentResponse extends SdkResponse {
             && Objects.equals(this.lastUsedTime, that.lastUsedTime)
             && Objects.equals(this.deploymentTaskLimit, that.deploymentTaskLimit)
             && Objects.equals(this.frozenInfos, that.frozenInfos) && Objects.equals(this.createAt, that.createAt)
-            && Objects.equals(this.updateAt, that.updateAt);
+            && Objects.equals(this.updateAt, that.updateAt)
+            && Objects.equals(this.asyncScheduling, that.asyncScheduling)
+            && Objects.equals(this.schedulerOrder, that.schedulerOrder);
     }
 
     @Override
@@ -872,7 +918,9 @@ public class ShowInferDeploymentResponse extends SdkResponse {
             deploymentTaskLimit,
             frozenInfos,
             createAt,
-            updateAt);
+            updateAt,
+            asyncScheduling,
+            schedulerOrder);
     }
 
     @Override
@@ -912,6 +960,8 @@ public class ShowInferDeploymentResponse extends SdkResponse {
         sb.append("    frozenInfos: ").append(toIndentedString(frozenInfos)).append("\n");
         sb.append("    createAt: ").append(toIndentedString(createAt)).append("\n");
         sb.append("    updateAt: ").append(toIndentedString(updateAt)).append("\n");
+        sb.append("    asyncScheduling: ").append(toIndentedString(asyncScheduling)).append("\n");
+        sb.append("    schedulerOrder: ").append(toIndentedString(schedulerOrder)).append("\n");
         sb.append("}");
         return sb.toString();
     }

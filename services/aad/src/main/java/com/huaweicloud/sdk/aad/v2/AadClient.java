@@ -1,11 +1,25 @@
 package com.huaweicloud.sdk.aad.v2;
 
+import com.huaweicloud.sdk.aad.v2.model.AddFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.AddFrequencyControlRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.AddWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.AddWafWhiteIpRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteCnadAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.CreateAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.CreateCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateCnadAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.CreateDomainRequest;
 import com.huaweicloud.sdk.aad.v2.model.CreateDomainResponse;
+import com.huaweicloud.sdk.aad.v2.model.CreateInstanceRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateInstanceResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteDomainRequest;
 import com.huaweicloud.sdk.aad.v2.model.DeleteDomainResponse;
+import com.huaweicloud.sdk.aad.v2.model.DeleteFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.DeleteFrequencyControlRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.DeleteWafWhiteIpRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.ListDDoSAttackEventRequest;
@@ -38,6 +52,8 @@ import com.huaweicloud.sdk.aad.v2.model.ListWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.ListWafWhiteIpRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.ListWhiteBlackIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.ListWhiteBlackIpRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.ShowAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.ShowAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowAlarmConfigRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowDDoSPeakRequest;
@@ -56,10 +72,18 @@ import com.huaweicloud.sdk.aad.v2.model.ShowWafPolicyRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafPolicyResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafQpsRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafQpsResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateCnadAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpdateDomainConfigRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpdateDomainConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpdateForwardRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpdateForwardRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateFrequencyControlRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateInstanceNameRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateInstanceNameResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpgradeInstanceSpecRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpgradeInstanceSpecResponse;
 import com.huaweicloud.sdk.core.ClientBuilder;
@@ -77,6 +101,35 @@ public class AadClient {
     public static ClientBuilder<AadClient> newBuilder() {
         ClientBuilder<AadClient> clientBuilder = new ClientBuilder<>(AadClient::new, "GlobalCredentials");
         return clientBuilder;
+    }
+
+    /**
+     * 添加频率控制规则
+     *
+     * 添加频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request AddFrequencyControlRuleRequest 请求对象
+     * @return AddFrequencyControlRuleResponse
+     */
+    public AddFrequencyControlRuleResponse addFrequencyControlRule(AddFrequencyControlRuleRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.addFrequencyControlRule);
+    }
+
+    /**
+     * 添加频率控制规则
+     *
+     * 添加频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request AddFrequencyControlRuleRequest 请求对象
+     * @return SyncInvoker<AddFrequencyControlRuleRequest, AddFrequencyControlRuleResponse>
+     */
+    public SyncInvoker<AddFrequencyControlRuleRequest, AddFrequencyControlRuleResponse> addFrequencyControlRuleInvoker(
+        AddFrequencyControlRuleRequest request) {
+        return new SyncInvoker<>(request, AadMeta.addFrequencyControlRule, hcClient);
     }
 
     /**
@@ -109,6 +162,125 @@ public class AadClient {
     }
 
     /**
+     * 批量删除高级告警通知配置
+     *
+     * 批量删除高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteAdvancedAlarmConfigRequest 请求对象
+     * @return BatchDeleteAdvancedAlarmConfigResponse
+     */
+    public BatchDeleteAdvancedAlarmConfigResponse batchDeleteAdvancedAlarmConfig(
+        BatchDeleteAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.batchDeleteAdvancedAlarmConfig);
+    }
+
+    /**
+     * 批量删除高级告警通知配置
+     *
+     * 批量删除高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<BatchDeleteAdvancedAlarmConfigRequest, BatchDeleteAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<BatchDeleteAdvancedAlarmConfigRequest, BatchDeleteAdvancedAlarmConfigResponse> batchDeleteAdvancedAlarmConfigInvoker(
+        BatchDeleteAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.batchDeleteAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
+     * 批量删除高级高警配置
+     *
+     * 批量删除高级高警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteCnadAdvancedAlarmConfigRequest 请求对象
+     * @return BatchDeleteCnadAdvancedAlarmConfigResponse
+     */
+    public BatchDeleteCnadAdvancedAlarmConfigResponse batchDeleteCnadAdvancedAlarmConfig(
+        BatchDeleteCnadAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.batchDeleteCnadAdvancedAlarmConfig);
+    }
+
+    /**
+     * 批量删除高级高警配置
+     *
+     * 批量删除高级高警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteCnadAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<BatchDeleteCnadAdvancedAlarmConfigRequest, BatchDeleteCnadAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<BatchDeleteCnadAdvancedAlarmConfigRequest, BatchDeleteCnadAdvancedAlarmConfigResponse> batchDeleteCnadAdvancedAlarmConfigInvoker(
+        BatchDeleteCnadAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.batchDeleteCnadAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
+     * 创建高级告警通知配置
+     *
+     * 创建高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAdvancedAlarmConfigRequest 请求对象
+     * @return CreateAdvancedAlarmConfigResponse
+     */
+    public CreateAdvancedAlarmConfigResponse createAdvancedAlarmConfig(CreateAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.createAdvancedAlarmConfig);
+    }
+
+    /**
+     * 创建高级告警通知配置
+     *
+     * 创建高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<CreateAdvancedAlarmConfigRequest, CreateAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<CreateAdvancedAlarmConfigRequest, CreateAdvancedAlarmConfigResponse> createAdvancedAlarmConfigInvoker(
+        CreateAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.createAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
+     * 设置高级告警配置
+     *
+     * 设置告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateCnadAdvancedAlarmConfigRequest 请求对象
+     * @return CreateCnadAdvancedAlarmConfigResponse
+     */
+    public CreateCnadAdvancedAlarmConfigResponse createCnadAdvancedAlarmConfig(
+        CreateCnadAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.createCnadAdvancedAlarmConfig);
+    }
+
+    /**
+     * 设置高级告警配置
+     *
+     * 设置告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateCnadAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<CreateCnadAdvancedAlarmConfigRequest, CreateCnadAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<CreateCnadAdvancedAlarmConfigRequest, CreateCnadAdvancedAlarmConfigResponse> createCnadAdvancedAlarmConfigInvoker(
+        CreateCnadAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.createCnadAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
      * 创建防护域名
      *
      * 创建防护域名
@@ -137,6 +309,35 @@ public class AadClient {
     }
 
     /**
+     * 创建实例
+     *
+     * 创建实例
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateInstanceRequest 请求对象
+     * @return CreateInstanceResponse
+     */
+    public CreateInstanceResponse createInstance(CreateInstanceRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.createInstance);
+    }
+
+    /**
+     * 创建实例
+     *
+     * 创建实例
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateInstanceRequest 请求对象
+     * @return SyncInvoker<CreateInstanceRequest, CreateInstanceResponse>
+     */
+    public SyncInvoker<CreateInstanceRequest, CreateInstanceResponse> createInstanceInvoker(
+        CreateInstanceRequest request) {
+        return new SyncInvoker<>(request, AadMeta.createInstance, hcClient);
+    }
+
+    /**
      * 删除防护域名
      *
      * 删除防护域名
@@ -162,6 +363,35 @@ public class AadClient {
      */
     public SyncInvoker<DeleteDomainRequest, DeleteDomainResponse> deleteDomainInvoker(DeleteDomainRequest request) {
         return new SyncInvoker<>(request, AadMeta.deleteDomain, hcClient);
+    }
+
+    /**
+     * 删除频率控制规则
+     *
+     * 删除频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteFrequencyControlRuleRequest 请求对象
+     * @return DeleteFrequencyControlRuleResponse
+     */
+    public DeleteFrequencyControlRuleResponse deleteFrequencyControlRule(DeleteFrequencyControlRuleRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.deleteFrequencyControlRule);
+    }
+
+    /**
+     * 删除频率控制规则
+     *
+     * 删除频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteFrequencyControlRuleRequest 请求对象
+     * @return SyncInvoker<DeleteFrequencyControlRuleRequest, DeleteFrequencyControlRuleResponse>
+     */
+    public SyncInvoker<DeleteFrequencyControlRuleRequest, DeleteFrequencyControlRuleResponse> deleteFrequencyControlRuleInvoker(
+        DeleteFrequencyControlRuleRequest request) {
+        return new SyncInvoker<>(request, AadMeta.deleteFrequencyControlRule, hcClient);
     }
 
     /**
@@ -626,6 +856,35 @@ public class AadClient {
     }
 
     /**
+     * 查询高级告警通知配置
+     *
+     * 查询高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAdvancedAlarmConfigRequest 请求对象
+     * @return ShowAdvancedAlarmConfigResponse
+     */
+    public ShowAdvancedAlarmConfigResponse showAdvancedAlarmConfig(ShowAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.showAdvancedAlarmConfig);
+    }
+
+    /**
+     * 查询高级告警通知配置
+     *
+     * 查询高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<ShowAdvancedAlarmConfigRequest, ShowAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<ShowAdvancedAlarmConfigRequest, ShowAdvancedAlarmConfigResponse> showAdvancedAlarmConfigInvoker(
+        ShowAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.showAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
      * 查询告警设置
      *
      * 查询告警设置
@@ -883,6 +1142,65 @@ public class AadClient {
     }
 
     /**
+     * 更新高级告警通知配置
+     *
+     * 更新高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAdvancedAlarmConfigRequest 请求对象
+     * @return UpdateAdvancedAlarmConfigResponse
+     */
+    public UpdateAdvancedAlarmConfigResponse updateAdvancedAlarmConfig(UpdateAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.updateAdvancedAlarmConfig);
+    }
+
+    /**
+     * 更新高级告警通知配置
+     *
+     * 更新高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<UpdateAdvancedAlarmConfigRequest, UpdateAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<UpdateAdvancedAlarmConfigRequest, UpdateAdvancedAlarmConfigResponse> updateAdvancedAlarmConfigInvoker(
+        UpdateAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.updateAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
+     * 更新高级告警配置
+     *
+     * 更新高级告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCnadAdvancedAlarmConfigRequest 请求对象
+     * @return UpdateCnadAdvancedAlarmConfigResponse
+     */
+    public UpdateCnadAdvancedAlarmConfigResponse updateCnadAdvancedAlarmConfig(
+        UpdateCnadAdvancedAlarmConfigRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.updateCnadAdvancedAlarmConfig);
+    }
+
+    /**
+     * 更新高级告警配置
+     *
+     * 更新高级告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCnadAdvancedAlarmConfigRequest 请求对象
+     * @return SyncInvoker<UpdateCnadAdvancedAlarmConfigRequest, UpdateCnadAdvancedAlarmConfigResponse>
+     */
+    public SyncInvoker<UpdateCnadAdvancedAlarmConfigRequest, UpdateCnadAdvancedAlarmConfigResponse> updateCnadAdvancedAlarmConfigInvoker(
+        UpdateCnadAdvancedAlarmConfigRequest request) {
+        return new SyncInvoker<>(request, AadMeta.updateCnadAdvancedAlarmConfig, hcClient);
+    }
+
+    /**
      * 修改域名配置
      *
      * 修改域名配置
@@ -938,6 +1256,64 @@ public class AadClient {
     public SyncInvoker<UpdateForwardRuleRequest, UpdateForwardRuleResponse> updateForwardRuleInvoker(
         UpdateForwardRuleRequest request) {
         return new SyncInvoker<>(request, AadMeta.updateForwardRule, hcClient);
+    }
+
+    /**
+     * 修改频率控制规则
+     *
+     * 修改频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateFrequencyControlRuleRequest 请求对象
+     * @return UpdateFrequencyControlRuleResponse
+     */
+    public UpdateFrequencyControlRuleResponse updateFrequencyControlRule(UpdateFrequencyControlRuleRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.updateFrequencyControlRule);
+    }
+
+    /**
+     * 修改频率控制规则
+     *
+     * 修改频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateFrequencyControlRuleRequest 请求对象
+     * @return SyncInvoker<UpdateFrequencyControlRuleRequest, UpdateFrequencyControlRuleResponse>
+     */
+    public SyncInvoker<UpdateFrequencyControlRuleRequest, UpdateFrequencyControlRuleResponse> updateFrequencyControlRuleInvoker(
+        UpdateFrequencyControlRuleRequest request) {
+        return new SyncInvoker<>(request, AadMeta.updateFrequencyControlRule, hcClient);
+    }
+
+    /**
+     * 修改实例名称
+     *
+     * 修改实例名称
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateInstanceNameRequest 请求对象
+     * @return UpdateInstanceNameResponse
+     */
+    public UpdateInstanceNameResponse updateInstanceName(UpdateInstanceNameRequest request) {
+        return hcClient.syncInvokeHttp(request, AadMeta.updateInstanceName);
+    }
+
+    /**
+     * 修改实例名称
+     *
+     * 修改实例名称
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateInstanceNameRequest 请求对象
+     * @return SyncInvoker<UpdateInstanceNameRequest, UpdateInstanceNameResponse>
+     */
+    public SyncInvoker<UpdateInstanceNameRequest, UpdateInstanceNameResponse> updateInstanceNameInvoker(
+        UpdateInstanceNameRequest request) {
+        return new SyncInvoker<>(request, AadMeta.updateInstanceName, hcClient);
     }
 
     /**

@@ -36,6 +36,11 @@ public class NodeEvent {
     private String instanceType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "privateIp")
+
+    private String privateIp;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "underLyingInstanceId")
 
     private String underLyingInstanceId;
@@ -163,6 +168,23 @@ public class NodeEvent {
 
     public void setInstanceType(String instanceType) {
         this.instanceType = instanceType;
+    }
+
+    public NodeEvent withPrivateIp(String privateIp) {
+        this.privateIp = privateIp;
+        return this;
+    }
+
+    /**
+     * **参数解释**：节点私有IP。 **取值范围**：不涉及。
+     * @return privateIp
+     */
+    public String getPrivateIp() {
+        return privateIp;
+    }
+
+    public void setPrivateIp(String privateIp) {
+        this.privateIp = privateIp;
     }
 
     public NodeEvent withUnderLyingInstanceId(String underLyingInstanceId) {
@@ -329,7 +351,7 @@ public class NodeEvent {
         NodeEvent that = (NodeEvent) obj;
         return Objects.equals(this.eventId, that.eventId) && Objects.equals(this.isFaultNode, that.isFaultNode)
             && Objects.equals(this.nodeName, that.nodeName) && Objects.equals(this.instanceId, that.instanceId)
-            && Objects.equals(this.instanceType, that.instanceType)
+            && Objects.equals(this.instanceType, that.instanceType) && Objects.equals(this.privateIp, that.privateIp)
             && Objects.equals(this.underLyingInstanceId, that.underLyingInstanceId)
             && Objects.equals(this.flavorSupportRedeploy, that.flavorSupportRedeploy)
             && Objects.equals(this.poolName, that.poolName)
@@ -345,6 +367,7 @@ public class NodeEvent {
             nodeName,
             instanceId,
             instanceType,
+            privateIp,
             underLyingInstanceId,
             flavorSupportRedeploy,
             poolName,
@@ -365,6 +388,7 @@ public class NodeEvent {
         sb.append("    nodeName: ").append(toIndentedString(nodeName)).append("\n");
         sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
         sb.append("    instanceType: ").append(toIndentedString(instanceType)).append("\n");
+        sb.append("    privateIp: ").append(toIndentedString(privateIp)).append("\n");
         sb.append("    underLyingInstanceId: ").append(toIndentedString(underLyingInstanceId)).append("\n");
         sb.append("    flavorSupportRedeploy: ").append(toIndentedString(flavorSupportRedeploy)).append("\n");
         sb.append("    poolName: ").append(toIndentedString(poolName)).append("\n");

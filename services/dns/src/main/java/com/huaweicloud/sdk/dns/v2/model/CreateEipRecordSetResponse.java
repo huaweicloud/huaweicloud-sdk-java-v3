@@ -63,7 +63,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 反向解析记录的ID，格式形如{region}:{floatingip_id}。
+     * **参数解释：** 反向解析记录的ID。 **取值范围：** 格式形如{region}:{floatingip_id}。
      * @return id
      */
     public String getId() {
@@ -80,7 +80,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 反向解析记录对应的域名。
+     * **参数解释：** 反向解析记录对应的域名。 **取值范围：** 不涉及。
      * @return ptrdname
      */
     public String getPtrdname() {
@@ -97,7 +97,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 对反向解析记录的描述。
+     * **参数解释：** 对反向解析记录的描述。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -114,7 +114,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。
+     * **参数解释：** 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 **取值范围：** 1~2147483647。
      * @return ttl
      */
     public Integer getTtl() {
@@ -131,7 +131,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 弹性公网IP的IP地址。
+     * **参数解释：** 弹性公网IP的IP地址。 **取值范围：** 不涉及。
      * @return address
      */
     public String getAddress() {
@@ -208,7 +208,7 @@ public class CreateEipRecordSetResponse extends SdkResponse {
     }
 
     /**
-     * 反向解析关联的企业项目ID，长度不超过36个字符。
+     * **参数解释：** 反向解析关联的企业项目ID。 **取值范围：** 最大长度36字节，带\"-\"连字符的UUID格式，或者是字符串\"0\"。\"0\"表示默认企业项目。
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {

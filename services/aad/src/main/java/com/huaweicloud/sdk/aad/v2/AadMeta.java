@@ -1,14 +1,32 @@
 package com.huaweicloud.sdk.aad.v2;
 
+import com.huaweicloud.sdk.aad.v2.model.AddFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.AddFrequencyControlRuleRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.AddFrequencyControlRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.AddWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.AddWafWhiteIpRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.AddWafWhiteIpRuleV2RequestBody;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteAdvancedAlarmConfigRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.BatchDeleteCnadAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.CreateAadDomainRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.CreateAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateAdvancedAlarmConfigRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.CreateAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.CreateCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateCnadAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.CreateDomainRequest;
 import com.huaweicloud.sdk.aad.v2.model.CreateDomainResponse;
+import com.huaweicloud.sdk.aad.v2.model.CreateInstanceRequest;
+import com.huaweicloud.sdk.aad.v2.model.CreateInstanceRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.CreateInstanceResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteDomainRequest;
 import com.huaweicloud.sdk.aad.v2.model.DeleteDomainResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteDomainV2RequestBody;
+import com.huaweicloud.sdk.aad.v2.model.DeleteFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.DeleteFrequencyControlRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.DeleteWafWhiteIpRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.DeleteWafWhiteIpRuleV2RequestBody;
@@ -43,6 +61,8 @@ import com.huaweicloud.sdk.aad.v2.model.ListWafWhiteIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.ListWafWhiteIpRuleResponse;
 import com.huaweicloud.sdk.aad.v2.model.ListWhiteBlackIpRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.ListWhiteBlackIpRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.ShowAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.ShowAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowAlarmConfigRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowDDoSPeakRequest;
@@ -61,12 +81,23 @@ import com.huaweicloud.sdk.aad.v2.model.ShowWafPolicyRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafPolicyResponse;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafQpsRequest;
 import com.huaweicloud.sdk.aad.v2.model.ShowWafQpsResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateAdvancedAlarmConfigRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.UpdateAdvancedAlarmConfigResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateCnadAdvancedAlarmConfigRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateCnadAdvancedAlarmConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpdateDomainConfigRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpdateDomainConfigRequestBody;
 import com.huaweicloud.sdk.aad.v2.model.UpdateDomainConfigResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpdateForwardRuleRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpdateForwardRuleRequestBody;
 import com.huaweicloud.sdk.aad.v2.model.UpdateForwardRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateFrequencyControlRuleRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateFrequencyControlRuleRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.UpdateFrequencyControlRuleResponse;
+import com.huaweicloud.sdk.aad.v2.model.UpdateInstanceNameRequest;
+import com.huaweicloud.sdk.aad.v2.model.UpdateInstanceNameRequestBody;
+import com.huaweicloud.sdk.aad.v2.model.UpdateInstanceNameResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpgradeInstanceSpecRequest;
 import com.huaweicloud.sdk.aad.v2.model.UpgradeInstanceSpecResponse;
 import com.huaweicloud.sdk.aad.v2.model.UpgradeInstanceSpecV2RequestBody;
@@ -78,6 +109,41 @@ import com.huaweicloud.sdk.core.http.LocationType;
 
 @SuppressWarnings("unchecked")
 public class AadMeta {
+
+    public static final HttpRequestDef<AddFrequencyControlRuleRequest, AddFrequencyControlRuleResponse> addFrequencyControlRule =
+        genForAddFrequencyControlRule();
+
+    private static HttpRequestDef<AddFrequencyControlRuleRequest, AddFrequencyControlRuleResponse> genForAddFrequencyControlRule() {
+        // basic
+        HttpRequestDef.Builder<AddFrequencyControlRuleRequest, AddFrequencyControlRuleResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, AddFrequencyControlRuleRequest.class, AddFrequencyControlRuleResponse.class)
+            .withName("AddFrequencyControlRule")
+            .withUri("/v2/aad/policies/waf/frequency-control-rule")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("domain_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(AddFrequencyControlRuleRequest::getDomainName,
+                AddFrequencyControlRuleRequest::setDomainName));
+        builder.<AddFrequencyControlRuleRequest.OverseasTypeEnum>withRequestField("overseas_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(AddFrequencyControlRuleRequest.OverseasTypeEnum.class),
+            f -> f.withMarshaller(AddFrequencyControlRuleRequest::getOverseasType,
+                AddFrequencyControlRuleRequest::setOverseasType));
+        builder.<AddFrequencyControlRuleRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(AddFrequencyControlRuleRequestBody.class),
+            f -> f.withMarshaller(AddFrequencyControlRuleRequest::getBody, AddFrequencyControlRuleRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
 
     public static final HttpRequestDef<AddWafWhiteIpRuleRequest, AddWafWhiteIpRuleResponse> addWafWhiteIpRule =
         genForAddWafWhiteIpRule();
@@ -107,6 +173,114 @@ public class AadMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchDeleteAdvancedAlarmConfigRequest, BatchDeleteAdvancedAlarmConfigResponse> batchDeleteAdvancedAlarmConfig =
+        genForBatchDeleteAdvancedAlarmConfig();
+
+    private static HttpRequestDef<BatchDeleteAdvancedAlarmConfigRequest, BatchDeleteAdvancedAlarmConfigResponse> genForBatchDeleteAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteAdvancedAlarmConfigRequest, BatchDeleteAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteAdvancedAlarmConfigRequest.class,
+                    BatchDeleteAdvancedAlarmConfigResponse.class)
+                .withName("BatchDeleteAdvancedAlarmConfig")
+                .withUri("/v3/aad/alarms/batch-delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<BatchDeleteAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteAdvancedAlarmConfigRequest::getBody,
+                BatchDeleteAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteCnadAdvancedAlarmConfigRequest, BatchDeleteCnadAdvancedAlarmConfigResponse> batchDeleteCnadAdvancedAlarmConfig =
+        genForBatchDeleteCnadAdvancedAlarmConfig();
+
+    private static HttpRequestDef<BatchDeleteCnadAdvancedAlarmConfigRequest, BatchDeleteCnadAdvancedAlarmConfigResponse> genForBatchDeleteCnadAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteCnadAdvancedAlarmConfigRequest, BatchDeleteCnadAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteCnadAdvancedAlarmConfigRequest.class,
+                    BatchDeleteCnadAdvancedAlarmConfigResponse.class)
+                .withName("BatchDeleteCnadAdvancedAlarmConfig")
+                .withUri("/v2/cnad/alarms/batch-delete")
+                .withContentType("application/json");
+
+        // requests
+        builder.<BatchDeleteAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeleteAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteCnadAdvancedAlarmConfigRequest::getBody,
+                BatchDeleteCnadAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateAdvancedAlarmConfigRequest, CreateAdvancedAlarmConfigResponse> createAdvancedAlarmConfig =
+        genForCreateAdvancedAlarmConfig();
+
+    private static HttpRequestDef<CreateAdvancedAlarmConfigRequest, CreateAdvancedAlarmConfigResponse> genForCreateAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<CreateAdvancedAlarmConfigRequest, CreateAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateAdvancedAlarmConfigRequest.class,
+                    CreateAdvancedAlarmConfigResponse.class)
+                .withName("CreateAdvancedAlarmConfig")
+                .withUri("/v3/aad/alarms")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(CreateAdvancedAlarmConfigRequest::getBody,
+                CreateAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCnadAdvancedAlarmConfigRequest, CreateCnadAdvancedAlarmConfigResponse> createCnadAdvancedAlarmConfig =
+        genForCreateCnadAdvancedAlarmConfig();
+
+    private static HttpRequestDef<CreateCnadAdvancedAlarmConfigRequest, CreateCnadAdvancedAlarmConfigResponse> genForCreateCnadAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<CreateCnadAdvancedAlarmConfigRequest, CreateCnadAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateCnadAdvancedAlarmConfigRequest.class,
+                    CreateCnadAdvancedAlarmConfigResponse.class)
+                .withName("CreateCnadAdvancedAlarmConfig")
+                .withUri("/v2/cnad/alarm-config")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(CreateCnadAdvancedAlarmConfigRequest::getBody,
+                CreateCnadAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreateDomainRequest, CreateDomainResponse> createDomain = genForCreateDomain();
 
     private static HttpRequestDef<CreateDomainRequest, CreateDomainResponse> genForCreateDomain() {
@@ -129,6 +303,29 @@ public class AadMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CreateInstanceRequest, CreateInstanceResponse> createInstance =
+        genForCreateInstance();
+
+    private static HttpRequestDef<CreateInstanceRequest, CreateInstanceResponse> genForCreateInstance() {
+        // basic
+        HttpRequestDef.Builder<CreateInstanceRequest, CreateInstanceResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, CreateInstanceRequest.class, CreateInstanceResponse.class)
+                .withName("CreateInstance")
+                .withUri("/v2/aad/instance")
+                .withContentType("application/json");
+
+        // requests
+        builder.<CreateInstanceRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateInstanceRequestBody.class),
+            f -> f.withMarshaller(CreateInstanceRequest::getBody, CreateInstanceRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<DeleteDomainRequest, DeleteDomainResponse> deleteDomain = genForDeleteDomain();
 
     private static HttpRequestDef<DeleteDomainRequest, DeleteDomainResponse> genForDeleteDomain() {
@@ -145,6 +342,45 @@ public class AadMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(DeleteDomainV2RequestBody.class),
             f -> f.withMarshaller(DeleteDomainRequest::getBody, DeleteDomainRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteFrequencyControlRuleRequest, DeleteFrequencyControlRuleResponse> deleteFrequencyControlRule =
+        genForDeleteFrequencyControlRule();
+
+    private static HttpRequestDef<DeleteFrequencyControlRuleRequest, DeleteFrequencyControlRuleResponse> genForDeleteFrequencyControlRule() {
+        // basic
+        HttpRequestDef.Builder<DeleteFrequencyControlRuleRequest, DeleteFrequencyControlRuleResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.DELETE,
+                    DeleteFrequencyControlRuleRequest.class,
+                    DeleteFrequencyControlRuleResponse.class)
+                .withName("DeleteFrequencyControlRule")
+                .withUri("/v2/aad/policies/{policy_id}/waf/frequency-control-rule")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("policy_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteFrequencyControlRuleRequest::getPolicyId,
+                DeleteFrequencyControlRuleRequest::setPolicyId));
+        builder.<String>withRequestField("domain_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteFrequencyControlRuleRequest::getDomainName,
+                DeleteFrequencyControlRuleRequest::setDomainName));
+        builder.<String>withRequestField("overseas_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteFrequencyControlRuleRequest::getOverseasType,
+                DeleteFrequencyControlRuleRequest::setOverseasType));
 
         // response
 
@@ -354,10 +590,16 @@ public class AadMeta {
         // requests
         builder.<String>withRequestField("domain_name",
             LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
+            FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListFrequencyControlRuleRequest::getDomainName,
                 ListFrequencyControlRuleRequest::setDomainName));
+        builder.<ListFrequencyControlRuleRequest.OverseasTypeEnum>withRequestField("overseas_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListFrequencyControlRuleRequest.OverseasTypeEnum.class),
+            f -> f.withMarshaller(ListFrequencyControlRuleRequest::getOverseasType,
+                ListFrequencyControlRuleRequest::setOverseasType));
 
         // response
 
@@ -427,6 +669,11 @@ public class AadMeta {
                 .withContentType("application/json");
 
         // requests
+        builder.<Integer>withRequestField("overseas_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListSourceIpRequest::getOverseasType, ListSourceIpRequest::setOverseasType));
 
         // response
 
@@ -712,6 +959,35 @@ public class AadMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowAdvancedAlarmConfigRequest, ShowAdvancedAlarmConfigResponse> showAdvancedAlarmConfig =
+        genForShowAdvancedAlarmConfig();
+
+    private static HttpRequestDef<ShowAdvancedAlarmConfigRequest, ShowAdvancedAlarmConfigResponse> genForShowAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<ShowAdvancedAlarmConfigRequest, ShowAdvancedAlarmConfigResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowAdvancedAlarmConfigRequest.class, ShowAdvancedAlarmConfigResponse.class)
+            .withName("ShowAdvancedAlarmConfig")
+            .withUri("/v3/aad/alarms")
+            .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowAdvancedAlarmConfigRequest::getOffset,
+                ShowAdvancedAlarmConfigRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowAdvancedAlarmConfigRequest::getLimit, ShowAdvancedAlarmConfigRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowAlarmConfigRequest, ShowAlarmConfigResponse> showAlarmConfig =
         genForShowAlarmConfig();
 
@@ -960,6 +1236,72 @@ public class AadMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<UpdateAdvancedAlarmConfigRequest, UpdateAdvancedAlarmConfigResponse> updateAdvancedAlarmConfig =
+        genForUpdateAdvancedAlarmConfig();
+
+    private static HttpRequestDef<UpdateAdvancedAlarmConfigRequest, UpdateAdvancedAlarmConfigResponse> genForUpdateAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<UpdateAdvancedAlarmConfigRequest, UpdateAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateAdvancedAlarmConfigRequest.class,
+                    UpdateAdvancedAlarmConfigResponse.class)
+                .withName("UpdateAdvancedAlarmConfig")
+                .withUri("/v3/aad/alarms/{alarm_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("alarm_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateAdvancedAlarmConfigRequest::getAlarmId,
+                UpdateAdvancedAlarmConfigRequest::setAlarmId));
+        builder.<UpdateAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(UpdateAdvancedAlarmConfigRequest::getBody,
+                UpdateAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCnadAdvancedAlarmConfigRequest, UpdateCnadAdvancedAlarmConfigResponse> updateCnadAdvancedAlarmConfig =
+        genForUpdateCnadAdvancedAlarmConfig();
+
+    private static HttpRequestDef<UpdateCnadAdvancedAlarmConfigRequest, UpdateCnadAdvancedAlarmConfigResponse> genForUpdateCnadAdvancedAlarmConfig() {
+        // basic
+        HttpRequestDef.Builder<UpdateCnadAdvancedAlarmConfigRequest, UpdateCnadAdvancedAlarmConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateCnadAdvancedAlarmConfigRequest.class,
+                    UpdateCnadAdvancedAlarmConfigResponse.class)
+                .withName("UpdateCnadAdvancedAlarmConfig")
+                .withUri("/v2/cnad/alarms/{alarm_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("alarm_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateCnadAdvancedAlarmConfigRequest::getAlarmId,
+                UpdateCnadAdvancedAlarmConfigRequest::setAlarmId));
+        builder.<UpdateAdvancedAlarmConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateAdvancedAlarmConfigRequestBody.class),
+            f -> f.withMarshaller(UpdateCnadAdvancedAlarmConfigRequest::getBody,
+                UpdateCnadAdvancedAlarmConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<UpdateDomainConfigRequest, UpdateDomainConfigResponse> updateDomainConfig =
         genForUpdateDomainConfig();
 
@@ -1020,6 +1362,79 @@ public class AadMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UpdateForwardRuleRequestBody.class),
             f -> f.withMarshaller(UpdateForwardRuleRequest::getBody, UpdateForwardRuleRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateFrequencyControlRuleRequest, UpdateFrequencyControlRuleResponse> updateFrequencyControlRule =
+        genForUpdateFrequencyControlRule();
+
+    private static HttpRequestDef<UpdateFrequencyControlRuleRequest, UpdateFrequencyControlRuleResponse> genForUpdateFrequencyControlRule() {
+        // basic
+        HttpRequestDef.Builder<UpdateFrequencyControlRuleRequest, UpdateFrequencyControlRuleResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateFrequencyControlRuleRequest.class,
+                    UpdateFrequencyControlRuleResponse.class)
+                .withName("UpdateFrequencyControlRule")
+                .withUri("/v2/aad/policies/{policy_id}/waf/frequency-control-rule")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("policy_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateFrequencyControlRuleRequest::getPolicyId,
+                UpdateFrequencyControlRuleRequest::setPolicyId));
+        builder.<String>withRequestField("domain_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateFrequencyControlRuleRequest::getDomainName,
+                UpdateFrequencyControlRuleRequest::setDomainName));
+        builder.<Integer>withRequestField("overseas_type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(UpdateFrequencyControlRuleRequest::getOverseasType,
+                UpdateFrequencyControlRuleRequest::setOverseasType));
+        builder.<UpdateFrequencyControlRuleRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateFrequencyControlRuleRequestBody.class),
+            f -> f.withMarshaller(UpdateFrequencyControlRuleRequest::getBody,
+                UpdateFrequencyControlRuleRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateInstanceNameRequest, UpdateInstanceNameResponse> updateInstanceName =
+        genForUpdateInstanceName();
+
+    private static HttpRequestDef<UpdateInstanceNameRequest, UpdateInstanceNameResponse> genForUpdateInstanceName() {
+        // basic
+        HttpRequestDef.Builder<UpdateInstanceNameRequest, UpdateInstanceNameResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, UpdateInstanceNameRequest.class, UpdateInstanceNameResponse.class)
+                .withName("UpdateInstanceName")
+                .withUri("/v2/aad/instances/{instance_id}/name")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateInstanceNameRequest::getInstanceId, UpdateInstanceNameRequest::setInstanceId));
+        builder.<UpdateInstanceNameRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateInstanceNameRequestBody.class),
+            f -> f.withMarshaller(UpdateInstanceNameRequest::getBody, UpdateInstanceNameRequest::setBody));
 
         // response
 

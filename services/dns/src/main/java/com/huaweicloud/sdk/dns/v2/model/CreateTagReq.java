@@ -7,23 +7,23 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreateTagReq
+ * **参数解释：** 为指定实例添加标签请求，包含待添加的资源标签。 **约束限制：** 不涉及。
  */
 public class CreateTagReq {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tag")
 
-    private Tag tag;
+    private TagReq tag;
 
-    public CreateTagReq withTag(Tag tag) {
+    public CreateTagReq withTag(TagReq tag) {
         this.tag = tag;
         return this;
     }
 
-    public CreateTagReq withTag(Consumer<Tag> tagSetter) {
+    public CreateTagReq withTag(Consumer<TagReq> tagSetter) {
         if (this.tag == null) {
-            this.tag = new Tag();
+            this.tag = new TagReq();
             tagSetter.accept(this.tag);
         }
 
@@ -34,11 +34,11 @@ public class CreateTagReq {
      * Get tag
      * @return tag
      */
-    public Tag getTag() {
+    public TagReq getTag() {
         return tag;
     }
 
-    public void setTag(Tag tag) {
+    public void setTag(TagReq tag) {
         this.tag = tag;
     }
 

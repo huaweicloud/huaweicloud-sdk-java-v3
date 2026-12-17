@@ -14,14 +14,14 @@ import java.util.function.Consumer;
 public class ListInferDeploymentPodsRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "id")
+    @JsonProperty(value = "service_id")
 
-    private String id;
+    private String serviceId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "deployment_name")
+    @JsonProperty(value = "deployment_id")
 
-    private String deploymentName;
+    private String deploymentId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "name")
@@ -68,38 +68,43 @@ public class ListInferDeploymentPodsRequest {
 
     private String podRoleName;
 
-    public ListInferDeploymentPodsRequest withId(String id) {
-        this.id = id;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "pod_ip")
+
+    private String podIp;
+
+    public ListInferDeploymentPodsRequest withServiceId(String serviceId) {
+        this.serviceId = serviceId;
         return this;
     }
 
     /**
      * **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @return id
+     * @return serviceId
      */
-    public String getId() {
-        return id;
+    public String getServiceId() {
+        return serviceId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setServiceId(String serviceId) {
+        this.serviceId = serviceId;
     }
 
-    public ListInferDeploymentPodsRequest withDeploymentName(String deploymentName) {
-        this.deploymentName = deploymentName;
+    public ListInferDeploymentPodsRequest withDeploymentId(String deploymentId) {
+        this.deploymentId = deploymentId;
         return this;
     }
 
     /**
-     * **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过[查询服务部署列表](ListInferDeployments.xml)获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @return deploymentName
+     * **参数解释：** 部署id，在创建部署时即可在返回体中获取，也可通过[查询服务部署列表](ListInferDeployments.xml)获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return deploymentId
      */
-    public String getDeploymentName() {
-        return deploymentName;
+    public String getDeploymentId() {
+        return deploymentId;
     }
 
-    public void setDeploymentName(String deploymentName) {
-        this.deploymentName = deploymentName;
+    public void setDeploymentId(String deploymentId) {
+        this.deploymentId = deploymentId;
     }
 
     public ListInferDeploymentPodsRequest withName(String name) {
@@ -273,6 +278,23 @@ public class ListInferDeploymentPodsRequest {
         this.podRoleName = podRoleName;
     }
 
+    public ListInferDeploymentPodsRequest withPodIp(String podIp) {
+        this.podIp = podIp;
+        return this;
+    }
+
+    /**
+     * **参数解释：** pod IP地址。 **取值范围：** 不涉及。
+     * @return podIp
+     */
+    public String getPodIp() {
+        return podIp;
+    }
+
+    public void setPodIp(String podIp) {
+        this.podIp = podIp;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -282,26 +304,36 @@ public class ListInferDeploymentPodsRequest {
             return false;
         }
         ListInferDeploymentPodsRequest that = (ListInferDeploymentPodsRequest) obj;
-        return Objects.equals(this.id, that.id) && Objects.equals(this.deploymentName, that.deploymentName)
+        return Objects.equals(this.serviceId, that.serviceId) && Objects.equals(this.deploymentId, that.deploymentId)
             && Objects.equals(this.name, that.name) && Objects.equals(this.status, that.status)
             && Objects.equals(this.limit, that.limit) && Objects.equals(this.offset, that.offset)
             && Objects.equals(this.podName, that.podName) && Objects.equals(this.podId, that.podId)
             && Objects.equals(this.podNodeIp, that.podNodeIp) && Objects.equals(this.podNodeName, that.podNodeName)
-            && Objects.equals(this.podRoleName, that.podRoleName);
+            && Objects.equals(this.podRoleName, that.podRoleName) && Objects.equals(this.podIp, that.podIp);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(id, deploymentName, name, status, limit, offset, podName, podId, podNodeIp, podNodeName, podRoleName);
+        return Objects.hash(serviceId,
+            deploymentId,
+            name,
+            status,
+            limit,
+            offset,
+            podName,
+            podId,
+            podNodeIp,
+            podNodeName,
+            podRoleName,
+            podIp);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListInferDeploymentPodsRequest {\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
-        sb.append("    deploymentName: ").append(toIndentedString(deploymentName)).append("\n");
+        sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
+        sb.append("    deploymentId: ").append(toIndentedString(deploymentId)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
@@ -311,6 +343,7 @@ public class ListInferDeploymentPodsRequest {
         sb.append("    podNodeIp: ").append(toIndentedString(podNodeIp)).append("\n");
         sb.append("    podNodeName: ").append(toIndentedString(podNodeName)).append("\n");
         sb.append("    podRoleName: ").append(toIndentedString(podRoleName)).append("\n");
+        sb.append("    podIp: ").append(toIndentedString(podIp)).append("\n");
         sb.append("}");
         return sb.toString();
     }

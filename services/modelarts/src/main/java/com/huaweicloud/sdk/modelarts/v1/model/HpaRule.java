@@ -50,6 +50,16 @@ public class HpaRule {
 
     private String status;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "metric_type")
+
+    private String metricType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "metric_value")
+
+    private Integer metricValue;
+
     public HpaRule withId(String id) {
         this.id = id;
         return this;
@@ -188,6 +198,40 @@ public class HpaRule {
         this.status = status;
     }
 
+    public HpaRule withMetricType(String metricType) {
+        this.metricType = metricType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 指标类型，支持CPU，内存，NPU等 **取值范围：** CPU/MEMORY/GPU/GPU_MEMORY/NPU/QPS
+     * @return metricType
+     */
+    public String getMetricType() {
+        return metricType;
+    }
+
+    public void setMetricType(String metricType) {
+        this.metricType = metricType;
+    }
+
+    public HpaRule withMetricValue(Integer metricValue) {
+        this.metricValue = metricValue;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 指标扩缩容期望值 **取值范围：** 1-100整数
+     * @return metricValue
+     */
+    public Integer getMetricValue() {
+        return metricValue;
+    }
+
+    public void setMetricValue(Integer metricValue) {
+        this.metricValue = metricValue;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -200,12 +244,13 @@ public class HpaRule {
         return Objects.equals(this.id, that.id) && Objects.equals(this.hpaId, that.hpaId)
             && Objects.equals(this.name, that.name) && Objects.equals(this.type, that.type)
             && Objects.equals(this.schedule, that.schedule) && Objects.equals(this.targetReplicas, that.targetReplicas)
-            && Objects.equals(this.disable, that.disable) && Objects.equals(this.status, that.status);
+            && Objects.equals(this.disable, that.disable) && Objects.equals(this.status, that.status)
+            && Objects.equals(this.metricType, that.metricType) && Objects.equals(this.metricValue, that.metricValue);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, hpaId, name, type, schedule, targetReplicas, disable, status);
+        return Objects.hash(id, hpaId, name, type, schedule, targetReplicas, disable, status, metricType, metricValue);
     }
 
     @Override
@@ -220,6 +265,8 @@ public class HpaRule {
         sb.append("    targetReplicas: ").append(toIndentedString(targetReplicas)).append("\n");
         sb.append("    disable: ").append(toIndentedString(disable)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
+        sb.append("    metricType: ").append(toIndentedString(metricType)).append("\n");
+        sb.append("    metricValue: ").append(toIndentedString(metricValue)).append("\n");
         sb.append("}");
         return sb.toString();
     }

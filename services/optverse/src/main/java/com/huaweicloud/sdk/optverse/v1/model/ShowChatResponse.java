@@ -50,6 +50,11 @@ public class ShowChatResponse extends SdkResponse {
     private AgentType agentType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "domain_type")
+
+    private DomainType domainType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "route_id")
 
     private String routeId;
@@ -199,6 +204,23 @@ public class ShowChatResponse extends SdkResponse {
         this.agentType = agentType;
     }
 
+    public ShowChatResponse withDomainType(DomainType domainType) {
+        this.domainType = domainType;
+        return this;
+    }
+
+    /**
+     * Get domainType
+     * @return domainType
+     */
+    public DomainType getDomainType() {
+        return domainType;
+    }
+
+    public void setDomainType(DomainType domainType) {
+        this.domainType = domainType;
+    }
+
     public ShowChatResponse withRouteId(String routeId) {
         this.routeId = routeId;
         return this;
@@ -280,15 +302,24 @@ public class ShowChatResponse extends SdkResponse {
         return Objects.equals(this.id, that.id) && Objects.equals(this.title, that.title)
             && Objects.equals(this.alias, that.alias) && Objects.equals(this.createTime, that.createTime)
             && Objects.equals(this.updateTime, that.updateTime) && Objects.equals(this.repoIds, that.repoIds)
-            && Objects.equals(this.agentType, that.agentType) && Objects.equals(this.routeId, that.routeId)
-            && Objects.equals(this.chatMessages, that.chatMessages)
+            && Objects.equals(this.agentType, that.agentType) && Objects.equals(this.domainType, that.domainType)
+            && Objects.equals(this.routeId, that.routeId) && Objects.equals(this.chatMessages, that.chatMessages)
             && Objects.equals(this.xChatRouteId, that.xChatRouteId);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(id, title, alias, createTime, updateTime, repoIds, agentType, routeId, chatMessages, xChatRouteId);
+        return Objects.hash(id,
+            title,
+            alias,
+            createTime,
+            updateTime,
+            repoIds,
+            agentType,
+            domainType,
+            routeId,
+            chatMessages,
+            xChatRouteId);
     }
 
     @Override
@@ -302,6 +333,7 @@ public class ShowChatResponse extends SdkResponse {
         sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
         sb.append("    repoIds: ").append(toIndentedString(repoIds)).append("\n");
         sb.append("    agentType: ").append(toIndentedString(agentType)).append("\n");
+        sb.append("    domainType: ").append(toIndentedString(domainType)).append("\n");
         sb.append("    routeId: ").append(toIndentedString(routeId)).append("\n");
         sb.append("    chatMessages: ").append(toIndentedString(chatMessages)).append("\n");
         sb.append("    xChatRouteId: ").append(toIndentedString(xChatRouteId)).append("\n");

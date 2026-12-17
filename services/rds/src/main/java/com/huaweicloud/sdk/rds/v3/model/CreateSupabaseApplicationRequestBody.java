@@ -32,7 +32,7 @@ public class CreateSupabaseApplicationRequestBody {
     private String version;
 
     /**
-     * 部署模式。当前仅支持Single。
+     * 部署模式。Single为单机，Ha为主备（两个节点）。
      */
     public static final class ModeEnum {
 
@@ -41,11 +41,17 @@ public class CreateSupabaseApplicationRequestBody {
          */
         public static final ModeEnum SINGLE = new ModeEnum("Single");
 
+        /**
+         * Enum HA for value: "Ha"
+         */
+        public static final ModeEnum HA = new ModeEnum("Ha");
+
         private static final Map<String, ModeEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, ModeEnum> createStaticFields() {
             Map<String, ModeEnum> map = new HashMap<>();
             map.put("Single", SINGLE);
+            map.put("Ha", HA);
             return Collections.unmodifiableMap(map);
         }
 
@@ -215,6 +221,11 @@ public class CreateSupabaseApplicationRequestBody {
 
     private SupabaseExistingInstanceRequest existingInstance;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "eip")
+
+    private SupabaseEipConfig eip;
+
     public CreateSupabaseApplicationRequestBody withName(String name) {
         this.name = name;
         return this;
@@ -281,7 +292,7 @@ public class CreateSupabaseApplicationRequestBody {
     }
 
     /**
-     * 部署模式。当前仅支持Single。
+     * 部署模式。Single为单机，Ha为主备（两个节点）。
      * @return mode
      */
     public ModeEnum getMode() {
@@ -298,7 +309,7 @@ public class CreateSupabaseApplicationRequestBody {
     }
 
     /**
-     * 规格码，格式 rds.supabase.{...}。
+     * 规格码，格式 rds.supabase.{...}。Single模式如rds.supabase.n1.large.2；Ha模式必须以.ha结尾，如rds.supabase.n1.large.2.ha。
      * @return flavorRef
      */
     public String getFlavorRef() {
@@ -315,7 +326,7 @@ public class CreateSupabaseApplicationRequestBody {
     }
 
     /**
-     * 可用区ID。Single模式下为1个可用区。
+     * 可用区ID。Single模式下为1个可用区；Ha模式下为2个可用区，以英文逗号分隔，第一个为主节点可用区。
      * @return availabilityZone
      */
     public String getAvailabilityZone() {
@@ -475,6 +486,32 @@ public class CreateSupabaseApplicationRequestBody {
         this.existingInstance = existingInstance;
     }
 
+    public CreateSupabaseApplicationRequestBody withEip(SupabaseEipConfig eip) {
+        this.eip = eip;
+        return this;
+    }
+
+    public CreateSupabaseApplicationRequestBody withEip(Consumer<SupabaseEipConfig> eipSetter) {
+        if (this.eip == null) {
+            this.eip = new SupabaseEipConfig();
+            eipSetter.accept(this.eip);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get eip
+     * @return eip
+     */
+    public SupabaseEipConfig getEip() {
+        return eip;
+    }
+
+    public void setEip(SupabaseEipConfig eip) {
+        this.eip = eip;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -493,7 +530,7 @@ public class CreateSupabaseApplicationRequestBody {
             && Objects.equals(this.storageComponent, that.storageComponent)
             && Objects.equals(this.manageType, that.manageType)
             && Objects.equals(this.managedInstance, that.managedInstance)
-            && Objects.equals(this.existingInstance, that.existingInstance);
+            && Objects.equals(this.existingInstance, that.existingInstance) && Objects.equals(this.eip, that.eip);
     }
 
     @Override
@@ -510,7 +547,8 @@ public class CreateSupabaseApplicationRequestBody {
             storageComponent,
             manageType,
             managedInstance,
-            existingInstance);
+            existingInstance,
+            eip);
     }
 
     @Override
@@ -530,6 +568,7 @@ public class CreateSupabaseApplicationRequestBody {
         sb.append("    manageType: ").append(toIndentedString(manageType)).append("\n");
         sb.append("    managedInstance: ").append(toIndentedString(managedInstance)).append("\n");
         sb.append("    existingInstance: ").append(toIndentedString(existingInstance)).append("\n");
+        sb.append("    eip: ").append(toIndentedString(eip)).append("\n");
         sb.append("}");
         return sb.toString();
     }

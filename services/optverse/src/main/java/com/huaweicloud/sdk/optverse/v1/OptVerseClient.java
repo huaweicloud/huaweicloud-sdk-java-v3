@@ -55,12 +55,14 @@ import com.huaweicloud.sdk.optverse.v1.model.ListModelAssetsRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelAssetsResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelServiceTasksRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelServiceTasksResponse;
+import com.huaweicloud.sdk.optverse.v1.model.ListModelServicesRequest;
+import com.huaweicloud.sdk.optverse.v1.model.ListModelServicesResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListObjectRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListObjectResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListPermissionRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListPermissionResponse;
-import com.huaweicloud.sdk.optverse.v1.model.PublishChatRequest;
-import com.huaweicloud.sdk.optverse.v1.model.PublishChatResponse;
+import com.huaweicloud.sdk.optverse.v1.model.PublishChatModelRequest;
+import com.huaweicloud.sdk.optverse.v1.model.PublishChatModelResponse;
 import com.huaweicloud.sdk.optverse.v1.model.PublishModelRequest;
 import com.huaweicloud.sdk.optverse.v1.model.PublishModelResponse;
 import com.huaweicloud.sdk.optverse.v1.model.RevokePermissionRequest;
@@ -73,12 +75,10 @@ import com.huaweicloud.sdk.optverse.v1.model.ShowAlgorithmRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowAlgorithmResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowChatRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowChatResponse;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetDetailRequest;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetDetailResponse;
+import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetRequest;
+import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceDetailRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceDetailResponse;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceListRequest;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceListResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceTaskRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceTaskResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskDetailsRequest;
@@ -128,35 +128,6 @@ public class OptVerseClient {
     }
 
     /**
-     * 删除算法演化任务
-     *
-     * 删除算法演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request BatchDeleteEvolveTaskRequest 请求对象
-     * @return BatchDeleteEvolveTaskResponse
-     */
-    public BatchDeleteEvolveTaskResponse batchDeleteEvolveTask(BatchDeleteEvolveTaskRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.batchDeleteEvolveTask);
-    }
-
-    /**
-     * 删除算法演化任务
-     *
-     * 删除算法演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request BatchDeleteEvolveTaskRequest 请求对象
-     * @return SyncInvoker<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse>
-     */
-    public SyncInvoker<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> batchDeleteEvolveTaskInvoker(
-        BatchDeleteEvolveTaskRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.batchDeleteEvolveTask, hcClient);
-    }
-
-    /**
      * 创建设计项目
      *
      * 创建设计项目
@@ -183,35 +154,6 @@ public class OptVerseClient {
     public SyncInvoker<CreateAlgorithmRequest, CreateAlgorithmResponse> createAlgorithmInvoker(
         CreateAlgorithmRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.createAlgorithm, hcClient);
-    }
-
-    /**
-     * 创建演化任务
-     *
-     * 创建演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CreateEvolveTaskRequest 请求对象
-     * @return CreateEvolveTaskResponse
-     */
-    public CreateEvolveTaskResponse createEvolveTask(CreateEvolveTaskRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.createEvolveTask);
-    }
-
-    /**
-     * 创建演化任务
-     *
-     * 创建演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CreateEvolveTaskRequest 请求对象
-     * @return SyncInvoker<CreateEvolveTaskRequest, CreateEvolveTaskResponse>
-     */
-    public SyncInvoker<CreateEvolveTaskRequest, CreateEvolveTaskResponse> createEvolveTaskInvoker(
-        CreateEvolveTaskRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.createEvolveTask, hcClient);
     }
 
     /**
@@ -270,35 +212,6 @@ public class OptVerseClient {
     public SyncInvoker<DeleteAlgorithmFileRequest, DeleteAlgorithmFileResponse> deleteAlgorithmFileInvoker(
         DeleteAlgorithmFileRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.deleteAlgorithmFile, hcClient);
-    }
-
-    /**
-     * 删除算法演化任务
-     *
-     * 删除算法演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteEvolveTaskRequest 请求对象
-     * @return DeleteEvolveTaskResponse
-     */
-    public DeleteEvolveTaskResponse deleteEvolveTask(DeleteEvolveTaskRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteEvolveTask);
-    }
-
-    /**
-     * 删除算法演化任务
-     *
-     * 删除算法演化任务
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteEvolveTaskRequest 请求对象
-     * @return SyncInvoker<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse>
-     */
-    public SyncInvoker<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> deleteEvolveTaskInvoker(
-        DeleteEvolveTaskRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.deleteEvolveTask, hcClient);
     }
 
     /**
@@ -389,6 +302,751 @@ public class OptVerseClient {
     }
 
     /**
+     * 上传算法文件
+     *
+     * 上传算法文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request SaveAlgorithmFileRequest 请求对象
+     * @return SaveAlgorithmFileResponse
+     */
+    public SaveAlgorithmFileResponse saveAlgorithmFile(SaveAlgorithmFileRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.saveAlgorithmFile);
+    }
+
+    /**
+     * 上传算法文件
+     *
+     * 上传算法文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request SaveAlgorithmFileRequest 请求对象
+     * @return SyncInvoker<SaveAlgorithmFileRequest, SaveAlgorithmFileResponse>
+     */
+    public SyncInvoker<SaveAlgorithmFileRequest, SaveAlgorithmFileResponse> saveAlgorithmFileInvoker(
+        SaveAlgorithmFileRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.saveAlgorithmFile, hcClient);
+    }
+
+    /**
+     * 获取某一算法信息详情
+     *
+     * 获取某一算法信息详情
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAlgorithmRequest 请求对象
+     * @return ShowAlgorithmResponse
+     */
+    public ShowAlgorithmResponse showAlgorithm(ShowAlgorithmRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.showAlgorithm);
+    }
+
+    /**
+     * 获取某一算法信息详情
+     *
+     * 获取某一算法信息详情
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAlgorithmRequest 请求对象
+     * @return SyncInvoker<ShowAlgorithmRequest, ShowAlgorithmResponse>
+     */
+    public SyncInvoker<ShowAlgorithmRequest, ShowAlgorithmResponse> showAlgorithmInvoker(ShowAlgorithmRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.showAlgorithm, hcClient);
+    }
+
+    /**
+     * 获取某一算法设计项目某一文件中的内容
+     *
+     * 获取某一算法设计项目某一文件中的内容
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAlgorithmFileRequest 请求对象
+     * @return ShowAlgorithmFileResponse
+     */
+    public ShowAlgorithmFileResponse showAlgorithmFile(ShowAlgorithmFileRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.showAlgorithmFile);
+    }
+
+    /**
+     * 获取某一算法设计项目某一文件中的内容
+     *
+     * 获取某一算法设计项目某一文件中的内容
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowAlgorithmFileRequest 请求对象
+     * @return SyncInvoker<ShowAlgorithmFileRequest, ShowAlgorithmFileResponse>
+     */
+    public SyncInvoker<ShowAlgorithmFileRequest, ShowAlgorithmFileResponse> showAlgorithmFileInvoker(
+        ShowAlgorithmFileRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.showAlgorithmFile, hcClient);
+    }
+
+    /**
+     * 更新算法设计项目信息
+     *
+     * 更新算法设计项目信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAlgorithmRequest 请求对象
+     * @return UpdateAlgorithmResponse
+     */
+    public UpdateAlgorithmResponse updateAlgorithm(UpdateAlgorithmRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateAlgorithm);
+    }
+
+    /**
+     * 更新算法设计项目信息
+     *
+     * 更新算法设计项目信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateAlgorithmRequest 请求对象
+     * @return SyncInvoker<UpdateAlgorithmRequest, UpdateAlgorithmResponse>
+     */
+    public SyncInvoker<UpdateAlgorithmRequest, UpdateAlgorithmResponse> updateAlgorithmInvoker(
+        UpdateAlgorithmRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.updateAlgorithm, hcClient);
+    }
+
+    /**
+     * 删除模型资产
+     *
+     * 删除模型资产。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteModelAssetRequest 请求对象
+     * @return DeleteModelAssetResponse
+     */
+    public DeleteModelAssetResponse deleteModelAsset(DeleteModelAssetRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteModelAsset);
+    }
+
+    /**
+     * 删除模型资产
+     *
+     * 删除模型资产。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteModelAssetRequest 请求对象
+     * @return SyncInvoker<DeleteModelAssetRequest, DeleteModelAssetResponse>
+     */
+    public SyncInvoker<DeleteModelAssetRequest, DeleteModelAssetResponse> deleteModelAssetInvoker(
+        DeleteModelAssetRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.deleteModelAsset, hcClient);
+    }
+
+    /**
+     * 获取模型资产列表
+     *
+     * 获取模型资产列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListModelAssetsRequest 请求对象
+     * @return ListModelAssetsResponse
+     */
+    public ListModelAssetsResponse listModelAssets(ListModelAssetsRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listModelAssets);
+    }
+
+    /**
+     * 获取模型资产列表
+     *
+     * 获取模型资产列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListModelAssetsRequest 请求对象
+     * @return SyncInvoker<ListModelAssetsRequest, ListModelAssetsResponse>
+     */
+    public SyncInvoker<ListModelAssetsRequest, ListModelAssetsResponse> listModelAssetsInvoker(
+        ListModelAssetsRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listModelAssets, hcClient);
+    }
+
+    /**
+     * 查询资产详情
+     *
+     * 查询资产详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowModelAssetRequest 请求对象
+     * @return ShowModelAssetResponse
+     */
+    public ShowModelAssetResponse showModelAsset(ShowModelAssetRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.showModelAsset);
+    }
+
+    /**
+     * 查询资产详情
+     *
+     * 查询资产详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowModelAssetRequest 请求对象
+     * @return SyncInvoker<ShowModelAssetRequest, ShowModelAssetResponse>
+     */
+    public SyncInvoker<ShowModelAssetRequest, ShowModelAssetResponse> showModelAssetInvoker(
+        ShowModelAssetRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.showModelAsset, hcClient);
+    }
+
+    /**
+     * 编辑模型资产
+     *
+     * 编辑模型资产描述。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateModelAssetRequest 请求对象
+     * @return UpdateModelAssetResponse
+     */
+    public UpdateModelAssetResponse updateModelAsset(UpdateModelAssetRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateModelAsset);
+    }
+
+    /**
+     * 编辑模型资产
+     *
+     * 编辑模型资产描述。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateModelAssetRequest 请求对象
+     * @return SyncInvoker<UpdateModelAssetRequest, UpdateModelAssetResponse>
+     */
+    public SyncInvoker<UpdateModelAssetRequest, UpdateModelAssetResponse> updateModelAssetInvoker(
+        UpdateModelAssetRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.updateModelAsset, hcClient);
+    }
+
+    /**
+     * 授权
+     *
+     * 授予LLM4AD操作用户桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request AuthorizePermissionRequest 请求对象
+     * @return AuthorizePermissionResponse
+     */
+    public AuthorizePermissionResponse authorizePermission(AuthorizePermissionRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.authorizePermission);
+    }
+
+    /**
+     * 授权
+     *
+     * 授予LLM4AD操作用户桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request AuthorizePermissionRequest 请求对象
+     * @return SyncInvoker<AuthorizePermissionRequest, AuthorizePermissionResponse>
+     */
+    public SyncInvoker<AuthorizePermissionRequest, AuthorizePermissionResponse> authorizePermissionInvoker(
+        AuthorizePermissionRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.authorizePermission, hcClient);
+    }
+
+    /**
+     * 获取Bucket清单
+     *
+     * 获取Bucket清单
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListBucketsRequest 请求对象
+     * @return ListBucketsResponse
+     */
+    public ListBucketsResponse listBuckets(ListBucketsRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listBuckets);
+    }
+
+    /**
+     * 获取Bucket清单
+     *
+     * 获取Bucket清单
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListBucketsRequest 请求对象
+     * @return SyncInvoker<ListBucketsRequest, ListBucketsResponse>
+     */
+    public SyncInvoker<ListBucketsRequest, ListBucketsResponse> listBucketsInvoker(ListBucketsRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listBuckets, hcClient);
+    }
+
+    /**
+     * 获取Object清单
+     *
+     * 获取Object清单
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListObjectRequest 请求对象
+     * @return ListObjectResponse
+     */
+    public ListObjectResponse listObject(ListObjectRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listObject);
+    }
+
+    /**
+     * 获取Object清单
+     *
+     * 获取Object清单
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListObjectRequest 请求对象
+     * @return SyncInvoker<ListObjectRequest, ListObjectResponse>
+     */
+    public SyncInvoker<ListObjectRequest, ListObjectResponse> listObjectInvoker(ListObjectRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listObject, hcClient);
+    }
+
+    /**
+     * 检查桶的权限
+     *
+     * 检查桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListPermissionRequest 请求对象
+     * @return ListPermissionResponse
+     */
+    public ListPermissionResponse listPermission(ListPermissionRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listPermission);
+    }
+
+    /**
+     * 检查桶的权限
+     *
+     * 检查桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListPermissionRequest 请求对象
+     * @return SyncInvoker<ListPermissionRequest, ListPermissionResponse>
+     */
+    public SyncInvoker<ListPermissionRequest, ListPermissionResponse> listPermissionInvoker(
+        ListPermissionRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listPermission, hcClient);
+    }
+
+    /**
+     * 取消授权
+     *
+     * 取消LLM4AD对用户桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request RevokePermissionRequest 请求对象
+     * @return RevokePermissionResponse
+     */
+    public RevokePermissionResponse revokePermission(RevokePermissionRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.revokePermission);
+    }
+
+    /**
+     * 取消授权
+     *
+     * 取消LLM4AD对用户桶的权限
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request RevokePermissionRequest 请求对象
+     * @return SyncInvoker<RevokePermissionRequest, RevokePermissionResponse>
+     */
+    public SyncInvoker<RevokePermissionRequest, RevokePermissionResponse> revokePermissionInvoker(
+        RevokePermissionRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.revokePermission, hcClient);
+    }
+
+    /**
+     * 取消对话
+     *
+     * 取消对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CancelChatRequest 请求对象
+     * @return CancelChatResponse
+     */
+    public CancelChatResponse cancelChat(CancelChatRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.cancelChat);
+    }
+
+    /**
+     * 取消对话
+     *
+     * 取消对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CancelChatRequest 请求对象
+     * @return SyncInvoker<CancelChatRequest, CancelChatResponse>
+     */
+    public SyncInvoker<CancelChatRequest, CancelChatResponse> cancelChatInvoker(CancelChatRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.cancelChat, hcClient);
+    }
+
+    /**
+     * 产物中心
+     *
+     * 创建产物中心产物。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateArtifactsRequest 请求对象
+     * @return CreateArtifactsResponse
+     */
+    public CreateArtifactsResponse createArtifacts(CreateArtifactsRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.createArtifacts);
+    }
+
+    /**
+     * 产物中心
+     *
+     * 创建产物中心产物。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateArtifactsRequest 请求对象
+     * @return SyncInvoker<CreateArtifactsRequest, CreateArtifactsResponse>
+     */
+    public SyncInvoker<CreateArtifactsRequest, CreateArtifactsResponse> createArtifactsInvoker(
+        CreateArtifactsRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.createArtifacts, hcClient);
+    }
+
+    /**
+     * 删除对话
+     *
+     * 删除对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteChatRequest 请求对象
+     * @return DeleteChatResponse
+     */
+    public DeleteChatResponse deleteChat(DeleteChatRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteChat);
+    }
+
+    /**
+     * 删除对话
+     *
+     * 删除对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteChatRequest 请求对象
+     * @return SyncInvoker<DeleteChatRequest, DeleteChatResponse>
+     */
+    public SyncInvoker<DeleteChatRequest, DeleteChatResponse> deleteChatInvoker(DeleteChatRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.deleteChat, hcClient);
+    }
+
+    /**
+     * 下载文件
+     *
+     * 下载文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DownloadFileRequest 请求对象
+     * @return DownloadFileResponse
+     */
+    public DownloadFileResponse downloadFile(DownloadFileRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.downloadFile);
+    }
+
+    /**
+     * 下载文件
+     *
+     * 下载文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DownloadFileRequest 请求对象
+     * @return SyncInvoker<DownloadFileRequest, DownloadFileResponse>
+     */
+    public SyncInvoker<DownloadFileRequest, DownloadFileResponse> downloadFileInvoker(DownloadFileRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.downloadFile, hcClient);
+    }
+
+    /**
+     * 获取产物中心列表
+     *
+     * 获取产物中心列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListArtifactsRequest 请求对象
+     * @return ListArtifactsResponse
+     */
+    public ListArtifactsResponse listArtifacts(ListArtifactsRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listArtifacts);
+    }
+
+    /**
+     * 获取产物中心列表
+     *
+     * 获取产物中心列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListArtifactsRequest 请求对象
+     * @return SyncInvoker<ListArtifactsRequest, ListArtifactsResponse>
+     */
+    public SyncInvoker<ListArtifactsRequest, ListArtifactsResponse> listArtifactsInvoker(ListArtifactsRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listArtifacts, hcClient);
+    }
+
+    /**
+     * 获取对话列表
+     *
+     * 获取对话列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListChatRequest 请求对象
+     * @return ListChatResponse
+     */
+    public ListChatResponse listChat(ListChatRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listChat);
+    }
+
+    /**
+     * 获取对话列表
+     *
+     * 获取对话列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListChatRequest 请求对象
+     * @return SyncInvoker<ListChatRequest, ListChatResponse>
+     */
+    public SyncInvoker<ListChatRequest, ListChatResponse> listChatInvoker(ListChatRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listChat, hcClient);
+    }
+
+    /**
+     * 发布对话模型
+     *
+     * 发布对话模型。
+     * 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可将对话产物发布成模型。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request PublishChatModelRequest 请求对象
+     * @return PublishChatModelResponse
+     */
+    public PublishChatModelResponse publishChatModel(PublishChatModelRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.publishChatModel);
+    }
+
+    /**
+     * 发布对话模型
+     *
+     * 发布对话模型。
+     * 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可将对话产物发布成模型。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request PublishChatModelRequest 请求对象
+     * @return SyncInvoker<PublishChatModelRequest, PublishChatModelResponse>
+     */
+    public SyncInvoker<PublishChatModelRequest, PublishChatModelResponse> publishChatModelInvoker(
+        PublishChatModelRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.publishChatModel, hcClient);
+    }
+
+    /**
+     * 获取对话详情
+     *
+     * 获取对话详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowChatRequest 请求对象
+     * @return ShowChatResponse
+     */
+    public ShowChatResponse showChat(ShowChatRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.showChat);
+    }
+
+    /**
+     * 获取对话详情
+     *
+     * 获取对话详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowChatRequest 请求对象
+     * @return SyncInvoker<ShowChatRequest, ShowChatResponse>
+     */
+    public SyncInvoker<ShowChatRequest, ShowChatResponse> showChatInvoker(ShowChatRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.showChat, hcClient);
+    }
+
+    /**
+     * 更新对话
+     *
+     * 更新对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateChatRequest 请求对象
+     * @return UpdateChatResponse
+     */
+    public UpdateChatResponse updateChat(UpdateChatRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateChat);
+    }
+
+    /**
+     * 更新对话
+     *
+     * 更新对话。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateChatRequest 请求对象
+     * @return SyncInvoker<UpdateChatRequest, UpdateChatResponse>
+     */
+    public SyncInvoker<UpdateChatRequest, UpdateChatResponse> updateChatInvoker(UpdateChatRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.updateChat, hcClient);
+    }
+
+    /**
+     * 上传文件
+     *
+     * 上传文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UploadFileRequest 请求对象
+     * @return UploadFileResponse
+     */
+    public UploadFileResponse uploadFile(UploadFileRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.uploadFile);
+    }
+
+    /**
+     * 上传文件
+     *
+     * 上传文件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UploadFileRequest 请求对象
+     * @return SyncInvoker<UploadFileRequest, UploadFileResponse>
+     */
+    public SyncInvoker<UploadFileRequest, UploadFileResponse> uploadFileInvoker(UploadFileRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.uploadFile, hcClient);
+    }
+
+    /**
+     * 删除算法演化任务
+     *
+     * 删除算法演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteEvolveTaskRequest 请求对象
+     * @return BatchDeleteEvolveTaskResponse
+     */
+    public BatchDeleteEvolveTaskResponse batchDeleteEvolveTask(BatchDeleteEvolveTaskRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.batchDeleteEvolveTask);
+    }
+
+    /**
+     * 删除算法演化任务
+     *
+     * 删除算法演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchDeleteEvolveTaskRequest 请求对象
+     * @return SyncInvoker<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse>
+     */
+    public SyncInvoker<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> batchDeleteEvolveTaskInvoker(
+        BatchDeleteEvolveTaskRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.batchDeleteEvolveTask, hcClient);
+    }
+
+    /**
+     * 创建演化任务
+     *
+     * 创建演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateEvolveTaskRequest 请求对象
+     * @return CreateEvolveTaskResponse
+     */
+    public CreateEvolveTaskResponse createEvolveTask(CreateEvolveTaskRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.createEvolveTask);
+    }
+
+    /**
+     * 创建演化任务
+     *
+     * 创建演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateEvolveTaskRequest 请求对象
+     * @return SyncInvoker<CreateEvolveTaskRequest, CreateEvolveTaskResponse>
+     */
+    public SyncInvoker<CreateEvolveTaskRequest, CreateEvolveTaskResponse> createEvolveTaskInvoker(
+        CreateEvolveTaskRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.createEvolveTask, hcClient);
+    }
+
+    /**
+     * 删除算法演化任务
+     *
+     * 删除算法演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteEvolveTaskRequest 请求对象
+     * @return DeleteEvolveTaskResponse
+     */
+    public DeleteEvolveTaskResponse deleteEvolveTask(DeleteEvolveTaskRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteEvolveTask);
+    }
+
+    /**
+     * 删除算法演化任务
+     *
+     * 删除算法演化任务
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteEvolveTaskRequest 请求对象
+     * @return SyncInvoker<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse>
+     */
+    public SyncInvoker<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> deleteEvolveTaskInvoker(
+        DeleteEvolveTaskRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.deleteEvolveTask, hcClient);
+    }
+
+    /**
      * 获取某一演化任务某次结果的commit的目录
      *
      * 获取某一演化任务某次结果的commit的目录
@@ -474,92 +1132,6 @@ public class OptVerseClient {
     public SyncInvoker<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> listEvolveTaskStatsInvoker(
         ListEvolveTaskStatsRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.listEvolveTaskStats, hcClient);
-    }
-
-    /**
-     * 上传算法文件
-     *
-     * 上传算法文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request SaveAlgorithmFileRequest 请求对象
-     * @return SaveAlgorithmFileResponse
-     */
-    public SaveAlgorithmFileResponse saveAlgorithmFile(SaveAlgorithmFileRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.saveAlgorithmFile);
-    }
-
-    /**
-     * 上传算法文件
-     *
-     * 上传算法文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request SaveAlgorithmFileRequest 请求对象
-     * @return SyncInvoker<SaveAlgorithmFileRequest, SaveAlgorithmFileResponse>
-     */
-    public SyncInvoker<SaveAlgorithmFileRequest, SaveAlgorithmFileResponse> saveAlgorithmFileInvoker(
-        SaveAlgorithmFileRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.saveAlgorithmFile, hcClient);
-    }
-
-    /**
-     * 获取某一算法信息详情
-     *
-     * 获取某一算法信息详情
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowAlgorithmRequest 请求对象
-     * @return ShowAlgorithmResponse
-     */
-    public ShowAlgorithmResponse showAlgorithm(ShowAlgorithmRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.showAlgorithm);
-    }
-
-    /**
-     * 获取某一算法信息详情
-     *
-     * 获取某一算法信息详情
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowAlgorithmRequest 请求对象
-     * @return SyncInvoker<ShowAlgorithmRequest, ShowAlgorithmResponse>
-     */
-    public SyncInvoker<ShowAlgorithmRequest, ShowAlgorithmResponse> showAlgorithmInvoker(ShowAlgorithmRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.showAlgorithm, hcClient);
-    }
-
-    /**
-     * 获取某一算法设计项目某一文件中的内容
-     *
-     * 获取某一算法设计项目某一文件中的内容
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowAlgorithmFileRequest 请求对象
-     * @return ShowAlgorithmFileResponse
-     */
-    public ShowAlgorithmFileResponse showAlgorithmFile(ShowAlgorithmFileRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.showAlgorithmFile);
-    }
-
-    /**
-     * 获取某一算法设计项目某一文件中的内容
-     *
-     * 获取某一算法设计项目某一文件中的内容
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowAlgorithmFileRequest 请求对象
-     * @return SyncInvoker<ShowAlgorithmFileRequest, ShowAlgorithmFileResponse>
-     */
-    public SyncInvoker<ShowAlgorithmFileRequest, ShowAlgorithmFileResponse> showAlgorithmFileInvoker(
-        ShowAlgorithmFileRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.showAlgorithmFile, hcClient);
     }
 
     /**
@@ -766,35 +1338,6 @@ public class OptVerseClient {
     }
 
     /**
-     * 更新算法设计项目信息
-     *
-     * 更新算法设计项目信息
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateAlgorithmRequest 请求对象
-     * @return UpdateAlgorithmResponse
-     */
-    public UpdateAlgorithmResponse updateAlgorithm(UpdateAlgorithmRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateAlgorithm);
-    }
-
-    /**
-     * 更新算法设计项目信息
-     *
-     * 更新算法设计项目信息
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateAlgorithmRequest 请求对象
-     * @return SyncInvoker<UpdateAlgorithmRequest, UpdateAlgorithmResponse>
-     */
-    public SyncInvoker<UpdateAlgorithmRequest, UpdateAlgorithmResponse> updateAlgorithmInvoker(
-        UpdateAlgorithmRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.updateAlgorithm, hcClient);
-    }
-
-    /**
      * 更新算法演化任务信息
      *
      * 更新算法演化任务信息
@@ -821,405 +1364,6 @@ public class OptVerseClient {
     public SyncInvoker<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> updateEvolveTaskInvoker(
         UpdateEvolveTaskRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.updateEvolveTask, hcClient);
-    }
-
-    /**
-     * 删除模型资产
-     *
-     * 删除模型资产。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteModelAssetRequest 请求对象
-     * @return DeleteModelAssetResponse
-     */
-    public DeleteModelAssetResponse deleteModelAsset(DeleteModelAssetRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteModelAsset);
-    }
-
-    /**
-     * 删除模型资产
-     *
-     * 删除模型资产。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteModelAssetRequest 请求对象
-     * @return SyncInvoker<DeleteModelAssetRequest, DeleteModelAssetResponse>
-     */
-    public SyncInvoker<DeleteModelAssetRequest, DeleteModelAssetResponse> deleteModelAssetInvoker(
-        DeleteModelAssetRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.deleteModelAsset, hcClient);
-    }
-
-    /**
-     * 获取模型资产列表
-     *
-     * 获取模型资产列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListModelAssetsRequest 请求对象
-     * @return ListModelAssetsResponse
-     */
-    public ListModelAssetsResponse listModelAssets(ListModelAssetsRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listModelAssets);
-    }
-
-    /**
-     * 获取模型资产列表
-     *
-     * 获取模型资产列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListModelAssetsRequest 请求对象
-     * @return SyncInvoker<ListModelAssetsRequest, ListModelAssetsResponse>
-     */
-    public SyncInvoker<ListModelAssetsRequest, ListModelAssetsResponse> listModelAssetsInvoker(
-        ListModelAssetsRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listModelAssets, hcClient);
-    }
-
-    /**
-     * 查询资产详情
-     *
-     * 查询资产详情。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowModelAssetDetailRequest 请求对象
-     * @return ShowModelAssetDetailResponse
-     */
-    public ShowModelAssetDetailResponse showModelAssetDetail(ShowModelAssetDetailRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.showModelAssetDetail);
-    }
-
-    /**
-     * 查询资产详情
-     *
-     * 查询资产详情。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowModelAssetDetailRequest 请求对象
-     * @return SyncInvoker<ShowModelAssetDetailRequest, ShowModelAssetDetailResponse>
-     */
-    public SyncInvoker<ShowModelAssetDetailRequest, ShowModelAssetDetailResponse> showModelAssetDetailInvoker(
-        ShowModelAssetDetailRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.showModelAssetDetail, hcClient);
-    }
-
-    /**
-     * 编辑模型资产
-     *
-     * 编辑模型资产描述。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateModelAssetRequest 请求对象
-     * @return UpdateModelAssetResponse
-     */
-    public UpdateModelAssetResponse updateModelAsset(UpdateModelAssetRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateModelAsset);
-    }
-
-    /**
-     * 编辑模型资产
-     *
-     * 编辑模型资产描述。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateModelAssetRequest 请求对象
-     * @return SyncInvoker<UpdateModelAssetRequest, UpdateModelAssetResponse>
-     */
-    public SyncInvoker<UpdateModelAssetRequest, UpdateModelAssetResponse> updateModelAssetInvoker(
-        UpdateModelAssetRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.updateModelAsset, hcClient);
-    }
-
-    /**
-     * 取消对话
-     *
-     * 取消对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CancelChatRequest 请求对象
-     * @return CancelChatResponse
-     */
-    public CancelChatResponse cancelChat(CancelChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.cancelChat);
-    }
-
-    /**
-     * 取消对话
-     *
-     * 取消对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CancelChatRequest 请求对象
-     * @return SyncInvoker<CancelChatRequest, CancelChatResponse>
-     */
-    public SyncInvoker<CancelChatRequest, CancelChatResponse> cancelChatInvoker(CancelChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.cancelChat, hcClient);
-    }
-
-    /**
-     * 产物中心
-     *
-     * 创建产物中心产物。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CreateArtifactsRequest 请求对象
-     * @return CreateArtifactsResponse
-     */
-    public CreateArtifactsResponse createArtifacts(CreateArtifactsRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.createArtifacts);
-    }
-
-    /**
-     * 产物中心
-     *
-     * 创建产物中心产物。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request CreateArtifactsRequest 请求对象
-     * @return SyncInvoker<CreateArtifactsRequest, CreateArtifactsResponse>
-     */
-    public SyncInvoker<CreateArtifactsRequest, CreateArtifactsResponse> createArtifactsInvoker(
-        CreateArtifactsRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.createArtifacts, hcClient);
-    }
-
-    /**
-     * 删除对话
-     *
-     * 删除对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteChatRequest 请求对象
-     * @return DeleteChatResponse
-     */
-    public DeleteChatResponse deleteChat(DeleteChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.deleteChat);
-    }
-
-    /**
-     * 删除对话
-     *
-     * 删除对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DeleteChatRequest 请求对象
-     * @return SyncInvoker<DeleteChatRequest, DeleteChatResponse>
-     */
-    public SyncInvoker<DeleteChatRequest, DeleteChatResponse> deleteChatInvoker(DeleteChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.deleteChat, hcClient);
-    }
-
-    /**
-     * 下载文件
-     *
-     * 下载文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DownloadFileRequest 请求对象
-     * @return DownloadFileResponse
-     */
-    public DownloadFileResponse downloadFile(DownloadFileRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.downloadFile);
-    }
-
-    /**
-     * 下载文件
-     *
-     * 下载文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request DownloadFileRequest 请求对象
-     * @return SyncInvoker<DownloadFileRequest, DownloadFileResponse>
-     */
-    public SyncInvoker<DownloadFileRequest, DownloadFileResponse> downloadFileInvoker(DownloadFileRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.downloadFile, hcClient);
-    }
-
-    /**
-     * 获取产物中心列表
-     *
-     * 获取产物中心列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListArtifactsRequest 请求对象
-     * @return ListArtifactsResponse
-     */
-    public ListArtifactsResponse listArtifacts(ListArtifactsRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listArtifacts);
-    }
-
-    /**
-     * 获取产物中心列表
-     *
-     * 获取产物中心列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListArtifactsRequest 请求对象
-     * @return SyncInvoker<ListArtifactsRequest, ListArtifactsResponse>
-     */
-    public SyncInvoker<ListArtifactsRequest, ListArtifactsResponse> listArtifactsInvoker(ListArtifactsRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listArtifacts, hcClient);
-    }
-
-    /**
-     * 获取对话列表
-     *
-     * 获取对话列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListChatRequest 请求对象
-     * @return ListChatResponse
-     */
-    public ListChatResponse listChat(ListChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listChat);
-    }
-
-    /**
-     * 获取对话列表
-     *
-     * 获取对话列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListChatRequest 请求对象
-     * @return SyncInvoker<ListChatRequest, ListChatResponse>
-     */
-    public SyncInvoker<ListChatRequest, ListChatResponse> listChatInvoker(ListChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listChat, hcClient);
-    }
-
-    /**
-     * 发布助手
-     *
-     * 发布助手。
-     * 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可发布。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request PublishChatRequest 请求对象
-     * @return PublishChatResponse
-     */
-    public PublishChatResponse publishChat(PublishChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.publishChat);
-    }
-
-    /**
-     * 发布助手
-     *
-     * 发布助手。
-     * 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可发布。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request PublishChatRequest 请求对象
-     * @return SyncInvoker<PublishChatRequest, PublishChatResponse>
-     */
-    public SyncInvoker<PublishChatRequest, PublishChatResponse> publishChatInvoker(PublishChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.publishChat, hcClient);
-    }
-
-    /**
-     * 获取对话详情
-     *
-     * 获取对话详情。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowChatRequest 请求对象
-     * @return ShowChatResponse
-     */
-    public ShowChatResponse showChat(ShowChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.showChat);
-    }
-
-    /**
-     * 获取对话详情
-     *
-     * 获取对话详情。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowChatRequest 请求对象
-     * @return SyncInvoker<ShowChatRequest, ShowChatResponse>
-     */
-    public SyncInvoker<ShowChatRequest, ShowChatResponse> showChatInvoker(ShowChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.showChat, hcClient);
-    }
-
-    /**
-     * 更新对话
-     *
-     * 更新对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateChatRequest 请求对象
-     * @return UpdateChatResponse
-     */
-    public UpdateChatResponse updateChat(UpdateChatRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.updateChat);
-    }
-
-    /**
-     * 更新对话
-     *
-     * 更新对话。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UpdateChatRequest 请求对象
-     * @return SyncInvoker<UpdateChatRequest, UpdateChatResponse>
-     */
-    public SyncInvoker<UpdateChatRequest, UpdateChatResponse> updateChatInvoker(UpdateChatRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.updateChat, hcClient);
-    }
-
-    /**
-     * 上传文件
-     *
-     * 上传文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UploadFileRequest 请求对象
-     * @return UploadFileResponse
-     */
-    public UploadFileResponse uploadFile(UploadFileRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.uploadFile);
-    }
-
-    /**
-     * 上传文件
-     *
-     * 上传文件
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request UploadFileRequest 请求对象
-     * @return SyncInvoker<UploadFileRequest, UploadFileResponse>
-     */
-    public SyncInvoker<UploadFileRequest, UploadFileResponse> uploadFileInvoker(UploadFileRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.uploadFile, hcClient);
     }
 
     /**
@@ -1339,6 +1483,35 @@ public class OptVerseClient {
     }
 
     /**
+     * 获取模型服务列表
+     *
+     * 获取模型服务列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListModelServicesRequest 请求对象
+     * @return ListModelServicesResponse
+     */
+    public ListModelServicesResponse listModelServices(ListModelServicesRequest request) {
+        return hcClient.syncInvokeHttp(request, OptVerseMeta.listModelServices);
+    }
+
+    /**
+     * 获取模型服务列表
+     *
+     * 获取模型服务列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListModelServicesRequest 请求对象
+     * @return SyncInvoker<ListModelServicesRequest, ListModelServicesResponse>
+     */
+    public SyncInvoker<ListModelServicesRequest, ListModelServicesResponse> listModelServicesInvoker(
+        ListModelServicesRequest request) {
+        return new SyncInvoker<>(request, OptVerseMeta.listModelServices, hcClient);
+    }
+
+    /**
      * 获取模型服务详情
      *
      * 获取模型服务详情。
@@ -1365,35 +1538,6 @@ public class OptVerseClient {
     public SyncInvoker<ShowModelServiceDetailRequest, ShowModelServiceDetailResponse> showModelServiceDetailInvoker(
         ShowModelServiceDetailRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.showModelServiceDetail, hcClient);
-    }
-
-    /**
-     * 获取模型服务列表
-     *
-     * 获取模型服务列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowModelServiceListRequest 请求对象
-     * @return ShowModelServiceListResponse
-     */
-    public ShowModelServiceListResponse showModelServiceList(ShowModelServiceListRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.showModelServiceList);
-    }
-
-    /**
-     * 获取模型服务列表
-     *
-     * 获取模型服务列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ShowModelServiceListRequest 请求对象
-     * @return SyncInvoker<ShowModelServiceListRequest, ShowModelServiceListResponse>
-     */
-    public SyncInvoker<ShowModelServiceListRequest, ShowModelServiceListResponse> showModelServiceListInvoker(
-        ShowModelServiceListRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.showModelServiceList, hcClient);
     }
 
     /**
@@ -1567,149 +1711,6 @@ public class OptVerseClient {
      */
     public SyncInvoker<PublishModelRequest, PublishModelResponse> publishModelInvoker(PublishModelRequest request) {
         return new SyncInvoker<>(request, OptVerseMeta.publishModel, hcClient);
-    }
-
-    /**
-     * 授权
-     *
-     * 授予LLM4AD操作用户桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request AuthorizePermissionRequest 请求对象
-     * @return AuthorizePermissionResponse
-     */
-    public AuthorizePermissionResponse authorizePermission(AuthorizePermissionRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.authorizePermission);
-    }
-
-    /**
-     * 授权
-     *
-     * 授予LLM4AD操作用户桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request AuthorizePermissionRequest 请求对象
-     * @return SyncInvoker<AuthorizePermissionRequest, AuthorizePermissionResponse>
-     */
-    public SyncInvoker<AuthorizePermissionRequest, AuthorizePermissionResponse> authorizePermissionInvoker(
-        AuthorizePermissionRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.authorizePermission, hcClient);
-    }
-
-    /**
-     * 获取Bucket清单
-     *
-     * 获取Bucket清单
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListBucketsRequest 请求对象
-     * @return ListBucketsResponse
-     */
-    public ListBucketsResponse listBuckets(ListBucketsRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listBuckets);
-    }
-
-    /**
-     * 获取Bucket清单
-     *
-     * 获取Bucket清单
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListBucketsRequest 请求对象
-     * @return SyncInvoker<ListBucketsRequest, ListBucketsResponse>
-     */
-    public SyncInvoker<ListBucketsRequest, ListBucketsResponse> listBucketsInvoker(ListBucketsRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listBuckets, hcClient);
-    }
-
-    /**
-     * 获取Object清单
-     *
-     * 获取Object清单
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListObjectRequest 请求对象
-     * @return ListObjectResponse
-     */
-    public ListObjectResponse listObject(ListObjectRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listObject);
-    }
-
-    /**
-     * 获取Object清单
-     *
-     * 获取Object清单
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListObjectRequest 请求对象
-     * @return SyncInvoker<ListObjectRequest, ListObjectResponse>
-     */
-    public SyncInvoker<ListObjectRequest, ListObjectResponse> listObjectInvoker(ListObjectRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listObject, hcClient);
-    }
-
-    /**
-     * 检查桶的权限
-     *
-     * 检查桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListPermissionRequest 请求对象
-     * @return ListPermissionResponse
-     */
-    public ListPermissionResponse listPermission(ListPermissionRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.listPermission);
-    }
-
-    /**
-     * 检查桶的权限
-     *
-     * 检查桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request ListPermissionRequest 请求对象
-     * @return SyncInvoker<ListPermissionRequest, ListPermissionResponse>
-     */
-    public SyncInvoker<ListPermissionRequest, ListPermissionResponse> listPermissionInvoker(
-        ListPermissionRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.listPermission, hcClient);
-    }
-
-    /**
-     * 取消授权
-     *
-     * 取消LLM4AD对用户桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request RevokePermissionRequest 请求对象
-     * @return RevokePermissionResponse
-     */
-    public RevokePermissionResponse revokePermission(RevokePermissionRequest request) {
-        return hcClient.syncInvokeHttp(request, OptVerseMeta.revokePermission);
-    }
-
-    /**
-     * 取消授权
-     *
-     * 取消LLM4AD对用户桶的权限
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @param request RevokePermissionRequest 请求对象
-     * @return SyncInvoker<RevokePermissionRequest, RevokePermissionResponse>
-     */
-    public SyncInvoker<RevokePermissionRequest, RevokePermissionResponse> revokePermissionInvoker(
-        RevokePermissionRequest request) {
-        return new SyncInvoker<>(request, OptVerseMeta.revokePermission, hcClient);
     }
 
 }

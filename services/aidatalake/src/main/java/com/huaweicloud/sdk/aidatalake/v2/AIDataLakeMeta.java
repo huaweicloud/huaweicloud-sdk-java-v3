@@ -331,7 +331,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -482,7 +482,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -556,7 +556,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -594,7 +594,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -694,7 +694,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -723,7 +723,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1194,7 +1194,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1249,7 +1249,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1277,7 +1277,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1403,7 +1403,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1490,7 +1490,7 @@ public class AIDataLakeMeta {
                     ShowV2EndpointResourceLimitResponse::setBody)
                 .withInnerContainerType(ResourceLimit.class));
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1549,7 +1549,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1632,7 +1632,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1765,7 +1765,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1799,7 +1799,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1833,7 +1833,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1868,7 +1868,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -1969,6 +1969,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListAuraDataframeJobResponse::getXRequestId,
+                ListAuraDataframeJobResponse::setXRequestId));
         return builder.build();
     }
 
@@ -1998,6 +2004,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ShowAuraDataframeJobResponse::getXRequestId,
+                ShowAuraDataframeJobResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2034,6 +2046,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(CancelAuraSqlStatementResponse::getXRequestId,
+                CancelAuraSqlStatementResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2063,6 +2081,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(CloseAuraSqlSessionResponse::getXRequestId,
+                CloseAuraSqlSessionResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2092,7 +2116,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -2132,6 +2156,12 @@ public class AIDataLakeMeta {
             String.class,
             f -> f.withMarshaller(ExecuteAuraSqlStatementResponse::getBody, ExecuteAuraSqlStatementResponse::setBody));
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ExecuteAuraSqlStatementResponse::getXRequestId,
+                ExecuteAuraSqlStatementResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2189,6 +2219,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListAuraSessionStatementRecordsResponse::getXRequestId,
+                ListAuraSessionStatementRecordsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2255,6 +2291,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListAuraSqlSessionsResponse::getXRequestId,
+                ListAuraSqlSessionsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2358,6 +2400,12 @@ public class AIDataLakeMeta {
 
         // response
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ListAuraStatementRecordsResponse::getXRequestId,
+                ListAuraStatementRecordsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2387,7 +2435,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -2450,6 +2498,12 @@ public class AIDataLakeMeta {
             f -> f.withMarshaller(ShowAuraSqlStatementResultResponse::getBody,
                 ShowAuraSqlStatementResultResponse::setBody));
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ShowAuraSqlStatementResultResponse::getXRequestId,
+                ShowAuraSqlStatementResultResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2498,6 +2552,12 @@ public class AIDataLakeMeta {
                     ShowAuraStatementOperatorMetricsResponse::setBody)
                 .withInnerContainerType(AuraStatementOperatorMetrics.class));
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ShowAuraStatementOperatorMetricsResponse::getXRequestId,
+                ShowAuraStatementOperatorMetricsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -2546,6 +2606,12 @@ public class AIDataLakeMeta {
                     ShowAuraStatementQueryMetricsResponse::setBody)
                 .withInnerContainerType(StatementQueryMetrics.class));
 
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(ShowAuraStatementQueryMetricsResponse::getXRequestId,
+                ShowAuraStatementQueryMetricsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -3158,7 +3224,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -3449,7 +3515,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -3482,7 +3548,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -4113,7 +4179,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -4164,7 +4230,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -4208,7 +4274,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,
@@ -4259,7 +4325,7 @@ public class AIDataLakeMeta {
 
         // response
 
-        builder.<String>withResponseField("X-request-id",
+        builder.<String>withResponseField("X-Request-Id",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
             String.class,

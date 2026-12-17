@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreateResolverRuleRequestBody
+ * **参数解释：** 创建解析器转发规则请求，包含规则名称、转发域名、终端节点及转发模式等信息。 **约束限制：** 不涉及。
  */
 public class CreateResolverRuleRequestBody {
 
@@ -39,7 +39,7 @@ public class CreateResolverRuleRequestBody {
     }
 
     /**
-     * 规则名称。 取值范围：1-64个字符，支持数字、字母、中文、_（下划线）、-（中划线）、.（点）。
+     * **参数解释：** 规则名称。 **约束限制：** 不涉及。 **取值范围：** 1-64个字符，支持数字、字母、中文、_（下划线）、-（中划线）、.（点）。 **默认取值：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -56,7 +56,7 @@ public class CreateResolverRuleRequestBody {
     }
 
     /**
-     * 域名。
+     * **参数解释：** 域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return domainName
      */
     public String getDomainName() {
@@ -73,7 +73,7 @@ public class CreateResolverRuleRequestBody {
     }
 
     /**
-     * 当前规则所属的终端节点ID。
+     * **参数解释：** 当前规则所属的终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return endpointId
      */
     public String getEndpointId() {
@@ -106,7 +106,7 @@ public class CreateResolverRuleRequestBody {
     }
 
     /**
-     * 规则的目标IP地址。
+     * **参数解释：** 规则的目标IP地址。 该字段为数组，每个元素包含IP地址。 **约束限制：** 不涉及。
      * @return ipaddresses
      */
     public List<IpInfo> getIpaddresses() {

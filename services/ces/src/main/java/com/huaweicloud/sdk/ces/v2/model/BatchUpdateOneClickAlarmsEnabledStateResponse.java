@@ -41,7 +41,7 @@ public class BatchUpdateOneClickAlarmsEnabledStateResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 成功启停的告警规则ID列表。 
+     * **参数解释**： 成功启停的告警规则ID列表。 告警规则ID格式限制：以al开头，只能由大写字母、小写字母、数字组成，长度为24个字符。 
      * @return alarmIds
      */
     public List<String> getAlarmIds() {

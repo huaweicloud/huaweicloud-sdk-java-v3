@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 本地IDE（如PyCharm、VS Code）或SSH客户端，通过SSH远程接入Notebook实例时需要的相关配置。
+ * Jupyter、Code-Server、本地IDE（如VS Code）或通过SSH远程接入Notebook实例时需要的相关配置。
  */
 public class EndpointsRes {
 
@@ -23,8 +23,13 @@ public class EndpointsRes {
 
     private String devService;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "key_pair_names")
+
+    private List<String> keyPairNames = null;
+
     /**
-     * **参数解释**：访问Notebook的途径。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：可以通过https协议访问Notebook。 - SSH：可以通过SSH协议远程连接Notebook。
+     * **参数解释**：访问Notebook的途径。 **取值范围**：枚举类型，取值如下： - SSH：可以通过SSH协议远程连接Notebook。 - NOTEBOOK：可以通过Jupyter方式接入Notebook。（创建接口不返回） - CODE_SERVER：可以通过Code-Server方式接入Notebook。（创建接口不返回）
      */
     public static final class ServiceEnum {
 
@@ -38,12 +43,18 @@ public class EndpointsRes {
          */
         public static final ServiceEnum SSH = new ServiceEnum("SSH");
 
+        /**
+         * Enum CODE_SERVER for value: "CODE_SERVER"
+         */
+        public static final ServiceEnum CODE_SERVER = new ServiceEnum("CODE_SERVER");
+
         private static final Map<String, ServiceEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, ServiceEnum> createStaticFields() {
             Map<String, ServiceEnum> map = new HashMap<>();
             map.put("NOTEBOOK", NOTEBOOK);
             map.put("SSH", SSH);
+            map.put("CODE_SERVER", CODE_SERVER);
             return Collections.unmodifiableMap(map);
         }
 
@@ -104,14 +115,19 @@ public class EndpointsRes {
     private String uri;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "key_pair_names")
+    @JsonProperty(value = "version")
 
-    private List<String> keyPairNames = null;
+    private String version;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "extensions")
 
     private Map<String, String> extensions = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "allowed_access_ips")
+
+    private List<String> allowedAccessIps = null;
 
     public EndpointsRes withDevService(String devService) {
         this.devService = devService;
@@ -128,40 +144,6 @@ public class EndpointsRes {
 
     public void setDevService(String devService) {
         this.devService = devService;
-    }
-
-    public EndpointsRes withService(ServiceEnum service) {
-        this.service = service;
-        return this;
-    }
-
-    /**
-     * **参数解释**：访问Notebook的途径。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：可以通过https协议访问Notebook。 - SSH：可以通过SSH协议远程连接Notebook。
-     * @return service
-     */
-    public ServiceEnum getService() {
-        return service;
-    }
-
-    public void setService(ServiceEnum service) {
-        this.service = service;
-    }
-
-    public EndpointsRes withUri(String uri) {
-        this.uri = uri;
-        return this;
-    }
-
-    /**
-     * **参数解释**：实例私有IP地址。 **取值范围**：不涉及。
-     * @return uri
-     */
-    public String getUri() {
-        return uri;
-    }
-
-    public void setUri(String uri) {
-        this.uri = uri;
     }
 
     public EndpointsRes withKeyPairNames(List<String> keyPairNames) {
@@ -197,6 +179,57 @@ public class EndpointsRes {
         this.keyPairNames = keyPairNames;
     }
 
+    public EndpointsRes withService(ServiceEnum service) {
+        this.service = service;
+        return this;
+    }
+
+    /**
+     * **参数解释**：访问Notebook的途径。 **取值范围**：枚举类型，取值如下： - SSH：可以通过SSH协议远程连接Notebook。 - NOTEBOOK：可以通过Jupyter方式接入Notebook。（创建接口不返回） - CODE_SERVER：可以通过Code-Server方式接入Notebook。（创建接口不返回）
+     * @return service
+     */
+    public ServiceEnum getService() {
+        return service;
+    }
+
+    public void setService(ServiceEnum service) {
+        this.service = service;
+    }
+
+    public EndpointsRes withUri(String uri) {
+        this.uri = uri;
+        return this;
+    }
+
+    /**
+     * **参数解释**：实例私有IP地址。 **取值范围**：不涉及。
+     * @return uri
+     */
+    public String getUri() {
+        return uri;
+    }
+
+    public void setUri(String uri) {
+        this.uri = uri;
+    }
+
+    public EndpointsRes withVersion(String version) {
+        this.version = version;
+        return this;
+    }
+
+    /**
+     * **参数解释**：返回Jupyter或Code-Server使用的版本号 **取值范围**：不涉及。
+     * @return version
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
+    }
+
     public EndpointsRes withExtensions(Map<String, String> extensions) {
         this.extensions = extensions;
         return this;
@@ -219,7 +252,7 @@ public class EndpointsRes {
     }
 
     /**
-     * **参数解释**：通过应用专属URL直接打开应用进入远程开发模式。包含应用的各种扩展配置。key表示扩展配置名称，value表示扩展配置值。
+     * **参数解释**：通过应用专属URL直接打开应用进入远程开发模式 **取值范围**：不涉及。
      * @return extensions
      */
     public Map<String, String> getExtensions() {
@@ -228,6 +261,39 @@ public class EndpointsRes {
 
     public void setExtensions(Map<String, String> extensions) {
         this.extensions = extensions;
+    }
+
+    public EndpointsRes withAllowedAccessIps(List<String> allowedAccessIps) {
+        this.allowedAccessIps = allowedAccessIps;
+        return this;
+    }
+
+    public EndpointsRes addAllowedAccessIpsItem(String allowedAccessIpsItem) {
+        if (this.allowedAccessIps == null) {
+            this.allowedAccessIps = new ArrayList<>();
+        }
+        this.allowedAccessIps.add(allowedAccessIpsItem);
+        return this;
+    }
+
+    public EndpointsRes withAllowedAccessIps(Consumer<List<String>> allowedAccessIpsSetter) {
+        if (this.allowedAccessIps == null) {
+            this.allowedAccessIps = new ArrayList<>();
+        }
+        allowedAccessIpsSetter.accept(this.allowedAccessIps);
+        return this;
+    }
+
+    /**
+     * **参数解释**：允许通过SSH协议访问Notebook的公网IP地址白名单列表，默认都可以访问。当配置指定IP后，则仅允许IP所在的客户端实现对Notebook的访问。 **取值范围**：不涉及。
+     * @return allowedAccessIps
+     */
+    public List<String> getAllowedAccessIps() {
+        return allowedAccessIps;
+    }
+
+    public void setAllowedAccessIps(List<String> allowedAccessIps) {
+        this.allowedAccessIps = allowedAccessIps;
     }
 
     @Override
@@ -239,14 +305,15 @@ public class EndpointsRes {
             return false;
         }
         EndpointsRes that = (EndpointsRes) obj;
-        return Objects.equals(this.devService, that.devService) && Objects.equals(this.service, that.service)
-            && Objects.equals(this.uri, that.uri) && Objects.equals(this.keyPairNames, that.keyPairNames)
-            && Objects.equals(this.extensions, that.extensions);
+        return Objects.equals(this.devService, that.devService) && Objects.equals(this.keyPairNames, that.keyPairNames)
+            && Objects.equals(this.service, that.service) && Objects.equals(this.uri, that.uri)
+            && Objects.equals(this.version, that.version) && Objects.equals(this.extensions, that.extensions)
+            && Objects.equals(this.allowedAccessIps, that.allowedAccessIps);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(devService, service, uri, keyPairNames, extensions);
+        return Objects.hash(devService, keyPairNames, service, uri, version, extensions, allowedAccessIps);
     }
 
     @Override
@@ -254,10 +321,12 @@ public class EndpointsRes {
         StringBuilder sb = new StringBuilder();
         sb.append("class EndpointsRes {\n");
         sb.append("    devService: ").append(toIndentedString(devService)).append("\n");
+        sb.append("    keyPairNames: ").append(toIndentedString(keyPairNames)).append("\n");
         sb.append("    service: ").append(toIndentedString(service)).append("\n");
         sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
-        sb.append("    keyPairNames: ").append(toIndentedString(keyPairNames)).append("\n");
+        sb.append("    version: ").append(toIndentedString(version)).append("\n");
         sb.append("    extensions: ").append(toIndentedString(extensions)).append("\n");
+        sb.append("    allowedAccessIps: ").append(toIndentedString(allowedAccessIps)).append("\n");
         sb.append("}");
         return sb.toString();
     }

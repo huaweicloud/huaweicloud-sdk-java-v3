@@ -5,10 +5,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * **参数解释**：实例的扩展存储配置 **约束限制**：最大数量为30。
@@ -16,9 +19,14 @@ import java.util.Objects;
 public class VolumeMountRequest {
 
     /**
-     * **参数解释**：notebook支持的扩展存储类型，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section7)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super) **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
+     * **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
      */
     public static final class CategoryEnum {
+
+        /**
+         * Enum EVS for value: "EVS"
+         */
+        public static final CategoryEnum EVS = new CategoryEnum("EVS");
 
         /**
          * Enum OBS for value: "OBS"
@@ -39,6 +47,7 @@ public class VolumeMountRequest {
 
         private static Map<String, CategoryEnum> createStaticFields() {
             Map<String, CategoryEnum> map = new HashMap<>();
+            map.put("EVS", EVS);
             map.put("OBS", OBS);
             map.put("OBSFS", OBSFS);
             map.put("EFS", EFS);
@@ -201,13 +210,18 @@ public class VolumeMountRequest {
 
     private Integer capacity;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "mount_options")
+
+    private List<String> mountOptions = null;
+
     public VolumeMountRequest withCategory(CategoryEnum category) {
         this.category = category;
         return this;
     }
 
     /**
-     * **参数解释**：notebook支持的扩展存储类型，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section7)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super) **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
+     * **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
      * @return category
      */
     public CategoryEnum getCategory() {
@@ -292,7 +306,7 @@ public class VolumeMountRequest {
     }
 
     /**
-     * **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：不涉及
+     * **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：工作目录不支持挂载为只读，设置只读时忽略
      * @return readOnly
      */
     public Boolean getReadOnly() {
@@ -337,6 +351,39 @@ public class VolumeMountRequest {
         this.capacity = capacity;
     }
 
+    public VolumeMountRequest withMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+        return this;
+    }
+
+    public VolumeMountRequest addMountOptionsItem(String mountOptionsItem) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        this.mountOptions.add(mountOptionsItem);
+        return this;
+    }
+
+    public VolumeMountRequest withMountOptions(Consumer<List<String>> mountOptionsSetter) {
+        if (this.mountOptions == null) {
+            this.mountOptions = new ArrayList<>();
+        }
+        mountOptionsSetter.accept(this.mountOptions);
+        return this;
+    }
+
+    /**
+     * **参数解释**：挂载参数列表。 **约束限制**：最多20项，相同文件系统（OBS桶/并行文件系统/SFS Turbo）的工作目录挂载和扩展存储挂载点，挂载参数必须一致 **取值范围**：不涉及。 **默认取值**：无。
+     * @return mountOptions
+     */
+    public List<String> getMountOptions() {
+        return mountOptions;
+    }
+
+    public void setMountOptions(List<String> mountOptions) {
+        this.mountOptions = mountOptions;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -349,12 +396,13 @@ public class VolumeMountRequest {
         return Objects.equals(this.category, that.category) && Objects.equals(this.ownership, that.ownership)
             && Objects.equals(this.uri, that.uri) && Objects.equals(this.id, that.id)
             && Objects.equals(this.mountPath, that.mountPath) && Objects.equals(this.readOnly, that.readOnly)
-            && Objects.equals(this.dewSecretName, that.dewSecretName) && Objects.equals(this.capacity, that.capacity);
+            && Objects.equals(this.dewSecretName, that.dewSecretName) && Objects.equals(this.capacity, that.capacity)
+            && Objects.equals(this.mountOptions, that.mountOptions);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(category, ownership, uri, id, mountPath, readOnly, dewSecretName, capacity);
+        return Objects.hash(category, ownership, uri, id, mountPath, readOnly, dewSecretName, capacity, mountOptions);
     }
 
     @Override
@@ -369,6 +417,7 @@ public class VolumeMountRequest {
         sb.append("    readOnly: ").append(toIndentedString(readOnly)).append("\n");
         sb.append("    dewSecretName: ").append(toIndentedString(dewSecretName)).append("\n");
         sb.append("    capacity: ").append(toIndentedString(capacity)).append("\n");
+        sb.append("    mountOptions: ").append(toIndentedString(mountOptions)).append("\n");
         sb.append("}");
         return sb.toString();
     }

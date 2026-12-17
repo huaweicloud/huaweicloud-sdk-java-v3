@@ -290,6 +290,11 @@ public class UpdateGlobalConnectionBandwidth {
 
     private String specCodeId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "notify")
+
+    private Boolean notify;
+
     public UpdateGlobalConnectionBandwidth withName(String name) {
         this.name = name;
         return this;
@@ -411,6 +416,23 @@ public class UpdateGlobalConnectionBandwidth {
         this.specCodeId = specCodeId;
     }
 
+    public UpdateGlobalConnectionBandwidth withNotify(Boolean notify) {
+        this.notify = notify;
+        return this;
+    }
+
+    /**
+     * 功能说明：是否回调同步接口 取值范围： - true-回调 - false-不回调 
+     * @return notify
+     */
+    public Boolean getNotify() {
+        return notify;
+    }
+
+    public void setNotify(Boolean notify) {
+        this.notify = notify;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -423,12 +445,12 @@ public class UpdateGlobalConnectionBandwidth {
         return Objects.equals(this.name, that.name) && Objects.equals(this.description, that.description)
             && Objects.equals(this.size, that.size) && Objects.equals(this.chargeMode, that.chargeMode)
             && Objects.equals(this.slaLevel, that.slaLevel) && Objects.equals(this.bindingService, that.bindingService)
-            && Objects.equals(this.specCodeId, that.specCodeId);
+            && Objects.equals(this.specCodeId, that.specCodeId) && Objects.equals(this.notify, that.notify);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, size, chargeMode, slaLevel, bindingService, specCodeId);
+        return Objects.hash(name, description, size, chargeMode, slaLevel, bindingService, specCodeId, notify);
     }
 
     @Override
@@ -442,6 +464,7 @@ public class UpdateGlobalConnectionBandwidth {
         sb.append("    slaLevel: ").append(toIndentedString(slaLevel)).append("\n");
         sb.append("    bindingService: ").append(toIndentedString(bindingService)).append("\n");
         sb.append("    specCodeId: ").append(toIndentedString(specCodeId)).append("\n");
+        sb.append("    notify: ").append(toIndentedString(notify)).append("\n");
         sb.append("}");
         return sb.toString();
     }

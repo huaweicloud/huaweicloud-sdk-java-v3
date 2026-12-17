@@ -119,7 +119,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，字符长度为[1,128]。 
+     * **参数解释**： 告警规则名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，字符长度为1~128。 
      * @return alarmName
      */
     public String getAlarmName() {
@@ -136,7 +136,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警描述。 **取值范围**： 长度[0,256]个字符。 
+     * **参数解释**： 告警规则描述信息。 **取值范围**： 长度[0,256]个字符。 
      * @return alarmDescription
      */
     public String getAlarmDescription() {
@@ -222,7 +222,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 是否启用该条告警。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 
+     * **参数解释**： 是否启用该条告警。 **取值范围**： - true：开启。 - false：关闭。 
      * @return alarmEnabled
      */
     public Boolean getAlarmEnabled() {
@@ -239,7 +239,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警级别。 **取值范围**： 取值为1、2、3、4 - 1：紧急 - 2：重要 - 3：次要 - 4：提示 
+     * **参数解释**： 告警级别。 **取值范围**： - 1：紧急 - 2：重要 - 3：次要 - 4：提示 
      * minimum: 1
      * maximum: 4
      * @return alarmLevel
@@ -275,7 +275,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： 布尔值。 - true：开启告警通知。 - false：不开启告警通知。 
+     * **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： - true：开启告警通知。 - false：不开启告警通知。 
      * @return alarmActionEnabled
      */
     public Boolean getAlarmActionEnabled() {
@@ -292,7 +292,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 数据不足时，是否产生告警记录(不会发送通知)。 **取值范围**： 值为true或者false - true：数据不足时，产生告警记录 - false：数据不足时，不产生告警记录 
+     * **参数解释**： 数据不足时，是否产生告警记录(不会发送通知)。 **取值范围**： - true：数据不足时，产生告警记录 - false：数据不足时，不产生告警记录 
      * @return ignoreInsufficientData
      */
     public Boolean getIgnoreInsufficientData() {
@@ -325,7 +325,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警触发时，通知组/主题订阅的信息。 
+     * **参数解释**： 告警触发时，联系组/主题订阅的信息。 
      * @return alarmActions
      */
     public List<NotificationResp> getAlarmActions() {
@@ -358,7 +358,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警触发时，通知组/主题订阅的信息。 
+     * **参数解释**： 告警触发时，联系组/主题订阅的信息。 
      * @return okActions
      */
     public List<NotificationResp> getOkActions() {
@@ -392,7 +392,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警触发时，通知组/主题订阅的信息。 
+     * **参数解释**： 告警触发时，联系组/主题订阅的信息。 
      * @return insufficientdataActions
      */
     public List<NotificationResp> getInsufficientdataActions() {
@@ -409,7 +409,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警规则生效的开始时间，告警规则仅在生效时间内发送通知消息。例如alarm_action_begin_time为8:00，alarm_action_end_time为20:00时，则对应的告警规则仅在08:00-20:00发送通知消息。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。 
+     * **参数解释**： 告警规则生效的开始时间，告警规则仅在生效时间内发送通知消息。例如alarm_action_begin_time为8:00，alarm_action_end_time为20:00时，则对应的告警规则仅在08:00-20:00发送通知消息。 **取值范围**： 只能包含数字、“:”，长度为1~64个字符。 
      * @return alarmActionBeginTime
      */
     public String getAlarmActionBeginTime() {
@@ -426,7 +426,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警规则生效的结束时间，告警规则仅在生效时间内发送通知消息。例如alarm_action_begin_time为8:00，alarm_action_end_time为20:00时，则对应的告警规则仅在08:00-20:00发送通知消息。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。 
+     * **参数解释**： 告警规则生效的结束时间，告警规则仅在生效时间内发送通知消息。例如alarm_action_begin_time为8:00，alarm_action_end_time为20:00时，则对应的告警规则仅在08:00-20:00发送通知消息。 **取值范围**： 只能包含数字、“:”，长度为1~64个字符。 
      * @return alarmActionEndTime
      */
     public String getAlarmActionEndTime() {
@@ -443,7 +443,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\" **取值范围**： 长度为[1,16]个字符。 
+     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。 **取值范围**： 长度为1~16个字符。 
      * @return effectiveTimezone
      */
     public String getEffectiveTimezone() {
@@ -460,7 +460,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警规则的ID。 **取值范围**： 以al开头，后跟22个数字或字母。字符长度为24 
+     * **参数解释**： 告警规则的ID。 **取值范围**： 以al开头，后跟22个数字或字母。字符长度为24。 
      * @return alarmId
      */
     public String getAlarmId() {
@@ -477,7 +477,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警状态变更的时间，UNIX时间戳，单位毫秒。 **取值范围** 0 - 9999999999999 
+     * **参数解释**： 告警状态变更的时间，UNIX时间戳，单位毫秒。 **取值范围**： 0 - 9999999999999 
      * minimum: 0
      * maximum: 9999999999999
      * @return updateTime
@@ -496,7 +496,7 @@ public class MetricAlarmsResp {
     }
 
     /**
-     * **参数解释**： 告警状态。 **取值范围**： 只能为ok、alarm、insufficient_data。 - ok：正常 - alarm：告警 - insufficient_data：数据不足 
+     * **参数解释**： 告警状态。 **取值范围**： - ok：正常 - alarm：告警 - insufficient_data：数据不足 
      * @return alarmState
      */
     public String getAlarmState() {

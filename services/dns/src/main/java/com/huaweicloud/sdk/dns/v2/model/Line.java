@@ -54,7 +54,7 @@ public class Line {
     }
 
     /**
-     * 解析线路ID。
+     * **参数解释：** 解析线路ID。 **取值范围：** 不涉及。
      * @return lineId
      */
     public String getLineId() {
@@ -71,7 +71,7 @@ public class Line {
     }
 
     /**
-     * 解析线路名称。
+     * **参数解释：** 解析线路名称。 **取值范围：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -104,7 +104,7 @@ public class Line {
     }
 
     /**
-     * IP地址段。
+     * **参数解释：** IP地址段。 该字段为字符串数组，每个元素为一个IP地址段，用于自定义线路的IP解析范围。
      * @return ipSegments
      */
     public List<String> getIpSegments() {
@@ -121,7 +121,7 @@ public class Line {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -138,7 +138,7 @@ public class Line {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {
@@ -172,7 +172,7 @@ public class Line {
     }
 
     /**
-     * 自定义线路的描述信息。
+     * **参数解释：** 自定义线路的描述信息。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {

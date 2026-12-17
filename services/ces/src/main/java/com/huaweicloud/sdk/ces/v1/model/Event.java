@@ -26,7 +26,7 @@ public class Event {
     }
 
     /**
-     * **参数解释**： 事件ID。 **取值范围**： 不涉及。 
+     * **参数解释**： 事件ID。 **取值范围**： 不涉及 
      * @return eventId
      */
     public String getEventId() {
@@ -43,7 +43,7 @@ public class Event {
     }
 
     /**
-     * **参数解释**： 事件名称。 **取值范围**： 不涉及。 
+     * **参数解释**： 事件名称。 **取值范围**： 不涉及 
      * @return eventName
      */
     public String getEventName() {

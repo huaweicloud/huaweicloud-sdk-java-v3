@@ -16,14 +16,14 @@ public class ResourcesReqV2 {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resources")
 
-    private List<List<Dimension>> resources = null;
+    private List<List<DeleteAlarmResourceDimension>> resources = null;
 
-    public ResourcesReqV2 withResources(List<List<Dimension>> resources) {
+    public ResourcesReqV2 withResources(List<List<DeleteAlarmResourceDimension>> resources) {
         this.resources = resources;
         return this;
     }
 
-    public ResourcesReqV2 addResourcesItem(List<Dimension> resourcesItem) {
+    public ResourcesReqV2 addResourcesItem(List<DeleteAlarmResourceDimension> resourcesItem) {
         if (this.resources == null) {
             this.resources = new ArrayList<>();
         }
@@ -31,7 +31,7 @@ public class ResourcesReqV2 {
         return this;
     }
 
-    public ResourcesReqV2 withResources(Consumer<List<List<Dimension>>> resourcesSetter) {
+    public ResourcesReqV2 withResources(Consumer<List<List<DeleteAlarmResourceDimension>>> resourcesSetter) {
         if (this.resources == null) {
             this.resources = new ArrayList<>();
         }
@@ -43,11 +43,11 @@ public class ResourcesReqV2 {
      * **参数解释**： 资源信息列表。 **约束限制**： 包含的资源信息最多为1000个，最少为0个。 
      * @return resources
      */
-    public List<List<Dimension>> getResources() {
+    public List<List<DeleteAlarmResourceDimension>> getResources() {
         return resources;
     }
 
-    public void setResources(List<List<Dimension>> resources) {
+    public void setResources(List<List<DeleteAlarmResourceDimension>> resources) {
         this.resources = resources;
     }
 

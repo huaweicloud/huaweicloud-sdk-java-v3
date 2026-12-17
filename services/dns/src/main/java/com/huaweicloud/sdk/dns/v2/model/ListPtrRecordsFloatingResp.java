@@ -69,7 +69,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 反向解析记录的ID，格式形如{region}:{floatingip_id}。
+     * **参数解释：** 反向解析记录的ID。 **取值范围：** 格式形如{region}:{floatingip_id}。
      * @return id
      */
     public String getId() {
@@ -86,7 +86,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 反向解析记录对应的域名。
+     * **参数解释：** 反向解析记录对应的域名。 **取值范围：** 不涉及。
      * @return ptrdname
      */
     public String getPtrdname() {
@@ -103,7 +103,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 对反向解析记录的描述。
+     * **参数解释：** 对反向解析记录的描述。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -120,7 +120,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。
+     * **参数解释：** 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 **取值范围：** 不涉及。
      * @return ttl
      */
     public Integer getTtl() {
@@ -137,7 +137,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 弹性公网IP的IP地址。
+     * **参数解释：** 弹性公网IP的IP地址。 **取值范围：** 不涉及。
      * @return address
      */
     public String getAddress() {
@@ -171,7 +171,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 对该资源的当前操作。  取值范围：CREATE，UPDATE，DELETE，NONE。 CREATE：表示创建，UPDATE：表示更新，DELETE：表示删除，NONE：表示无操作
+     * **参数解释：** 对该资源的当前操作。 **取值范围：** - CREATE：创建操作 - UPDATE：更新操作 - DELETE：删除操作 - NONE：无操作
      * @return action
      */
     public String getAction() {
@@ -247,7 +247,7 @@ public class ListPtrRecordsFloatingResp {
     }
 
     /**
-     * 反向解析关联的企业项目ID，长度不超过36个字符。
+     * **参数解释：** 资源所属的企业项目ID。 **取值范围：** 长度不超过36个字符。
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {

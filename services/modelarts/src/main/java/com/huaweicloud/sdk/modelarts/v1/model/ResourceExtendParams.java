@@ -50,6 +50,11 @@ public class ResourceExtendParams {
 
     private String nodePoolName;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "hyperinstanceGroup")
+
+    private String hyperinstanceGroup;
+
     public ResourceExtendParams withDockerBaseSize(String dockerBaseSize) {
         this.dockerBaseSize = dockerBaseSize;
         return this;
@@ -186,6 +191,23 @@ public class ResourceExtendParams {
         this.nodePoolName = nodePoolName;
     }
 
+    public ResourceExtendParams withHyperinstanceGroup(String hyperinstanceGroup) {
+        this.hyperinstanceGroup = hyperinstanceGroup;
+        return this;
+    }
+
+    /**
+     * **参数解释**：支持的指定超平面网络，非超节点时不涉及。 **取值范围**：不涉及。
+     * @return hyperinstanceGroup
+     */
+    public String getHyperinstanceGroup() {
+        return hyperinstanceGroup;
+    }
+
+    public void setHyperinstanceGroup(String hyperinstanceGroup) {
+        this.hyperinstanceGroup = hyperinstanceGroup;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -201,7 +223,8 @@ public class ResourceExtendParams {
             && Objects.equals(this.taintPolicyOnExistingNodes, that.taintPolicyOnExistingNodes)
             && Objects.equals(this.tagPolicyOnExistingNodes, that.tagPolicyOnExistingNodes)
             && Objects.equals(this.xparameterPlaneSubnet, that.xparameterPlaneSubnet)
-            && Objects.equals(this.nodePoolName, that.nodePoolName);
+            && Objects.equals(this.nodePoolName, that.nodePoolName)
+            && Objects.equals(this.hyperinstanceGroup, that.hyperinstanceGroup);
     }
 
     @Override
@@ -213,7 +236,8 @@ public class ResourceExtendParams {
             taintPolicyOnExistingNodes,
             tagPolicyOnExistingNodes,
             xparameterPlaneSubnet,
-            nodePoolName);
+            nodePoolName,
+            hyperinstanceGroup);
     }
 
     @Override
@@ -228,6 +252,7 @@ public class ResourceExtendParams {
         sb.append("    tagPolicyOnExistingNodes: ").append(toIndentedString(tagPolicyOnExistingNodes)).append("\n");
         sb.append("    xparameterPlaneSubnet: ").append(toIndentedString(xparameterPlaneSubnet)).append("\n");
         sb.append("    nodePoolName: ").append(toIndentedString(nodePoolName)).append("\n");
+        sb.append("    hyperinstanceGroup: ").append(toIndentedString(hyperinstanceGroup)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释** 资源分组ID。 **取值范围** 以\&quot;rg\&quot;开头，后面跟着22个字母或数字 
+ * **参数解释**： 资源分组ID。 **取值范围**： 以\&quot;rg\&quot;开头，后面跟着22个字母或数字 
  */
 public class GroupIDResp {
 

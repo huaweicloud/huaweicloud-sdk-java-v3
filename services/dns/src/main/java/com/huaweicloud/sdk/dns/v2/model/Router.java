@@ -31,7 +31,7 @@ public class Router {
     }
 
     /**
-     * 关联VPC的ID。
+     * **参数解释：** 关联VPC的ID。 **取值范围：** 不涉及。
      * @return routerId
      */
     public String getRouterId() {
@@ -48,7 +48,7 @@ public class Router {
     }
 
     /**
-     * 关联VPC所在的region。
+     * **参数解释：** 关联VPC所在的region。 **取值范围：** 不涉及。
      * @return routerRegion
      */
     public String getRouterRegion() {

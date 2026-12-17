@@ -40,7 +40,7 @@ public class BatchDeleteResourceGroupsRequestBody {
     }
 
     /**
-     * 需要批量删除的资源分组ID列表
+     * **参数解释**： 需要批量删除的资源分组ID列表。 **约束限制**： 列表长度为1到100。 
      * @return groupIds
      */
     public List<String> getGroupIds() {

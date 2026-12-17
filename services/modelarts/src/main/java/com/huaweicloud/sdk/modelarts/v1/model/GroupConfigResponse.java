@@ -111,7 +111,7 @@ public class GroupConfigResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "mirror_traffic_weight")
 
-    private String mirrorTrafficWeight;
+    private Integer mirrorTrafficWeight;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "version_count")
@@ -146,7 +146,7 @@ public class GroupConfigResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "advanced_config")
 
-    private AdvancedConfig advancedConfig;
+    private AdvancedConfigResponse advancedConfig;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "description")
@@ -156,12 +156,17 @@ public class GroupConfigResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_at")
 
-    private String createAt;
+    private Long createAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "schedule_strategy")
 
     private String scheduleStrategy;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "agency_name")
+
+    private String agencyName;
 
     public GroupConfigResponse withId(String id) {
         this.id = id;
@@ -203,7 +208,7 @@ public class GroupConfigResponse {
     }
 
     /**
-     * **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **取值范围：** 不涉及。
+     * **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return poolId
      */
     public String getPoolId() {
@@ -406,7 +411,7 @@ public class GroupConfigResponse {
     }
 
     /**
-     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
      * @return version
      */
     public String getVersion() {
@@ -502,7 +507,7 @@ public class GroupConfigResponse {
         this.mirrorTrafficEnable = mirrorTrafficEnable;
     }
 
-    public GroupConfigResponse withMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public GroupConfigResponse withMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
         return this;
     }
@@ -511,11 +516,11 @@ public class GroupConfigResponse {
      * **参数解释：** 镜像流量权重。 **取值范围：** 50。
      * @return mirrorTrafficWeight
      */
-    public String getMirrorTrafficWeight() {
+    public Integer getMirrorTrafficWeight() {
         return mirrorTrafficWeight;
     }
 
-    public void setMirrorTrafficWeight(String mirrorTrafficWeight) {
+    public void setMirrorTrafficWeight(Integer mirrorTrafficWeight) {
         this.mirrorTrafficWeight = mirrorTrafficWeight;
     }
 
@@ -630,14 +635,14 @@ public class GroupConfigResponse {
         this.model = model;
     }
 
-    public GroupConfigResponse withAdvancedConfig(AdvancedConfig advancedConfig) {
+    public GroupConfigResponse withAdvancedConfig(AdvancedConfigResponse advancedConfig) {
         this.advancedConfig = advancedConfig;
         return this;
     }
 
-    public GroupConfigResponse withAdvancedConfig(Consumer<AdvancedConfig> advancedConfigSetter) {
+    public GroupConfigResponse withAdvancedConfig(Consumer<AdvancedConfigResponse> advancedConfigSetter) {
         if (this.advancedConfig == null) {
-            this.advancedConfig = new AdvancedConfig();
+            this.advancedConfig = new AdvancedConfigResponse();
             advancedConfigSetter.accept(this.advancedConfig);
         }
 
@@ -648,11 +653,11 @@ public class GroupConfigResponse {
      * Get advancedConfig
      * @return advancedConfig
      */
-    public AdvancedConfig getAdvancedConfig() {
+    public AdvancedConfigResponse getAdvancedConfig() {
         return advancedConfig;
     }
 
-    public void setAdvancedConfig(AdvancedConfig advancedConfig) {
+    public void setAdvancedConfig(AdvancedConfigResponse advancedConfig) {
         this.advancedConfig = advancedConfig;
     }
 
@@ -673,7 +678,7 @@ public class GroupConfigResponse {
         this.description = description;
     }
 
-    public GroupConfigResponse withCreateAt(String createAt) {
+    public GroupConfigResponse withCreateAt(Long createAt) {
         this.createAt = createAt;
         return this;
     }
@@ -682,11 +687,11 @@ public class GroupConfigResponse {
      * 参数解释： 创建时间，根据创建时的当前时间自动生成。 取值范围： 毫秒级时间戳，13位数字，如1609459200000。
      * @return createAt
      */
-    public String getCreateAt() {
+    public Long getCreateAt() {
         return createAt;
     }
 
-    public void setCreateAt(String createAt) {
+    public void setCreateAt(Long createAt) {
         this.createAt = createAt;
     }
 
@@ -705,6 +710,23 @@ public class GroupConfigResponse {
 
     public void setScheduleStrategy(String scheduleStrategy) {
         this.scheduleStrategy = scheduleStrategy;
+    }
+
+    public GroupConfigResponse withAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
+     * @return agencyName
+     */
+    public String getAgencyName() {
+        return agencyName;
+    }
+
+    public void setAgencyName(String agencyName) {
+        this.agencyName = agencyName;
     }
 
     @Override
@@ -733,7 +755,8 @@ public class GroupConfigResponse {
             && Objects.equals(this.ltsState, that.ltsState) && Objects.equals(this.inferName, that.inferName)
             && Objects.equals(this.model, that.model) && Objects.equals(this.advancedConfig, that.advancedConfig)
             && Objects.equals(this.description, that.description) && Objects.equals(this.createAt, that.createAt)
-            && Objects.equals(this.scheduleStrategy, that.scheduleStrategy);
+            && Objects.equals(this.scheduleStrategy, that.scheduleStrategy)
+            && Objects.equals(this.agencyName, that.agencyName);
     }
 
     @Override
@@ -767,7 +790,8 @@ public class GroupConfigResponse {
             advancedConfig,
             description,
             createAt,
-            scheduleStrategy);
+            scheduleStrategy,
+            agencyName);
     }
 
     @Override
@@ -804,6 +828,7 @@ public class GroupConfigResponse {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    createAt: ").append(toIndentedString(createAt)).append("\n");
         sb.append("    scheduleStrategy: ").append(toIndentedString(scheduleStrategy)).append("\n");
+        sb.append("    agencyName: ").append(toIndentedString(agencyName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -246,7 +246,7 @@ public class CreateTriggerRequestBody {
     }
 
     /**
-     * 触发器类型，cce、cci，默认为cce
+     * 触发器类型，cce、cci、cce-autopilot，默认为cce
      * @return triggerMode
      */
     public String getTriggerMode() {

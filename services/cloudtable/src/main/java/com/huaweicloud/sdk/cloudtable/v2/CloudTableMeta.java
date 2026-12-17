@@ -1,9 +1,6 @@
 package com.huaweicloud.sdk.cloudtable.v2;
 
 import com.huaweicloud.sdk.cloudtable.v2.model.AddComponentReq;
-import com.huaweicloud.sdk.cloudtable.v2.model.CreateCloudTableClusterRequest;
-import com.huaweicloud.sdk.cloudtable.v2.model.CreateCloudTableClusterResponse;
-import com.huaweicloud.sdk.cloudtable.v2.model.CreateClusterReqBody;
 import com.huaweicloud.sdk.cloudtable.v2.model.CreateClusterRequest;
 import com.huaweicloud.sdk.cloudtable.v2.model.CreateClusterRequestBody;
 import com.huaweicloud.sdk.cloudtable.v2.model.CreateClusterResponse;
@@ -320,35 +317,6 @@ public class CloudTableMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(HbaseModifySettingV2Req.class),
             f -> f.withMarshaller(UpdateClusterSettingRequest::getBody, UpdateClusterSettingRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<CreateCloudTableClusterRequest, CreateCloudTableClusterResponse> createCloudTableCluster =
-        genForCreateCloudTableCluster();
-
-    private static HttpRequestDef<CreateCloudTableClusterRequest, CreateCloudTableClusterResponse> genForCreateCloudTableCluster() {
-        // basic
-        HttpRequestDef.Builder<CreateCloudTableClusterRequest, CreateCloudTableClusterResponse> builder = HttpRequestDef
-            .builder(HttpMethod.POST, CreateCloudTableClusterRequest.class, CreateCloudTableClusterResponse.class)
-            .withName("CreateCloudTableCluster")
-            .withUri("/v3/{project_id}/clusters")
-            .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("X-Language",
-            LocationType.Header,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(CreateCloudTableClusterRequest::getXLanguage,
-                CreateCloudTableClusterRequest::setXLanguage));
-        builder.<CreateClusterReqBody>withRequestField("body",
-            LocationType.Body,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(CreateClusterReqBody.class),
-            f -> f.withMarshaller(CreateCloudTableClusterRequest::getBody, CreateCloudTableClusterRequest::setBody));
 
         // response
 

@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v1.model;
 import java.util.Objects;
 
 /**
- * **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： 布尔值。 - true：开启告警通知。 - false：不开启告警通知。 
+ * **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： - true：开启告警通知。 - false：不开启告警通知。 
  */
 public class AlarmActionEnabledResp {
 

@@ -15,6 +15,11 @@ import java.util.function.Consumer;
 public class BatchDeleteRecordSetsResponse extends SdkResponse {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "links")
+
+    private Link links;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "recordsets")
 
     private List<RecordsetData> recordsets = null;
@@ -23,6 +28,32 @@ public class BatchDeleteRecordSetsResponse extends SdkResponse {
     @JsonProperty(value = "metadata")
 
     private Metadata metadata;
+
+    public BatchDeleteRecordSetsResponse withLinks(Link links) {
+        this.links = links;
+        return this;
+    }
+
+    public BatchDeleteRecordSetsResponse withLinks(Consumer<Link> linksSetter) {
+        if (this.links == null) {
+            this.links = new Link();
+            linksSetter.accept(this.links);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get links
+     * @return links
+     */
+    public Link getLinks() {
+        return links;
+    }
+
+    public void setLinks(Link links) {
+        this.links = links;
+    }
 
     public BatchDeleteRecordSetsResponse withRecordsets(List<RecordsetData> recordsets) {
         this.recordsets = recordsets;
@@ -46,7 +77,7 @@ public class BatchDeleteRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记录集列表信息。 **取值范围：** 不涉及。
+     * **参数解释：** 记录集列表信息。 该字段为数组，每个元素包含记录集ID、名称、类型、TTL及解析记录值列表等字段。
      * @return recordsets
      */
     public List<RecordsetData> getRecordsets() {
@@ -92,18 +123,20 @@ public class BatchDeleteRecordSetsResponse extends SdkResponse {
             return false;
         }
         BatchDeleteRecordSetsResponse that = (BatchDeleteRecordSetsResponse) obj;
-        return Objects.equals(this.recordsets, that.recordsets) && Objects.equals(this.metadata, that.metadata);
+        return Objects.equals(this.links, that.links) && Objects.equals(this.recordsets, that.recordsets)
+            && Objects.equals(this.metadata, that.metadata);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(recordsets, metadata);
+        return Objects.hash(links, recordsets, metadata);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class BatchDeleteRecordSetsResponse {\n");
+        sb.append("    links: ").append(toIndentedString(links)).append("\n");
         sb.append("    recordsets: ").append(toIndentedString(recordsets)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
         sb.append("}");

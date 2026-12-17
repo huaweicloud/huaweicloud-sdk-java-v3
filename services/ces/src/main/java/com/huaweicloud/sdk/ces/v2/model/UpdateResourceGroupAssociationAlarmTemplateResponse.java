@@ -30,7 +30,7 @@ public class UpdateResourceGroupAssociationAlarmTemplateResponse extends SdkResp
     }
 
     /**
-     * **参数解释** 资源分组ID。 **取值范围** 以\"rg\"开头，后面跟着22个字母或数字 
+     * **参数解释**： 资源分组ID。 **取值范围**： 以\"rg\"开头，后面跟着22个字母或数字 
      * @return groupId
      */
     public String getGroupId() {
@@ -64,7 +64,7 @@ public class UpdateResourceGroupAssociationAlarmTemplateResponse extends SdkResp
     }
 
     /**
-     * 关联的告警模板的ID列表
+     * **参数解释**： 关联的告警模板ID列表 
      * @return templateIds
      */
     public List<String> getTemplateIds() {

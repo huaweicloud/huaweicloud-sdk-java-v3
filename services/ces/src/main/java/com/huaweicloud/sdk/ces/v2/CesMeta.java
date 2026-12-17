@@ -88,11 +88,15 @@ import com.huaweicloud.sdk.ces.v2.model.ListDashboardInfosRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardInfosResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardWidgetsRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardWidgetsResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListI18nsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListI18nsResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMaskRequestBody;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMaskResourcesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMaskResourcesResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMasksRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMasksResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListNotificationPolicyConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListNotificationPolicyConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmRulesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmRulesResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmsRequest;
@@ -101,12 +105,22 @@ import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsServicesResourcesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsServicesResourcesResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListServiceEventMetaRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListServiceEventMetaResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListSimpleTopNDimsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListSimpleTopNDimsResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListSystemMetricMetaRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListSystemMetricMetaResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListTemplateResourceGroupRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListTemplateResourceGroupRelationsResponse;
 import com.huaweicloud.sdk.ces.v2.model.PostAlarmsReqV2;
 import com.huaweicloud.sdk.ces.v2.model.PutAlarmNotificationReq;
 import com.huaweicloud.sdk.ces.v2.model.PutResourceGroupReq;
 import com.huaweicloud.sdk.ces.v2.model.ResourcesReqV2;
 import com.huaweicloud.sdk.ces.v2.model.ShowAlarmTemplateRequest;
 import com.huaweicloud.sdk.ces.v2.model.ShowAlarmTemplateResponse;
+import com.huaweicloud.sdk.ces.v2.model.ShowMetricDisplayConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.ShowMetricDisplayConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.ShowResourceGroupRequest;
 import com.huaweicloud.sdk.ces.v2.model.ShowResourceGroupResponse;
 import com.huaweicloud.sdk.ces.v2.model.ShowWidgetRequest;
@@ -125,6 +139,9 @@ import com.huaweicloud.sdk.ces.v2.model.UpdateDashboardResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationMaskRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationMaskResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationMasksRequestBody;
+import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationPolicyConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationPolicyConfigRequestBody;
+import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationPolicyConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateOneClickAlarmNotificationsRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateOneClickAlarmNotificationsRequestBody;
 import com.huaweicloud.sdk.ces.v2.model.UpdateOneClickAlarmNotificationsResponse;
@@ -132,6 +149,12 @@ import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupAssociationAlarmTempl
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupAssociationAlarmTemplateResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupResponse;
+import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupTemplateRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupTemplateRelationsRequestBody;
+import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupTemplateRelationsResponse;
+import com.huaweicloud.sdk.ces.v2.model.UpdateTemplateResourceGroupRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateTemplateResourceGroupRelationsRequestBody;
+import com.huaweicloud.sdk.ces.v2.model.UpdateTemplateResourceGroupRelationsResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateWidgetInfo;
 import com.huaweicloud.sdk.core.TypeCasts;
 import com.huaweicloud.sdk.core.http.FieldExistence;
@@ -920,6 +943,16 @@ public class CesMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListAlarmHistoriesRequest::getMaskStatus, ListAlarmHistoriesRequest::setMaskStatus));
+        builder.<String>withRequestField("dim_names",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAlarmHistoriesRequest::getDimNames, ListAlarmHistoriesRequest::setDimNames));
+        builder.<String>withRequestField("metric_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAlarmHistoriesRequest::getMetricName, ListAlarmHistoriesRequest::setMetricName));
 
         // response
 
@@ -1051,6 +1084,17 @@ public class CesMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListAlarmRulesRequest::getLimit, ListAlarmRulesRequest::setLimit));
+        builder.<ListAlarmRulesRequest.RuleTypeEnum>withRequestField("rule_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListAlarmRulesRequest.RuleTypeEnum.class),
+            f -> f.withMarshaller(ListAlarmRulesRequest::getRuleType, ListAlarmRulesRequest::setRuleType));
+        builder.<String>withRequestField("resource_group_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListAlarmRulesRequest::getResourceGroupId,
+                ListAlarmRulesRequest::setResourceGroupId));
 
         // response
 
@@ -1140,12 +1184,6 @@ public class CesMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListAlarmTemplatesRequest::getTemplateName,
                 ListAlarmTemplatesRequest::setTemplateName));
-        builder.<String>withRequestField("product_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListAlarmTemplatesRequest::getProductName,
-                ListAlarmTemplatesRequest::setProductName));
 
         // response
 
@@ -1253,6 +1291,38 @@ public class CesMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListI18nsRequest, ListI18nsResponse> listI18ns = genForListI18ns();
+
+    private static HttpRequestDef<ListI18nsRequest, ListI18nsResponse> genForListI18ns() {
+        // basic
+        HttpRequestDef.Builder<ListI18nsRequest, ListI18nsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListI18nsRequest.class, ListI18nsResponse.class)
+                .withName("ListI18ns")
+                .withUri("/v2/{project_id}/ns-i18n")
+                .withContentType("application/json");
+
+        // requests
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListI18nsRequest::getOffset, ListI18nsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListI18nsRequest::getLimit, ListI18nsRequest::setLimit));
+        builder.<ListI18nsRequest.XLanguageEnum>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListI18nsRequest.XLanguageEnum.class),
+            f -> f.withMarshaller(ListI18nsRequest::getXLanguage, ListI18nsRequest::setXLanguage));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListNotificationMaskResourcesRequest, ListNotificationMaskResourcesResponse> listNotificationMaskResources =
         genForListNotificationMaskResources();
 
@@ -1329,6 +1399,27 @@ public class CesMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(ListNotificationMaskRequestBody.class),
             f -> f.withMarshaller(ListNotificationMasksRequest::getBody, ListNotificationMasksRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListNotificationPolicyConfigRequest, ListNotificationPolicyConfigResponse> listNotificationPolicyConfig =
+        genForListNotificationPolicyConfig();
+
+    private static HttpRequestDef<ListNotificationPolicyConfigRequest, ListNotificationPolicyConfigResponse> genForListNotificationPolicyConfig() {
+        // basic
+        HttpRequestDef.Builder<ListNotificationPolicyConfigRequest, ListNotificationPolicyConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListNotificationPolicyConfigRequest.class,
+                    ListNotificationPolicyConfigResponse.class)
+                .withName("ListNotificationPolicyConfig")
+                .withUri("/v2/{project_id}/config/notification-policy")
+                .withContentType("application/json");
+
+        // requests
 
         // response
 
@@ -1524,6 +1615,177 @@ public class CesMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListServiceEventMetaRequest, ListServiceEventMetaResponse> listServiceEventMeta =
+        genForListServiceEventMeta();
+
+    private static HttpRequestDef<ListServiceEventMetaRequest, ListServiceEventMetaResponse> genForListServiceEventMeta() {
+        // basic
+        HttpRequestDef.Builder<ListServiceEventMetaRequest, ListServiceEventMetaResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListServiceEventMetaRequest.class, ListServiceEventMetaResponse.class)
+            .withName("ListServiceEventMeta")
+            .withUri("/v2/{project_id}/service-event-meta")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServiceEventMetaRequest::getLanguage, ListServiceEventMetaRequest::setLanguage));
+        builder.<String>withRequestField("namespace",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListServiceEventMetaRequest::getNamespace,
+                ListServiceEventMetaRequest::setNamespace));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListServiceEventMetaRequest::getOffset, ListServiceEventMetaRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListServiceEventMetaRequest::getLimit, ListServiceEventMetaRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListSimpleTopNDimsRequest, ListSimpleTopNDimsResponse> listSimpleTopNDims =
+        genForListSimpleTopNDims();
+
+    private static HttpRequestDef<ListSimpleTopNDimsRequest, ListSimpleTopNDimsResponse> genForListSimpleTopNDims() {
+        // basic
+        HttpRequestDef.Builder<ListSimpleTopNDimsRequest, ListSimpleTopNDimsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListSimpleTopNDimsRequest.class, ListSimpleTopNDimsResponse.class)
+                .withName("ListSimpleTopNDims")
+                .withUri("/v2/{project_id}/simple-topn-dims")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ListSimpleTopNDimsRequest.NamespaceEnum>withRequestField("namespace",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ListSimpleTopNDimsRequest.NamespaceEnum.class),
+            f -> f.withMarshaller(ListSimpleTopNDimsRequest::getNamespace, ListSimpleTopNDimsRequest::setNamespace));
+        builder.<String>withRequestField("metric_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSimpleTopNDimsRequest::getMetricName, ListSimpleTopNDimsRequest::setMetricName));
+        builder.<String>withRequestField("filter_dims",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSimpleTopNDimsRequest::getFilterDims, ListSimpleTopNDimsRequest::setFilterDims));
+        builder.<String>withRequestField("timestamp",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSimpleTopNDimsRequest::getTimestamp, ListSimpleTopNDimsRequest::setTimestamp));
+        builder.<Integer>withRequestField("top_n",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListSimpleTopNDimsRequest::getTopN, ListSimpleTopNDimsRequest::setTopN));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListSystemMetricMetaRequest, ListSystemMetricMetaResponse> listSystemMetricMeta =
+        genForListSystemMetricMeta();
+
+    private static HttpRequestDef<ListSystemMetricMetaRequest, ListSystemMetricMetaResponse> genForListSystemMetricMeta() {
+        // basic
+        HttpRequestDef.Builder<ListSystemMetricMetaRequest, ListSystemMetricMetaResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ListSystemMetricMetaRequest.class, ListSystemMetricMetaResponse.class)
+            .withName("ListSystemMetricMeta")
+            .withUri("/v2/{project_id}/system-metric-meta")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("language",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getLanguage, ListSystemMetricMetaRequest::setLanguage));
+        builder.<String>withRequestField("namespace",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getNamespace,
+                ListSystemMetricMetaRequest::setNamespace));
+        builder.<String>withRequestField("dim_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getDimName, ListSystemMetricMetaRequest::setDimName));
+        builder.<String>withRequestField("metric_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getMetricName,
+                ListSystemMetricMetaRequest::setMetricName));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getOffset, ListSystemMetricMetaRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListSystemMetricMetaRequest::getLimit, ListSystemMetricMetaRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListTemplateResourceGroupRelationsRequest, ListTemplateResourceGroupRelationsResponse> listTemplateResourceGroupRelations =
+        genForListTemplateResourceGroupRelations();
+
+    private static HttpRequestDef<ListTemplateResourceGroupRelationsRequest, ListTemplateResourceGroupRelationsResponse> genForListTemplateResourceGroupRelations() {
+        // basic
+        HttpRequestDef.Builder<ListTemplateResourceGroupRelationsRequest, ListTemplateResourceGroupRelationsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListTemplateResourceGroupRelationsRequest.class,
+                    ListTemplateResourceGroupRelationsResponse.class)
+                .withName("ListTemplateResourceGroupRelations")
+                .withUri("/v2/{project_id}/alarm-templates/{template_id}/resource-groups")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("template_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListTemplateResourceGroupRelationsRequest::getTemplateId,
+                ListTemplateResourceGroupRelationsRequest::setTemplateId));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListTemplateResourceGroupRelationsRequest::getOffset,
+                ListTemplateResourceGroupRelationsRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListTemplateResourceGroupRelationsRequest::getLimit,
+                ListTemplateResourceGroupRelationsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowAlarmTemplateRequest, ShowAlarmTemplateResponse> showAlarmTemplate =
         genForShowAlarmTemplate();
 
@@ -1541,6 +1803,30 @@ public class CesMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowAlarmTemplateRequest::getTemplateId, ShowAlarmTemplateRequest::setTemplateId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowMetricDisplayConfigRequest, ShowMetricDisplayConfigResponse> showMetricDisplayConfig =
+        genForShowMetricDisplayConfig();
+
+    private static HttpRequestDef<ShowMetricDisplayConfigRequest, ShowMetricDisplayConfigResponse> genForShowMetricDisplayConfig() {
+        // basic
+        HttpRequestDef.Builder<ShowMetricDisplayConfigRequest, ShowMetricDisplayConfigResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowMetricDisplayConfigRequest.class, ShowMetricDisplayConfigResponse.class)
+            .withName("ShowMetricDisplayConfig")
+            .withUri("/v2/{project_id}/metric-display-config")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("namespace",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowMetricDisplayConfigRequest::getNamespace,
+                ShowMetricDisplayConfigRequest::setNamespace));
 
         // response
 
@@ -1737,6 +2023,33 @@ public class CesMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<UpdateNotificationPolicyConfigRequest, UpdateNotificationPolicyConfigResponse> updateNotificationPolicyConfig =
+        genForUpdateNotificationPolicyConfig();
+
+    private static HttpRequestDef<UpdateNotificationPolicyConfigRequest, UpdateNotificationPolicyConfigResponse> genForUpdateNotificationPolicyConfig() {
+        // basic
+        HttpRequestDef.Builder<UpdateNotificationPolicyConfigRequest, UpdateNotificationPolicyConfigResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateNotificationPolicyConfigRequest.class,
+                    UpdateNotificationPolicyConfigResponse.class)
+                .withName("UpdateNotificationPolicyConfig")
+                .withUri("/v2/{project_id}/config/notification-policy")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UpdateNotificationPolicyConfigRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateNotificationPolicyConfigRequestBody.class),
+            f -> f.withMarshaller(UpdateNotificationPolicyConfigRequest::getBody,
+                UpdateNotificationPolicyConfigRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<UpdateOneClickAlarmNotificationsRequest, UpdateOneClickAlarmNotificationsResponse> updateOneClickAlarmNotifications =
         genForUpdateOneClickAlarmNotifications();
 
@@ -1825,6 +2138,72 @@ public class CesMeta {
             TypeCasts.uncheckedConversion(AsyncAssociateRGAndTemplatesReq.class),
             f -> f.withMarshaller(UpdateResourceGroupAssociationAlarmTemplateRequest::getBody,
                 UpdateResourceGroupAssociationAlarmTemplateRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateResourceGroupTemplateRelationsRequest, UpdateResourceGroupTemplateRelationsResponse> updateResourceGroupTemplateRelations =
+        genForUpdateResourceGroupTemplateRelations();
+
+    private static HttpRequestDef<UpdateResourceGroupTemplateRelationsRequest, UpdateResourceGroupTemplateRelationsResponse> genForUpdateResourceGroupTemplateRelations() {
+        // basic
+        HttpRequestDef.Builder<UpdateResourceGroupTemplateRelationsRequest, UpdateResourceGroupTemplateRelationsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateResourceGroupTemplateRelationsRequest.class,
+                    UpdateResourceGroupTemplateRelationsResponse.class)
+                .withName("UpdateResourceGroupTemplateRelations")
+                .withUri("/v2/{project_id}/resource-groups/{group_id}/alarm-templates")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("group_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateResourceGroupTemplateRelationsRequest::getGroupId,
+                UpdateResourceGroupTemplateRelationsRequest::setGroupId));
+        builder.<UpdateResourceGroupTemplateRelationsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateResourceGroupTemplateRelationsRequestBody.class),
+            f -> f.withMarshaller(UpdateResourceGroupTemplateRelationsRequest::getBody,
+                UpdateResourceGroupTemplateRelationsRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateTemplateResourceGroupRelationsRequest, UpdateTemplateResourceGroupRelationsResponse> updateTemplateResourceGroupRelations =
+        genForUpdateTemplateResourceGroupRelations();
+
+    private static HttpRequestDef<UpdateTemplateResourceGroupRelationsRequest, UpdateTemplateResourceGroupRelationsResponse> genForUpdateTemplateResourceGroupRelations() {
+        // basic
+        HttpRequestDef.Builder<UpdateTemplateResourceGroupRelationsRequest, UpdateTemplateResourceGroupRelationsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateTemplateResourceGroupRelationsRequest.class,
+                    UpdateTemplateResourceGroupRelationsResponse.class)
+                .withName("UpdateTemplateResourceGroupRelations")
+                .withUri("/v2/{project_id}/alarm-templates/{template_id}/resource-groups")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("template_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateTemplateResourceGroupRelationsRequest::getTemplateId,
+                UpdateTemplateResourceGroupRelationsRequest::setTemplateId));
+        builder.<UpdateTemplateResourceGroupRelationsRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateTemplateResourceGroupRelationsRequestBody.class),
+            f -> f.withMarshaller(UpdateTemplateResourceGroupRelationsRequest::getBody,
+                UpdateTemplateResourceGroupRelationsRequest::setBody));
 
         // response
 

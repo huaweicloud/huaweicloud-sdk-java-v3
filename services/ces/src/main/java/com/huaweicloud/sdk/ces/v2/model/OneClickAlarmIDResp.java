@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释**： 一键告警ID。 **取值范围**： 只能为字母或者数字，字符长度为[1,64] 
+ * **参数解释**： 一键告警ID。 **取值范围**： 只能为字母或者数字，字符长度为1到64。 
  */
 public class OneClickAlarmIDResp {
 

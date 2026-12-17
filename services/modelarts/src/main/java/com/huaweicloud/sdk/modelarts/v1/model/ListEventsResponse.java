@@ -34,6 +34,11 @@ public class ListEventsResponse extends SdkResponse {
 
     private List<EventModel> items = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "total")
+
+    private Integer total;
+
     public ListEventsResponse withApiVersion(String apiVersion) {
         this.apiVersion = apiVersion;
         return this;
@@ -127,6 +132,23 @@ public class ListEventsResponse extends SdkResponse {
         this.items = items;
     }
 
+    public ListEventsResponse withTotal(Integer total) {
+        this.total = total;
+        return this;
+    }
+
+    /**
+     * **参数解释**：总事件条数。 **取值范围**：不涉及。
+     * @return total
+     */
+    public Integer getTotal() {
+        return total;
+    }
+
+    public void setTotal(Integer total) {
+        this.total = total;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -137,12 +159,13 @@ public class ListEventsResponse extends SdkResponse {
         }
         ListEventsResponse that = (ListEventsResponse) obj;
         return Objects.equals(this.apiVersion, that.apiVersion) && Objects.equals(this.kind, that.kind)
-            && Objects.equals(this.metadata, that.metadata) && Objects.equals(this.items, that.items);
+            && Objects.equals(this.metadata, that.metadata) && Objects.equals(this.items, that.items)
+            && Objects.equals(this.total, that.total);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(apiVersion, kind, metadata, items);
+        return Objects.hash(apiVersion, kind, metadata, items, total);
     }
 
     @Override
@@ -153,6 +176,7 @@ public class ListEventsResponse extends SdkResponse {
         sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
         sb.append("    items: ").append(toIndentedString(items)).append("\n");
+        sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("}");
         return sb.toString();
     }

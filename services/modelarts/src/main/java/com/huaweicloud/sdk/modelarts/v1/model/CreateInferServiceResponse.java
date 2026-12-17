@@ -82,12 +82,12 @@ public class CreateInferServiceResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_at")
 
-    private String createAt;
+    private Long createAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "update_at")
 
-    private String updateAt;
+    private Long updateAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "task_type")
@@ -195,7 +195,7 @@ public class CreateInferServiceResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 服务当前状态。 **取值范围：** - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。 - INIT：待部署。
+     * **参数解释：** 服务当前状态。 **取值范围：** - INIT：待部署。 - CREATING：创建中 。 - QUEUE：排队中 。 - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。
      * @return status
      */
     public String getStatus() {
@@ -382,7 +382,7 @@ public class CreateInferServiceResponse extends SdkResponse {
         this.schedule = schedule;
     }
 
-    public CreateInferServiceResponse withCreateAt(String createAt) {
+    public CreateInferServiceResponse withCreateAt(Long createAt) {
         this.createAt = createAt;
         return this;
     }
@@ -391,15 +391,15 @@ public class CreateInferServiceResponse extends SdkResponse {
      * **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
      * @return createAt
      */
-    public String getCreateAt() {
+    public Long getCreateAt() {
         return createAt;
     }
 
-    public void setCreateAt(String createAt) {
+    public void setCreateAt(Long createAt) {
         this.createAt = createAt;
     }
 
-    public CreateInferServiceResponse withUpdateAt(String updateAt) {
+    public CreateInferServiceResponse withUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
         return this;
     }
@@ -408,11 +408,11 @@ public class CreateInferServiceResponse extends SdkResponse {
      * **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
      * @return updateAt
      */
-    public String getUpdateAt() {
+    public Long getUpdateAt() {
         return updateAt;
     }
 
-    public void setUpdateAt(String updateAt) {
+    public void setUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
     }
 

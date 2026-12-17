@@ -55,9 +55,9 @@ public class CloudConnectionCapabilityInfo {
     private List<String> supportRegions = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "support_sites")
+    @JsonProperty(value = "support_list")
 
-    private List<String> supportSites = null;
+    private List<String> supportList = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resource_type")
@@ -225,37 +225,37 @@ public class CloudConnectionCapabilityInfo {
         this.supportRegions = supportRegions;
     }
 
-    public CloudConnectionCapabilityInfo withSupportSites(List<String> supportSites) {
-        this.supportSites = supportSites;
+    public CloudConnectionCapabilityInfo withSupportList(List<String> supportList) {
+        this.supportList = supportList;
         return this;
     }
 
-    public CloudConnectionCapabilityInfo addSupportSitesItem(String supportSitesItem) {
-        if (this.supportSites == null) {
-            this.supportSites = new ArrayList<>();
+    public CloudConnectionCapabilityInfo addSupportListItem(String supportListItem) {
+        if (this.supportList == null) {
+            this.supportList = new ArrayList<>();
         }
-        this.supportSites.add(supportSitesItem);
+        this.supportList.add(supportListItem);
         return this;
     }
 
-    public CloudConnectionCapabilityInfo withSupportSites(Consumer<List<String>> supportSitesSetter) {
-        if (this.supportSites == null) {
-            this.supportSites = new ArrayList<>();
+    public CloudConnectionCapabilityInfo withSupportList(Consumer<List<String>> supportListSetter) {
+        if (this.supportList == null) {
+            this.supportList = new ArrayList<>();
         }
-        supportSitesSetter.accept(this.supportSites);
+        supportListSetter.accept(this.supportList);
         return this;
     }
 
     /**
-     * 租户支持的Site列表。
-     * @return supportSites
+     * 租户支持的列表。
+     * @return supportList
      */
-    public List<String> getSupportSites() {
-        return supportSites;
+    public List<String> getSupportList() {
+        return supportList;
     }
 
-    public void setSupportSites(List<String> supportSites) {
-        this.supportSites = supportSites;
+    public void setSupportList(List<String> supportList) {
+        this.supportList = supportList;
     }
 
     public CloudConnectionCapabilityInfo withResourceType(CloudConnectionCapabilityKeyEnum resourceType) {
@@ -289,7 +289,7 @@ public class CloudConnectionCapabilityInfo {
             && Objects.equals(this.updatedAt, that.updatedAt) && Objects.equals(this.isSupport, that.isSupport)
             && Objects.equals(this.bandwidth, that.bandwidth)
             && Objects.equals(this.supportRegions, that.supportRegions)
-            && Objects.equals(this.supportSites, that.supportSites)
+            && Objects.equals(this.supportList, that.supportList)
             && Objects.equals(this.resourceType, that.resourceType);
     }
 
@@ -303,7 +303,7 @@ public class CloudConnectionCapabilityInfo {
             isSupport,
             bandwidth,
             supportRegions,
-            supportSites,
+            supportList,
             resourceType);
     }
 
@@ -319,7 +319,7 @@ public class CloudConnectionCapabilityInfo {
         sb.append("    isSupport: ").append(toIndentedString(isSupport)).append("\n");
         sb.append("    bandwidth: ").append(toIndentedString(bandwidth)).append("\n");
         sb.append("    supportRegions: ").append(toIndentedString(supportRegions)).append("\n");
-        sb.append("    supportSites: ").append(toIndentedString(supportSites)).append("\n");
+        sb.append("    supportList: ").append(toIndentedString(supportList)).append("\n");
         sb.append("    resourceType: ").append(toIndentedString(resourceType)).append("\n");
         sb.append("}");
         return sb.toString();

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * UpdateZoneStatusRequestBody
+ * **参数解释：** 修改域名状态请求，包含待设置的域名状态。 **约束限制：** 不涉及。
  */
 public class UpdateZoneStatusRequestBody {
 

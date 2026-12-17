@@ -26,7 +26,7 @@ public class ShowPtrRecordSetRequest {
     }
 
     /**
-     * 租户的区域信息。 
+     * **参数解释：** 租户的区域信息。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return region
      */
     public String getRegion() {
@@ -43,7 +43,7 @@ public class ShowPtrRecordSetRequest {
     }
 
     /**
-     * 弹性公网IP（EIP）的ID。
+     * **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return floatingipId
      */
     public String getFloatingipId() {

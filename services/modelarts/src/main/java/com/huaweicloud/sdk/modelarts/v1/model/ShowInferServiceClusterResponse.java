@@ -343,7 +343,7 @@ public class ShowInferServiceClusterResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 工作空间ID。未创建工作空间时默认值为“0”，存在创建并使用的工作空间，以实际取值为准。 **取值范围：** 不涉及。
+     * **参数解释：** 工作空间ID。未创建工作空间时默认值为\"0\"，存在创建并使用的工作空间，以实际取值为准。 **取值范围：** 不涉及。
      * @return workspaceId
      */
     public String getWorkspaceId() {

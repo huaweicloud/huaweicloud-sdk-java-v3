@@ -46,7 +46,7 @@ public class ListEndpointsResponse extends SdkResponse {
     }
 
     /**
-     * 查询终端节点列表响应。
+     * **参数解释：** 查询终端节点列表响应。 该字段为数组，每个元素包含终端节点ID、名称、方向、状态及关联VPC等信息。
      * @return endpoints
      */
     public List<EndpointResp> getEndpoints() {

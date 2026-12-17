@@ -36,7 +36,7 @@ public class MetricExtraInfo {
     }
 
     /**
-     * **参数解释**： 原始指标名称。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,4096]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： 原始指标名称。 **约束限制**： 不涉及。 **取值范围**： 长度为0到4096个字符。          **默认取值**： 不涉及。 
      * @return originMetricName
      */
     public String getOriginMetricName() {
@@ -53,7 +53,7 @@ public class MetricExtraInfo {
     }
 
     /**
-     * **参数解释**： 指标名称前缀。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,4096]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： 指标名称前缀。 **约束限制**： 不涉及。 **取值范围**： 长度为0到4096个字符。          **默认取值**： 不涉及。 
      * @return metricPrefix
      */
     public String getMetricPrefix() {
@@ -70,7 +70,7 @@ public class MetricExtraInfo {
     }
 
     /**
-     * **参数解释**： 用户进程名称。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,250]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： 用户进程名称。 **约束限制**： 不涉及。 **取值范围**： 长度为0到250个字符。          **默认取值**： 不涉及。 
      * @return customProcName
      */
     public String getCustomProcName() {
@@ -87,7 +87,7 @@ public class MetricExtraInfo {
     }
 
     /**
-     * **参数解释**： 指标类型。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,32]个字符。          **默认取值**： 不涉及。 
+     * **参数解释**： 指标类型。 **约束限制**： 不涉及。 **取值范围**： 长度为0到32个字符。          **默认取值**： 不涉及。 
      * @return metricType
      */
     public String getMetricType() {

@@ -73,7 +73,7 @@ public class CreateMetricDataRequestBody {
     }
 
     /**
-     * **参数解释**： 数据的有效期，超出该有效期则自动删除该数据，单位秒。 **约束限制**： 不涉及。 **取值范围**： 大小为[1,604800]的整数。 **默认取值**： 不涉及。 
+     * **参数解释**： ttl参数已废弃，数据留存期规则详见[[指标数据保留多长时间](https://support.huaweicloud.com/ces_faq/ces_faq_0010.html)](tag:hc)[[指标数据保留多长时间](https://support.huaweicloud.com/intl/zh-cn/ces_faq/ces_faq_0010.html)](tag:hk)[[指标数据保留多长时间](https://support.huaweicloud.com/eu/ces_faq/ces_faq_0010.html)](tag:hws_eu)[[指标数据保留多长时间](https://docs.otc.t-systems.com/usermanual/ces/ces_faq_0010.html)](tag:dt,dt_test)[《云监控服务用户指南》中“指标数据保留多长时间”章节](tag:ax,cmcc,ctc,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及 **取值范围**： 大小为1~604800的整数。 **默认取值**： 不涉及 
      * minimum: 1
      * maximum: 604800
      * @return ttl
@@ -92,7 +92,7 @@ public class CreateMetricDataRequestBody {
     }
 
     /**
-     * **参数解释**： 数据收集时间 。UNIX时间戳，单位毫秒。 **约束限制**： 不涉及。 **取值范围**： 因为客户端到服务器端有延时，因此插入数据的时间戳应该在[当前时间-3天+10秒，当前时间+10分钟-10秒]区间内，保证到达服务器时不会因为传输时延造成数据不能插入数据库。 **默认取值**： 不涉及。 
+     * **参数解释**： 数据收集时间 。UNIX时间戳，单位毫秒。 **约束限制**： 不涉及 **取值范围**： 因为客户端到服务器端有延时，因此插入数据的时间戳应该在[当前时间-3天+10秒，当前时间+10分钟-10秒]区间内，保证到达服务器时不会因为传输时延造成数据不能插入数据库。 **默认取值**： 不涉及 
      * minimum: 1111111111111
      * maximum: 9999999999999
      * @return collectTime
@@ -111,7 +111,7 @@ public class CreateMetricDataRequestBody {
     }
 
     /**
-     * **参数解释**： 待添加的监控指标数据的值。 **约束限制**： 不涉及。 **取值范围**： 数值类型支持“整数”或“浮点数”。 **默认取值**： 不涉及。 
+     * **参数解释**： 待添加的监控指标数据的值。 **约束限制**： value值的数据类型需与type的取值保持一致，例如：value值为70.1，type类型应为float；value值为70，type类型应为int。 **取值范围**： 数值类型支持“整数”或“浮点数”。 **默认取值**： 不涉及 
      * @return value
      */
     public Double getValue() {
@@ -128,7 +128,7 @@ public class CreateMetricDataRequestBody {
     }
 
     /**
-     * **参数解释**： 数据的单位。 **约束限制**： 不涉及。 **取值范围**： 长度为[0,32]个字符。 **默认取值**： 不涉及。 
+     * **参数解释**： 数据的单位。 **约束限制**： 不涉及 **取值范围**： 长度为[0,32]个字符。 **默认取值**： 不涉及 
      * @return unit
      */
     public String getUnit() {
@@ -145,7 +145,7 @@ public class CreateMetricDataRequestBody {
     }
 
     /**
-     * **参数解释**： 数据类型。 **约束限制**： 不涉及。 **取值范围**： 枚举值，只能是\"int\"或\"float\"。 - int：整数 - float：浮点数 **默认取值**： 不涉及。 
+     * **参数解释**： 数据类型。 **约束限制**： value值的数据类型需与type的取值保持一致，例如：value值为70.1，type类型应为float；value值为70，type类型应为int。 **取值范围**： - int：整数 - float：浮点数 **默认取值**： 不涉及 
      * @return type
      */
     public String getType() {

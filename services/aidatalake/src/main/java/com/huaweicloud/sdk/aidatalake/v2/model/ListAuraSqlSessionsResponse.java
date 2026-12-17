@@ -29,6 +29,11 @@ public class ListAuraSqlSessionsResponse extends SdkResponse {
 
     private List<SqlSessionInfo> sessions = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+
+    private String xRequestId;
+
     public ListAuraSqlSessionsResponse withNextMarker(String nextMarker) {
         this.nextMarker = nextMarker;
         return this;
@@ -96,6 +101,25 @@ public class ListAuraSqlSessionsResponse extends SdkResponse {
         this.sessions = sessions;
     }
 
+    public ListAuraSqlSessionsResponse withXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+        return this;
+    }
+
+    /**
+     * Get xRequestId
+     * @return xRequestId
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+    public String getXRequestId() {
+        return xRequestId;
+    }
+
+    public void setXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -106,12 +130,12 @@ public class ListAuraSqlSessionsResponse extends SdkResponse {
         }
         ListAuraSqlSessionsResponse that = (ListAuraSqlSessionsResponse) obj;
         return Objects.equals(this.nextMarker, that.nextMarker) && Objects.equals(this.total, that.total)
-            && Objects.equals(this.sessions, that.sessions);
+            && Objects.equals(this.sessions, that.sessions) && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nextMarker, total, sessions);
+        return Objects.hash(nextMarker, total, sessions, xRequestId);
     }
 
     @Override
@@ -121,6 +145,7 @@ public class ListAuraSqlSessionsResponse extends SdkResponse {
         sb.append("    nextMarker: ").append(toIndentedString(nextMarker)).append("\n");
         sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("    sessions: ").append(toIndentedString(sessions)).append("\n");
+        sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

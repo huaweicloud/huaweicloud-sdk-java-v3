@@ -16,6 +16,11 @@ public class ExecuteAuraSqlStatementResponse extends SdkResponse {
 
     private String body;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+
+    private String xRequestId;
+
     public ExecuteAuraSqlStatementResponse withBody(String body) {
         this.body = body;
         return this;
@@ -33,6 +38,25 @@ public class ExecuteAuraSqlStatementResponse extends SdkResponse {
         this.body = body;
     }
 
+    public ExecuteAuraSqlStatementResponse withXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+        return this;
+    }
+
+    /**
+     * Get xRequestId
+     * @return xRequestId
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Request-Id")
+    public String getXRequestId() {
+        return xRequestId;
+    }
+
+    public void setXRequestId(String xRequestId) {
+        this.xRequestId = xRequestId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -42,12 +66,12 @@ public class ExecuteAuraSqlStatementResponse extends SdkResponse {
             return false;
         }
         ExecuteAuraSqlStatementResponse that = (ExecuteAuraSqlStatementResponse) obj;
-        return Objects.equals(this.body, that.body);
+        return Objects.equals(this.body, that.body) && Objects.equals(this.xRequestId, that.xRequestId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(body);
+        return Objects.hash(body, xRequestId);
     }
 
     @Override
@@ -55,6 +79,7 @@ public class ExecuteAuraSqlStatementResponse extends SdkResponse {
         StringBuilder sb = new StringBuilder();
         sb.append("class ExecuteAuraSqlStatementResponse {\n");
         sb.append("    body: ").append(toIndentedString(body)).append("\n");
+        sb.append("    xRequestId: ").append(toIndentedString(xRequestId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

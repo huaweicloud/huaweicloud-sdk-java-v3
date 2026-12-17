@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * **参数解释**： 助手类型。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * vrp：路径规划工具链 * demand：需求助手 **默认取值**： 不涉及 
+ * **参数解释**： 助手类型。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * demand：需求助手 **默认取值**： 不涉及 
  */
 public class AgentType {
 
@@ -23,11 +23,6 @@ public class AgentType {
     public static final AgentType PREDICT = new AgentType("predict");
 
     /**
-     * Enum VRP for value: "vrp"
-     */
-    public static final AgentType VRP = new AgentType("vrp");
-
-    /**
      * Enum DEMAND for value: "demand"
      */
     public static final AgentType DEMAND = new AgentType("demand");
@@ -38,7 +33,6 @@ public class AgentType {
         Map<String, AgentType> map = new HashMap<>();
         map.put("optverse", OPTVERSE);
         map.put("predict", PREDICT);
-        map.put("vrp", VRP);
         map.put("demand", DEMAND);
         return Collections.unmodifiableMap(map);
     }

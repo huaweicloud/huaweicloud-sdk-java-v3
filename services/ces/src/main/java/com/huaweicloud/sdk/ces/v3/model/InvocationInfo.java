@@ -456,7 +456,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 主机名称 **取值范围**: 字符串长度范围为[1,128] 
+     * **参数解释**: 主机名称，例如\"test-agent\" **取值范围**: 字符串长度范围为[1,128] 
      * @return instanceName
      */
     public String getInstanceName() {
@@ -506,7 +506,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 内网ip列表 
+     * **参数解释**: 内网ip列表 **约束限制**: 不涉及 **取值范围**: 数组长度范围为[0,10]，每个元素为仅由数字(0-9)和小数点(.)组成的字符串，字符串长度为[1,15] **默认取值**: 不涉及 
      * @return intranetIps
      */
     public List<String> getIntranetIps() {
@@ -539,7 +539,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 弹性公网ip列表 
+     * **参数解释**: 弹性公网ip列表 **约束限制**: 不涉及 **取值范围**: 数组长度范围为[0,10]，每个元素为仅由数字(0-9)和小数点(.)组成的字符串，字符串长度为[1,15] **默认取值**: 不涉及 
      * @return elasticIps
      */
     public List<String> getElasticIps() {
@@ -607,7 +607,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 任务创建时间 **取值范围**: 数字范围为[1111111111111,9999999999999] 
+     * **参数解释**: 任务创建时间，UNIX时间戳，单位毫秒 **取值范围**: 数字范围为[1111111111111,9999999999999] 
      * minimum: 1111111111111
      * maximum: 9999999999999
      * @return createTime
@@ -626,7 +626,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 任务更新时间 **取值范围**: 数字范围为[1111111111111,9999999999999] 
+     * **参数解释**: 任务更新时间，UNIX时间戳，单位毫秒 **取值范围**: 数字范围为[1111111111111,9999999999999] 
      * minimum: 1111111111111
      * maximum: 9999999999999
      * @return updateTime
@@ -645,7 +645,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 当前版本 **取值范围**: 字符串长度范围为[1,64] 
+     * **参数解释**: 当前版本，例如：2.7.4 **取值范围**: 字符串长度范围为[1,64] 
      * @return currentVersion
      */
     public String getCurrentVersion() {
@@ -662,7 +662,7 @@ public class InvocationInfo {
     }
 
     /**
-     * **参数解释**: 目标版本 **取值范围**: 字符串长度范围为[1,64] 
+     * **参数解释**: 目标版本，例如：2.7.6 **取值范围**: 字符串长度范围为[1,64] 
      * @return targetVersion
      */
     public String getTargetVersion() {

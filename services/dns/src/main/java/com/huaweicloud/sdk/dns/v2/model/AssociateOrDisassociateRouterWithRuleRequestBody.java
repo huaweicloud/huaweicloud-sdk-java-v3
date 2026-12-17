@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * AssociateOrDisassociateRouterWithRuleRequestBody
+ * **参数解释：** 解析器转发规则关联或解关联VPC请求，包含待关联或解关联的VPC（Router）信息。 **约束限制：** 不涉及。
  */
 public class AssociateOrDisassociateRouterWithRuleRequestBody {
 

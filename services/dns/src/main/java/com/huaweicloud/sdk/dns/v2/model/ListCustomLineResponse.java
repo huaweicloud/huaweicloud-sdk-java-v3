@@ -46,7 +46,7 @@ public class ListCustomLineResponse extends SdkResponse {
     }
 
     /**
-     * 线路列表。
+     * **参数解释：** 线路列表。 该字段为数组，每个元素包含线路ID、名称、IP地址段等信息。
      * @return lines
      */
     public List<Line> getLines() {

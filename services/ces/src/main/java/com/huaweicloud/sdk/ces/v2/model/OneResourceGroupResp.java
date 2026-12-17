@@ -45,7 +45,7 @@ public class OneResourceGroupResp {
     private String enterpriseProjectId;
 
     /**
-     * **参数解释** 资源分组添加资源方式。 **取值范围** - EPS: 表示匹配企业项目 - TAG: 表示匹配标签 - Manual: 表示手动添加 - COMB: 表示组合匹配 - NAME: 表示匹配实例名称
+     * **参数解释**： 资源分组添加资源方式。 **取值范围**： - EPS：表示匹配企业项目 - TAG：表示匹配标签 - Manual：表示手动添加 - COMB：表示组合匹配 - NAME：表示匹配实例名称
      */
     public static final class TypeEnum {
 
@@ -138,7 +138,7 @@ public class OneResourceGroupResp {
     private TypeEnum type;
 
     /**
-     * **参数解释** 资源分组指标告警状态。 **取值范围** - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
+     * **参数解释**： 资源分组指标告警状态。 **取值范围**： - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
      */
     public static final class StatusEnum {
 
@@ -219,7 +219,7 @@ public class OneResourceGroupResp {
     private StatusEnum status;
 
     /**
-     * **参数解释** 资源分组事件告警状态。 **取值范围** - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
+     * **参数解释**： 资源分组事件告警状态。 **取值范围**： - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
      */
     public static final class EventStatusEnum {
 
@@ -315,7 +315,7 @@ public class OneResourceGroupResp {
     private List<AssociationAlarmTemplate> associationAlarmTemplates = null;
 
     /**
-     * **参数解释** 资源层级，资源生效范围。 **取值范围** - product: 云产品 - dimension: 子维度
+     * **参数解释**： 资源层级，资源生效范围。 **取值范围**： - product: 云产品 - dimension: 子维度
      */
     public static final class ResourceLevelEnum {
 
@@ -395,7 +395,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组的名称。 **取值范围** 只能为字母、数字、汉字、-或_，长度为[1,128]个字符。
+     * **参数解释**： 资源分组的名称。 **取值范围**： 只能为字母、数字、汉字、-或_，长度为1到128个字符。
      * @return groupName
      */
     public String getGroupName() {
@@ -412,7 +412,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组ID。 **取值范围** 以rg开头，后跟22位由字母或数字组成的字符串。
+     * **参数解释**： 资源分组ID。 **取值范围**： 以rg开头，后跟22位由字母或数字组成的字符串。
      * @return groupId
      */
     public String getGroupId() {
@@ -429,7 +429,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组的创建时间，UNIX时间戳，单位毫秒；如：1603819753000。
+     * **参数解释**： 资源分组的创建时间。ISO 8601格式，例如：2006-01-02T15:04:05.000Z。 **取值范围**： 长度固定为24。
      * @return createTime
      */
     public OffsetDateTime getCreateTime() {
@@ -446,7 +446,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组的修改时间，UNIX时间戳，单位毫秒；如：1603819753000。
+     * **参数解释**： 资源分组的修改时间。ISO 8601格式，例如：2006-01-02T15:04:05.000Z。 **取值范围**： 长度固定为24。
      * @return updateTime
      */
     public OffsetDateTime getUpdateTime() {
@@ -463,7 +463,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组归属企业项目ID。 **取值范围** 只能包含小写字母、数字或-，长度为36个字符。或者为0，代表默认企业项目ID。
+     * **参数解释**： 资源分组归属企业项目ID。 **取值范围**： 只能包含小写字母、数字或-，长度为36个字符。或者为0，代表默认企业项目ID。
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -480,7 +480,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组添加资源方式。 **取值范围** - EPS: 表示匹配企业项目 - TAG: 表示匹配标签 - Manual: 表示手动添加 - COMB: 表示组合匹配 - NAME: 表示匹配实例名称
+     * **参数解释**： 资源分组添加资源方式。 **取值范围**： - EPS：表示匹配企业项目 - TAG：表示匹配标签 - Manual：表示手动添加 - COMB：表示组合匹配 - NAME：表示匹配实例名称
      * @return type
      */
     public TypeEnum getType() {
@@ -497,7 +497,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组指标告警状态。 **取值范围** - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
+     * **参数解释**： 资源分组指标告警状态。 **取值范围**： - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
      * @return status
      */
     public StatusEnum getStatus() {
@@ -514,7 +514,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源分组事件告警状态。 **取值范围** - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
+     * **参数解释**： 资源分组事件告警状态。 **取值范围**： - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则
      * @return eventStatus
      */
     public EventStatusEnum getEventStatus() {
@@ -574,7 +574,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 当资源匹配规则为匹配企业项目时，指定的企业项目列表。
+     * **参数解释**： 当资源匹配规则为匹配企业项目时，指定的企业项目列表。
      * @return relatedEpIds
      */
     public List<String> getRelatedEpIds() {
@@ -610,7 +610,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 关联的告警模板列表。
+     * **参数解释**： 关联的告警模板列表。
      * @return associationAlarmTemplates
      */
     public List<AssociationAlarmTemplate> getAssociationAlarmTemplates() {
@@ -627,7 +627,7 @@ public class OneResourceGroupResp {
     }
 
     /**
-     * **参数解释** 资源层级，资源生效范围。 **取值范围** - product: 云产品 - dimension: 子维度
+     * **参数解释**： 资源层级，资源生效范围。 **取值范围**： - product: 云产品 - dimension: 子维度
      * @return resourceLevel
      */
     public ResourceLevelEnum getResourceLevel() {

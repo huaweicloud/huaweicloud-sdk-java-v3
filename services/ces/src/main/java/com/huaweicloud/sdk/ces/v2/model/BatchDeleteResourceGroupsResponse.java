@@ -41,7 +41,7 @@ public class BatchDeleteResourceGroupsResponse extends SdkResponse {
     }
 
     /**
-     * 成功删除的资源分组ID列表
+     * **参数解释**： 成功删除的资源分组ID列表。 
      * @return groupIds
      */
     public List<String> getGroupIds() {

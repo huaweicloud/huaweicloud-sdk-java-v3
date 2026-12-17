@@ -100,7 +100,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名的ID，UUID形式的一个资源标识。 **取值范围：** 不涉及。
+     * **参数解释：** 域名的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -134,7 +134,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名的描述信息。 **取值范围：** 长度不超过255个字符。
+     * **参数解释：** 域名的描述信息，长度不超过255个字符。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -168,7 +168,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名类型。 **取值范围：** public：公网域名。
+     * **参数解释：** 域名类型。 **取值范围：** - public：公网域名
      * @return zoneType
      */
     public String getZoneType() {
@@ -287,7 +287,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名的创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 域名的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -304,7 +304,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名的最近一次修改时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 域名的最近一次修改时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {
@@ -380,7 +380,7 @@ public class CreatePublicZoneResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 主从模式中，从DNS服务器获取DNS信息。目前暂未使用。 **取值范围：** 不涉及。
+     * **参数解释：** 主从模式中，从DNS服务器获取DNS信息。目前暂未使用。该字段为字符串数组，每个元素为主DNS服务器的IP地址。
      * @return masters
      */
     public List<String> getMasters() {

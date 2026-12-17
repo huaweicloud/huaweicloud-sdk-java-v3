@@ -66,7 +66,7 @@ public class ListNotificationMasksResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 通知屏蔽列表总数 **取值范围**： [0,99999] 
+     * **参数解释**： 通知屏蔽列表总数。 **取值范围**： 取0到99999之间的整数。 
      * minimum: 0
      * maximum: 99999
      * @return count

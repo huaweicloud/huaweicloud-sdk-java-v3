@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Request Object
@@ -16,14 +17,9 @@ public class ShowTaskRunningLogRequest {
     private String evolveTaskId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "start_byte")
+    @JsonProperty(value = "body")
 
-    private Long startByte;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "end_byte")
-
-    private Long endByte;
+    private ShowTaskRunningLogRequestBody body;
 
     public ShowTaskRunningLogRequest withEvolveTaskId(String evolveTaskId) {
         this.evolveTaskId = evolveTaskId;
@@ -42,42 +38,30 @@ public class ShowTaskRunningLogRequest {
         this.evolveTaskId = evolveTaskId;
     }
 
-    public ShowTaskRunningLogRequest withStartByte(Long startByte) {
-        this.startByte = startByte;
+    public ShowTaskRunningLogRequest withBody(ShowTaskRunningLogRequestBody body) {
+        this.body = body;
+        return this;
+    }
+
+    public ShowTaskRunningLogRequest withBody(Consumer<ShowTaskRunningLogRequestBody> bodySetter) {
+        if (this.body == null) {
+            this.body = new ShowTaskRunningLogRequestBody();
+            bodySetter.accept(this.body);
+        }
+
         return this;
     }
 
     /**
-     * **参数解释**： 算法的启动时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
-     * minimum: 0
-     * maximum: 9999999999999
-     * @return startByte
+     * Get body
+     * @return body
      */
-    public Long getStartByte() {
-        return startByte;
+    public ShowTaskRunningLogRequestBody getBody() {
+        return body;
     }
 
-    public void setStartByte(Long startByte) {
-        this.startByte = startByte;
-    }
-
-    public ShowTaskRunningLogRequest withEndByte(Long endByte) {
-        this.endByte = endByte;
-        return this;
-    }
-
-    /**
-     * **参数解释**： 算法的最后更新时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
-     * minimum: 0
-     * maximum: 9999999999999
-     * @return endByte
-     */
-    public Long getEndByte() {
-        return endByte;
-    }
-
-    public void setEndByte(Long endByte) {
-        this.endByte = endByte;
+    public void setBody(ShowTaskRunningLogRequestBody body) {
+        this.body = body;
     }
 
     @Override
@@ -89,13 +73,12 @@ public class ShowTaskRunningLogRequest {
             return false;
         }
         ShowTaskRunningLogRequest that = (ShowTaskRunningLogRequest) obj;
-        return Objects.equals(this.evolveTaskId, that.evolveTaskId) && Objects.equals(this.startByte, that.startByte)
-            && Objects.equals(this.endByte, that.endByte);
+        return Objects.equals(this.evolveTaskId, that.evolveTaskId) && Objects.equals(this.body, that.body);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(evolveTaskId, startByte, endByte);
+        return Objects.hash(evolveTaskId, body);
     }
 
     @Override
@@ -103,8 +86,7 @@ public class ShowTaskRunningLogRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTaskRunningLogRequest {\n");
         sb.append("    evolveTaskId: ").append(toIndentedString(evolveTaskId)).append("\n");
-        sb.append("    startByte: ").append(toIndentedString(startByte)).append("\n");
-        sb.append("    endByte: ").append(toIndentedString(endByte)).append("\n");
+        sb.append("    body: ").append(toIndentedString(body)).append("\n");
         sb.append("}");
         return sb.toString();
     }

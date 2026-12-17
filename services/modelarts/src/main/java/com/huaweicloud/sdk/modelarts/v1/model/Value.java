@@ -25,6 +25,11 @@ public class Value {
 
     private String tnt004;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "card")
+
+    private String card;
+
     public Value withCpu(String cpu) {
         this.cpu = cpu;
         return this;
@@ -76,6 +81,23 @@ public class Value {
         this.tnt004 = tnt004;
     }
 
+    public Value withCard(String card) {
+        this.card = card;
+        return this;
+    }
+
+    /**
+     * NPU/GPU卡的数量。
+     * @return card
+     */
+    public String getCard() {
+        return card;
+    }
+
+    public void setCard(String card) {
+        this.card = card;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -86,12 +108,12 @@ public class Value {
         }
         Value that = (Value) obj;
         return Objects.equals(this.cpu, that.cpu) && Objects.equals(this.memory, that.memory)
-            && Objects.equals(this.tnt004, that.tnt004);
+            && Objects.equals(this.tnt004, that.tnt004) && Objects.equals(this.card, that.card);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(cpu, memory, tnt004);
+        return Objects.hash(cpu, memory, tnt004, card);
     }
 
     @Override
@@ -101,6 +123,7 @@ public class Value {
         sb.append("    cpu: ").append(toIndentedString(cpu)).append("\n");
         sb.append("    memory: ").append(toIndentedString(memory)).append("\n");
         sb.append("    tnt004: ").append(toIndentedString(tnt004)).append("\n");
+        sb.append("    card: ").append(toIndentedString(card)).append("\n");
         sb.append("}");
         return sb.toString();
     }

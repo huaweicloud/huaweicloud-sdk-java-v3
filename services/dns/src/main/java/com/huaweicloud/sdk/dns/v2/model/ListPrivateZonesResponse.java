@@ -29,6 +29,11 @@ public class ListPrivateZonesResponse extends SdkResponse {
 
     private List<PrivateZoneResp> zones = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "page_info")
+
+    private PageInfo pageInfo;
+
     public ListPrivateZonesResponse withLinks(PageLink links) {
         this.links = links;
         return this;
@@ -103,7 +108,7 @@ public class ListPrivateZonesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名列表信息。 **取值范围：** 不涉及。
+     * **参数解释：** 域名列表信息。 该字段为数组，每个元素包含域名ID、名称、类型及状态等。
      * @return zones
      */
     public List<PrivateZoneResp> getZones() {
@@ -112,6 +117,32 @@ public class ListPrivateZonesResponse extends SdkResponse {
 
     public void setZones(List<PrivateZoneResp> zones) {
         this.zones = zones;
+    }
+
+    public ListPrivateZonesResponse withPageInfo(PageInfo pageInfo) {
+        this.pageInfo = pageInfo;
+        return this;
+    }
+
+    public ListPrivateZonesResponse withPageInfo(Consumer<PageInfo> pageInfoSetter) {
+        if (this.pageInfo == null) {
+            this.pageInfo = new PageInfo();
+            pageInfoSetter.accept(this.pageInfo);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get pageInfo
+     * @return pageInfo
+     */
+    public PageInfo getPageInfo() {
+        return pageInfo;
+    }
+
+    public void setPageInfo(PageInfo pageInfo) {
+        this.pageInfo = pageInfo;
     }
 
     @Override
@@ -124,12 +155,12 @@ public class ListPrivateZonesResponse extends SdkResponse {
         }
         ListPrivateZonesResponse that = (ListPrivateZonesResponse) obj;
         return Objects.equals(this.links, that.links) && Objects.equals(this.metadata, that.metadata)
-            && Objects.equals(this.zones, that.zones);
+            && Objects.equals(this.zones, that.zones) && Objects.equals(this.pageInfo, that.pageInfo);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(links, metadata, zones);
+        return Objects.hash(links, metadata, zones, pageInfo);
     }
 
     @Override
@@ -139,6 +170,7 @@ public class ListPrivateZonesResponse extends SdkResponse {
         sb.append("    links: ").append(toIndentedString(links)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
         sb.append("    zones: ").append(toIndentedString(zones)).append("\n");
+        sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
         sb.append("}");
         return sb.toString();
     }

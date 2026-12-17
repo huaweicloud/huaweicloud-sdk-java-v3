@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释** 单位 **取值范围** 长度为[0,32]个字符 
+ * **参数解释**： 单位。 **取值范围**： 长度为0到32个字符。 
  */
 public class UnitItemResp {
 

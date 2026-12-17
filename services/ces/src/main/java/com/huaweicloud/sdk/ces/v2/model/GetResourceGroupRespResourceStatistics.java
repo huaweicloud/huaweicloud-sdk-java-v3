@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 资源数量统计信息
+ * **参数解释**： 资源数量统计信息。 
  */
 public class GetResourceGroupRespResourceStatistics {
 
@@ -36,7 +36,7 @@ public class GetResourceGroupRespResourceStatistics {
     }
 
     /**
-     * **参数解释** 告警中的资源数。 **取值范围** 0-9999999 
+     * **参数解释**： 该资源分组中指标告警当前处在告警状态的资源个数。 **取值范围**： 0-9999999 
      * minimum: 0
      * maximum: 9999999
      * @return unhealthy
@@ -55,7 +55,7 @@ public class GetResourceGroupRespResourceStatistics {
     }
 
     /**
-     * **参数解释** 资源总数。 **取值范围** 0-9999999 
+     * **参数解释**： 资源总数。 **取值范围**： 0-9999999 
      * minimum: 0
      * maximum: 9999999
      * @return total
@@ -74,7 +74,7 @@ public class GetResourceGroupRespResourceStatistics {
     }
 
     /**
-     * **参数解释** 已触发的资源数。 **取值范围** 0-9999999 
+     * **参数解释**： 该资源分组中事件告警当前处在告警状态的资源个数。 **取值范围**： 0-9999999 
      * minimum: 0
      * maximum: 9999999
      * @return eventUnhealthy
@@ -93,7 +93,7 @@ public class GetResourceGroupRespResourceStatistics {
     }
 
     /**
-     * **参数解释** 资源类型数。 **取值范围** 0-9999999 
+     * **参数解释**： 资源类型数。 **取值范围**： 0-9999999 
      * minimum: 0
      * maximum: 9999999
      * @return namespaces

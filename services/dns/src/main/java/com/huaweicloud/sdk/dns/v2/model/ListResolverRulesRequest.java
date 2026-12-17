@@ -45,13 +45,18 @@ public class ListResolverRulesRequest {
 
     private String marker;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "shared_status")
+
+    private String sharedStatus;
+
     public ListResolverRulesRequest withDomainName(String domainName) {
         this.domainName = domainName;
         return this;
     }
 
     /**
-     * 待查询的转发规则的域名。
+     * **参数解释：** 待查询的转发规则的域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return domainName
      */
     public String getDomainName() {
@@ -68,7 +73,7 @@ public class ListResolverRulesRequest {
     }
 
     /**
-     * 待查询的转发规则的名称。
+     * **参数解释：** 待查询的转发规则的名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -85,7 +90,7 @@ public class ListResolverRulesRequest {
     }
 
     /**
-     * 终端节点ID。
+     * **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return endpointId
      */
     public String getEndpointId() {
@@ -102,7 +107,7 @@ public class ListResolverRulesRequest {
     }
 
     /**
-     * 转发规则ID。
+     * **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -138,7 +143,7 @@ public class ListResolverRulesRequest {
     }
 
     /**
-     * **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询；当同时设置marker时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * minimum: 0
      * @return offset
      */
@@ -156,7 +161,7 @@ public class ListResolverRulesRequest {
     }
 
     /**
-     * **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return marker
      */
     public String getMarker() {
@@ -165,6 +170,23 @@ public class ListResolverRulesRequest {
 
     public void setMarker(String marker) {
         this.marker = marker;
+    }
+
+    public ListResolverRulesRequest withSharedStatus(String sharedStatus) {
+        this.sharedStatus = sharedStatus;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 查询共享状态的过滤条件，用于按资源归属筛选转发规则。 **约束限制：** - 当该参数传空或不传时，默认查询本账号创建的转发规则。 - 使用该参数可查询共享的转发规则列表或与ID（id）参数配合使用查询具体的转发规则。 - 使用该参数过滤时，仅支持以limit和marker参数进行分页查询。  **取值范围：** - sharedwithme：查询其他账号共享给本账号的转发规则。  **默认取值：** 不涉及。
+     * @return sharedStatus
+     */
+    public String getSharedStatus() {
+        return sharedStatus;
+    }
+
+    public void setSharedStatus(String sharedStatus) {
+        this.sharedStatus = sharedStatus;
     }
 
     @Override
@@ -179,12 +201,12 @@ public class ListResolverRulesRequest {
         return Objects.equals(this.domainName, that.domainName) && Objects.equals(this.name, that.name)
             && Objects.equals(this.endpointId, that.endpointId) && Objects.equals(this.id, that.id)
             && Objects.equals(this.limit, that.limit) && Objects.equals(this.offset, that.offset)
-            && Objects.equals(this.marker, that.marker);
+            && Objects.equals(this.marker, that.marker) && Objects.equals(this.sharedStatus, that.sharedStatus);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(domainName, name, endpointId, id, limit, offset, marker);
+        return Objects.hash(domainName, name, endpointId, id, limit, offset, marker, sharedStatus);
     }
 
     @Override
@@ -198,6 +220,7 @@ public class ListResolverRulesRequest {
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("    marker: ").append(toIndentedString(marker)).append("\n");
+        sb.append("    sharedStatus: ").append(toIndentedString(sharedStatus)).append("\n");
         sb.append("}");
         return sb.toString();
     }

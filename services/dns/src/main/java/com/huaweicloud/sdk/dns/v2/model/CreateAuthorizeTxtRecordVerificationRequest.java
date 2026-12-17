@@ -21,7 +21,7 @@ public class CreateAuthorizeTxtRecordVerificationRequest {
     }
 
     /**
-     * 授权请求ID。
+     * **参数解释：** 授权请求ID。 获取方式：通过查询公网子域名授权（ShowAuthorizeTxtRecord）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return id
      */
     public String getId() {

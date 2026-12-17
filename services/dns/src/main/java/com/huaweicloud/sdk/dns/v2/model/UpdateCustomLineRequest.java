@@ -27,7 +27,7 @@ public class UpdateCustomLineRequest {
     }
 
     /**
-     * 自定义线路ID。
+     * **参数解释：** 自定义线路ID。 获取方式：通过查询自定义线路（ListCustomLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return lineId
      */
     public String getLineId() {

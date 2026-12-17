@@ -15,6 +15,11 @@ public class ResourceFlavorAnnotation {
 
     private String osModelartsFlavorImageFilter;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os.modelarts.resourceflavor/volume.configs")
+
+    private String osModelartsResourceflavorVolumeConfigs;
+
     public ResourceFlavorAnnotation withOsModelartsFlavorImageFilter(String osModelartsFlavorImageFilter) {
         this.osModelartsFlavorImageFilter = osModelartsFlavorImageFilter;
         return this;
@@ -32,6 +37,24 @@ public class ResourceFlavorAnnotation {
         this.osModelartsFlavorImageFilter = osModelartsFlavorImageFilter;
     }
 
+    public ResourceFlavorAnnotation withOsModelartsResourceflavorVolumeConfigs(
+        String osModelartsResourceflavorVolumeConfigs) {
+        this.osModelartsResourceflavorVolumeConfigs = osModelartsResourceflavorVolumeConfigs;
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源规格额外挂载磁盘的约束信息。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @return osModelartsResourceflavorVolumeConfigs
+     */
+    public String getOsModelartsResourceflavorVolumeConfigs() {
+        return osModelartsResourceflavorVolumeConfigs;
+    }
+
+    public void setOsModelartsResourceflavorVolumeConfigs(String osModelartsResourceflavorVolumeConfigs) {
+        this.osModelartsResourceflavorVolumeConfigs = osModelartsResourceflavorVolumeConfigs;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +64,13 @@ public class ResourceFlavorAnnotation {
             return false;
         }
         ResourceFlavorAnnotation that = (ResourceFlavorAnnotation) obj;
-        return Objects.equals(this.osModelartsFlavorImageFilter, that.osModelartsFlavorImageFilter);
+        return Objects.equals(this.osModelartsFlavorImageFilter, that.osModelartsFlavorImageFilter)
+            && Objects.equals(this.osModelartsResourceflavorVolumeConfigs, that.osModelartsResourceflavorVolumeConfigs);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(osModelartsFlavorImageFilter);
+        return Objects.hash(osModelartsFlavorImageFilter, osModelartsResourceflavorVolumeConfigs);
     }
 
     @Override
@@ -55,6 +79,9 @@ public class ResourceFlavorAnnotation {
         sb.append("class ResourceFlavorAnnotation {\n");
         sb.append("    osModelartsFlavorImageFilter: ")
             .append(toIndentedString(osModelartsFlavorImageFilter))
+            .append("\n");
+        sb.append("    osModelartsResourceflavorVolumeConfigs: ")
+            .append(toIndentedString(osModelartsResourceflavorVolumeConfigs))
             .append("\n");
         sb.append("}");
         return sb.toString();

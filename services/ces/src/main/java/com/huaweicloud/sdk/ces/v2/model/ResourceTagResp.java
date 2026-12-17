@@ -26,7 +26,7 @@ public class ResourceTagResp {
     }
 
     /**
-     * **参数解释**： 标签名。 **取值范围**： 长度[1,128]个unicode字符。 
+     * **参数解释**： 标签名。 **取值范围**： 长度1到128个unicode字符。 
      * @return key
      */
     public String getKey() {
@@ -43,7 +43,7 @@ public class ResourceTagResp {
     }
 
     /**
-     * **参数解释**： 标签值。 **取值范围**： 长度为[0,255]个unicode字符。 
+     * **参数解释**： 标签值。 **取值范围**： 长度为0到255个unicode字符。 
      * @return value
      */
     public String getValue() {

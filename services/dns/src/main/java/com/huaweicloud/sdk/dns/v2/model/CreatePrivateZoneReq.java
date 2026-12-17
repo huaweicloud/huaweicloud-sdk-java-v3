@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreatePrivateZoneReq
+ * **参数解释：** 创建内网域名请求，包含域名名称、描述、邮箱、TTL及关联VPC等信息。 **约束限制：** 不涉及。
  */
 public class CreatePrivateZoneReq {
 
@@ -41,7 +41,7 @@ public class CreatePrivateZoneReq {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "router")
 
-    private Router router;
+    private RouterReq router;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "proxy_pattern")
@@ -51,7 +51,7 @@ public class CreatePrivateZoneReq {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "enterprise_project_id")
@@ -98,7 +98,7 @@ public class CreatePrivateZoneReq {
     }
 
     /**
-     * **参数解释：** 域名类型。 **约束限制：** 不涉及。 **取值范围：** private：内网域名。 **默认取值：** 不涉及。
+     * **参数解释：** 域名类型。 **约束限制：** 不涉及。 **取值范围：** - private：内网域名。  **默认取值：** 不涉及。
      * @return zoneType
      */
     public String getZoneType() {
@@ -143,14 +143,14 @@ public class CreatePrivateZoneReq {
         this.ttl = ttl;
     }
 
-    public CreatePrivateZoneReq withRouter(Router router) {
+    public CreatePrivateZoneReq withRouter(RouterReq router) {
         this.router = router;
         return this;
     }
 
-    public CreatePrivateZoneReq withRouter(Consumer<Router> routerSetter) {
+    public CreatePrivateZoneReq withRouter(Consumer<RouterReq> routerSetter) {
         if (this.router == null) {
-            this.router = new Router();
+            this.router = new RouterReq();
             routerSetter.accept(this.router);
         }
 
@@ -161,11 +161,11 @@ public class CreatePrivateZoneReq {
      * Get router
      * @return router
      */
-    public Router getRouter() {
+    public RouterReq getRouter() {
         return router;
     }
 
-    public void setRouter(Router router) {
+    public void setRouter(RouterReq router) {
         this.router = router;
     }
 
@@ -186,12 +186,12 @@ public class CreatePrivateZoneReq {
         this.proxyPattern = proxyPattern;
     }
 
-    public CreatePrivateZoneReq withTags(List<Tag> tags) {
+    public CreatePrivateZoneReq withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public CreatePrivateZoneReq addTagsItem(Tag tagsItem) {
+    public CreatePrivateZoneReq addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -199,7 +199,7 @@ public class CreatePrivateZoneReq {
         return this;
     }
 
-    public CreatePrivateZoneReq withTags(Consumer<List<Tag>> tagsSetter) {
+    public CreatePrivateZoneReq withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -208,14 +208,14 @@ public class CreatePrivateZoneReq {
     }
 
     /**
-     * **参数解释：** 资源标签。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 最多可以添加20个标签。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 
@@ -225,7 +225,7 @@ public class CreatePrivateZoneReq {
     }
 
     /**
-     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
+     * **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {

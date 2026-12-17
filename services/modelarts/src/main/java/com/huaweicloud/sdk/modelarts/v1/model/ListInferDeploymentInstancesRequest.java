@@ -14,14 +14,14 @@ import java.util.function.Consumer;
 public class ListInferDeploymentInstancesRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "id")
+    @JsonProperty(value = "service_id")
 
-    private String id;
+    private String serviceId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "name")
+    @JsonProperty(value = "deployment_id")
 
-    private String name;
+    private String deploymentId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "status")
@@ -43,38 +43,38 @@ public class ListInferDeploymentInstancesRequest {
 
     private String instanceName;
 
-    public ListInferDeploymentInstancesRequest withId(String id) {
-        this.id = id;
+    public ListInferDeploymentInstancesRequest withServiceId(String serviceId) {
+        this.serviceId = serviceId;
         return this;
     }
 
     /**
      * **参数解释：** 服务唯一id
-     * @return id
+     * @return serviceId
      */
-    public String getId() {
-        return id;
+    public String getServiceId() {
+        return serviceId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setServiceId(String serviceId) {
+        this.serviceId = serviceId;
     }
 
-    public ListInferDeploymentInstancesRequest withName(String name) {
-        this.name = name;
+    public ListInferDeploymentInstancesRequest withDeploymentId(String deploymentId) {
+        this.deploymentId = deploymentId;
         return this;
     }
 
     /**
-     * **参数解释：** 服务部署名字，可以为all
-     * @return name
+     * **参数解释：** 服务部署id，可以为all
+     * @return deploymentId
      */
-    public String getName() {
-        return name;
+    public String getDeploymentId() {
+        return deploymentId;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setDeploymentId(String deploymentId) {
+        this.deploymentId = deploymentId;
     }
 
     public ListInferDeploymentInstancesRequest withStatus(List<String> status) {
@@ -172,22 +172,22 @@ public class ListInferDeploymentInstancesRequest {
             return false;
         }
         ListInferDeploymentInstancesRequest that = (ListInferDeploymentInstancesRequest) obj;
-        return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name)
+        return Objects.equals(this.serviceId, that.serviceId) && Objects.equals(this.deploymentId, that.deploymentId)
             && Objects.equals(this.status, that.status) && Objects.equals(this.limit, that.limit)
             && Objects.equals(this.offset, that.offset) && Objects.equals(this.instanceName, that.instanceName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, status, limit, offset, instanceName);
+        return Objects.hash(serviceId, deploymentId, status, limit, offset, instanceName);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListInferDeploymentInstancesRequest {\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
-        sb.append("    name: ").append(toIndentedString(name)).append("\n");
+        sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
+        sb.append("    deploymentId: ").append(toIndentedString(deploymentId)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");

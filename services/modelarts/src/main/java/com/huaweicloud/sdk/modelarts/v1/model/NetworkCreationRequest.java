@@ -29,7 +29,7 @@ public class NetworkCreationRequest {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "spec")
 
-    private NetworkSpec spec;
+    private NetworkSpecCreation spec;
 
     public NetworkCreationRequest withApiVersion(String apiVersion) {
         this.apiVersion = apiVersion;
@@ -91,14 +91,14 @@ public class NetworkCreationRequest {
         this.metadata = metadata;
     }
 
-    public NetworkCreationRequest withSpec(NetworkSpec spec) {
+    public NetworkCreationRequest withSpec(NetworkSpecCreation spec) {
         this.spec = spec;
         return this;
     }
 
-    public NetworkCreationRequest withSpec(Consumer<NetworkSpec> specSetter) {
+    public NetworkCreationRequest withSpec(Consumer<NetworkSpecCreation> specSetter) {
         if (this.spec == null) {
-            this.spec = new NetworkSpec();
+            this.spec = new NetworkSpecCreation();
             specSetter.accept(this.spec);
         }
 
@@ -109,11 +109,11 @@ public class NetworkCreationRequest {
      * Get spec
      * @return spec
      */
-    public NetworkSpec getSpec() {
+    public NetworkSpecCreation getSpec() {
         return spec;
     }
 
-    public void setSpec(NetworkSpec spec) {
+    public void setSpec(NetworkSpecCreation spec) {
         this.spec = spec;
     }
 

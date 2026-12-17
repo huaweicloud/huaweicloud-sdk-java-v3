@@ -25,6 +25,11 @@ public class CustomerUpgradeDatabaseVersionReqNew {
 
     private Boolean supportRollback;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "target_version")
+
+    private String targetVersion;
+
     public CustomerUpgradeDatabaseVersionReqNew withIsDelayed(Boolean isDelayed) {
         this.isDelayed = isDelayed;
         return this;
@@ -76,6 +81,23 @@ public class CustomerUpgradeDatabaseVersionReqNew {
         this.supportRollback = supportRollback;
     }
 
+    public CustomerUpgradeDatabaseVersionReqNew withTargetVersion(String targetVersion) {
+        this.targetVersion = targetVersion;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 指定升级的目标小版本号。 **约束限制**： 仅 RDS for PostgreSQL 实例支持；仅当实例支持指定小版本升级时生效。 **取值范围**： 格式为 x.y.z，例如 16.6.241100。 **默认取值**： 不传时默认升级到当前大版本的最新小版本。
+     * @return targetVersion
+     */
+    public String getTargetVersion() {
+        return targetVersion;
+    }
+
+    public void setTargetVersion(String targetVersion) {
+        this.targetVersion = targetVersion;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -86,12 +108,13 @@ public class CustomerUpgradeDatabaseVersionReqNew {
         }
         CustomerUpgradeDatabaseVersionReqNew that = (CustomerUpgradeDatabaseVersionReqNew) obj;
         return Objects.equals(this.isDelayed, that.isDelayed) && Objects.equals(this.secondSwitch, that.secondSwitch)
-            && Objects.equals(this.supportRollback, that.supportRollback);
+            && Objects.equals(this.supportRollback, that.supportRollback)
+            && Objects.equals(this.targetVersion, that.targetVersion);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(isDelayed, secondSwitch, supportRollback);
+        return Objects.hash(isDelayed, secondSwitch, supportRollback, targetVersion);
     }
 
     @Override
@@ -101,6 +124,7 @@ public class CustomerUpgradeDatabaseVersionReqNew {
         sb.append("    isDelayed: ").append(toIndentedString(isDelayed)).append("\n");
         sb.append("    secondSwitch: ").append(toIndentedString(secondSwitch)).append("\n");
         sb.append("    supportRollback: ").append(toIndentedString(supportRollback)).append("\n");
+        sb.append("    targetVersion: ").append(toIndentedString(targetVersion)).append("\n");
         sb.append("}");
         return sb.toString();
     }

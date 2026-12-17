@@ -42,7 +42,7 @@ public class BatchUpdateOneClickAlarmPoliciesEnabledStateResponse extends SdkRes
     }
 
     /**
-     * 成功启停的告警规则策略ID列表
+     * **参数解释**： 成功启停的告警规则策略ID列表。 
      * @return alarmPolicyIds
      */
     public List<String> getAlarmPolicyIds() {

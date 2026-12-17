@@ -40,7 +40,7 @@ public class BatchDeleteDashboardsRequestBody {
     }
 
     /**
-     * **参数解释** 监控看板id列表 **约束限制** 包含的监控看板id对象个数为[1,50] 
+     * **参数解释**： 监控看板ID列表。 **约束限制**： 包含的监控看板ID对象个数为1到50。 
      * @return dashboardIds
      */
     public List<String> getDashboardIds() {

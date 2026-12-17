@@ -25,6 +25,11 @@ public class VolumeVO {
 
     private Integer count;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "volumeId")
+
+    private String volumeId;
+
     public VolumeVO withVolumeType(String volumeType) {
         this.volumeType = volumeType;
         return this;
@@ -76,6 +81,23 @@ public class VolumeVO {
         this.count = count;
     }
 
+    public VolumeVO withVolumeId(String volumeId) {
+        this.volumeId = volumeId;
+        return this;
+    }
+
+    /**
+     * **参数解释**：已挂载磁盘实例id。
+     * @return volumeId
+     */
+    public String getVolumeId() {
+        return volumeId;
+    }
+
+    public void setVolumeId(String volumeId) {
+        this.volumeId = volumeId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -86,12 +108,12 @@ public class VolumeVO {
         }
         VolumeVO that = (VolumeVO) obj;
         return Objects.equals(this.volumeType, that.volumeType) && Objects.equals(this.size, that.size)
-            && Objects.equals(this.count, that.count);
+            && Objects.equals(this.count, that.count) && Objects.equals(this.volumeId, that.volumeId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(volumeType, size, count);
+        return Objects.hash(volumeType, size, count, volumeId);
     }
 
     @Override
@@ -101,6 +123,7 @@ public class VolumeVO {
         sb.append("    volumeType: ").append(toIndentedString(volumeType)).append("\n");
         sb.append("    size: ").append(toIndentedString(size)).append("\n");
         sb.append("    count: ").append(toIndentedString(count)).append("\n");
+        sb.append("    volumeId: ").append(toIndentedString(volumeId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

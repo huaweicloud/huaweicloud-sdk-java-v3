@@ -61,7 +61,7 @@ public class EndpointResp {
     }
 
     /**
-     * 终端节点的ID，UUID形式的一个资源标识。
+     * **参数解释：** 终端节点的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -78,7 +78,7 @@ public class EndpointResp {
     }
 
     /**
-     * 终端节点的名称。
+     * **参数解释：** 终端节点的名称。 **取值范围：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -95,7 +95,7 @@ public class EndpointResp {
     }
 
     /**
-     * 终端节点方向。 取值： inbound，表示入站终端节点。 outbound，表示出站终端节点。
+     * **参数解释：** 终端节点方向。 **取值范围：** - inbound：表示入站终端节点。 - outbound：表示出站终端节点。
      * @return direction
      */
     public String getDirection() {
@@ -129,7 +129,7 @@ public class EndpointResp {
     }
 
     /**
-     * 终端节点所属的VPC ID。
+     * **参数解释：** 终端节点所属的VPC ID。 **取值范围：** 不涉及。
      * @return vpcId
      */
     public String getVpcId() {
@@ -146,7 +146,7 @@ public class EndpointResp {
     }
 
     /**
-     * 该终端节点下的IP地址数量。
+     * **参数解释：** 该终端节点下的IP地址数量。 **取值范围：** 不涉及。
      * @return ipaddressCount
      */
     public Integer getIpaddressCount() {
@@ -163,7 +163,7 @@ public class EndpointResp {
     }
 
     /**
-     * 该终端节点下的转发规则数量。 仅创建出站终端节点时返回该参数。
+     * **参数解释：** 该终端节点下的转发规则数量。 **取值范围：** 不涉及。
      * @return resolverRuleCount
      */
     public Integer getResolverRuleCount() {
@@ -180,7 +180,7 @@ public class EndpointResp {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createTime
      */
     public String getCreateTime() {
@@ -197,7 +197,7 @@ public class EndpointResp {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updateTime
      */
     public String getUpdateTime() {

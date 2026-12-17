@@ -41,7 +41,7 @@ public class ListAlarmsRespAlarms {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "policies")
 
-    private List<OneClickAlarmPolicy> policies = null;
+    private List<OneClickAlarmPolicyResp> policies = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "resources")
@@ -51,12 +51,22 @@ public class ListAlarmsRespAlarms {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "type")
 
-    private AlarmType type;
+    private AlarmTypeResp type;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "enabled")
 
     private Boolean enabled;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "ignore_insufficient_data")
+
+    private Boolean ignoreInsufficientData;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "no_data_processing_mode")
+
+    private NoDataProcessingMode noDataProcessingMode;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "notification_enabled")
@@ -66,12 +76,12 @@ public class ListAlarmsRespAlarms {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "alarm_notifications")
 
-    private List<Notification> alarmNotifications = null;
+    private List<NotificationResp> alarmNotifications = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "ok_notifications")
 
-    private List<Notification> okNotifications = null;
+    private List<NotificationResp> okNotifications = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "notification_begin_time")
@@ -89,7 +99,7 @@ public class ListAlarmsRespAlarms {
     private String effectiveTimezone;
 
     /**
-     * NOTIFICATION_GROUP(通知组)/TOPIC_SUBSCRIPTION(主题订阅)/NOTIFICATION_POLICY(通知策略)
+     * **参数解释**： 告警的通知方式。 **取值范围**： - NOTIFICATION_GROUP：联系组 - TOPIC_SUBSCRIPTION：主题订阅 - NOTIFICATION_POLICY：通知策略 
      */
     public static final class NotificationMannerEnum {
 
@@ -183,7 +193,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警规则id。     **约束限制**： 不涉及。 **取值范围**： 以al开头，后跟22个数字或字母。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则id。如 al260110T163723S8DUtBVrM **取值范围**： 以al开头，只能由大写字母、小写字母、数字组成，长度为24个字符。 
      * @return alarmId
      */
     public String getAlarmId() {
@@ -200,7 +210,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警名称。 **约束限制**： 不涉及。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度[1，128]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则名称。     **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度1到128个字符。 
      * @return name
      */
     public String getName() {
@@ -217,7 +227,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警描述。     **约束限制**： 不涉及。 **取值范围**： 长度为[0,256]个字符。        **默认取值**： 不涉及。 
+     * **参数解释**： 告警规则描述信息。     **取值范围**： 长度为0到256个字符。 
      * @return description
      */
     public String getDescription() {
@@ -234,7 +244,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **约束限制**： 不涉及。 **取值范围**： 格式为service.item；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在 3 到 32个字符之间。 **默认取值**： 不涉及。 
+     * **参数解释**： 查询服务的命名空间，各服务命名空间请参阅[[支持监控的服务列表](https://support.huaweicloud.com/api-ces/ces_03_0059.html)](tag:hc)[[支持监控的服务列表](https://support.huaweicloud.com/intl/zh-cn/api-ces/ces_03_0059.html)](tag:hk)[[支持监控的服务列表](https://support.huaweicloud.com/eu/en-us/api-ces/ces_03_0059.html)](tag:hws_eu)[[支持监控的服务列表](ces_03_0059.xml)](tag:ax,cmcc,ctc,dt,dt_test,hcso_dt,fcs,fcs_vm,mix,g42,hk_g42,hk_sbc,hk_tm,hk_vdf,hws_ocb,ocb,sbc,srg)。 **取值范围**： 格式为service.item，如SYS.ECS（弹性云服务器）；service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_。字符串的长度必须在3到32个字符之间。 
      * @return namespace
      */
     public String getNamespace() {
@@ -245,12 +255,12 @@ public class ListAlarmsRespAlarms {
         this.namespace = namespace;
     }
 
-    public ListAlarmsRespAlarms withPolicies(List<OneClickAlarmPolicy> policies) {
+    public ListAlarmsRespAlarms withPolicies(List<OneClickAlarmPolicyResp> policies) {
         this.policies = policies;
         return this;
     }
 
-    public ListAlarmsRespAlarms addPoliciesItem(OneClickAlarmPolicy policiesItem) {
+    public ListAlarmsRespAlarms addPoliciesItem(OneClickAlarmPolicyResp policiesItem) {
         if (this.policies == null) {
             this.policies = new ArrayList<>();
         }
@@ -258,7 +268,7 @@ public class ListAlarmsRespAlarms {
         return this;
     }
 
-    public ListAlarmsRespAlarms withPolicies(Consumer<List<OneClickAlarmPolicy>> policiesSetter) {
+    public ListAlarmsRespAlarms withPolicies(Consumer<List<OneClickAlarmPolicyResp>> policiesSetter) {
         if (this.policies == null) {
             this.policies = new ArrayList<>();
         }
@@ -267,14 +277,14 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * 告警策略
+     * **参数解释**： 告警策略。 
      * @return policies
      */
-    public List<OneClickAlarmPolicy> getPolicies() {
+    public List<OneClickAlarmPolicyResp> getPolicies() {
         return policies;
     }
 
-    public void setPolicies(List<OneClickAlarmPolicy> policies) {
+    public void setPolicies(List<OneClickAlarmPolicyResp> policies) {
         this.policies = policies;
     }
 
@@ -300,7 +310,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * 资源列表，关联资源需要使用查询告警规则资源接口获取
+     * **参数解释**： 资源列表，关联资源需要使用查询告警规则资源接口获取。 
      * @return resources
      */
     public List<ResourcesInListResp> getResources() {
@@ -311,7 +321,7 @@ public class ListAlarmsRespAlarms {
         this.resources = resources;
     }
 
-    public ListAlarmsRespAlarms withType(AlarmType type) {
+    public ListAlarmsRespAlarms withType(AlarmTypeResp type) {
         this.type = type;
         return this;
     }
@@ -320,11 +330,11 @@ public class ListAlarmsRespAlarms {
      * Get type
      * @return type
      */
-    public AlarmType getType() {
+    public AlarmTypeResp getType() {
         return type;
     }
 
-    public void setType(AlarmType type) {
+    public void setType(AlarmTypeResp type) {
         this.type = type;
     }
 
@@ -334,7 +344,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 是否开启告警规则。     **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警规则。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 
      * @return enabled
      */
     public Boolean getEnabled() {
@@ -345,13 +355,47 @@ public class ListAlarmsRespAlarms {
         this.enabled = enabled;
     }
 
+    public ListAlarmsRespAlarms withIgnoreInsufficientData(Boolean ignoreInsufficientData) {
+        this.ignoreInsufficientData = ignoreInsufficientData;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 指标无数据上报时无数据处理方法，是否忽略数据不足状态的告警（废弃字段，请使用新参数no_data_processing_mode）。 **取值范围**： - true：忽略，不产生无数据告警。 - false：不忽略，产生无数据告警。 
+     * @return ignoreInsufficientData
+     */
+    public Boolean getIgnoreInsufficientData() {
+        return ignoreInsufficientData;
+    }
+
+    public void setIgnoreInsufficientData(Boolean ignoreInsufficientData) {
+        this.ignoreInsufficientData = ignoreInsufficientData;
+    }
+
+    public ListAlarmsRespAlarms withNoDataProcessingMode(NoDataProcessingMode noDataProcessingMode) {
+        this.noDataProcessingMode = noDataProcessingMode;
+        return this;
+    }
+
+    /**
+     * Get noDataProcessingMode
+     * @return noDataProcessingMode
+     */
+    public NoDataProcessingMode getNoDataProcessingMode() {
+        return noDataProcessingMode;
+    }
+
+    public void setNoDataProcessingMode(NoDataProcessingMode noDataProcessingMode) {
+        this.noDataProcessingMode = noDataProcessingMode;
+    }
+
     public ListAlarmsRespAlarms withNotificationEnabled(Boolean notificationEnabled) {
         this.notificationEnabled = notificationEnabled;
         return this;
     }
 
     /**
-     * **参数解释**： 是否开启告警通知。说明：若notification_enabled为true，对应的alarm_notifications、ok_notifications至少有一个不能为空。    **约束限制**： 不涉及。 **取值范围**： 布尔值。 - true:开启。 - false:关闭。 **默认取值**： true 
+     * **参数解释**： 是否开启告警通知。     **取值范围**： 布尔值。 - true:开启。 - false:关闭。 
      * @return notificationEnabled
      */
     public Boolean getNotificationEnabled() {
@@ -362,12 +406,12 @@ public class ListAlarmsRespAlarms {
         this.notificationEnabled = notificationEnabled;
     }
 
-    public ListAlarmsRespAlarms withAlarmNotifications(List<Notification> alarmNotifications) {
+    public ListAlarmsRespAlarms withAlarmNotifications(List<NotificationResp> alarmNotifications) {
         this.alarmNotifications = alarmNotifications;
         return this;
     }
 
-    public ListAlarmsRespAlarms addAlarmNotificationsItem(Notification alarmNotificationsItem) {
+    public ListAlarmsRespAlarms addAlarmNotificationsItem(NotificationResp alarmNotificationsItem) {
         if (this.alarmNotifications == null) {
             this.alarmNotifications = new ArrayList<>();
         }
@@ -375,7 +419,7 @@ public class ListAlarmsRespAlarms {
         return this;
     }
 
-    public ListAlarmsRespAlarms withAlarmNotifications(Consumer<List<Notification>> alarmNotificationsSetter) {
+    public ListAlarmsRespAlarms withAlarmNotifications(Consumer<List<NotificationResp>> alarmNotificationsSetter) {
         if (this.alarmNotifications == null) {
             this.alarmNotifications = new ArrayList<>();
         }
@@ -384,23 +428,23 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 触发告警时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 触发告警时，联系组/主题订阅的信息。 
      * @return alarmNotifications
      */
-    public List<Notification> getAlarmNotifications() {
+    public List<NotificationResp> getAlarmNotifications() {
         return alarmNotifications;
     }
 
-    public void setAlarmNotifications(List<Notification> alarmNotifications) {
+    public void setAlarmNotifications(List<NotificationResp> alarmNotifications) {
         this.alarmNotifications = alarmNotifications;
     }
 
-    public ListAlarmsRespAlarms withOkNotifications(List<Notification> okNotifications) {
+    public ListAlarmsRespAlarms withOkNotifications(List<NotificationResp> okNotifications) {
         this.okNotifications = okNotifications;
         return this;
     }
 
-    public ListAlarmsRespAlarms addOkNotificationsItem(Notification okNotificationsItem) {
+    public ListAlarmsRespAlarms addOkNotificationsItem(NotificationResp okNotificationsItem) {
         if (this.okNotifications == null) {
             this.okNotifications = new ArrayList<>();
         }
@@ -408,7 +452,7 @@ public class ListAlarmsRespAlarms {
         return this;
     }
 
-    public ListAlarmsRespAlarms withOkNotifications(Consumer<List<Notification>> okNotificationsSetter) {
+    public ListAlarmsRespAlarms withOkNotifications(Consumer<List<NotificationResp>> okNotificationsSetter) {
         if (this.okNotifications == null) {
             this.okNotifications = new ArrayList<>();
         }
@@ -417,14 +461,14 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警恢复时，通知组/主题订阅的信息。 **约束限制**： 包含的通知对象信息的数量最多为10个，最少为0个。 
+     * **参数解释**： 告警恢复时，联系组/主题订阅的信息。 
      * @return okNotifications
      */
-    public List<Notification> getOkNotifications() {
+    public List<NotificationResp> getOkNotifications() {
         return okNotifications;
     }
 
-    public void setOkNotifications(List<Notification> okNotifications) {
+    public void setOkNotifications(List<NotificationResp> okNotifications) {
         this.okNotifications = okNotifications;
     }
 
@@ -434,7 +478,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警通知开启时间。如 00:00    **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知开启时间，如：00:00。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。 
      * @return notificationBeginTime
      */
     public String getNotificationBeginTime() {
@@ -451,7 +495,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 告警通知关闭时间。如 08:00  **约束限制**： 不涉及。 **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警通知关闭时间。如 08:00   **取值范围**： 只能包含数字、“:”，长度为1到64个字符。 
      * @return notificationEndTime
      */
     public String getNotificationEndTime() {
@@ -468,7 +512,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **约束限制**： 不涉及。 **取值范围**： 长度为[1,16]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **取值范围**： 长度为1到16个字符。 
      * @return effectiveTimezone
      */
     public String getEffectiveTimezone() {
@@ -485,7 +529,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * NOTIFICATION_GROUP(通知组)/TOPIC_SUBSCRIPTION(主题订阅)/NOTIFICATION_POLICY(通知策略)
+     * **参数解释**： 告警的通知方式。 **取值范围**： - NOTIFICATION_GROUP：联系组 - TOPIC_SUBSCRIPTION：主题订阅 - NOTIFICATION_POLICY：通知策略 
      * @return notificationManner
      */
     public NotificationMannerEnum getNotificationManner() {
@@ -518,7 +562,7 @@ public class ListAlarmsRespAlarms {
     }
 
     /**
-     * **参数解释** 关联的通知策略ID列表 **约束限制** 包含的通知策略ID个数为0至20 
+     * **参数解释**： 关联的通知策略ID列表。 **约束限制**： 包含的通知策略ID个数为0到20。 
      * @return notificationPolicyIds
      */
     public List<String> getNotificationPolicyIds() {
@@ -542,6 +586,8 @@ public class ListAlarmsRespAlarms {
             && Objects.equals(this.description, that.description) && Objects.equals(this.namespace, that.namespace)
             && Objects.equals(this.policies, that.policies) && Objects.equals(this.resources, that.resources)
             && Objects.equals(this.type, that.type) && Objects.equals(this.enabled, that.enabled)
+            && Objects.equals(this.ignoreInsufficientData, that.ignoreInsufficientData)
+            && Objects.equals(this.noDataProcessingMode, that.noDataProcessingMode)
             && Objects.equals(this.notificationEnabled, that.notificationEnabled)
             && Objects.equals(this.alarmNotifications, that.alarmNotifications)
             && Objects.equals(this.okNotifications, that.okNotifications)
@@ -562,6 +608,8 @@ public class ListAlarmsRespAlarms {
             resources,
             type,
             enabled,
+            ignoreInsufficientData,
+            noDataProcessingMode,
             notificationEnabled,
             alarmNotifications,
             okNotifications,
@@ -584,6 +632,8 @@ public class ListAlarmsRespAlarms {
         sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
         sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+        sb.append("    ignoreInsufficientData: ").append(toIndentedString(ignoreInsufficientData)).append("\n");
+        sb.append("    noDataProcessingMode: ").append(toIndentedString(noDataProcessingMode)).append("\n");
         sb.append("    notificationEnabled: ").append(toIndentedString(notificationEnabled)).append("\n");
         sb.append("    alarmNotifications: ").append(toIndentedString(alarmNotifications)).append("\n");
         sb.append("    okNotifications: ").append(toIndentedString(okNotifications)).append("\n");

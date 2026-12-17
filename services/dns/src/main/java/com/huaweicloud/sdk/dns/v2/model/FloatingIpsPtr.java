@@ -80,7 +80,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 反向解析记录对应的域名列表，最大个数不超过10个。
+     * **参数解释：** 反向解析记录对应的域名列表，最大个数不超过10个。 该字段为字符串数组，每个元素为一个反向解析记录的域名。
      * @return ptrdnames
      */
     public List<String> getPtrdnames() {
@@ -97,7 +97,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 反向解析记录的ID。
+     * **参数解释：** 反向解析记录的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -140,7 +140,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 对反向解析记录的描述。
+     * **参数解释：** 对反向解析记录的描述。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -157,7 +157,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。
+     * **参数解释：** 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 **取值范围：** 1~2147483647。
      * @return ttl
      */
     public Integer getTtl() {
@@ -217,7 +217,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 反向解析关联的企业项目ID，长度不超过36个字符。
+     * **参数解释：** 反向解析关联的企业项目ID。 **取值范围：** 最大长度36字节，带\"-\"连字符的UUID格式，或者是字符串\"0\"。\"0\"表示默认企业项目。
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -250,7 +250,7 @@ public class FloatingIpsPtr {
     }
 
     /**
-     * 资源标签。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。
      * @return tags
      */
     public List<Tag> getTags() {

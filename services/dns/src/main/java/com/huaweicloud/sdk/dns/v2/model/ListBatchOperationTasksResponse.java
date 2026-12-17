@@ -46,7 +46,7 @@ public class ListBatchOperationTasksResponse extends SdkResponse {
     }
 
     /**
-     * 批量操作任务列表。
+     * **参数解释：** 批量操作任务列表。 该字段为数组，每个元素包含批量任务ID、类型及状态等。
      * @return tasks
      */
     public List<ListBatchOperationTasksItem> getTasks() {

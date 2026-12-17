@@ -29,6 +29,11 @@ public class ListWorkloadsRequest {
     private String type;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "userName")
+
+    private String userName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "status")
 
     private String status;
@@ -120,6 +125,23 @@ public class ListWorkloadsRequest {
         this.type = type;
     }
 
+    public ListWorkloadsRequest withUserName(String userName) {
+        this.userName = userName;
+        return this;
+    }
+
+    /**
+     * **参数解释**：根据用户创建者查询资源池作业列表。支持多个用户名，传递多个用户名参数或用逗号分隔. **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @return userName
+     */
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
     public ListWorkloadsRequest withStatus(String status) {
         this.status = status;
         return this;
@@ -194,7 +216,7 @@ public class ListWorkloadsRequest {
     }
 
     /**
-     * **参数解释**：分页单次查询返回的资源数量。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
+     * **参数解释**：单页查询最大数量，值为空或者0时默认为500，最大值为500。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
      * @return limit
      */
     public Integer getLimit() {
@@ -215,14 +237,15 @@ public class ListWorkloadsRequest {
         }
         ListWorkloadsRequest that = (ListWorkloadsRequest) obj;
         return Objects.equals(this.poolName, that.poolName) && Objects.equals(this.hostip, that.hostip)
-            && Objects.equals(this.type, that.type) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.sort, that.sort) && Objects.equals(this.ascend, that.ascend)
-            && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit);
+            && Objects.equals(this.type, that.type) && Objects.equals(this.userName, that.userName)
+            && Objects.equals(this.status, that.status) && Objects.equals(this.sort, that.sort)
+            && Objects.equals(this.ascend, that.ascend) && Objects.equals(this.offset, that.offset)
+            && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(poolName, hostip, type, status, sort, ascend, offset, limit);
+        return Objects.hash(poolName, hostip, type, userName, status, sort, ascend, offset, limit);
     }
 
     @Override
@@ -232,6 +255,7 @@ public class ListWorkloadsRequest {
         sb.append("    poolName: ").append(toIndentedString(poolName)).append("\n");
         sb.append("    hostip: ").append(toIndentedString(hostip)).append("\n");
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
+        sb.append("    userName: ").append(toIndentedString(userName)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
         sb.append("    ascend: ").append(toIndentedString(ascend)).append("\n");

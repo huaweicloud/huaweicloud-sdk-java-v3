@@ -25,7 +25,7 @@ public class ListEventDetailResponse extends SdkResponse {
     private String eventName;
 
     /**
-     * **参数解释**： 事件类型。 **取值范围**： 值为EVENT.SYS或EVENT.CUSTOM。 - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
+     * **参数解释**： 事件类型。 **取值范围**： - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
      */
     public static final class EventTypeEnum {
 
@@ -100,7 +100,7 @@ public class ListEventDetailResponse extends SdkResponse {
     private EventTypeEnum eventType;
 
     /**
-     * **参数解释**： 事件子类。 **取值范围**： 枚举类型。 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
+     * **参数解释**： 事件子类。 **取值范围**： - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
      */
     public static final class SubEventTypeEnum {
 
@@ -206,7 +206,7 @@ public class ListEventDetailResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 事件名称，值为系统产生的事件名称，或用户自定义上报的事件名称。 **取值范围**： 不涉及。 
+     * **参数解释**： 事件名称，值为系统产生的事件名称，或用户自定义上报的事件名称。 **取值范围**： 不涉及 
      * @return eventName
      */
     public String getEventName() {
@@ -223,7 +223,7 @@ public class ListEventDetailResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 事件类型。 **取值范围**： 值为EVENT.SYS或EVENT.CUSTOM。 - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
+     * **参数解释**： 事件类型。 **取值范围**： - EVENT.SYS: 系统事件。 - EVENT.CUSTOM: 自定义事件。 
      * @return eventType
      */
     public EventTypeEnum getEventType() {
@@ -240,7 +240,7 @@ public class ListEventDetailResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 事件子类。 **取值范围**： 枚举类型。 当事件类型为系统事件时，参数值为SUB_EVENT.OPS或SUB_EVENT.PLAN。 当事件类型为自定义事件时，参数值为SUB_EVENT.CUSTOM。 - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
+     * **参数解释**： 事件子类。 **取值范围**： - SUB_EVENT.OPS：运维事件。 - SUB_EVENT.PLAN：计划事件。 - SUB_EVENT.CUSTOM：自定义事件。 
      * @return subEventType
      */
     public SubEventTypeEnum getSubEventType() {
@@ -273,7 +273,7 @@ public class ListEventDetailResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 上报事件时用户的名称，也可能为projectID。 **取值范围**： 不涉及。 
+     * **参数解释**： 上报事件时用户的名称，也可能为projectID。 **取值范围**： 不涉及 
      * @return eventUsers
      */
     public List<String> getEventUsers() {
@@ -306,7 +306,7 @@ public class ListEventDetailResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 事件来源。 如果是系统事件则值为各服务的命名空间，可查看支持监控的服务列表。如果是自定义事件，则为用户自定义上报定义。 **取值范围**： 不涉及。 
+     * **参数解释**： 事件来源。 如果是系统事件则值为各服务的命名空间，可查看支持监控的服务列表。如果是自定义事件，则为用户自定义上报定义。 **取值范围**： 不涉及 
      * @return eventSources
      */
     public List<String> getEventSources() {

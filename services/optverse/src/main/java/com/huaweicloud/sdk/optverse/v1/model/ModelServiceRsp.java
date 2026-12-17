@@ -477,6 +477,8 @@ public class ModelServiceRsp {
 
     /**
      * 创建时间
+     * minimum: 0
+     * maximum: 2147483647
      * @return createTime
      */
     public Long getCreateTime() {
@@ -494,6 +496,8 @@ public class ModelServiceRsp {
 
     /**
      * 更新时间
+     * minimum: 0
+     * maximum: 2147483647
      * @return updateTime
      */
     public Long getUpdateTime() {

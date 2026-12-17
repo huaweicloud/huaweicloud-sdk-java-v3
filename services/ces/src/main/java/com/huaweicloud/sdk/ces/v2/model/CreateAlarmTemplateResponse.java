@@ -28,7 +28,7 @@ public class CreateAlarmTemplateResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为[2,64]个字符。 
+     * **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为2到64个字符。 
      * @return templateId
      */
     public String getTemplateId() {

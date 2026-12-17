@@ -26,7 +26,7 @@ public class Match {
     }
 
     /**
-     * 键。当前值限定为resource_name。
+     * **参数解释：** 搜索条件的字段名称，用于指定按哪个字段进行搜索匹配。 **约束限制：** 不涉及。 **取值范围：** - resource_name：资源名称，按资源名称进行搜索匹配。  **默认取值：** 不涉及。
      * @return key
      */
     public String getKey() {
@@ -43,7 +43,7 @@ public class Match {
     }
 
     /**
-     * 值。每个值最大长度255个unicode字符。
+     * **参数解释：** 搜索条件的字段值，用于匹配资源的对应字段内容。 **约束限制：** 不涉及。 **取值范围：** 每个值最大长度255个unicode字符。 **默认取值：** 不涉及。
      * @return value
      */
     public String getValue() {

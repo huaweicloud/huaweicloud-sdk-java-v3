@@ -61,7 +61,7 @@ public class ModelResource {
     }
 
     /**
-     * **参数解释：** 代码来源类别。 **约束限制：** 不涉及。 **取值范围：** 如下参数不区分大小写 - OBS：对象存储服务。 - OBSFS：OBS的文件系统接口。 - EFS：弹性文件服务。 - LOCAL：挂载宿主机本地存储目录。 **默认取值：** 不涉及。
+     * **参数解释：** 代码来源类别。 **约束限制：** 不涉及。 **取值范围：** 如下参数不区分大小写 - OBS：对象存储服务。 - OBSFS：OBS的文件系统接口。 - EFS：弹性文件服务（包括Sfs Turbo，Sfs文件服务）。 - LOCAL：挂载宿主机本地存储目录。 **默认取值：** 不涉及。
      * @return source
      */
     public String getSource() {

@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * UpdatePtrReq
+ * **参数解释：** 修改反向解析记录请求，包含待修改的域名、描述、TTL及解析记录值等信息。 **约束限制：** 不涉及。
  */
 public class UpdatePtrReq {
 
@@ -31,7 +31,7 @@ public class UpdatePtrReq {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     public UpdatePtrReq withPtrdname(String ptrdname) {
         this.ptrdname = ptrdname;
@@ -39,7 +39,7 @@ public class UpdatePtrReq {
     }
 
     /**
-     * 反向解析记录对应的域名。
+     * **参数解释：** 反向解析记录对应的域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return ptrdname
      */
     public String getPtrdname() {
@@ -56,7 +56,7 @@ public class UpdatePtrReq {
     }
 
     /**
-     * 对反向解析记录的描述。
+     * **参数解释：** 对反向解析记录的描述。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -73,7 +73,7 @@ public class UpdatePtrReq {
     }
 
     /**
-     * 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。
+     * **参数解释：** 反向解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 **约束限制：** 不涉及。 **取值范围：** 1~2147483647。 **默认取值：** 不涉及。
      * @return ttl
      */
     public Integer getTtl() {
@@ -84,12 +84,12 @@ public class UpdatePtrReq {
         this.ttl = ttl;
     }
 
-    public UpdatePtrReq withTags(List<Tag> tags) {
+    public UpdatePtrReq withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public UpdatePtrReq addTagsItem(Tag tagsItem) {
+    public UpdatePtrReq addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -97,7 +97,7 @@ public class UpdatePtrReq {
         return this;
     }
 
-    public UpdatePtrReq withTags(Consumer<List<Tag>> tagsSetter) {
+    public UpdatePtrReq withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -106,14 +106,14 @@ public class UpdatePtrReq {
     }
 
     /**
-     * 资源标签。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 不涉及。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 

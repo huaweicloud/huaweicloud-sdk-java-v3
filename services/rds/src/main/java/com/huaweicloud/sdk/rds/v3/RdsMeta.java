@@ -51,6 +51,9 @@ import com.huaweicloud.sdk.rds.v3.model.BatchTagAddActionRequest;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagAddActionResponse;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagDelActionRequest;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagDelActionResponse;
+import com.huaweicloud.sdk.rds.v3.model.BatchUpgradeInstancesRequest;
+import com.huaweicloud.sdk.rds.v3.model.BatchUpgradeInstancesResponse;
+import com.huaweicloud.sdk.rds.v3.model.BatchUpgradeRequestBody;
 import com.huaweicloud.sdk.rds.v3.model.BindEipRequest;
 import com.huaweicloud.sdk.rds.v3.model.BinlogClearPolicyRequestBody;
 import com.huaweicloud.sdk.rds.v3.model.ChangeBackupConfigRequest;
@@ -1285,6 +1288,35 @@ public class RdsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(BatchTagActionDelRequestBody.class),
             f -> f.withMarshaller(BatchTagDelActionRequest::getBody, BatchTagDelActionRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchUpgradeInstancesRequest, BatchUpgradeInstancesResponse> batchUpgradeInstances =
+        genForBatchUpgradeInstances();
+
+    private static HttpRequestDef<BatchUpgradeInstancesRequest, BatchUpgradeInstancesResponse> genForBatchUpgradeInstances() {
+        // basic
+        HttpRequestDef.Builder<BatchUpgradeInstancesRequest, BatchUpgradeInstancesResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, BatchUpgradeInstancesRequest.class, BatchUpgradeInstancesResponse.class)
+            .withName("BatchUpgradeInstances")
+            .withUri("/v3/{project_id}/instances/batch-upgrade")
+            .withContentType("application/json");
+
+        // requests
+        builder.<BatchUpgradeInstancesRequest.XLanguageEnum>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(BatchUpgradeInstancesRequest.XLanguageEnum.class),
+            f -> f.withMarshaller(BatchUpgradeInstancesRequest::getXLanguage,
+                BatchUpgradeInstancesRequest::setXLanguage));
+        builder.<BatchUpgradeRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchUpgradeRequestBody.class),
+            f -> f.withMarshaller(BatchUpgradeInstancesRequest::getBody, BatchUpgradeInstancesRequest::setBody));
 
         // response
 

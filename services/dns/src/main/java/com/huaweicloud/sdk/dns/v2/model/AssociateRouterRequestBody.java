@@ -7,23 +7,23 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * AssociateRouterRequestBody
+ * **参数解释：** 关联Router请求，包含待关联的VPC（Router）信息。 **约束限制：** 不涉及。
  */
 public class AssociateRouterRequestBody {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "router")
 
-    private Router router;
+    private RouterReq router;
 
-    public AssociateRouterRequestBody withRouter(Router router) {
+    public AssociateRouterRequestBody withRouter(RouterReq router) {
         this.router = router;
         return this;
     }
 
-    public AssociateRouterRequestBody withRouter(Consumer<Router> routerSetter) {
+    public AssociateRouterRequestBody withRouter(Consumer<RouterReq> routerSetter) {
         if (this.router == null) {
-            this.router = new Router();
+            this.router = new RouterReq();
             routerSetter.accept(this.router);
         }
 
@@ -34,11 +34,11 @@ public class AssociateRouterRequestBody {
      * Get router
      * @return router
      */
-    public Router getRouter() {
+    public RouterReq getRouter() {
         return router;
     }
 
-    public void setRouter(Router router) {
+    public void setRouter(RouterReq router) {
         this.router = router;
     }
 

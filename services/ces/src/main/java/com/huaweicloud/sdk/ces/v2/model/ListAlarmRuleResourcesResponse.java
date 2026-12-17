@@ -63,7 +63,7 @@ public class ListAlarmRuleResourcesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 资源总数。 **取值范围**： [0,2147483647] 
+     * **参数解释**： 资源总数。 **取值范围**： 整数，0到2147483647。 
      * minimum: 0
      * maximum: 2147483647
      * @return count

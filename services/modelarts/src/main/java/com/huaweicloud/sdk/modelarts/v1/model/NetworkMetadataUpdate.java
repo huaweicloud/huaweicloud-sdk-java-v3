@@ -16,6 +16,11 @@ public class NetworkMetadataUpdate {
 
     private NetworkMetadataAnnotations annotations;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "labels")
+
+    private NetworkUpdateLabels labels;
+
     public NetworkMetadataUpdate withAnnotations(NetworkMetadataAnnotations annotations) {
         this.annotations = annotations;
         return this;
@@ -42,6 +47,32 @@ public class NetworkMetadataUpdate {
         this.annotations = annotations;
     }
 
+    public NetworkMetadataUpdate withLabels(NetworkUpdateLabels labels) {
+        this.labels = labels;
+        return this;
+    }
+
+    public NetworkMetadataUpdate withLabels(Consumer<NetworkUpdateLabels> labelsSetter) {
+        if (this.labels == null) {
+            this.labels = new NetworkUpdateLabels();
+            labelsSetter.accept(this.labels);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get labels
+     * @return labels
+     */
+    public NetworkUpdateLabels getLabels() {
+        return labels;
+    }
+
+    public void setLabels(NetworkUpdateLabels labels) {
+        this.labels = labels;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -51,12 +82,12 @@ public class NetworkMetadataUpdate {
             return false;
         }
         NetworkMetadataUpdate that = (NetworkMetadataUpdate) obj;
-        return Objects.equals(this.annotations, that.annotations);
+        return Objects.equals(this.annotations, that.annotations) && Objects.equals(this.labels, that.labels);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(annotations);
+        return Objects.hash(annotations, labels);
     }
 
     @Override
@@ -64,6 +95,7 @@ public class NetworkMetadataUpdate {
         StringBuilder sb = new StringBuilder();
         sb.append("class NetworkMetadataUpdate {\n");
         sb.append("    annotations: ").append(toIndentedString(annotations)).append("\n");
+        sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
         sb.append("}");
         return sb.toString();
     }

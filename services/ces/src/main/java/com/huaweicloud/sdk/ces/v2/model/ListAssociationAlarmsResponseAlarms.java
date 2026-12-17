@@ -31,7 +31,7 @@ public class ListAssociationAlarmsResponseAlarms {
     }
 
     /**
-     * **参数解释**： 告警模板的ID。  **取值范围**：    以al开头，后跟22位由字母或数字组成的字符串。长度为24个字符。 
+     * **参数解释**： 告警规则ID。  **取值范围**：    以al开头，后跟22位由字母或数字组成的字符串。长度为24个字符。 
      * @return alarmId
      */
     public String getAlarmId() {
@@ -48,7 +48,7 @@ public class ListAssociationAlarmsResponseAlarms {
     }
 
     /**
-     * **参数解释**： 告警规则名称。     **取值范围**： 只能为字母、数字、汉字、-或_，长度为[1,128]个字符 
+     * **参数解释**： 告警规则名称。     **取值范围**： 只能为字母、数字、汉字、-或_，长度为1到128个字符。 
      * @return name
      */
     public String getName() {
@@ -65,7 +65,7 @@ public class ListAssociationAlarmsResponseAlarms {
     }
 
     /**
-     * **参数解释**： 告警规则描述。     **取值范围**： 长度为[0,256]个字符。 
+     * **参数解释**： 告警规则描述。     **取值范围**： 长度为0到256个字符。 
      * @return description
      */
     public String getDescription() {

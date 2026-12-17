@@ -331,7 +331,7 @@ public class Trigger {
     }
 
     /**
-     * 触发器类型，cce、cci
+     * 触发器类型，cce、cci、cce-autopilot
      * @return triggerMode
      */
     public String getTriggerMode() {

@@ -31,7 +31,7 @@ public class ApiKeyResponseV2 {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_time")
 
-    private String createTime;
+    private Long createTime;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "scope")
@@ -109,7 +109,7 @@ public class ApiKeyResponseV2 {
         this.description = description;
     }
 
-    public ApiKeyResponseV2 withCreateTime(String createTime) {
+    public ApiKeyResponseV2 withCreateTime(Long createTime) {
         this.createTime = createTime;
         return this;
     }
@@ -118,11 +118,11 @@ public class ApiKeyResponseV2 {
      * **参数解释：** api-key的创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
      * @return createTime
      */
-    public String getCreateTime() {
+    public Long getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(String createTime) {
+    public void setCreateTime(Long createTime) {
         this.createTime = createTime;
     }
 

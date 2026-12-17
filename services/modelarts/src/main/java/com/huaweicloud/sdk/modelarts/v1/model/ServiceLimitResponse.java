@@ -87,7 +87,7 @@ public class ServiceLimitResponse {
     }
 
     /**
-     * **参数解释：** 超时时间。 **取值范围：** 1到7200秒。
+     * **参数解释：** 超时时间。 **取值范围：** 1到1200秒。
      * @return requestTimeout
      */
     public Integer getRequestTimeout() {

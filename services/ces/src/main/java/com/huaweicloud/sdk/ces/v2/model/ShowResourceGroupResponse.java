@@ -46,7 +46,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     private String enterpriseProjectId;
 
     /**
-     * **参数解释** 资源添加/匹配方式。 **取值范围** 枚举值。 - EPS: 匹配企业项目 - TAG: 匹配标签 - NAME: 匹配实例名称 - COMB: 组合匹配 - Manual: 手动添加 
+     * **参数解释**： 资源添加/匹配方式。 **取值范围**： - EPS：匹配企业项目 - TAG：匹配标签 - NAME：匹配实例名称 - COMB：组合匹配 - Manual：手动添加 
      */
     public static final class TypeEnum {
 
@@ -146,17 +146,17 @@ public class ShowResourceGroupResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<ResourceGroupTagRelation> tags = null;
+    private List<ResourceGroupTagRelationResp> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "instances")
 
-    private List<Instance> instances = null;
+    private List<InstanceResp> instances = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "comb_relation")
 
-    private CombRelation combRelation;
+    private CombRelationResp combRelation;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "related_ep_ids")
@@ -169,7 +169,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     private List<EnterpriseProjectIdAndTags> enterpriseProjectIdAndTags = null;
 
     /**
-     * **参数解释** 指标告警状态。 **取值范围** 枚举值。 - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源分组关联的指标类型告警规则的告警状态。 **取值范围**： - health: 表示资源分组关联的指标类型告警规则未触发告警。 - unhealthy: 表示资源分组关联的指标类型告警规则已触发告警。 - no_alarm_rule: 表示资源分组未关联指标类型告警规则。 
      */
     public static final class StatusEnum {
 
@@ -250,7 +250,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     private StatusEnum status;
 
     /**
-     * **参数解释** 事件告警状态。 **取值范围** 枚举值。 - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源分组关联的事件类型告警规则的告警状态。 **取值范围**： - health: 表示资源分组关联的事件类型告警规则未触发告警。 - unhealthy: 表示资源分组关联的事件类型告警规则已触发告警。 - no_alarm_rule: 表示资源分组未关联事件类型告警规则。 
      */
     public static final class EventStatusEnum {
 
@@ -336,7 +336,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     private GetResourceGroupRespResourceStatistics resourceStatistics;
 
     /**
-     * **参数解释** 资源等级。 **取值范围** 枚举值。 - product: 云产品 - dimension: 子维度 
+     * **参数解释**： 资源等级。 **取值范围**： - product: 云产品 - dimension: 子维度 
      */
     public static final class ResourceLevelEnum {
 
@@ -431,7 +431,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 资源分组的名称。 **取值范围** 只能为字母、数字、汉字、-或_，长度为[1,128]个字符。 
+     * **参数解释**： 资源分组的名称。 **取值范围**： 只能为字母、数字、汉字、-或_，长度为1到128个字符。 
      * @return groupName
      */
     public String getGroupName() {
@@ -448,7 +448,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 资源分组ID。 **取值范围**： 以rg开头，后跟22位由字母或数字组成的字符串。长度为[2,24]个字符。 
+     * **参数解释**： 资源分组ID。 **取值范围**： 以rg开头，后跟22位由字母或数字组成的字符串。长度为2到24个字符。 
      * @return groupId
      */
     public String getGroupId() {
@@ -465,7 +465,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 资源分组的创建时间 **取值范围**： 不涉及。 
+     * **参数解释**： 资源分组的创建时间。 **取值范围**： 不涉及。 
      * @return createTime
      */
     public OffsetDateTime getCreateTime() {
@@ -499,7 +499,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 资源分组归属企业项目ID。 **取值范围** 由数字、字母和-组成，或者为0（默认企业项目ID）。 
+     * **参数解释**： 资源分组归属企业项目ID。 **取值范围**： 由数字、字母和-组成，或者为0（默认企业项目ID）。 
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -516,7 +516,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 资源添加/匹配方式。 **取值范围** 枚举值。 - EPS: 匹配企业项目 - TAG: 匹配标签 - NAME: 匹配实例名称 - COMB: 组合匹配 - Manual: 手动添加 
+     * **参数解释**： 资源添加/匹配方式。 **取值范围**： - EPS：匹配企业项目 - TAG：匹配标签 - NAME：匹配实例名称 - COMB：组合匹配 - Manual：手动添加 
      * @return type
      */
     public TypeEnum getType() {
@@ -549,7 +549,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 该资源分组内包含的资源来源的企业项目ID，type为EPS时必传
+     * **参数解释**： 该资源分组内包含的资源来源的企业项目ID，type为EPS时必传 
      * @return associationEpIds
      */
     public List<String> getAssociationEpIds() {
@@ -560,12 +560,12 @@ public class ShowResourceGroupResponse extends SdkResponse {
         this.associationEpIds = associationEpIds;
     }
 
-    public ShowResourceGroupResponse withTags(List<ResourceGroupTagRelation> tags) {
+    public ShowResourceGroupResponse withTags(List<ResourceGroupTagRelationResp> tags) {
         this.tags = tags;
         return this;
     }
 
-    public ShowResourceGroupResponse addTagsItem(ResourceGroupTagRelation tagsItem) {
+    public ShowResourceGroupResponse addTagsItem(ResourceGroupTagRelationResp tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -573,7 +573,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
         return this;
     }
 
-    public ShowResourceGroupResponse withTags(Consumer<List<ResourceGroupTagRelation>> tagsSetter) {
+    public ShowResourceGroupResponse withTags(Consumer<List<ResourceGroupTagRelationResp>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -582,23 +582,23 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 当资源匹配规则为匹配标签时,所指定的标签规则
+     * **参数解释**： 当资源匹配规则为匹配标签时，所指定的标签规则 
      * @return tags
      */
-    public List<ResourceGroupTagRelation> getTags() {
+    public List<ResourceGroupTagRelationResp> getTags() {
         return tags;
     }
 
-    public void setTags(List<ResourceGroupTagRelation> tags) {
+    public void setTags(List<ResourceGroupTagRelationResp> tags) {
         this.tags = tags;
     }
 
-    public ShowResourceGroupResponse withInstances(List<Instance> instances) {
+    public ShowResourceGroupResponse withInstances(List<InstanceResp> instances) {
         this.instances = instances;
         return this;
     }
 
-    public ShowResourceGroupResponse addInstancesItem(Instance instancesItem) {
+    public ShowResourceGroupResponse addInstancesItem(InstanceResp instancesItem) {
         if (this.instances == null) {
             this.instances = new ArrayList<>();
         }
@@ -606,7 +606,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
         return this;
     }
 
-    public ShowResourceGroupResponse withInstances(Consumer<List<Instance>> instancesSetter) {
+    public ShowResourceGroupResponse withInstances(Consumer<List<InstanceResp>> instancesSetter) {
         if (this.instances == null) {
             this.instances = new ArrayList<>();
         }
@@ -615,25 +615,25 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 实例名称匹配参数
+     * **参数解释**： 实例名称匹配参数。 
      * @return instances
      */
-    public List<Instance> getInstances() {
+    public List<InstanceResp> getInstances() {
         return instances;
     }
 
-    public void setInstances(List<Instance> instances) {
+    public void setInstances(List<InstanceResp> instances) {
         this.instances = instances;
     }
 
-    public ShowResourceGroupResponse withCombRelation(CombRelation combRelation) {
+    public ShowResourceGroupResponse withCombRelation(CombRelationResp combRelation) {
         this.combRelation = combRelation;
         return this;
     }
 
-    public ShowResourceGroupResponse withCombRelation(Consumer<CombRelation> combRelationSetter) {
+    public ShowResourceGroupResponse withCombRelation(Consumer<CombRelationResp> combRelationSetter) {
         if (this.combRelation == null) {
-            this.combRelation = new CombRelation();
+            this.combRelation = new CombRelationResp();
             combRelationSetter.accept(this.combRelation);
         }
 
@@ -644,11 +644,11 @@ public class ShowResourceGroupResponse extends SdkResponse {
      * Get combRelation
      * @return combRelation
      */
-    public CombRelation getCombRelation() {
+    public CombRelationResp getCombRelation() {
         return combRelation;
     }
 
-    public void setCombRelation(CombRelation combRelation) {
+    public void setCombRelation(CombRelationResp combRelation) {
         this.combRelation = combRelation;
     }
 
@@ -674,7 +674,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 当资源匹配规则为匹配企业项目时，指定的企业项目列表
+     * **参数解释**： 当资源匹配规则为匹配企业项目时，指定的企业项目列表。 
      * @return relatedEpIds
      */
     public List<String> getRelatedEpIds() {
@@ -710,7 +710,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 匹配企业项目或匹配标签参数
+     * **参数解释**： 匹配企业项目或匹配标签参数。 
      * @return enterpriseProjectIdAndTags
      */
     public List<EnterpriseProjectIdAndTags> getEnterpriseProjectIdAndTags() {
@@ -727,7 +727,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 指标告警状态。 **取值范围** 枚举值。 - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源分组关联的指标类型告警规则的告警状态。 **取值范围**： - health: 表示资源分组关联的指标类型告警规则未触发告警。 - unhealthy: 表示资源分组关联的指标类型告警规则已触发告警。 - no_alarm_rule: 表示资源分组未关联指标类型告警规则。 
      * @return status
      */
     public StatusEnum getStatus() {
@@ -744,7 +744,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 事件告警状态。 **取值范围** 枚举值。 - health: 表示无告警 - unhealthy: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源分组关联的事件类型告警规则的告警状态。 **取值范围**： - health: 表示资源分组关联的事件类型告警规则未触发告警。 - unhealthy: 表示资源分组关联的事件类型告警规则已触发告警。 - no_alarm_rule: 表示资源分组未关联事件类型告警规则。 
      * @return eventStatus
      */
     public EventStatusEnum getEventStatus() {
@@ -788,7 +788,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 资源等级。 **取值范围** 枚举值。 - product: 云产品 - dimension: 子维度 
+     * **参数解释**： 资源等级。 **取值范围**： - product: 云产品 - dimension: 子维度 
      * @return resourceLevel
      */
     public ResourceLevelEnum getResourceLevel() {
@@ -805,7 +805,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释** 创建资源层级为云产品时的云产品名称，一般由\"服务命名空间,服务首层维度名称\"组成，如\"SYS.ECS,instance_id\"。多个云产品则用“;”隔开，如\"SERVICE.BMS,instance_id;SYS.ECS,instance_id\"。 **取值范围** 长度[0,10240]个字符 
+     * **参数解释**： 创建资源层级为云产品时的云产品名称，一般由“服务命名空间,服务首层维度名称”组成，如“SYS.ECS,instance_id”。多个云产品则用“;”隔开，如“SERVICE.BMS,instance_id;SYS.ECS,instance_id”。 **取值范围**： 长度0到10240个字符。 
      * @return productNames
      */
     public String getProductNames() {
@@ -839,7 +839,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 每个企业项目关联的资源状态
+     * **参数解释**： 每个企业项目关联的资源状态。 
      * @return epResourceStatistics
      */
     public List<EpResourceStatistics> getEpResourceStatistics() {
@@ -875,7 +875,7 @@ public class ShowResourceGroupResponse extends SdkResponse {
     }
 
     /**
-     * 关联的告警模板列表
+     * **参数解释**： 关联的告警模板列表。 
      * @return associationAlarmTemplates
      */
     public List<AssociationAlarmTemplate> getAssociationAlarmTemplates() {

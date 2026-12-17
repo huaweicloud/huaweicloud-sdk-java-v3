@@ -184,7 +184,7 @@ public class BatchCreateInvocationInfo {
     }
 
     /**
-     * **参数解释**: 错误信息 **取值范围**: 数组长度范围为[1,128] 
+     * **参数解释**: 错误信息，例如：\"Plugin is installed, no need to execute install operation.\" **取值范围**: 字符串长度范围为[1,128] 
      * @return errorMsg
      */
     public String getErrorMsg() {

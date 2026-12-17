@@ -16,6 +16,11 @@ public class NodePoolStatus {
 
     private NodePoolStatusResources resources;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "nodeFragmentation")
+
+    private NodeFragmentation nodeFragmentation;
+
     public NodePoolStatus withResources(NodePoolStatusResources resources) {
         this.resources = resources;
         return this;
@@ -42,6 +47,32 @@ public class NodePoolStatus {
         this.resources = resources;
     }
 
+    public NodePoolStatus withNodeFragmentation(NodeFragmentation nodeFragmentation) {
+        this.nodeFragmentation = nodeFragmentation;
+        return this;
+    }
+
+    public NodePoolStatus withNodeFragmentation(Consumer<NodeFragmentation> nodeFragmentationSetter) {
+        if (this.nodeFragmentation == null) {
+            this.nodeFragmentation = new NodeFragmentation();
+            nodeFragmentationSetter.accept(this.nodeFragmentation);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get nodeFragmentation
+     * @return nodeFragmentation
+     */
+    public NodeFragmentation getNodeFragmentation() {
+        return nodeFragmentation;
+    }
+
+    public void setNodeFragmentation(NodeFragmentation nodeFragmentation) {
+        this.nodeFragmentation = nodeFragmentation;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -51,12 +82,13 @@ public class NodePoolStatus {
             return false;
         }
         NodePoolStatus that = (NodePoolStatus) obj;
-        return Objects.equals(this.resources, that.resources);
+        return Objects.equals(this.resources, that.resources)
+            && Objects.equals(this.nodeFragmentation, that.nodeFragmentation);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(resources);
+        return Objects.hash(resources, nodeFragmentation);
     }
 
     @Override
@@ -64,6 +96,7 @@ public class NodePoolStatus {
         StringBuilder sb = new StringBuilder();
         sb.append("class NodePoolStatus {\n");
         sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
+        sb.append("    nodeFragmentation: ").append(toIndentedString(nodeFragmentation)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -245,7 +245,7 @@ public class DeleteRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 域名解析后的值。 **取值范围：** 不涉及。
+     * **参数解释：** 域名解析后的值。 该字段为字符串数组，每个元素为一条解析记录值。
      * @return records
      */
     public List<String> getRecords() {
@@ -262,7 +262,7 @@ public class DeleteRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记录集的创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 记录集的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -279,7 +279,7 @@ public class DeleteRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 记录集的最近一次修改时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+     * **参数解释：** 记录集的最近一次修改时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {
@@ -313,7 +313,7 @@ public class DeleteRecordSetsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释：** 标识是否由系统默认生成，系统默认生成的记录集不能删除。 **取值范围：** 不涉及。
+     * **参数解释：** 标识是否由系统默认生成，系统默认生成的记录集不能删除。 **取值范围：** - true：由系统默认生成，不能删除。 - false：非系统默认生成，可以删除。
      * @return _default
      */
     public Boolean getDefault() {

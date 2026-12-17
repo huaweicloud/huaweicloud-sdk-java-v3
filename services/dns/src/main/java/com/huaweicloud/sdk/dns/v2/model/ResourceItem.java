@@ -39,7 +39,7 @@ public class ResourceItem {
     }
 
     /**
-     * 资源ID
+     * **参数解释：** 资源ID。 **取值范围：** 不涉及。
      * @return resourceId
      */
     public String getResourceId() {
@@ -56,7 +56,7 @@ public class ResourceItem {
     }
 
     /**
-     * 资源详情。资源对象，用于扩展，默认为空。
+     * **参数解释：** 资源详情。资源对象，用于扩展，默认为空。
      * @return resourceDetail
      */
     public Object getResourceDetail() {
@@ -89,7 +89,7 @@ public class ResourceItem {
     }
 
     /**
-     * 标签列表，没有标签默认为空数组。
+     * **参数解释：** 标签列表。没有标签默认为空数组。 该字段为数组，每个元素包含标签键和标签值。
      * @return tags
      */
     public List<Tag> getTags() {
@@ -106,7 +106,7 @@ public class ResourceItem {
     }
 
     /**
-     * 资源名称，没有默认为空字符串
+     * **参数解释：** 资源名称。没有默认为空字符串。 **取值范围：** 不涉及。
      * @return resourceName
      */
     public String getResourceName() {

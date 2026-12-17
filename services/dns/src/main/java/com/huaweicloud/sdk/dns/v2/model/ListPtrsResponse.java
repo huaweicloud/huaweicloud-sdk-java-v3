@@ -51,7 +51,7 @@ public class ListPtrsResponse extends SdkResponse {
     }
 
     /**
-     * 反向解析列表。
+     * **参数解释：** 反向解析列表。 该字段为数组，每个元素包含弹性公网IP的ID、反向解析记录域名及状态等。
      * @return floatingips
      */
     public List<FloatingIpsPtr> getFloatingips() {

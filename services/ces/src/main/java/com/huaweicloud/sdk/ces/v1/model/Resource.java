@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释**： 资源信息
+ * **参数解释**： 资源信息。
  */
 public class Resource {
 
@@ -34,7 +34,7 @@ public class Resource {
     private List<DimensionResp> dimensions = null;
 
     /**
-     * **参数解释** 资源健康状态 **取值范围** - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源健康状态。 **取值范围**： - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
      */
     public static final class StatusEnum {
 
@@ -170,7 +170,7 @@ public class Resource {
     }
 
     /**
-     * **参数解释** 指标维度信息
+     * **参数解释**： 指标维度信息
      * @return dimensions
      */
     public List<DimensionResp> getDimensions() {
@@ -187,7 +187,7 @@ public class Resource {
     }
 
     /**
-     * **参数解释** 资源健康状态 **取值范围** - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
+     * **参数解释**： 资源健康状态。 **取值范围**： - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则 
      * @return status
      */
     public StatusEnum getStatus() {

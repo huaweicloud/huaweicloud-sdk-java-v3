@@ -65,6 +65,11 @@ public class PoolAnnotationsCreation {
 
     private String osModelartsPoolSchedulerQueueStrategyConfig;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os.modelarts/fee.install.mode")
+
+    private String osModelartsFeeInstallMode;
+
     public PoolAnnotationsCreation withOsModelartsDescription(String osModelartsDescription) {
         this.osModelartsDescription = osModelartsDescription;
         return this;
@@ -254,6 +259,23 @@ public class PoolAnnotationsCreation {
         this.osModelartsPoolSchedulerQueueStrategyConfig = osModelartsPoolSchedulerQueueStrategyConfig;
     }
 
+    public PoolAnnotationsCreation withOsModelartsFeeInstallMode(String osModelartsFeeInstallMode) {
+        this.osModelartsFeeInstallMode = osModelartsFeeInstallMode;
+        return this;
+    }
+
+    /**
+     * **参数解释**：包周期资源池购买策略。 **约束限制**：包周期包多年，当前只支持零预付。 **取值范围**：ZERO_PAY **默认取值**：不涉及。
+     * @return osModelartsFeeInstallMode
+     */
+    public String getOsModelartsFeeInstallMode() {
+        return osModelartsFeeInstallMode;
+    }
+
+    public void setOsModelartsFeeInstallMode(String osModelartsFeeInstallMode) {
+        this.osModelartsFeeInstallMode = osModelartsFeeInstallMode;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -274,7 +296,8 @@ public class PoolAnnotationsCreation {
             && Objects.equals(this.osModelartsOrderId, that.osModelartsOrderId)
             && Objects.equals(this.osModelartsPoolSchedulerQueueStrategy, that.osModelartsPoolSchedulerQueueStrategy)
             && Objects.equals(this.osModelartsPoolSchedulerQueueStrategyConfig,
-                that.osModelartsPoolSchedulerQueueStrategyConfig);
+                that.osModelartsPoolSchedulerQueueStrategyConfig)
+            && Objects.equals(this.osModelartsFeeInstallMode, that.osModelartsFeeInstallMode);
     }
 
     @Override
@@ -289,7 +312,8 @@ public class PoolAnnotationsCreation {
             osModelartsServiceConsoleUrl,
             osModelartsOrderId,
             osModelartsPoolSchedulerQueueStrategy,
-            osModelartsPoolSchedulerQueueStrategyConfig);
+            osModelartsPoolSchedulerQueueStrategyConfig,
+            osModelartsFeeInstallMode);
     }
 
     @Override
@@ -313,6 +337,7 @@ public class PoolAnnotationsCreation {
         sb.append("    osModelartsPoolSchedulerQueueStrategyConfig: ")
             .append(toIndentedString(osModelartsPoolSchedulerQueueStrategyConfig))
             .append("\n");
+        sb.append("    osModelartsFeeInstallMode: ").append(toIndentedString(osModelartsFeeInstallMode)).append("\n");
         sb.append("}");
         return sb.toString();
     }

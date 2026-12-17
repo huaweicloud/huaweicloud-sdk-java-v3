@@ -26,7 +26,7 @@ public class DeleteRecordSetRequest {
     }
 
     /**
-     * **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return zoneId
      */
     public String getZoneId() {
@@ -43,7 +43,7 @@ public class DeleteRecordSetRequest {
     }
 
     /**
-     * **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ListRecordSetsByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return recordsetId
      */
     public String getRecordsetId() {

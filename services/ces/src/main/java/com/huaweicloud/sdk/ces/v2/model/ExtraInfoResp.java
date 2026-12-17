@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * **参数解释** 指标信息 
+ * **参数解释**： 指标信息。 
  */
 public class ExtraInfoResp {
 
@@ -36,7 +36,7 @@ public class ExtraInfoResp {
     }
 
     /**
-     * **参数解释** 指标名称 **取值范围** 长度为[1,4096]个字符 
+     * **参数解释**： 指标名称。 **取值范围**： 长度为1到4096个字符。 
      * @return originMetricName
      */
     public String getOriginMetricName() {
@@ -53,7 +53,7 @@ public class ExtraInfoResp {
     }
 
     /**
-     * **参数解释** 指标名称前缀 **取值范围** 长度为[1,4096]个字符 
+     * **参数解释**： 指标名称前缀。 **取值范围**： 长度为1到4096个字符。 
      * @return metricPrefix
      */
     public String getMetricPrefix() {
@@ -70,7 +70,7 @@ public class ExtraInfoResp {
     }
 
     /**
-     * **参数解释** 指标类型 **取值范围** 长度为[1,32]个字符 
+     * **参数解释**： 指标类型。 **取值范围**： 长度为1到32个字符。 
      * @return metricType
      */
     public String getMetricType() {
@@ -87,7 +87,7 @@ public class ExtraInfoResp {
     }
 
     /**
-     * **参数解释** 自定义进程名称 **取值范围** 长度为[1,250]个字符 
+     * **参数解释**： 自定义进程名称。 **取值范围**： 长度为1到250个字符。 
      * @return customProcName
      */
     public String getCustomProcName() {

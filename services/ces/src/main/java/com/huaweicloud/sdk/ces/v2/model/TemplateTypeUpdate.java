@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * **参数解释**： 自定义告警模板类型 **约束限制**： 不涉及。 **取值范围**： 0：指标；2： 事件。 **默认取值**： 0 
+ * **参数解释**： 自定义告警模板类型 **约束限制**： 不涉及。 **取值范围**： - 0：指标 - 2： 事件 **默认取值**： 0 
  */
 public class TemplateTypeUpdate {
 

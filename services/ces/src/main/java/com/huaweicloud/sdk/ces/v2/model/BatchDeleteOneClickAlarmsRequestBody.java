@@ -62,7 +62,7 @@ public class BatchDeleteOneClickAlarmsRequestBody {
     }
 
     /**
-     * **参数解释**： 操作类型。 **约束限制**： 不涉及。 **取值范围**： 枚举值。取值为disable - disable: 关闭一键告警 **默认取值**： 不涉及。 
+     * **参数解释**： 操作类型。 **约束限制**： 不涉及。 **取值范围**： - disable：关闭一键告警 **默认取值**： 不涉及。 
      * @return actionType
      */
     public String getActionType() {

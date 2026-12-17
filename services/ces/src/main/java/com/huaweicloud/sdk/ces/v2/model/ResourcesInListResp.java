@@ -51,7 +51,7 @@ public class ResourcesInListResp {
     }
 
     /**
-     * **参数解释**： 资源分组名称，监控范围为资源分组时，存在该值。 **取值范围**： 长度为[1,128]个字符。 
+     * **参数解释**： 资源分组名称，监控范围为资源分组时，存在该值。 **取值范围**： 长度为1到128个字符。 
      * @return resourceGroupName
      */
     public String getResourceGroupName() {
@@ -84,7 +84,7 @@ public class ResourcesInListResp {
     }
 
     /**
-     * **参数解释**： 维度信息。 
+     * **参数解释**： 维度信息列表。 
      * @return dimensions
      */
     public List<MetricDimensionResp> getDimensions() {

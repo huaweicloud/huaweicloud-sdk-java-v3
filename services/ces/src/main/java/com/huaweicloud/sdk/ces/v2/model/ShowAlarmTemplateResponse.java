@@ -31,6 +31,11 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
     private TemplateType templateType;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "template_level")
+
+    private TemplateLevel templateLevel;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_time")
 
     private OffsetDateTime createTime;
@@ -51,7 +56,7 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警模板的ID。     **约束限制**： 不涉及。 **取值范围**： 以at开头，后跟字母、数字，长度为[2,64]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为2到64个字符。 
      * @return templateId
      */
     public String getTemplateId() {
@@ -68,7 +73,7 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警模板的名称。 **约束限制**： 不涉及。 **取值范围**： 以字母或汉字开头，可包含字母、数字、汉字、_、-，长度为[1,128]个字符。           **默认取值**： 不涉及。 
+     * **参数解释**： 告警模板的名称。 **取值范围**： 可包含字母、数字、汉字、_、-、(、)、.、空格，长度为1到128个字符。 
      * @return templateName
      */
     public String getTemplateName() {
@@ -96,13 +101,30 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
         this.templateType = templateType;
     }
 
+    public ShowAlarmTemplateResponse withTemplateLevel(TemplateLevel templateLevel) {
+        this.templateLevel = templateLevel;
+        return this;
+    }
+
+    /**
+     * Get templateLevel
+     * @return templateLevel
+     */
+    public TemplateLevel getTemplateLevel() {
+        return templateLevel;
+    }
+
+    public void setTemplateLevel(TemplateLevel templateLevel) {
+        this.templateLevel = templateLevel;
+    }
+
     public ShowAlarmTemplateResponse withCreateTime(OffsetDateTime createTime) {
         this.createTime = createTime;
         return this;
     }
 
     /**
-     * **参数解释**： 告警模板的创建时间 **取值范围**： 不涉及。 
+     * **参数解释**： 告警模板的创建时间 2006-01-02T15:04:05.000Z **取值范围**： 不涉及。 
      * @return createTime
      */
     public OffsetDateTime getCreateTime() {
@@ -119,7 +141,7 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警模板的描述     **约束限制**： 不涉及。 **取值范围**： 长度范围[0,256]。          **默认取值**： 空字符串。 
+     * **参数解释**： 告警模板的描述。 **取值范围**： 长度范围0到256。 
      * @return templateDescription
      */
     public String getTemplateDescription() {
@@ -173,14 +195,17 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
         }
         ShowAlarmTemplateResponse that = (ShowAlarmTemplateResponse) obj;
         return Objects.equals(this.templateId, that.templateId) && Objects.equals(this.templateName, that.templateName)
-            && Objects.equals(this.templateType, that.templateType) && Objects.equals(this.createTime, that.createTime)
+            && Objects.equals(this.templateType, that.templateType)
+            && Objects.equals(this.templateLevel, that.templateLevel)
+            && Objects.equals(this.createTime, that.createTime)
             && Objects.equals(this.templateDescription, that.templateDescription)
             && Objects.equals(this.policies, that.policies);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(templateId, templateName, templateType, createTime, templateDescription, policies);
+        return Objects
+            .hash(templateId, templateName, templateType, templateLevel, createTime, templateDescription, policies);
     }
 
     @Override
@@ -190,6 +215,7 @@ public class ShowAlarmTemplateResponse extends SdkResponse {
         sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
         sb.append("    templateName: ").append(toIndentedString(templateName)).append("\n");
         sb.append("    templateType: ").append(toIndentedString(templateType)).append("\n");
+        sb.append("    templateLevel: ").append(toIndentedString(templateLevel)).append("\n");
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
         sb.append("    templateDescription: ").append(toIndentedString(templateDescription)).append("\n");
         sb.append("    policies: ").append(toIndentedString(policies)).append("\n");

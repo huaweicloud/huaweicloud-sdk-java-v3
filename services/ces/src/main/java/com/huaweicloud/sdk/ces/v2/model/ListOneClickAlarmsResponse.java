@@ -42,7 +42,7 @@ public class ListOneClickAlarmsResponse extends SdkResponse {
     }
 
     /**
-     * 一键告警列表
+     * **参数解释**： 一键告警列表。 **约束限制**： 一键告警对象数量为1到1000。 
      * @return oneClickAlarms
      */
     public List<ListOneClickAlarmsRespOneClickAlarms> getOneClickAlarms() {

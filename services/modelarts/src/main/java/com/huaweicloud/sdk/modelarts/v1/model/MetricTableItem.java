@@ -31,6 +31,16 @@ public class MetricTableItem {
 
     private WorkloadInfo workload;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "remainingAvailable")
+
+    private RemainingAvailable remainingAvailable;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "parentRemainingAvailable")
+
+    private ParentRemainingAvailable parentRemainingAvailable;
+
     public MetricTableItem withAllocated(Allocated allocated) {
         this.allocated = allocated;
         return this;
@@ -135,6 +145,59 @@ public class MetricTableItem {
         this.workload = workload;
     }
 
+    public MetricTableItem withRemainingAvailable(RemainingAvailable remainingAvailable) {
+        this.remainingAvailable = remainingAvailable;
+        return this;
+    }
+
+    public MetricTableItem withRemainingAvailable(Consumer<RemainingAvailable> remainingAvailableSetter) {
+        if (this.remainingAvailable == null) {
+            this.remainingAvailable = new RemainingAvailable();
+            remainingAvailableSetter.accept(this.remainingAvailable);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get remainingAvailable
+     * @return remainingAvailable
+     */
+    public RemainingAvailable getRemainingAvailable() {
+        return remainingAvailable;
+    }
+
+    public void setRemainingAvailable(RemainingAvailable remainingAvailable) {
+        this.remainingAvailable = remainingAvailable;
+    }
+
+    public MetricTableItem withParentRemainingAvailable(ParentRemainingAvailable parentRemainingAvailable) {
+        this.parentRemainingAvailable = parentRemainingAvailable;
+        return this;
+    }
+
+    public MetricTableItem withParentRemainingAvailable(
+        Consumer<ParentRemainingAvailable> parentRemainingAvailableSetter) {
+        if (this.parentRemainingAvailable == null) {
+            this.parentRemainingAvailable = new ParentRemainingAvailable();
+            parentRemainingAvailableSetter.accept(this.parentRemainingAvailable);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get parentRemainingAvailable
+     * @return parentRemainingAvailable
+     */
+    public ParentRemainingAvailable getParentRemainingAvailable() {
+        return parentRemainingAvailable;
+    }
+
+    public void setParentRemainingAvailable(ParentRemainingAvailable parentRemainingAvailable) {
+        this.parentRemainingAvailable = parentRemainingAvailable;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -145,12 +208,14 @@ public class MetricTableItem {
         }
         MetricTableItem that = (MetricTableItem) obj;
         return Objects.equals(this.allocated, that.allocated) && Objects.equals(this.capacity, that.capacity)
-            && Objects.equals(this.available, that.available) && Objects.equals(this.workload, that.workload);
+            && Objects.equals(this.available, that.available) && Objects.equals(this.workload, that.workload)
+            && Objects.equals(this.remainingAvailable, that.remainingAvailable)
+            && Objects.equals(this.parentRemainingAvailable, that.parentRemainingAvailable);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(allocated, capacity, available, workload);
+        return Objects.hash(allocated, capacity, available, workload, remainingAvailable, parentRemainingAvailable);
     }
 
     @Override
@@ -161,6 +226,8 @@ public class MetricTableItem {
         sb.append("    capacity: ").append(toIndentedString(capacity)).append("\n");
         sb.append("    available: ").append(toIndentedString(available)).append("\n");
         sb.append("    workload: ").append(toIndentedString(workload)).append("\n");
+        sb.append("    remainingAvailable: ").append(toIndentedString(remainingAvailable)).append("\n");
+        sb.append("    parentRemainingAvailable: ").append(toIndentedString(parentRemainingAvailable)).append("\n");
         sb.append("}");
         return sb.toString();
     }

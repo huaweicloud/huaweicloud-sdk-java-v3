@@ -18,6 +18,11 @@ public class NetworkConnection {
 
     private List<PeerConnectionItem> peerConnectionList = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "sfsTurboConnectionList")
+
+    private List<SfsTurboConnectionItem> sfsTurboConnectionList = null;
+
     public NetworkConnection withPeerConnectionList(List<PeerConnectionItem> peerConnectionList) {
         this.peerConnectionList = peerConnectionList;
         return this;
@@ -51,6 +56,40 @@ public class NetworkConnection {
         this.peerConnectionList = peerConnectionList;
     }
 
+    public NetworkConnection withSfsTurboConnectionList(List<SfsTurboConnectionItem> sfsTurboConnectionList) {
+        this.sfsTurboConnectionList = sfsTurboConnectionList;
+        return this;
+    }
+
+    public NetworkConnection addSfsTurboConnectionListItem(SfsTurboConnectionItem sfsTurboConnectionListItem) {
+        if (this.sfsTurboConnectionList == null) {
+            this.sfsTurboConnectionList = new ArrayList<>();
+        }
+        this.sfsTurboConnectionList.add(sfsTurboConnectionListItem);
+        return this;
+    }
+
+    public NetworkConnection withSfsTurboConnectionList(
+        Consumer<List<SfsTurboConnectionItem>> sfsTurboConnectionListSetter) {
+        if (this.sfsTurboConnectionList == null) {
+            this.sfsTurboConnectionList = new ArrayList<>();
+        }
+        sfsTurboConnectionListSetter.accept(this.sfsTurboConnectionList);
+        return this;
+    }
+
+    /**
+     * **参数解释**：挂载网卡方式打通sfsturbo列表。
+     * @return sfsTurboConnectionList
+     */
+    public List<SfsTurboConnectionItem> getSfsTurboConnectionList() {
+        return sfsTurboConnectionList;
+    }
+
+    public void setSfsTurboConnectionList(List<SfsTurboConnectionItem> sfsTurboConnectionList) {
+        this.sfsTurboConnectionList = sfsTurboConnectionList;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -60,12 +99,13 @@ public class NetworkConnection {
             return false;
         }
         NetworkConnection that = (NetworkConnection) obj;
-        return Objects.equals(this.peerConnectionList, that.peerConnectionList);
+        return Objects.equals(this.peerConnectionList, that.peerConnectionList)
+            && Objects.equals(this.sfsTurboConnectionList, that.sfsTurboConnectionList);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(peerConnectionList);
+        return Objects.hash(peerConnectionList, sfsTurboConnectionList);
     }
 
     @Override
@@ -73,6 +113,7 @@ public class NetworkConnection {
         StringBuilder sb = new StringBuilder();
         sb.append("class NetworkConnection {\n");
         sb.append("    peerConnectionList: ").append(toIndentedString(peerConnectionList)).append("\n");
+        sb.append("    sfsTurboConnectionList: ").append(toIndentedString(sfsTurboConnectionList)).append("\n");
         sb.append("}");
         return sb.toString();
     }

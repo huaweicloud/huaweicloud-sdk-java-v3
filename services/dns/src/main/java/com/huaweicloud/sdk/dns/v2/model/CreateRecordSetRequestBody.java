@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreateRecordSetRequestBody
+ * **参数解释：** 创建记录集请求，包含记录集名称、类型、TTL及解析记录值等信息。 **约束限制：** 不涉及。
  */
 public class CreateRecordSetRequestBody {
 
@@ -46,7 +46,7 @@ public class CreateRecordSetRequestBody {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     public CreateRecordSetRequestBody withName(String name) {
         this.name = name;
@@ -155,7 +155,7 @@ public class CreateRecordSetRequestBody {
     }
 
     /**
-     * **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 该字段为字符串数组，每个元素为一条解析记录值。 **约束限制：** 不涉及。
      * @return records
      */
     public List<String> getRecords() {
@@ -166,12 +166,12 @@ public class CreateRecordSetRequestBody {
         this.records = records;
     }
 
-    public CreateRecordSetRequestBody withTags(List<Tag> tags) {
+    public CreateRecordSetRequestBody withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public CreateRecordSetRequestBody addTagsItem(Tag tagsItem) {
+    public CreateRecordSetRequestBody addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -179,7 +179,7 @@ public class CreateRecordSetRequestBody {
         return this;
     }
 
-    public CreateRecordSetRequestBody withTags(Consumer<List<Tag>> tagsSetter) {
+    public CreateRecordSetRequestBody withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -188,14 +188,14 @@ public class CreateRecordSetRequestBody {
     }
 
     /**
-     * **参数解释：** 资源标签。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 最多可以添加20个标签。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 

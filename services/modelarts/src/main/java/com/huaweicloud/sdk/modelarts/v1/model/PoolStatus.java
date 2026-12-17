@@ -53,6 +53,16 @@ public class PoolStatus {
 
     private PoolStatusClusters clusters;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "nodeFragmentation")
+
+    private NodeFragmentation nodeFragmentation;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "nodePoolFragmentation")
+
+    private List<NodeFragmentation> nodePoolFragmentation = null;
+
     public PoolStatus withPhase(String phase) {
         this.phase = phase;
         return this;
@@ -232,6 +242,65 @@ public class PoolStatus {
         this.clusters = clusters;
     }
 
+    public PoolStatus withNodeFragmentation(NodeFragmentation nodeFragmentation) {
+        this.nodeFragmentation = nodeFragmentation;
+        return this;
+    }
+
+    public PoolStatus withNodeFragmentation(Consumer<NodeFragmentation> nodeFragmentationSetter) {
+        if (this.nodeFragmentation == null) {
+            this.nodeFragmentation = new NodeFragmentation();
+            nodeFragmentationSetter.accept(this.nodeFragmentation);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get nodeFragmentation
+     * @return nodeFragmentation
+     */
+    public NodeFragmentation getNodeFragmentation() {
+        return nodeFragmentation;
+    }
+
+    public void setNodeFragmentation(NodeFragmentation nodeFragmentation) {
+        this.nodeFragmentation = nodeFragmentation;
+    }
+
+    public PoolStatus withNodePoolFragmentation(List<NodeFragmentation> nodePoolFragmentation) {
+        this.nodePoolFragmentation = nodePoolFragmentation;
+        return this;
+    }
+
+    public PoolStatus addNodePoolFragmentationItem(NodeFragmentation nodePoolFragmentationItem) {
+        if (this.nodePoolFragmentation == null) {
+            this.nodePoolFragmentation = new ArrayList<>();
+        }
+        this.nodePoolFragmentation.add(nodePoolFragmentationItem);
+        return this;
+    }
+
+    public PoolStatus withNodePoolFragmentation(Consumer<List<NodeFragmentation>> nodePoolFragmentationSetter) {
+        if (this.nodePoolFragmentation == null) {
+            this.nodePoolFragmentation = new ArrayList<>();
+        }
+        nodePoolFragmentationSetter.accept(this.nodePoolFragmentation);
+        return this;
+    }
+
+    /**
+     * 按节点池统计节点碎片。
+     * @return nodePoolFragmentation
+     */
+    public List<NodeFragmentation> getNodePoolFragmentation() {
+        return nodePoolFragmentation;
+    }
+
+    public void setNodePoolFragmentation(List<NodeFragmentation> nodePoolFragmentation) {
+        this.nodePoolFragmentation = nodePoolFragmentation;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -244,12 +313,23 @@ public class PoolStatus {
         return Objects.equals(this.phase, that.phase) && Objects.equals(this.message, that.message)
             && Objects.equals(this.resources, that.resources) && Objects.equals(this.scope, that.scope)
             && Objects.equals(this.driver, that.driver) && Objects.equals(this.parent, that.parent)
-            && Objects.equals(this.root, that.root) && Objects.equals(this.clusters, that.clusters);
+            && Objects.equals(this.root, that.root) && Objects.equals(this.clusters, that.clusters)
+            && Objects.equals(this.nodeFragmentation, that.nodeFragmentation)
+            && Objects.equals(this.nodePoolFragmentation, that.nodePoolFragmentation);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(phase, message, resources, scope, driver, parent, root, clusters);
+        return Objects.hash(phase,
+            message,
+            resources,
+            scope,
+            driver,
+            parent,
+            root,
+            clusters,
+            nodeFragmentation,
+            nodePoolFragmentation);
     }
 
     @Override
@@ -264,6 +344,8 @@ public class PoolStatus {
         sb.append("    parent: ").append(toIndentedString(parent)).append("\n");
         sb.append("    root: ").append(toIndentedString(root)).append("\n");
         sb.append("    clusters: ").append(toIndentedString(clusters)).append("\n");
+        sb.append("    nodeFragmentation: ").append(toIndentedString(nodeFragmentation)).append("\n");
+        sb.append("    nodePoolFragmentation: ").append(toIndentedString(nodePoolFragmentation)).append("\n");
         sb.append("}");
         return sb.toString();
     }

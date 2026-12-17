@@ -98,6 +98,26 @@ public class ServiceItemResponseData {
 
     private List<FrozenInfo> frozenInfos = null;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "deployment_count")
+
+    private Integer deploymentCount;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "resources")
+
+    private ResourceSummary resources;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "resource_details")
+
+    private List<ResourceUsageDetail> resourceDetails = null;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "deployment_status_count")
+
+    private List<DeploymentStatusCount> deploymentStatusCount = null;
+
     public ServiceItemResponseData withId(String id) {
         this.id = id;
         return this;
@@ -155,7 +175,7 @@ public class ServiceItemResponseData {
     }
 
     /**
-     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。
+     * **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。
      * @return version
      */
     public String getVersion() {
@@ -435,6 +455,116 @@ public class ServiceItemResponseData {
         this.frozenInfos = frozenInfos;
     }
 
+    public ServiceItemResponseData withDeploymentCount(Integer deploymentCount) {
+        this.deploymentCount = deploymentCount;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 部署总数 **取值范围：** 不涉及。
+     * @return deploymentCount
+     */
+    public Integer getDeploymentCount() {
+        return deploymentCount;
+    }
+
+    public void setDeploymentCount(Integer deploymentCount) {
+        this.deploymentCount = deploymentCount;
+    }
+
+    public ServiceItemResponseData withResources(ResourceSummary resources) {
+        this.resources = resources;
+        return this;
+    }
+
+    public ServiceItemResponseData withResources(Consumer<ResourceSummary> resourcesSetter) {
+        if (this.resources == null) {
+            this.resources = new ResourceSummary();
+            resourcesSetter.accept(this.resources);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get resources
+     * @return resources
+     */
+    public ResourceSummary getResources() {
+        return resources;
+    }
+
+    public void setResources(ResourceSummary resources) {
+        this.resources = resources;
+    }
+
+    public ServiceItemResponseData withResourceDetails(List<ResourceUsageDetail> resourceDetails) {
+        this.resourceDetails = resourceDetails;
+        return this;
+    }
+
+    public ServiceItemResponseData addResourceDetailsItem(ResourceUsageDetail resourceDetailsItem) {
+        if (this.resourceDetails == null) {
+            this.resourceDetails = new ArrayList<>();
+        }
+        this.resourceDetails.add(resourceDetailsItem);
+        return this;
+    }
+
+    public ServiceItemResponseData withResourceDetails(Consumer<List<ResourceUsageDetail>> resourceDetailsSetter) {
+        if (this.resourceDetails == null) {
+            this.resourceDetails = new ArrayList<>();
+        }
+        resourceDetailsSetter.accept(this.resourceDetails);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 资源用量明细。
+     * @return resourceDetails
+     */
+    public List<ResourceUsageDetail> getResourceDetails() {
+        return resourceDetails;
+    }
+
+    public void setResourceDetails(List<ResourceUsageDetail> resourceDetails) {
+        this.resourceDetails = resourceDetails;
+    }
+
+    public ServiceItemResponseData withDeploymentStatusCount(List<DeploymentStatusCount> deploymentStatusCount) {
+        this.deploymentStatusCount = deploymentStatusCount;
+        return this;
+    }
+
+    public ServiceItemResponseData addDeploymentStatusCountItem(DeploymentStatusCount deploymentStatusCountItem) {
+        if (this.deploymentStatusCount == null) {
+            this.deploymentStatusCount = new ArrayList<>();
+        }
+        this.deploymentStatusCount.add(deploymentStatusCountItem);
+        return this;
+    }
+
+    public ServiceItemResponseData withDeploymentStatusCount(
+        Consumer<List<DeploymentStatusCount>> deploymentStatusCountSetter) {
+        if (this.deploymentStatusCount == null) {
+            this.deploymentStatusCount = new ArrayList<>();
+        }
+        deploymentStatusCountSetter.accept(this.deploymentStatusCount);
+        return this;
+    }
+
+    /**
+     * **参数解释：** 按部署状态统计数量。
+     * @return deploymentStatusCount
+     */
+    public List<DeploymentStatusCount> getDeploymentStatusCount() {
+        return deploymentStatusCount;
+    }
+
+    public void setDeploymentStatusCount(List<DeploymentStatusCount> deploymentStatusCount) {
+        this.deploymentStatusCount = deploymentStatusCount;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -452,7 +582,11 @@ public class ServiceItemResponseData {
             && Objects.equals(this.workspaceId, that.workspaceId) && Objects.equals(this.createAt, that.createAt)
             && Objects.equals(this.updateAt, that.updateAt) && Objects.equals(this.authType, that.authType)
             && Objects.equals(this.taskType, that.taskType) && Objects.equals(this.tags, that.tags)
-            && Objects.equals(this.schedule, that.schedule) && Objects.equals(this.frozenInfos, that.frozenInfos);
+            && Objects.equals(this.schedule, that.schedule) && Objects.equals(this.frozenInfos, that.frozenInfos)
+            && Objects.equals(this.deploymentCount, that.deploymentCount)
+            && Objects.equals(this.resources, that.resources)
+            && Objects.equals(this.resourceDetails, that.resourceDetails)
+            && Objects.equals(this.deploymentStatusCount, that.deploymentStatusCount);
     }
 
     @Override
@@ -473,7 +607,11 @@ public class ServiceItemResponseData {
             taskType,
             tags,
             schedule,
-            frozenInfos);
+            frozenInfos,
+            deploymentCount,
+            resources,
+            resourceDetails,
+            deploymentStatusCount);
     }
 
     @Override
@@ -497,6 +635,10 @@ public class ServiceItemResponseData {
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
         sb.append("    frozenInfos: ").append(toIndentedString(frozenInfos)).append("\n");
+        sb.append("    deploymentCount: ").append(toIndentedString(deploymentCount)).append("\n");
+        sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
+        sb.append("    resourceDetails: ").append(toIndentedString(resourceDetails)).append("\n");
+        sb.append("    deploymentStatusCount: ").append(toIndentedString(deploymentStatusCount)).append("\n");
         sb.append("}");
         return sb.toString();
     }

@@ -50,7 +50,7 @@ public class ListEndpointVpcsRequest {
     }
 
     /**
-     * **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * minimum: 0
      * @return offset
      */
@@ -68,7 +68,7 @@ public class ListEndpointVpcsRequest {
     }
 
     /**
-     * 待查询的VPC的ID。
+     * **参数解释：** 待查询的VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return vpcId
      */
     public String getVpcId() {

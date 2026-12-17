@@ -1,10 +1,15 @@
 package com.huaweicloud.sdk.optverse.v1.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -13,10 +18,80 @@ import java.util.function.Consumer;
  */
 public class ListEvolveTaskMetasRequest {
 
+    /**
+     * **参数解释**： 排序规则，目前默认创建时间降序。 **约束限制**： 不涉及 **取值范围**： - DESC：降序 - ASC：升序 **默认取值**： DESC 
+     */
+    public static final class SortDirEnum {
+
+        /**
+         * Enum ASC for value: "asc"
+         */
+        public static final SortDirEnum ASC = new SortDirEnum("asc");
+
+        /**
+         * Enum DESC for value: "desc"
+         */
+        public static final SortDirEnum DESC = new SortDirEnum("desc");
+
+        private static final Map<String, SortDirEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, SortDirEnum> createStaticFields() {
+            Map<String, SortDirEnum> map = new HashMap<>();
+            map.put("asc", ASC);
+            map.put("desc", DESC);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        SortDirEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SortDirEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SortDirEnum(value));
+        }
+
+        public static SortDirEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof SortDirEnum) {
+                return this.value.equals(((SortDirEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "sort_dir")
 
-    private String sortDir;
+    private SortDirEnum sortDir;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "algorithm_id")
@@ -28,10 +103,104 @@ public class ListEvolveTaskMetasRequest {
 
     private String taskName;
 
+    /**
+     * Gets or Sets statusList
+     */
+    public static final class StatusListEnum {
+
+        /**
+         * Enum DRAFT for value: "DRAFT"
+         */
+        public static final StatusListEnum DRAFT = new StatusListEnum("DRAFT");
+
+        /**
+         * Enum PENDING for value: "PENDING"
+         */
+        public static final StatusListEnum PENDING = new StatusListEnum("PENDING");
+
+        /**
+         * Enum RUNNING for value: "RUNNING"
+         */
+        public static final StatusListEnum RUNNING = new StatusListEnum("RUNNING");
+
+        /**
+         * Enum STOPPED for value: "STOPPED"
+         */
+        public static final StatusListEnum STOPPED = new StatusListEnum("STOPPED");
+
+        /**
+         * Enum FINISHED for value: "FINISHED"
+         */
+        public static final StatusListEnum FINISHED = new StatusListEnum("FINISHED");
+
+        /**
+         * Enum FAILED for value: "FAILED"
+         */
+        public static final StatusListEnum FAILED = new StatusListEnum("FAILED");
+
+        private static final Map<String, StatusListEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, StatusListEnum> createStaticFields() {
+            Map<String, StatusListEnum> map = new HashMap<>();
+            map.put("DRAFT", DRAFT);
+            map.put("PENDING", PENDING);
+            map.put("RUNNING", RUNNING);
+            map.put("STOPPED", STOPPED);
+            map.put("FINISHED", FINISHED);
+            map.put("FAILED", FAILED);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        StatusListEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static StatusListEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new StatusListEnum(value));
+        }
+
+        public static StatusListEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof StatusListEnum) {
+                return this.value.equals(((StatusListEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "status_list")
 
-    private List<String> statusList = null;
+    private List<StatusListEnum> statusList = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "user_name")
@@ -48,7 +217,7 @@ public class ListEvolveTaskMetasRequest {
 
     private Integer offset;
 
-    public ListEvolveTaskMetasRequest withSortDir(String sortDir) {
+    public ListEvolveTaskMetasRequest withSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
         return this;
     }
@@ -57,11 +226,11 @@ public class ListEvolveTaskMetasRequest {
      * **参数解释**： 排序规则，目前默认创建时间降序。 **约束限制**： 不涉及 **取值范围**： - DESC：降序 - ASC：升序 **默认取值**： DESC 
      * @return sortDir
      */
-    public String getSortDir() {
+    public SortDirEnum getSortDir() {
         return sortDir;
     }
 
-    public void setSortDir(String sortDir) {
+    public void setSortDir(SortDirEnum sortDir) {
         this.sortDir = sortDir;
     }
 
@@ -99,12 +268,12 @@ public class ListEvolveTaskMetasRequest {
         this.taskName = taskName;
     }
 
-    public ListEvolveTaskMetasRequest withStatusList(List<String> statusList) {
+    public ListEvolveTaskMetasRequest withStatusList(List<StatusListEnum> statusList) {
         this.statusList = statusList;
         return this;
     }
 
-    public ListEvolveTaskMetasRequest addStatusListItem(String statusListItem) {
+    public ListEvolveTaskMetasRequest addStatusListItem(StatusListEnum statusListItem) {
         if (this.statusList == null) {
             this.statusList = new ArrayList<>();
         }
@@ -112,7 +281,7 @@ public class ListEvolveTaskMetasRequest {
         return this;
     }
 
-    public ListEvolveTaskMetasRequest withStatusList(Consumer<List<String>> statusListSetter) {
+    public ListEvolveTaskMetasRequest withStatusList(Consumer<List<StatusListEnum>> statusListSetter) {
         if (this.statusList == null) {
             this.statusList = new ArrayList<>();
         }
@@ -124,11 +293,11 @@ public class ListEvolveTaskMetasRequest {
      * **参数解释**： 任务状态列表。 **约束限制**： 不涉及 **取值范围**： - DRAFT：草稿 - PENDING：初始化 - RUNNING：运行中 - FINISHED：已完成 - STOPPED：已停止 - FAILED：失败 **默认取值**： 不涉及 
      * @return statusList
      */
-    public List<String> getStatusList() {
+    public List<StatusListEnum> getStatusList() {
         return statusList;
     }
 
-    public void setStatusList(List<String> statusList) {
+    public void setStatusList(List<StatusListEnum> statusList) {
         this.statusList = statusList;
     }
 

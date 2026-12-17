@@ -64,11 +64,6 @@ public class ServiceUpdateRequest {
     private List<LtsConfigurationV2> logConfigs = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "tags")
-
-    private String tags;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "workspace_id")
 
     private String workspaceId;
@@ -308,23 +303,6 @@ public class ServiceUpdateRequest {
         this.logConfigs = logConfigs;
     }
 
-    public ServiceUpdateRequest withTags(String tags) {
-        this.tags = tags;
-        return this;
-    }
-
-    /**
-     * **参数解释：** 服务标签,上限20个 **约束限制：** 不填保留原有值。 **取值范围：** 不涉及 **默认取值：** 不涉及
-     * @return tags
-     */
-    public String getTags() {
-        return tags;
-    }
-
-    public void setTags(String tags) {
-        this.tags = tags;
-    }
-
     public ServiceUpdateRequest withWorkspaceId(String workspaceId) {
         this.workspaceId = workspaceId;
         return this;
@@ -425,8 +403,7 @@ public class ServiceUpdateRequest {
             && Objects.equals(this.runtimeConfig, that.runtimeConfig)
             && Objects.equals(this.upgradeConfig, that.upgradeConfig)
             && Objects.equals(this.ltsStrategy, that.ltsStrategy) && Objects.equals(this.logConfigs, that.logConfigs)
-            && Objects.equals(this.tags, that.tags) && Objects.equals(this.workspaceId, that.workspaceId)
-            && Objects.equals(this.schedule, that.schedule)
+            && Objects.equals(this.workspaceId, that.workspaceId) && Objects.equals(this.schedule, that.schedule)
             && Objects.equals(this.customMetricsPath, that.customMetricsPath)
             && Objects.equals(this.taskType, that.taskType);
     }
@@ -443,7 +420,6 @@ public class ServiceUpdateRequest {
             upgradeConfig,
             ltsStrategy,
             logConfigs,
-            tags,
             workspaceId,
             schedule,
             customMetricsPath,
@@ -464,7 +440,6 @@ public class ServiceUpdateRequest {
         sb.append("    upgradeConfig: ").append(toIndentedString(upgradeConfig)).append("\n");
         sb.append("    ltsStrategy: ").append(toIndentedString(ltsStrategy)).append("\n");
         sb.append("    logConfigs: ").append(toIndentedString(logConfigs)).append("\n");
-        sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    workspaceId: ").append(toIndentedString(workspaceId)).append("\n");
         sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
         sb.append("    customMetricsPath: ").append(toIndentedString(customMetricsPath)).append("\n");

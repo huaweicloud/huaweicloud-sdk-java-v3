@@ -39,6 +39,8 @@ import com.huaweicloud.sdk.rds.v3.model.BatchTagAddActionRequest;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagAddActionResponse;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagDelActionRequest;
 import com.huaweicloud.sdk.rds.v3.model.BatchTagDelActionResponse;
+import com.huaweicloud.sdk.rds.v3.model.BatchUpgradeInstancesRequest;
+import com.huaweicloud.sdk.rds.v3.model.BatchUpgradeInstancesResponse;
 import com.huaweicloud.sdk.rds.v3.model.ChangeBackupConfigRequest;
 import com.huaweicloud.sdk.rds.v3.model.ChangeBackupConfigResponse;
 import com.huaweicloud.sdk.rds.v3.model.ChangeFailoverModeRequest;
@@ -1123,6 +1125,36 @@ public class RdsAsyncClient {
     public AsyncInvoker<BatchTagDelActionRequest, BatchTagDelActionResponse> batchTagDelActionAsyncInvoker(
         BatchTagDelActionRequest request) {
         return new AsyncInvoker<>(request, RdsMeta.batchTagDelAction, hcClient);
+    }
+
+    /**
+     * 批量小版本升级
+     *
+     * 批量升级实例的小版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchUpgradeInstancesRequest 请求对象
+     * @return CompletableFuture<BatchUpgradeInstancesResponse>
+     */
+    public CompletableFuture<BatchUpgradeInstancesResponse> batchUpgradeInstancesAsync(
+        BatchUpgradeInstancesRequest request) {
+        return hcClient.asyncInvokeHttp(request, RdsMeta.batchUpgradeInstances);
+    }
+
+    /**
+     * 批量小版本升级
+     *
+     * 批量升级实例的小版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchUpgradeInstancesRequest 请求对象
+     * @return AsyncInvoker<BatchUpgradeInstancesRequest, BatchUpgradeInstancesResponse>
+     */
+    public AsyncInvoker<BatchUpgradeInstancesRequest, BatchUpgradeInstancesResponse> batchUpgradeInstancesAsyncInvoker(
+        BatchUpgradeInstancesRequest request) {
+        return new AsyncInvoker<>(request, RdsMeta.batchUpgradeInstances, hcClient);
     }
 
     /**
@@ -6319,9 +6351,9 @@ public class RdsAsyncClient {
     }
 
     /**
-     * 根据实例id查询sqlserver TDE状态
+     * 根据实例id查询TDE状态
      *
-     * 根据实例id查询sqlserver TDE状态
+     * 根据实例id查询TDE状态
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -6333,9 +6365,9 @@ public class RdsAsyncClient {
     }
 
     /**
-     * 根据实例id查询sqlserver TDE状态
+     * 根据实例id查询TDE状态
      *
-     * 根据实例id查询sqlserver TDE状态
+     * 根据实例id查询TDE状态
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -7258,9 +7290,9 @@ public class RdsAsyncClient {
     }
 
     /**
-     * sqlserverTDE开关
+     * TDE开关
      *
-     * sqlserverTDE开关。
+     * TDE开关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -7272,9 +7304,9 @@ public class RdsAsyncClient {
     }
 
     /**
-     * sqlserverTDE开关
+     * TDE开关
      *
-     * sqlserverTDE开关。
+     * TDE开关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *

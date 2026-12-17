@@ -41,7 +41,7 @@ public class ListTagsResponse extends SdkResponse {
     }
 
     /**
-     * 标签列表。
+     * **参数解释：** 标签列表。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。
      * @return tags
      */
     public List<TagValues> getTags() {

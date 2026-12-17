@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.huaweicloud.sdk.core.SdkResponse;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -13,34 +15,87 @@ import java.util.function.Consumer;
 public class SearchCoreSpaceMemoriesResponse extends SdkResponse {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "body")
+    @JsonProperty(value = "results")
 
-    private MemorySearchResp body;
+    private List<MemorySearchRespResults> results = null;
 
-    public SearchCoreSpaceMemoriesResponse withBody(MemorySearchResp body) {
-        this.body = body;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "query")
+
+    private String query;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "total")
+
+    private Integer total;
+
+    public SearchCoreSpaceMemoriesResponse withResults(List<MemorySearchRespResults> results) {
+        this.results = results;
         return this;
     }
 
-    public SearchCoreSpaceMemoriesResponse withBody(Consumer<MemorySearchResp> bodySetter) {
-        if (this.body == null) {
-            this.body = new MemorySearchResp();
-            bodySetter.accept(this.body);
+    public SearchCoreSpaceMemoriesResponse addResultsItem(MemorySearchRespResults resultsItem) {
+        if (this.results == null) {
+            this.results = new ArrayList<>();
         }
+        this.results.add(resultsItem);
+        return this;
+    }
 
+    public SearchCoreSpaceMemoriesResponse withResults(Consumer<List<MemorySearchRespResults>> resultsSetter) {
+        if (this.results == null) {
+            this.results = new ArrayList<>();
+        }
+        resultsSetter.accept(this.results);
         return this;
     }
 
     /**
-     * Get body
-     * @return body
+     * **参数解释：** 检索记忆结果。 **取值范围：** 0-200个。 
+     * @return results
      */
-    public MemorySearchResp getBody() {
-        return body;
+    public List<MemorySearchRespResults> getResults() {
+        return results;
     }
 
-    public void setBody(MemorySearchResp body) {
-        this.body = body;
+    public void setResults(List<MemorySearchRespResults> results) {
+        this.results = results;
+    }
+
+    public SearchCoreSpaceMemoriesResponse withQuery(String query) {
+        this.query = query;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 原始查询，搜索时使用的检索文本。 **取值范围：** 长度0-2000字符。 
+     * @return query
+     */
+    public String getQuery() {
+        return query;
+    }
+
+    public void setQuery(String query) {
+        this.query = query;
+    }
+
+    public SearchCoreSpaceMemoriesResponse withTotal(Integer total) {
+        this.total = total;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 符合条件的搜索结果总数（单位：条），用于计算总页数。 **取值范围：** 0-2147483647。 
+     * minimum: 0
+     * maximum: 2147483647
+     * @return total
+     */
+    public Integer getTotal() {
+        return total;
+    }
+
+    public void setTotal(Integer total) {
+        this.total = total;
     }
 
     @Override
@@ -52,19 +107,22 @@ public class SearchCoreSpaceMemoriesResponse extends SdkResponse {
             return false;
         }
         SearchCoreSpaceMemoriesResponse that = (SearchCoreSpaceMemoriesResponse) obj;
-        return Objects.equals(this.body, that.body);
+        return Objects.equals(this.results, that.results) && Objects.equals(this.query, that.query)
+            && Objects.equals(this.total, that.total);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(body);
+        return Objects.hash(results, query, total);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class SearchCoreSpaceMemoriesResponse {\n");
-        sb.append("    body: ").append(toIndentedString(body)).append("\n");
+        sb.append("    results: ").append(toIndentedString(results)).append("\n");
+        sb.append("    query: ").append(toIndentedString(query)).append("\n");
+        sb.append("    total: ").append(toIndentedString(total)).append("\n");
         sb.append("}");
         return sb.toString();
     }

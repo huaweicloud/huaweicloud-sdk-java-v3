@@ -22,6 +22,11 @@ public class WorkloadInfo {
     private WorkloadStatisticsInfo queue;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "runningResource")
+
+    private RunningResource runningResource;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "timestamp")
 
     private String timestamp;
@@ -83,6 +88,32 @@ public class WorkloadInfo {
         this.queue = queue;
     }
 
+    public WorkloadInfo withRunningResource(RunningResource runningResource) {
+        this.runningResource = runningResource;
+        return this;
+    }
+
+    public WorkloadInfo withRunningResource(Consumer<RunningResource> runningResourceSetter) {
+        if (this.runningResource == null) {
+            this.runningResource = new RunningResource();
+            runningResourceSetter.accept(this.runningResource);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get runningResource
+     * @return runningResource
+     */
+    public RunningResource getRunningResource() {
+        return runningResource;
+    }
+
+    public void setRunningResource(RunningResource runningResource) {
+        this.runningResource = runningResource;
+    }
+
     public WorkloadInfo withTimestamp(String timestamp) {
         this.timestamp = timestamp;
         return this;
@@ -127,12 +158,13 @@ public class WorkloadInfo {
         }
         WorkloadInfo that = (WorkloadInfo) obj;
         return Objects.equals(this.allocated, that.allocated) && Objects.equals(this.queue, that.queue)
+            && Objects.equals(this.runningResource, that.runningResource)
             && Objects.equals(this.timestamp, that.timestamp) && Objects.equals(this.window, that.window);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(allocated, queue, timestamp, window);
+        return Objects.hash(allocated, queue, runningResource, timestamp, window);
     }
 
     @Override
@@ -141,6 +173,7 @@ public class WorkloadInfo {
         sb.append("class WorkloadInfo {\n");
         sb.append("    allocated: ").append(toIndentedString(allocated)).append("\n");
         sb.append("    queue: ").append(toIndentedString(queue)).append("\n");
+        sb.append("    runningResource: ").append(toIndentedString(runningResource)).append("\n");
         sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
         sb.append("    window: ").append(toIndentedString(window)).append("\n");
         sb.append("}");

@@ -46,7 +46,7 @@ public class ListAlarmHistoriesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 一条或者多条告警历史详细信息 
+     * **参数解释**： 一条或者多条告警历史详细信息。 
      * @return alarmHistories
      */
     public List<AlarmHistoryInfoResp> getAlarmHistories() {

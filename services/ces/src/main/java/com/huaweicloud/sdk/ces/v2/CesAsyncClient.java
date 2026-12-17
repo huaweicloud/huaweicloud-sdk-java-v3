@@ -68,10 +68,14 @@ import com.huaweicloud.sdk.ces.v2.model.ListDashboardInfosRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardInfosResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardWidgetsRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListDashboardWidgetsResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListI18nsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListI18nsResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMaskResourcesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMaskResourcesResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMasksRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListNotificationMasksResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListNotificationPolicyConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListNotificationPolicyConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmRulesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmRulesResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListOneClickAlarmsRequest;
@@ -80,8 +84,18 @@ import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsResponse;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsServicesResourcesRequest;
 import com.huaweicloud.sdk.ces.v2.model.ListResourceGroupsServicesResourcesResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListServiceEventMetaRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListServiceEventMetaResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListSimpleTopNDimsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListSimpleTopNDimsResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListSystemMetricMetaRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListSystemMetricMetaResponse;
+import com.huaweicloud.sdk.ces.v2.model.ListTemplateResourceGroupRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.ListTemplateResourceGroupRelationsResponse;
 import com.huaweicloud.sdk.ces.v2.model.ShowAlarmTemplateRequest;
 import com.huaweicloud.sdk.ces.v2.model.ShowAlarmTemplateResponse;
+import com.huaweicloud.sdk.ces.v2.model.ShowMetricDisplayConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.ShowMetricDisplayConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.ShowResourceGroupRequest;
 import com.huaweicloud.sdk.ces.v2.model.ShowResourceGroupResponse;
 import com.huaweicloud.sdk.ces.v2.model.ShowWidgetRequest;
@@ -96,12 +110,18 @@ import com.huaweicloud.sdk.ces.v2.model.UpdateDashboardRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateDashboardResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationMaskRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationMaskResponse;
+import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationPolicyConfigRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateNotificationPolicyConfigResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateOneClickAlarmNotificationsRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateOneClickAlarmNotificationsResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupAssociationAlarmTemplateRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupAssociationAlarmTemplateResponse;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupRequest;
 import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupResponse;
+import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupTemplateRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateResourceGroupTemplateRelationsResponse;
+import com.huaweicloud.sdk.ces.v2.model.UpdateTemplateResourceGroupRelationsRequest;
+import com.huaweicloud.sdk.ces.v2.model.UpdateTemplateResourceGroupRelationsResponse;
 import com.huaweicloud.sdk.core.ClientBuilder;
 import com.huaweicloud.sdk.core.HcClient;
 import com.huaweicloud.sdk.core.invoker.AsyncInvoker;
@@ -124,7 +144,7 @@ public class CesAsyncClient {
     /**
      * 批量增加告警规则资源
      *
-     * 批量增加告警规则资源(资源分组类型的告警规则不支持)，资源分组类型的修改请使用资源分组管理相关接口
+     * 批量增加告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -139,7 +159,7 @@ public class CesAsyncClient {
     /**
      * 批量增加告警规则资源
      *
-     * 批量增加告警规则资源(资源分组类型的告警规则不支持)，资源分组类型的修改请使用资源分组管理相关接口
+     * 批量增加告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -154,7 +174,7 @@ public class CesAsyncClient {
     /**
      * 自定义资源分组批量增加关联资源
      *
-     * 给自定义资源分组,即类型为手动添加的资源分组,批量增加关联资源
+     * 给自定义资源分组，即类型为手动添加的资源分组，批量增加关联资源。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -169,7 +189,7 @@ public class CesAsyncClient {
     /**
      * 自定义资源分组批量增加关联资源
      *
-     * 给自定义资源分组,即类型为手动添加的资源分组,批量增加关联资源
+     * 给自定义资源分组，即类型为手动添加的资源分组，批量增加关联资源。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -334,7 +354,7 @@ public class CesAsyncClient {
     /**
      * 自定义资源分组批量删除关联资源
      *
-     * 给自定义资源分组,即类型为手动添加的资源分组,批量删除关联资源
+     * 给自定义资源分组，即类型为手动添加的资源分组，批量删除关联资源。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -349,7 +369,7 @@ public class CesAsyncClient {
     /**
      * 自定义资源分组批量删除关联资源
      *
-     * 给自定义资源分组,即类型为手动添加的资源分组,批量删除关联资源
+     * 给自定义资源分组，即类型为手动添加的资源分组，批量删除关联资源。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -424,7 +444,7 @@ public class CesAsyncClient {
     /**
      * 批量修改告警通知屏蔽规则的屏蔽时间
      *
-     * 批量修改告警通知屏蔽规则的屏蔽时间
+     * 批量修改告警通知屏蔽规则的屏蔽时间。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -439,7 +459,7 @@ public class CesAsyncClient {
     /**
      * 批量修改告警通知屏蔽规则的屏蔽时间
      *
-     * 批量修改告警通知屏蔽规则的屏蔽时间
+     * 批量修改告警通知屏蔽规则的屏蔽时间。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -545,6 +565,7 @@ public class CesAsyncClient {
      * 批量更新监控视图
      *
      * 批量更新监控视图
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -559,6 +580,7 @@ public class CesAsyncClient {
      * 批量更新监控视图
      *
      * 批量更新监控视图
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -632,6 +654,7 @@ public class CesAsyncClient {
      * 创建/复制/批量创建监控视图到指定的监控看板
      *
      * 创建/复制/批量创建监控视图到指定的监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -647,6 +670,7 @@ public class CesAsyncClient {
      * 创建/复制/批量创建监控视图到指定的监控看板
      *
      * 创建/复制/批量创建监控视图到指定的监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -691,6 +715,7 @@ public class CesAsyncClient {
      * 创建/复制监控看板
      *
      * 创建/复制监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -705,6 +730,7 @@ public class CesAsyncClient {
      * 创建/复制监控看板
      *
      * 创建/复制监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -748,7 +774,7 @@ public class CesAsyncClient {
     /**
      * 批量删除告警规则资源
      *
-     * 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口
+     * 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -763,7 +789,7 @@ public class CesAsyncClient {
     /**
      * 批量删除告警规则资源
      *
-     * 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口
+     * 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -779,6 +805,7 @@ public class CesAsyncClient {
      * 批量删除监控看板
      *
      * 批量删除监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -793,6 +820,7 @@ public class CesAsyncClient {
      * 批量删除监控看板
      *
      * 批量删除监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -808,6 +836,7 @@ public class CesAsyncClient {
      * 删除指定监控视图
      *
      * 删除指定监控视图
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -822,6 +851,7 @@ public class CesAsyncClient {
      * 删除指定监控视图
      *
      * 删除指定监控视图
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -866,7 +896,7 @@ public class CesAsyncClient {
     /**
      * 查询告警记录列表
      *
-     * 查询告警记录列表
+     * 查询告警记录列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -880,7 +910,7 @@ public class CesAsyncClient {
     /**
      * 查询告警记录列表
      *
-     * 查询告警记录列表
+     * 查询告警记录列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -895,7 +925,7 @@ public class CesAsyncClient {
     /**
      * 查询告警规则策略列表
      *
-     * 根据告警规则ID查询策略列表
+     * 根据告警规则ID查询策略列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -910,7 +940,7 @@ public class CesAsyncClient {
     /**
      * 查询告警规则策略列表
      *
-     * 根据告警规则ID查询策略列表
+     * 根据告警规则ID查询策略列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -925,7 +955,7 @@ public class CesAsyncClient {
     /**
      * 查询告警规则资源列表
      *
-     * 根据告警规则ID查询告警规则资源列表
+     * 根据告警规则ID查询告警规则资源列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -940,7 +970,7 @@ public class CesAsyncClient {
     /**
      * 查询告警规则资源列表
      *
-     * 根据告警规则ID查询告警规则资源列表
+     * 根据告警规则ID查询告警规则资源列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1074,6 +1104,7 @@ public class CesAsyncClient {
      * 查询监控看板列表
      *
      * 查询监控看板列表
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1088,6 +1119,7 @@ public class CesAsyncClient {
      * 查询监控看板列表
      *
      * 查询监控看板列表
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1103,6 +1135,7 @@ public class CesAsyncClient {
      * 查询指定监控看板下的监控视图列表
      *
      * 查询指定监控看板下的监控视图列表
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1118,6 +1151,7 @@ public class CesAsyncClient {
      * 查询指定监控看板下的监控视图列表
      *
      * 查询指定监控看板下的监控视图列表
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1127,6 +1161,34 @@ public class CesAsyncClient {
     public AsyncInvoker<ListDashboardWidgetsRequest, ListDashboardWidgetsResponse> listDashboardWidgetsAsyncInvoker(
         ListDashboardWidgetsRequest request) {
         return new AsyncInvoker<>(request, CesMeta.listDashboardWidgets, hcClient);
+    }
+
+    /**
+     * 查询国际化信息列表
+     *
+     * 分页查询国际化信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListI18nsRequest 请求对象
+     * @return CompletableFuture<ListI18nsResponse>
+     */
+    public CompletableFuture<ListI18nsResponse> listI18nsAsync(ListI18nsRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listI18ns);
+    }
+
+    /**
+     * 查询国际化信息列表
+     *
+     * 分页查询国际化信息
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListI18nsRequest 请求对象
+     * @return AsyncInvoker<ListI18nsRequest, ListI18nsResponse>
+     */
+    public AsyncInvoker<ListI18nsRequest, ListI18nsResponse> listI18nsAsyncInvoker(ListI18nsRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listI18ns, hcClient);
     }
 
     /**
@@ -1190,9 +1252,39 @@ public class CesAsyncClient {
     }
 
     /**
+     * 查询全局通知策略
+     *
+     * 查询全局通知策略。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListNotificationPolicyConfigRequest 请求对象
+     * @return CompletableFuture<ListNotificationPolicyConfigResponse>
+     */
+    public CompletableFuture<ListNotificationPolicyConfigResponse> listNotificationPolicyConfigAsync(
+        ListNotificationPolicyConfigRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listNotificationPolicyConfig);
+    }
+
+    /**
+     * 查询全局通知策略
+     *
+     * 查询全局通知策略。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListNotificationPolicyConfigRequest 请求对象
+     * @return AsyncInvoker<ListNotificationPolicyConfigRequest, ListNotificationPolicyConfigResponse>
+     */
+    public AsyncInvoker<ListNotificationPolicyConfigRequest, ListNotificationPolicyConfigResponse> listNotificationPolicyConfigAsyncInvoker(
+        ListNotificationPolicyConfigRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listNotificationPolicyConfig, hcClient);
+    }
+
+    /**
      * 查询一键告警关联告警规则列表
      *
-     * 查询一键告警关联告警规则列表
+     * 查询一键告警关联告警规则列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1207,7 +1299,7 @@ public class CesAsyncClient {
     /**
      * 查询一键告警关联告警规则列表
      *
-     * 查询一键告警关联告警规则列表
+     * 查询一键告警关联告警规则列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1251,7 +1343,7 @@ public class CesAsyncClient {
     /**
      * 查询资源分组列表
      *
-     * 查询资源分组列表
+     * 查询资源分组列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1265,7 +1357,7 @@ public class CesAsyncClient {
     /**
      * 查询资源分组列表
      *
-     * 查询资源分组列表
+     * 查询资源分组列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1308,6 +1400,129 @@ public class CesAsyncClient {
     }
 
     /**
+     * 云服务事件列表接口
+     *
+     * 云服务事件列表接口，用于获取对应云服务的事件列表。
+     * 可通过云服务命名空间等条件过滤查询，支持分页。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServiceEventMetaRequest 请求对象
+     * @return CompletableFuture<ListServiceEventMetaResponse>
+     */
+    public CompletableFuture<ListServiceEventMetaResponse> listServiceEventMetaAsync(
+        ListServiceEventMetaRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listServiceEventMeta);
+    }
+
+    /**
+     * 云服务事件列表接口
+     *
+     * 云服务事件列表接口，用于获取对应云服务的事件列表。
+     * 可通过云服务命名空间等条件过滤查询，支持分页。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListServiceEventMetaRequest 请求对象
+     * @return AsyncInvoker<ListServiceEventMetaRequest, ListServiceEventMetaResponse>
+     */
+    public AsyncInvoker<ListServiceEventMetaRequest, ListServiceEventMetaResponse> listServiceEventMetaAsyncInvoker(
+        ListServiceEventMetaRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listServiceEventMeta, hcClient);
+    }
+
+    /**
+     * 按条件查询云服务指标TopN资源信息
+     *
+     * 按条件查询云服务指标TopN资源信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSimpleTopNDimsRequest 请求对象
+     * @return CompletableFuture<ListSimpleTopNDimsResponse>
+     */
+    public CompletableFuture<ListSimpleTopNDimsResponse> listSimpleTopNDimsAsync(ListSimpleTopNDimsRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listSimpleTopNDims);
+    }
+
+    /**
+     * 按条件查询云服务指标TopN资源信息
+     *
+     * 按条件查询云服务指标TopN资源信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSimpleTopNDimsRequest 请求对象
+     * @return AsyncInvoker<ListSimpleTopNDimsRequest, ListSimpleTopNDimsResponse>
+     */
+    public AsyncInvoker<ListSimpleTopNDimsRequest, ListSimpleTopNDimsResponse> listSimpleTopNDimsAsyncInvoker(
+        ListSimpleTopNDimsRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listSimpleTopNDims, hcClient);
+    }
+
+    /**
+     * 云服务指标列表接口
+     *
+     * 云服务指标列表接口，用于获取对应云服务的指标列表。
+     * 可通过云服务命名空间、维度名、指标名等条件过滤查询，支持分页。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSystemMetricMetaRequest 请求对象
+     * @return CompletableFuture<ListSystemMetricMetaResponse>
+     */
+    public CompletableFuture<ListSystemMetricMetaResponse> listSystemMetricMetaAsync(
+        ListSystemMetricMetaRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listSystemMetricMeta);
+    }
+
+    /**
+     * 云服务指标列表接口
+     *
+     * 云服务指标列表接口，用于获取对应云服务的指标列表。
+     * 可通过云服务命名空间、维度名、指标名等条件过滤查询，支持分页。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListSystemMetricMetaRequest 请求对象
+     * @return AsyncInvoker<ListSystemMetricMetaRequest, ListSystemMetricMetaResponse>
+     */
+    public AsyncInvoker<ListSystemMetricMetaRequest, ListSystemMetricMetaResponse> listSystemMetricMetaAsyncInvoker(
+        ListSystemMetricMetaRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listSystemMetricMeta, hcClient);
+    }
+
+    /**
+     * 查询指定告警模板与资源分组关联关系
+     *
+     * 查询指定告警模板与资源分组关联关系
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListTemplateResourceGroupRelationsRequest 请求对象
+     * @return CompletableFuture<ListTemplateResourceGroupRelationsResponse>
+     */
+    public CompletableFuture<ListTemplateResourceGroupRelationsResponse> listTemplateResourceGroupRelationsAsync(
+        ListTemplateResourceGroupRelationsRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.listTemplateResourceGroupRelations);
+    }
+
+    /**
+     * 查询指定告警模板与资源分组关联关系
+     *
+     * 查询指定告警模板与资源分组关联关系
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ListTemplateResourceGroupRelationsRequest 请求对象
+     * @return AsyncInvoker<ListTemplateResourceGroupRelationsRequest, ListTemplateResourceGroupRelationsResponse>
+     */
+    public AsyncInvoker<ListTemplateResourceGroupRelationsRequest, ListTemplateResourceGroupRelationsResponse> listTemplateResourceGroupRelationsAsyncInvoker(
+        ListTemplateResourceGroupRelationsRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.listTemplateResourceGroupRelations, hcClient);
+    }
+
+    /**
      * 查询告警模板详情
      *
      * 查询告警模板详情
@@ -1337,9 +1552,39 @@ public class CesAsyncClient {
     }
 
     /**
+     * 查询云服务指标数据存储是否在当前区域
+     *
+     * 查询云服务指标数据存储是否在当前区域。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowMetricDisplayConfigRequest 请求对象
+     * @return CompletableFuture<ShowMetricDisplayConfigResponse>
+     */
+    public CompletableFuture<ShowMetricDisplayConfigResponse> showMetricDisplayConfigAsync(
+        ShowMetricDisplayConfigRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.showMetricDisplayConfig);
+    }
+
+    /**
+     * 查询云服务指标数据存储是否在当前区域
+     *
+     * 查询云服务指标数据存储是否在当前区域。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowMetricDisplayConfigRequest 请求对象
+     * @return AsyncInvoker<ShowMetricDisplayConfigRequest, ShowMetricDisplayConfigResponse>
+     */
+    public AsyncInvoker<ShowMetricDisplayConfigRequest, ShowMetricDisplayConfigResponse> showMetricDisplayConfigAsyncInvoker(
+        ShowMetricDisplayConfigRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.showMetricDisplayConfig, hcClient);
+    }
+
+    /**
      * 查询指定资源分组详情
      *
-     * 查询指定资源分组详情
+     * 查询指定资源分组详情。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1353,7 +1598,7 @@ public class CesAsyncClient {
     /**
      * 查询指定资源分组详情
      *
-     * 查询指定资源分组详情
+     * 查询指定资源分组详情。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1369,6 +1614,7 @@ public class CesAsyncClient {
      * 查询指定监控视图信息
      *
      * 查询指定监控视图信息
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1383,6 +1629,7 @@ public class CesAsyncClient {
      * 查询指定监控视图信息
      *
      * 查询指定监控视图信息
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1396,7 +1643,7 @@ public class CesAsyncClient {
     /**
      * 修改告警规则告警通知信息
      *
-     * 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口
+     * 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1411,7 +1658,7 @@ public class CesAsyncClient {
     /**
      * 修改告警规则告警通知信息
      *
-     * 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口
+     * 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1426,7 +1673,7 @@ public class CesAsyncClient {
     /**
      * 修改告警规则策略(全量修改)
      *
-     * 修改告警规则策略(全量修改)
+     * 修改告警规则策略(全量修改)。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1441,7 +1688,7 @@ public class CesAsyncClient {
     /**
      * 修改告警规则策略(全量修改)
      *
-     * 修改告警规则策略(全量修改)
+     * 修改告警规则策略(全量修改)。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1486,6 +1733,7 @@ public class CesAsyncClient {
      * 修改监控看板
      *
      * 修改监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1500,6 +1748,7 @@ public class CesAsyncClient {
      * 修改监控看板
      *
      * 修改监控看板
+     * [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1541,6 +1790,36 @@ public class CesAsyncClient {
     public AsyncInvoker<UpdateNotificationMaskRequest, UpdateNotificationMaskResponse> updateNotificationMaskAsyncInvoker(
         UpdateNotificationMaskRequest request) {
         return new AsyncInvoker<>(request, CesMeta.updateNotificationMask, hcClient);
+    }
+
+    /**
+     * 修改全局通知策略
+     *
+     * 修改全局通知策略
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateNotificationPolicyConfigRequest 请求对象
+     * @return CompletableFuture<UpdateNotificationPolicyConfigResponse>
+     */
+    public CompletableFuture<UpdateNotificationPolicyConfigResponse> updateNotificationPolicyConfigAsync(
+        UpdateNotificationPolicyConfigRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.updateNotificationPolicyConfig);
+    }
+
+    /**
+     * 修改全局通知策略
+     *
+     * 修改全局通知策略
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateNotificationPolicyConfigRequest 请求对象
+     * @return AsyncInvoker<UpdateNotificationPolicyConfigRequest, UpdateNotificationPolicyConfigResponse>
+     */
+    public AsyncInvoker<UpdateNotificationPolicyConfigRequest, UpdateNotificationPolicyConfigResponse> updateNotificationPolicyConfigAsyncInvoker(
+        UpdateNotificationPolicyConfigRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.updateNotificationPolicyConfig, hcClient);
     }
 
     /**
@@ -1603,8 +1882,9 @@ public class CesAsyncClient {
     }
 
     /**
-     * 资源分组异步关联自定义告警模板
+     * 资源分组异步关联自定义告警模板（已废弃）
      *
+     * 本接口已废弃，请使用新接口[修改资源分组与告警模板关联关系](UpdateResourceGroupTemplateRelations.xml)
      * 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -1618,8 +1898,9 @@ public class CesAsyncClient {
     }
 
     /**
-     * 资源分组异步关联自定义告警模板
+     * 资源分组异步关联自定义告警模板（已废弃）
      *
+     * 本接口已废弃，请使用新接口[修改资源分组与告警模板关联关系](UpdateResourceGroupTemplateRelations.xml)
      * 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -1630,6 +1911,70 @@ public class CesAsyncClient {
     public AsyncInvoker<UpdateResourceGroupAssociationAlarmTemplateRequest, UpdateResourceGroupAssociationAlarmTemplateResponse> updateResourceGroupAssociationAlarmTemplateAsyncInvoker(
         UpdateResourceGroupAssociationAlarmTemplateRequest request) {
         return new AsyncInvoker<>(request, CesMeta.updateResourceGroupAssociationAlarmTemplate, hcClient);
+    }
+
+    /**
+     * 修改资源分组与告警模板关联关系
+     *
+     * 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。
+     * 每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateResourceGroupTemplateRelationsRequest 请求对象
+     * @return CompletableFuture<UpdateResourceGroupTemplateRelationsResponse>
+     */
+    public CompletableFuture<UpdateResourceGroupTemplateRelationsResponse> updateResourceGroupTemplateRelationsAsync(
+        UpdateResourceGroupTemplateRelationsRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.updateResourceGroupTemplateRelations);
+    }
+
+    /**
+     * 修改资源分组与告警模板关联关系
+     *
+     * 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。
+     * 每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateResourceGroupTemplateRelationsRequest 请求对象
+     * @return AsyncInvoker<UpdateResourceGroupTemplateRelationsRequest, UpdateResourceGroupTemplateRelationsResponse>
+     */
+    public AsyncInvoker<UpdateResourceGroupTemplateRelationsRequest, UpdateResourceGroupTemplateRelationsResponse> updateResourceGroupTemplateRelationsAsyncInvoker(
+        UpdateResourceGroupTemplateRelationsRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.updateResourceGroupTemplateRelations, hcClient);
+    }
+
+    /**
+     * 修改告警模板与资源分组关联关系
+     *
+     * 提交告警模板批量关联资源分组异步任务，由异步任务覆盖性创建告警规则。
+     * 每个用户创建处于待执行状态的异步任务数量上限为100个，单个告警模板仅可有1个未完成的任务。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateTemplateResourceGroupRelationsRequest 请求对象
+     * @return CompletableFuture<UpdateTemplateResourceGroupRelationsResponse>
+     */
+    public CompletableFuture<UpdateTemplateResourceGroupRelationsResponse> updateTemplateResourceGroupRelationsAsync(
+        UpdateTemplateResourceGroupRelationsRequest request) {
+        return hcClient.asyncInvokeHttp(request, CesMeta.updateTemplateResourceGroupRelations);
+    }
+
+    /**
+     * 修改告警模板与资源分组关联关系
+     *
+     * 提交告警模板批量关联资源分组异步任务，由异步任务覆盖性创建告警规则。
+     * 每个用户创建处于待执行状态的异步任务数量上限为100个，单个告警模板仅可有1个未完成的任务。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateTemplateResourceGroupRelationsRequest 请求对象
+     * @return AsyncInvoker<UpdateTemplateResourceGroupRelationsRequest, UpdateTemplateResourceGroupRelationsResponse>
+     */
+    public AsyncInvoker<UpdateTemplateResourceGroupRelationsRequest, UpdateTemplateResourceGroupRelationsResponse> updateTemplateResourceGroupRelationsAsyncInvoker(
+        UpdateTemplateResourceGroupRelationsRequest request) {
+        return new AsyncInvoker<>(request, CesMeta.updateTemplateResourceGroupRelations, hcClient);
     }
 
 }

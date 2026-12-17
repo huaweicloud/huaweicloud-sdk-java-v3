@@ -478,6 +478,8 @@ public class ShowModelServiceDetailResponse extends SdkResponse {
 
     /**
      * 创建时间
+     * minimum: 0
+     * maximum: 2147483647
      * @return createTime
      */
     public Long getCreateTime() {
@@ -495,6 +497,8 @@ public class ShowModelServiceDetailResponse extends SdkResponse {
 
     /**
      * 更新时间
+     * minimum: 0
+     * maximum: 2147483647
      * @return updateTime
      */
     public Long getUpdateTime() {

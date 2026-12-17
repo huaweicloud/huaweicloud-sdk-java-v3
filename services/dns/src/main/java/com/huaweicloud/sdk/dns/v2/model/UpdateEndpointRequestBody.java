@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * UpdateEndpointRequestBody
+ * **参数解释：** 修改终端节点请求，包含待修改的终端节点名称及IP地址等信息。 **约束限制：** 不涉及。
  */
 public class UpdateEndpointRequestBody {
 
@@ -21,7 +21,7 @@ public class UpdateEndpointRequestBody {
     }
 
     /**
-     * 终端节点名称。 取值范围：1-64个字符，支持数字、字母、中文、_（下划线）、-（中划线）、.（点）。
+     * **参数解释：** 终端节点名称。 **约束限制：** 不涉及。 **取值范围：** 1-64个字符，支持数字、字母、中文、_（下划线）、-（中划线）、.（点）。 **默认取值：** 不涉及。
      * @return name
      */
     public String getName() {

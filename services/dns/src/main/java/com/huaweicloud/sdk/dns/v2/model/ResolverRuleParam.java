@@ -61,7 +61,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 转发规则ID。
+     * **参数解释：** 转发规则ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -78,7 +78,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 规则名称。
+     * **参数解释：** 规则名称。 **取值范围：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -95,7 +95,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 域名。
+     * **参数解释：** 域名。 **取值范围：** 不涉及。
      * @return domainName
      */
     public String getDomainName() {
@@ -112,7 +112,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 当前规则所属的终端节点ID。
+     * **参数解释：** 当前规则所属的终端节点ID。 **取值范围：** 不涉及。
      * @return endpointId
      */
     public String getEndpointId() {
@@ -146,7 +146,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 规则类型。 预留字段，当前默认为FORWARD。
+     * **参数解释：** 规则类型，预留字段，当前默认为FORWARD。 **取值范围：** - FORWARD：转发规则（当前仅支持此取值）。
      * @return ruleType
      */
     public String getRuleType() {
@@ -163,7 +163,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 当前规则下的IP地址数量。
+     * **参数解释：** 当前规则下的IP地址数量。 **取值范围：** 不涉及。
      * @return ipaddressCount
      */
     public Integer getIpaddressCount() {
@@ -180,7 +180,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createTime
      */
     public String getCreateTime() {
@@ -197,7 +197,7 @@ public class ResolverRuleParam {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updateTime
      */
     public String getUpdateTime() {

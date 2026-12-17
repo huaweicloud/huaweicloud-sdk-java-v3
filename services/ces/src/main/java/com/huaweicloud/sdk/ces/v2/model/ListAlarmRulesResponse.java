@@ -63,7 +63,7 @@ public class ListAlarmRulesResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 告警规则总数。 **取值范围**： [0,10000] 
+     * **参数解释**： 告警规则总数。 **取值范围**： 0到10000直接的整数。 
      * minimum: 0
      * maximum: 10000
      * @return count

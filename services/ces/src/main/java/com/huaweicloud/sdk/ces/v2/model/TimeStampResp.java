@@ -3,7 +3,7 @@ package com.huaweicloud.sdk.ces.v2.model;
 import java.util.Objects;
 
 /**
- * **参数解释**： 指标采集时间 **取值范围**： 最小值为0 
+ * **参数解释**： 指标采集时间。 **取值范围**： 最小值为0。 
  */
 public class TimeStampResp {
 

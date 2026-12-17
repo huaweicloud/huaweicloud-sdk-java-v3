@@ -26,7 +26,7 @@ public class DisassociateEndpointIpaddressRequest {
     }
 
     /**
-     * 终端节点ID。
+     * **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return endpointId
      */
     public String getEndpointId() {
@@ -43,7 +43,7 @@ public class DisassociateEndpointIpaddressRequest {
     }
 
     /**
-     * IP地址ID。
+     * **参数解释：** IP地址ID。 获取方式：通过查询终端节点IP地址列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return ipaddressId
      */
     public String getIpaddressId() {

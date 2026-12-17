@@ -177,12 +177,12 @@ public class ModifyInferIntranetConnectionsResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "create_at")
 
-    private String createAt;
+    private Long createAt;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "update_at")
 
-    private String updateAt;
+    private Long updateAt;
 
     public ModifyInferIntranetConnectionsResponse withApplicantUserName(String applicantUserName) {
         this.applicantUserName = applicantUserName;
@@ -505,7 +505,7 @@ public class ModifyInferIntranetConnectionsResponse extends SdkResponse {
         this.poolId = poolId;
     }
 
-    public ModifyInferIntranetConnectionsResponse withCreateAt(String createAt) {
+    public ModifyInferIntranetConnectionsResponse withCreateAt(Long createAt) {
         this.createAt = createAt;
         return this;
     }
@@ -514,15 +514,15 @@ public class ModifyInferIntranetConnectionsResponse extends SdkResponse {
      * **参数解释：** 创建时间。 **取值范围：** 不涉及。
      * @return createAt
      */
-    public String getCreateAt() {
+    public Long getCreateAt() {
         return createAt;
     }
 
-    public void setCreateAt(String createAt) {
+    public void setCreateAt(Long createAt) {
         this.createAt = createAt;
     }
 
-    public ModifyInferIntranetConnectionsResponse withUpdateAt(String updateAt) {
+    public ModifyInferIntranetConnectionsResponse withUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
         return this;
     }
@@ -531,11 +531,11 @@ public class ModifyInferIntranetConnectionsResponse extends SdkResponse {
      * **参数解释：** 修改时间。 **取值范围：** 不涉及。
      * @return updateAt
      */
-    public String getUpdateAt() {
+    public Long getUpdateAt() {
         return updateAt;
     }
 
-    public void setUpdateAt(String updateAt) {
+    public void setUpdateAt(Long updateAt) {
         this.updateAt = updateAt;
     }
 

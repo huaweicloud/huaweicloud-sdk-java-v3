@@ -81,6 +81,31 @@ public class ListInferServicesRequest {
     private String nodeIp;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os_warm_up_task_name")
+
+    private String osWarmUpTaskName;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "service_access_type")
+
+    private String serviceAccessType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "task_type")
+
+    private String taskType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "user_id")
+
+    private String userId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "deploy_status")
+
+    private String deployStatus;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "sort_dir")
 
     private String sortDir;
@@ -101,7 +126,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -118,7 +143,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源池ID，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return poolId
      */
     public String getPoolId() {
@@ -135,7 +160,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 资源池name，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源池名称，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return poolName
      */
     public String getPoolName() {
@@ -169,7 +194,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
+     * **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
      * @return status
      */
     public String getStatus() {
@@ -186,7 +211,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
+     * **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -203,7 +228,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 认证类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
+     * **参数解释：** 认证类型，默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
      * @return authType
      */
     public String getAuthType() {
@@ -220,7 +245,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 推理服务类型。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
+     * **参数解释：** 推理服务类型。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
      * @return type
      */
     public String getType() {
@@ -237,7 +262,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 服务描述，模糊查询，默认不过滤。由用户[创建服务](CreateInferService.xml)时自行填写。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 服务描述，由用户[创建服务](CreateInferService.xml)时自行填写。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -254,7 +279,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** \"0\"。
      * @return workspaceId
      */
     public String getWorkspaceId() {
@@ -271,7 +296,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 创建者，即创建服务的用户名。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
+     * **参数解释：** 创建者，即创建服务的用户名。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
      * @return userName
      */
     public String getUserName() {
@@ -305,7 +330,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 资产ID，查询使用了指定资产的服务，默认不过滤。可通过[资产管理][模型列表]获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资产ID，查询使用了指定资产的服务，可通过[资产管理][模型列表]获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return assetId
      */
     public String getAssetId() {
@@ -322,7 +347,7 @@ public class ListInferServicesRequest {
     }
 
     /**
-     * **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return nodeIp
      */
     public String getNodeIp() {
@@ -331,6 +356,91 @@ public class ListInferServicesRequest {
 
     public void setNodeIp(String nodeIp) {
         this.nodeIp = nodeIp;
+    }
+
+    public ListInferServicesRequest withOsWarmUpTaskName(String osWarmUpTaskName) {
+        this.osWarmUpTaskName = osWarmUpTaskName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 预热任务名称，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return osWarmUpTaskName
+     */
+    public String getOsWarmUpTaskName() {
+        return osWarmUpTaskName;
+    }
+
+    public void setOsWarmUpTaskName(String osWarmUpTaskName) {
+        this.osWarmUpTaskName = osWarmUpTaskName;
+    }
+
+    public ListInferServicesRequest withServiceAccessType(String serviceAccessType) {
+        this.serviceAccessType = serviceAccessType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 服务访问类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return serviceAccessType
+     */
+    public String getServiceAccessType() {
+        return serviceAccessType;
+    }
+
+    public void setServiceAccessType(String serviceAccessType) {
+        this.serviceAccessType = serviceAccessType;
+    }
+
+    public ListInferServicesRequest withTaskType(String taskType) {
+        this.taskType = taskType;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 任务类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return taskType
+     */
+    public String getTaskType() {
+        return taskType;
+    }
+
+    public void setTaskType(String taskType) {
+        this.taskType = taskType;
+    }
+
+    public ListInferServicesRequest withUserId(String userId) {
+        this.userId = userId;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 用户ID，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return userId
+     */
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public ListInferServicesRequest withDeployStatus(String deployStatus) {
+        this.deployStatus = deployStatus;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 部署当前状态，查询包含指定部署状态的服务。支持多值查询，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
+     * @return deployStatus
+     */
+    public String getDeployStatus() {
+        return deployStatus;
+    }
+
+    public void setDeployStatus(String deployStatus) {
+        this.deployStatus = deployStatus;
     }
 
     public ListInferServicesRequest withSortDir(String sortDir) {
@@ -402,8 +512,11 @@ public class ListInferServicesRequest {
             && Objects.equals(this.description, that.description) && Objects.equals(this.workspaceId, that.workspaceId)
             && Objects.equals(this.userName, that.userName) && Objects.equals(this.tags, that.tags)
             && Objects.equals(this.assetId, that.assetId) && Objects.equals(this.nodeIp, that.nodeIp)
-            && Objects.equals(this.sortDir, that.sortDir) && Objects.equals(this.limit, that.limit)
-            && Objects.equals(this.offset, that.offset);
+            && Objects.equals(this.osWarmUpTaskName, that.osWarmUpTaskName)
+            && Objects.equals(this.serviceAccessType, that.serviceAccessType)
+            && Objects.equals(this.taskType, that.taskType) && Objects.equals(this.userId, that.userId)
+            && Objects.equals(this.deployStatus, that.deployStatus) && Objects.equals(this.sortDir, that.sortDir)
+            && Objects.equals(this.limit, that.limit) && Objects.equals(this.offset, that.offset);
     }
 
     @Override
@@ -422,6 +535,11 @@ public class ListInferServicesRequest {
             tags,
             assetId,
             nodeIp,
+            osWarmUpTaskName,
+            serviceAccessType,
+            taskType,
+            userId,
+            deployStatus,
             sortDir,
             limit,
             offset);
@@ -445,6 +563,11 @@ public class ListInferServicesRequest {
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
         sb.append("    assetId: ").append(toIndentedString(assetId)).append("\n");
         sb.append("    nodeIp: ").append(toIndentedString(nodeIp)).append("\n");
+        sb.append("    osWarmUpTaskName: ").append(toIndentedString(osWarmUpTaskName)).append("\n");
+        sb.append("    serviceAccessType: ").append(toIndentedString(serviceAccessType)).append("\n");
+        sb.append("    taskType: ").append(toIndentedString(taskType)).append("\n");
+        sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+        sb.append("    deployStatus: ").append(toIndentedString(deployStatus)).append("\n");
         sb.append("    sortDir: ").append(toIndentedString(sortDir)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");

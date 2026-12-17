@@ -41,7 +41,7 @@ public class ListOneClickAlarmRulesResponse extends SdkResponse {
     }
 
     /**
-     * 告警规则列表
+     * **参数解释**： 告警规则列表。 
      * @return alarms
      */
     public List<ListAlarmsRespAlarms> getAlarms() {

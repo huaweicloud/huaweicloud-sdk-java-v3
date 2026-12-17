@@ -31,7 +31,7 @@ public class ShowBatchOperationTaskRequest {
     }
 
     /**
-     * **参数解释：** 批量操作任务的ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 批量操作任务的ID。 获取方式：通过查询批量任务列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return taskId
      */
     public String getTaskId() {

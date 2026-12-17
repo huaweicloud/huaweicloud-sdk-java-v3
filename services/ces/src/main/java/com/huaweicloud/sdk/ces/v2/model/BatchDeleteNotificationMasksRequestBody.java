@@ -41,7 +41,7 @@ public class BatchDeleteNotificationMasksRequestBody {
     }
 
     /**
-     * 屏蔽规则编号
+     * **参数解释**： 屏蔽规则编号。 
      * @return notificationMaskIds
      */
     public List<String> getNotificationMaskIds() {

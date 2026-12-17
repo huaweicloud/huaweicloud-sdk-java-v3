@@ -41,7 +41,7 @@ public class ShowEventDataResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 配置信息列表 **取值范围**： 不涉及 
+     * **参数解释**： 配置信息列表。 **取值范围**： 不涉及 
      * @return datapoints
      */
     public List<EventDataInfo> getDatapoints() {

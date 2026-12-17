@@ -60,6 +60,150 @@ public class CloudConnection {
     private List<Tag> tags = null;
 
     /**
+     * - 参数解释：云连接实例的使用场景，用于标识云连接实例主要服务的业务类型。 - 约束限制：不涉及。 - 取值范围：   - vpc: 虚拟私有云，用于连接VPC网络，实现跨区域VPC互联   - er: 企业路由器 - 默认取值：vpc。
+     */
+    public static final class UsedSceneEnum {
+
+        /**
+         * Enum VPC for value: "vpc"
+         */
+        public static final UsedSceneEnum VPC = new UsedSceneEnum("vpc");
+
+        /**
+         * Enum ER for value: "er"
+         */
+        public static final UsedSceneEnum ER = new UsedSceneEnum("er");
+
+        private static final Map<String, UsedSceneEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, UsedSceneEnum> createStaticFields() {
+            Map<String, UsedSceneEnum> map = new HashMap<>();
+            map.put("vpc", VPC);
+            map.put("er", ER);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        UsedSceneEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static UsedSceneEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new UsedSceneEnum(value));
+        }
+
+        public static UsedSceneEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof UsedSceneEnum) {
+                return this.value.equals(((UsedSceneEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "used_scene")
+
+    private UsedSceneEnum usedScene;
+
+    /**
+     * Gets or Sets syncTag
+     */
+    public static final class SyncTagEnum {
+
+        /**
+         * Enum GCB for value: "gcb"
+         */
+        public static final SyncTagEnum GCB = new SyncTagEnum("gcb");
+
+        private static final Map<String, SyncTagEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, SyncTagEnum> createStaticFields() {
+            Map<String, SyncTagEnum> map = new HashMap<>();
+            map.put("gcb", GCB);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        SyncTagEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SyncTagEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new SyncTagEnum(value));
+        }
+
+        public static SyncTagEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof SyncTagEnum) {
+                return this.value.equals(((SyncTagEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "sync_tag")
+
+    private List<SyncTagEnum> syncTag = null;
+
+    /**
      * 云连接实例的状态。ACTIVE：表示状态可用。
      */
     public static final class StatusEnum {
@@ -132,75 +276,6 @@ public class CloudConnection {
     @JsonProperty(value = "admin_state_up")
 
     private Boolean adminStateUp;
-
-    /**
-     * 云连接使用场景。 - VPC：虚拟私有云。
-     */
-    public static final class UsedSceneEnum {
-
-        /**
-         * Enum VPC for value: "vpc"
-         */
-        public static final UsedSceneEnum VPC = new UsedSceneEnum("vpc");
-
-        private static final Map<String, UsedSceneEnum> STATIC_FIELDS = createStaticFields();
-
-        private static Map<String, UsedSceneEnum> createStaticFields() {
-            Map<String, UsedSceneEnum> map = new HashMap<>();
-            map.put("vpc", VPC);
-            return Collections.unmodifiableMap(map);
-        }
-
-        private String value;
-
-        UsedSceneEnum(String value) {
-            this.value = value;
-        }
-
-        @JsonValue
-        public String getValue() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return String.valueOf(value);
-        }
-
-        @JsonCreator
-        public static UsedSceneEnum fromValue(String value) {
-            if (value == null) {
-                return null;
-            }
-            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new UsedSceneEnum(value));
-        }
-
-        public static UsedSceneEnum valueOf(String value) {
-            if (value == null) {
-                return null;
-            }
-            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
-                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (obj instanceof UsedSceneEnum) {
-                return this.value.equals(((UsedSceneEnum) obj).value);
-            }
-            return false;
-        }
-
-        @Override
-        public int hashCode() {
-            return this.value.hashCode();
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "used_scene")
-
-    private UsedSceneEnum usedScene;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "network_instance_number")
@@ -369,6 +444,56 @@ public class CloudConnection {
         this.tags = tags;
     }
 
+    public CloudConnection withUsedScene(UsedSceneEnum usedScene) {
+        this.usedScene = usedScene;
+        return this;
+    }
+
+    /**
+     * - 参数解释：云连接实例的使用场景，用于标识云连接实例主要服务的业务类型。 - 约束限制：不涉及。 - 取值范围：   - vpc: 虚拟私有云，用于连接VPC网络，实现跨区域VPC互联   - er: 企业路由器 - 默认取值：vpc。
+     * @return usedScene
+     */
+    public UsedSceneEnum getUsedScene() {
+        return usedScene;
+    }
+
+    public void setUsedScene(UsedSceneEnum usedScene) {
+        this.usedScene = usedScene;
+    }
+
+    public CloudConnection withSyncTag(List<SyncTagEnum> syncTag) {
+        this.syncTag = syncTag;
+        return this;
+    }
+
+    public CloudConnection addSyncTagItem(SyncTagEnum syncTagItem) {
+        if (this.syncTag == null) {
+            this.syncTag = new ArrayList<>();
+        }
+        this.syncTag.add(syncTagItem);
+        return this;
+    }
+
+    public CloudConnection withSyncTag(Consumer<List<SyncTagEnum>> syncTagSetter) {
+        if (this.syncTag == null) {
+            this.syncTag = new ArrayList<>();
+        }
+        syncTagSetter.accept(this.syncTag);
+        return this;
+    }
+
+    /**
+     * - 参数解释：云连接实例的同步标签，用于标识需要同步的资源类型。 - 约束限制：不涉及。 - 取值范围：   - gcb: 同步全域互联带宽 - 默认取值：无。
+     * @return syncTag
+     */
+    public List<SyncTagEnum> getSyncTag() {
+        return syncTag;
+    }
+
+    public void setSyncTag(List<SyncTagEnum> syncTag) {
+        this.syncTag = syncTag;
+    }
+
     public CloudConnection withStatus(StatusEnum status) {
         this.status = status;
         return this;
@@ -401,23 +526,6 @@ public class CloudConnection {
 
     public void setAdminStateUp(Boolean adminStateUp) {
         this.adminStateUp = adminStateUp;
-    }
-
-    public CloudConnection withUsedScene(UsedSceneEnum usedScene) {
-        this.usedScene = usedScene;
-        return this;
-    }
-
-    /**
-     * 云连接使用场景。 - VPC：虚拟私有云。
-     * @return usedScene
-     */
-    public UsedSceneEnum getUsedScene() {
-        return usedScene;
-    }
-
-    public void setUsedScene(UsedSceneEnum usedScene) {
-        this.usedScene = usedScene;
     }
 
     public CloudConnection withNetworkInstanceNumber(Integer networkInstanceNumber) {
@@ -490,8 +598,9 @@ public class CloudConnection {
             && Objects.equals(this.description, that.description) && Objects.equals(this.domainId, that.domainId)
             && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
             && Objects.equals(this.createdAt, that.createdAt) && Objects.equals(this.updatedAt, that.updatedAt)
-            && Objects.equals(this.tags, that.tags) && Objects.equals(this.status, that.status)
-            && Objects.equals(this.adminStateUp, that.adminStateUp) && Objects.equals(this.usedScene, that.usedScene)
+            && Objects.equals(this.tags, that.tags) && Objects.equals(this.usedScene, that.usedScene)
+            && Objects.equals(this.syncTag, that.syncTag) && Objects.equals(this.status, that.status)
+            && Objects.equals(this.adminStateUp, that.adminStateUp)
             && Objects.equals(this.networkInstanceNumber, that.networkInstanceNumber)
             && Objects.equals(this.bandwidthPackageNumber, that.bandwidthPackageNumber)
             && Objects.equals(this.interRegionBandwidthNumber, that.interRegionBandwidthNumber);
@@ -507,9 +616,10 @@ public class CloudConnection {
             createdAt,
             updatedAt,
             tags,
+            usedScene,
+            syncTag,
             status,
             adminStateUp,
-            usedScene,
             networkInstanceNumber,
             bandwidthPackageNumber,
             interRegionBandwidthNumber);
@@ -527,9 +637,10 @@ public class CloudConnection {
         sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
         sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+        sb.append("    usedScene: ").append(toIndentedString(usedScene)).append("\n");
+        sb.append("    syncTag: ").append(toIndentedString(syncTag)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    adminStateUp: ").append(toIndentedString(adminStateUp)).append("\n");
-        sb.append("    usedScene: ").append(toIndentedString(usedScene)).append("\n");
         sb.append("    networkInstanceNumber: ").append(toIndentedString(networkInstanceNumber)).append("\n");
         sb.append("    bandwidthPackageNumber: ").append(toIndentedString(bandwidthPackageNumber)).append("\n");
         sb.append("    interRegionBandwidthNumber: ").append(toIndentedString(interRegionBandwidthNumber)).append("\n");

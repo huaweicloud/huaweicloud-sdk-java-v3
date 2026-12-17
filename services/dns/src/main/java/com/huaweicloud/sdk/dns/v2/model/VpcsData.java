@@ -31,7 +31,7 @@ public class VpcsData {
     }
 
     /**
-     * VPC的ID，UUID形式的一个资源标识。
+     * **参数解释：** VPC的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -48,7 +48,7 @@ public class VpcsData {
     }
 
     /**
-     * VPC下入站终端节点的数量。
+     * **参数解释：** VPC下入站终端节点的数量。 **取值范围：** 不涉及。
      * @return inboundEndpointCount
      */
     public Integer getInboundEndpointCount() {
@@ -65,7 +65,7 @@ public class VpcsData {
     }
 
     /**
-     * VPC下出站终端节点的数量。
+     * **参数解释：** VPC下出站终端节点的数量。 **取值范围：** 不涉及。
      * @return outboundEndpointCount
      */
     public Integer getOutboundEndpointCount() {

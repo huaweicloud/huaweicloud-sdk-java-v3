@@ -54,7 +54,19 @@ Java project.
 
 Please choose a specific version number when specifying dependencies, otherwise it may cause unforeseen issues at build time.
 
-You can get the SDK version information through [SDK center](https://console-intl.huaweicloud.com/apiexplorer/#/sdkcenter?language=Java) or [Maven central repository](https://central.sonatype.com/search?q=huaweicloud-sdk&namespace=com.huaweicloud.sdk).
+You can get the SDK version information from the [SDK Center](https://console-intl.huaweicloud.com/apiexplorer/#/sdkcenter?language=Java), [GitHub Packages](https://github.com/huaweicloud/huaweicloud-sdk-java-v3/packages), or [Maven Central Repository](https://central.sonatype.com/search?q=huaweicloud-sdk&namespace=com.huaweicloud.sdk).
+
+### Configure the Maven mirror source (recommended)
+
+Configure the Huawei Cloud Maven mirror to get the latest version faster. Edit the Maven `settings.xml` file, and add the mirror configuration in the `<mirrors>` block:
+
+```xml
+<mirror>
+  <id>huaweicloud</id>
+  <mirrorOf>*</mirrorOf>
+  <url>https://repo.huaweicloud.com/repository/maven/</url>
+</mirror>
+```
 
 ### Individual Services
 

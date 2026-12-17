@@ -19,26 +19,26 @@ import java.util.function.Consumer;
 public class InferFlavor {
 
     /**
-     * **参数解释：** 架构类型。 **取值范围：** - X86_64 - arm64
+     * **参数解释：** 架构类型。 **取值范围：** - x86_64 - aarch64
      */
     public static final class ArchEnum {
 
         /**
-         * Enum ARM64 for value: "arm64"
+         * Enum X86_64 for value: "x86_64"
          */
-        public static final ArchEnum ARM64 = new ArchEnum("arm64");
+        public static final ArchEnum X86_64 = new ArchEnum("x86_64");
 
         /**
-         * Enum X86_64 for value: "X86_64"
+         * Enum AARCH64 for value: "aarch64"
          */
-        public static final ArchEnum X86_64 = new ArchEnum("X86_64");
+        public static final ArchEnum AARCH64 = new ArchEnum("aarch64");
 
         private static final Map<String, ArchEnum> STATIC_FIELDS = createStaticFields();
 
         private static Map<String, ArchEnum> createStaticFields() {
             Map<String, ArchEnum> map = new HashMap<>();
-            map.put("arm64", ARM64);
-            map.put("X86_64", X86_64);
+            map.put("x86_64", X86_64);
+            map.put("aarch64", AARCH64);
             return Collections.unmodifiableMap(map);
         }
 
@@ -403,7 +403,7 @@ public class InferFlavor {
     }
 
     /**
-     * **参数解释：** 架构类型。 **取值范围：** - X86_64 - arm64
+     * **参数解释：** 架构类型。 **取值范围：** - x86_64 - aarch64
      * @return arch
      */
     public ArchEnum getArch() {

@@ -54,7 +54,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 线路分组名称。
+     * **参数解释：** 线路分组名称。 **取值范围：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -87,7 +87,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 线路分组包含的线路列表。 解析线路ID。
+     * **参数解释：** 线路分组包含的解析线路ID列表。该字段为字符串数组，每个元素为一个解析线路ID。
      * @return lines
      */
     public List<String> getLines() {
@@ -121,7 +121,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 线路分组的描述信息
+     * **参数解释：** 线路分组的描述信息。 **取值范围：** 不涉及。
      * @return description
      */
     public String getDescription() {
@@ -138,7 +138,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 线路分组的ID。
+     * **参数解释：** 线路分组的ID。 **取值范围：** 不涉及。
      * @return lineId
      */
     public String getLineId() {
@@ -155,7 +155,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -172,7 +172,7 @@ public class CreateLineGroupsResp {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updatedAt
      */
     public String getUpdatedAt() {

@@ -58,7 +58,7 @@ public class CoreRunAgentRuntimeBasic {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "workload_identity_urn")
 
-    private UUID workloadIdentityUrn;
+    private String workloadIdentityUrn;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
@@ -334,7 +334,7 @@ public class CoreRunAgentRuntimeBasic {
         this.updatedAt = updatedAt;
     }
 
-    public CoreRunAgentRuntimeBasic withWorkloadIdentityUrn(UUID workloadIdentityUrn) {
+    public CoreRunAgentRuntimeBasic withWorkloadIdentityUrn(String workloadIdentityUrn) {
         this.workloadIdentityUrn = workloadIdentityUrn;
         return this;
     }
@@ -343,11 +343,11 @@ public class CoreRunAgentRuntimeBasic {
      * **参数解释**: Identity URN。 
      * @return workloadIdentityUrn
      */
-    public UUID getWorkloadIdentityUrn() {
+    public String getWorkloadIdentityUrn() {
         return workloadIdentityUrn;
     }
 
-    public void setWorkloadIdentityUrn(UUID workloadIdentityUrn) {
+    public void setWorkloadIdentityUrn(String workloadIdentityUrn) {
         this.workloadIdentityUrn = workloadIdentityUrn;
     }
 

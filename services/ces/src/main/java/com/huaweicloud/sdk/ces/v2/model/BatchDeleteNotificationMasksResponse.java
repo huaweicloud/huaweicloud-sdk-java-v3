@@ -42,7 +42,7 @@ public class BatchDeleteNotificationMasksResponse extends SdkResponse {
     }
 
     /**
-     * 删除成功的屏蔽规则ID
+     * **参数解释**： 删除成功的屏蔽规则ID 
      * @return notificationMaskIds
      */
     public List<String> getNotificationMaskIds() {

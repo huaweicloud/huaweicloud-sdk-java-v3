@@ -87,7 +87,7 @@ public class UpdateAssetResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "support_actions")
 
-    private Object supportActions;
+    private List<String> supportActions = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "asset_location")
@@ -442,8 +442,24 @@ public class UpdateAssetResponse extends SdkResponse {
         this.tags = tags;
     }
 
-    public UpdateAssetResponse withSupportActions(Object supportActions) {
+    public UpdateAssetResponse withSupportActions(List<String> supportActions) {
         this.supportActions = supportActions;
+        return this;
+    }
+
+    public UpdateAssetResponse addSupportActionsItem(String supportActionsItem) {
+        if (this.supportActions == null) {
+            this.supportActions = new ArrayList<>();
+        }
+        this.supportActions.add(supportActionsItem);
+        return this;
+    }
+
+    public UpdateAssetResponse withSupportActions(Consumer<List<String>> supportActionsSetter) {
+        if (this.supportActions == null) {
+            this.supportActions = new ArrayList<>();
+        }
+        supportActionsSetter.accept(this.supportActions);
         return this;
     }
 
@@ -451,11 +467,11 @@ public class UpdateAssetResponse extends SdkResponse {
      * **参数解释**：资产支持的操作列表，例如监督微调:SFT,LORA微调:LORA,在线部署:ONLINE-DEPLOY,强化学习:AgenticRL。 **约束限制**：不涉及。
      * @return supportActions
      */
-    public Object getSupportActions() {
+    public List<String> getSupportActions() {
         return supportActions;
     }
 
-    public void setSupportActions(Object supportActions) {
+    public void setSupportActions(List<String> supportActions) {
         this.supportActions = supportActions;
     }
 

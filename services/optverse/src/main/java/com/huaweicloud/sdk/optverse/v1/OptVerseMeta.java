@@ -64,13 +64,15 @@ import com.huaweicloud.sdk.optverse.v1.model.ListModelAssetsRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelAssetsResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelServiceTasksRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListModelServiceTasksResponse;
+import com.huaweicloud.sdk.optverse.v1.model.ListModelServicesRequest;
+import com.huaweicloud.sdk.optverse.v1.model.ListModelServicesResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListObjectRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListObjectResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ListPermissionRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ListPermissionResponse;
+import com.huaweicloud.sdk.optverse.v1.model.PublishChatModelRequest;
+import com.huaweicloud.sdk.optverse.v1.model.PublishChatModelResponse;
 import com.huaweicloud.sdk.optverse.v1.model.PublishChatReq;
-import com.huaweicloud.sdk.optverse.v1.model.PublishChatRequest;
-import com.huaweicloud.sdk.optverse.v1.model.PublishChatResponse;
 import com.huaweicloud.sdk.optverse.v1.model.PublishModelReq;
 import com.huaweicloud.sdk.optverse.v1.model.PublishModelRequest;
 import com.huaweicloud.sdk.optverse.v1.model.PublishModelResponse;
@@ -85,12 +87,10 @@ import com.huaweicloud.sdk.optverse.v1.model.ShowAlgorithmRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowAlgorithmResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowChatRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowChatResponse;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetDetailRequest;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetDetailResponse;
+import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetRequest;
+import com.huaweicloud.sdk.optverse.v1.model.ShowModelAssetResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceDetailRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceDetailResponse;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceListRequest;
-import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceListResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceTaskRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowModelServiceTaskResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskDetailsRequest;
@@ -102,6 +102,7 @@ import com.huaweicloud.sdk.optverse.v1.model.ShowTaskResultListResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskRunningDetailsRequest;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskRunningDetailsResponse;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskRunningLogRequest;
+import com.huaweicloud.sdk.optverse.v1.model.ShowTaskRunningLogRequestBody;
 import com.huaweicloud.sdk.optverse.v1.model.ShowTaskRunningLogResponse;
 import com.huaweicloud.sdk.optverse.v1.model.StartEvolveTaskRequest;
 import com.huaweicloud.sdk.optverse.v1.model.StartEvolveTaskResponse;
@@ -137,29 +138,6 @@ import java.util.List;
 @SuppressWarnings("unchecked")
 public class OptVerseMeta {
 
-    public static final HttpRequestDef<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> batchDeleteEvolveTask =
-        genForBatchDeleteEvolveTask();
-
-    private static HttpRequestDef<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> genForBatchDeleteEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> builder = HttpRequestDef
-            .builder(HttpMethod.POST, BatchDeleteEvolveTaskRequest.class, BatchDeleteEvolveTaskResponse.class)
-            .withName("BatchDeleteEvolveTask")
-            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/batch-delete")
-            .withContentType("application/json");
-
-        // requests
-        builder.<EvolveTaskBatchDeleteReq>withRequestField("body",
-            LocationType.Body,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(EvolveTaskBatchDeleteReq.class),
-            f -> f.withMarshaller(BatchDeleteEvolveTaskRequest::getBody, BatchDeleteEvolveTaskRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
     public static final HttpRequestDef<CreateAlgorithmRequest, CreateAlgorithmResponse> createAlgorithm =
         genForCreateAlgorithm();
 
@@ -177,29 +155,6 @@ public class OptVerseMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(AlgorithmCreateDto.class),
             f -> f.withMarshaller(CreateAlgorithmRequest::getBody, CreateAlgorithmRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<CreateEvolveTaskRequest, CreateEvolveTaskResponse> createEvolveTask =
-        genForCreateEvolveTask();
-
-    private static HttpRequestDef<CreateEvolveTaskRequest, CreateEvolveTaskResponse> genForCreateEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<CreateEvolveTaskRequest, CreateEvolveTaskResponse> builder =
-            HttpRequestDef.builder(HttpMethod.POST, CreateEvolveTaskRequest.class, CreateEvolveTaskResponse.class)
-                .withName("CreateEvolveTask")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks")
-                .withContentType("application/json");
-
-        // requests
-        builder.<EvolveTaskCreateReq>withRequestField("body",
-            LocationType.Body,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(EvolveTaskCreateReq.class),
-            f -> f.withMarshaller(CreateEvolveTaskRequest::getBody, CreateEvolveTaskRequest::setBody));
 
         // response
 
@@ -258,29 +213,6 @@ public class OptVerseMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> deleteEvolveTask =
-        genForDeleteEvolveTask();
-
-    private static HttpRequestDef<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> genForDeleteEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> builder =
-            HttpRequestDef.builder(HttpMethod.DELETE, DeleteEvolveTaskRequest.class, DeleteEvolveTaskResponse.class)
-                .withName("DeleteEvolveTask")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(DeleteEvolveTaskRequest::getEvolveTaskId, DeleteEvolveTaskRequest::setEvolveTaskId));
-
-        // response
-
-        return builder.build();
-    }
-
     public static final HttpRequestDef<ImportAlgorithmFileRequest, ImportAlgorithmFileResponse> importAlgorithmFile =
         genForImportAlgorithmFile();
 
@@ -322,10 +254,10 @@ public class OptVerseMeta {
                 .withContentType("application/json");
 
         // requests
-        builder.<String>withRequestField("order",
+        builder.<ListAlgorithmsRequest.OrderEnum>withRequestField("order",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(ListAlgorithmsRequest.OrderEnum.class),
             f -> f.withMarshaller(ListAlgorithmsRequest::getOrder, ListAlgorithmsRequest::setOrder));
         builder.<Integer>withRequestField("limit",
             LocationType.Query,
@@ -400,124 +332,6 @@ public class OptVerseMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListDirectoryByAlgorithmIdRequest::getAlgorithmId,
                 ListDirectoryByAlgorithmIdRequest::setAlgorithmId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> listDirectoryByResultCommitId =
-        genForListDirectoryByResultCommitId();
-
-    private static HttpRequestDef<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> genForListDirectoryByResultCommitId() {
-        // basic
-        HttpRequestDef.Builder<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> builder =
-            HttpRequestDef
-                .builder(HttpMethod.GET,
-                    ListDirectoryByResultCommitIdRequest.class,
-                    ListDirectoryByResultCommitIdResponse.class)
-                .withName("ListDirectoryByResultCommitId")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result/{commit_id}/root")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getEvolveTaskId,
-                ListDirectoryByResultCommitIdRequest::setEvolveTaskId));
-        builder.<String>withRequestField("commit_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getCommitId,
-                ListDirectoryByResultCommitIdRequest::setCommitId));
-        builder.<Integer>withRequestField("iteration",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getIteration,
-                ListDirectoryByResultCommitIdRequest::setIteration));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> listEvolveTaskMetas =
-        genForListEvolveTaskMetas();
-
-    private static HttpRequestDef<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> genForListEvolveTaskMetas() {
-        // basic
-        HttpRequestDef.Builder<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListEvolveTaskMetasRequest.class, ListEvolveTaskMetasResponse.class)
-                .withName("ListEvolveTaskMetas")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("sort_dir",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getSortDir, ListEvolveTaskMetasRequest::setSortDir));
-        builder.<String>withRequestField("algorithm_id",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getAlgorithmId,
-                ListEvolveTaskMetasRequest::setAlgorithmId));
-        builder.<String>withRequestField("task_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getTaskName, ListEvolveTaskMetasRequest::setTaskName));
-        builder.<List<String>>withRequestField("status_list",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(List.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getStatusList,
-                ListEvolveTaskMetasRequest::setStatusList));
-        builder.<String>withRequestField("user_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getUserName, ListEvolveTaskMetasRequest::setUserName));
-        builder.<Integer>withRequestField("limit",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getLimit, ListEvolveTaskMetasRequest::setLimit));
-        builder.<Integer>withRequestField("offset",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getOffset, ListEvolveTaskMetasRequest::setOffset));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> listEvolveTaskStats =
-        genForListEvolveTaskStats();
-
-    private static HttpRequestDef<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> genForListEvolveTaskStats() {
-        // basic
-        HttpRequestDef.Builder<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListEvolveTaskStatsRequest.class, ListEvolveTaskStatsResponse.class)
-                .withName("ListEvolveTaskStats")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/stats")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("algorithm_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListEvolveTaskStatsRequest::getAlgorithmId,
-                ListEvolveTaskStatsRequest::setAlgorithmId));
 
         // response
 
@@ -603,212 +417,6 @@ public class OptVerseMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<ShowTaskDetailsRequest, ShowTaskDetailsResponse> showTaskDetails =
-        genForShowTaskDetails();
-
-    private static HttpRequestDef<ShowTaskDetailsRequest, ShowTaskDetailsResponse> genForShowTaskDetails() {
-        // basic
-        HttpRequestDef.Builder<ShowTaskDetailsRequest, ShowTaskDetailsResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ShowTaskDetailsRequest.class, ShowTaskDetailsResponse.class)
-                .withName("ShowTaskDetails")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskDetailsRequest::getEvolveTaskId, ShowTaskDetailsRequest::setEvolveTaskId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> showTaskResultCommit =
-        genForShowTaskResultCommit();
-
-    private static HttpRequestDef<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> genForShowTaskResultCommit() {
-        // basic
-        HttpRequestDef.Builder<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> builder = HttpRequestDef
-            .builder(HttpMethod.GET, ShowTaskResultCommitRequest.class, ShowTaskResultCommitResponse.class)
-            .withName("ShowTaskResultCommit")
-            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result/{commit_id}")
-            .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskResultCommitRequest::getEvolveTaskId,
-                ShowTaskResultCommitRequest::setEvolveTaskId));
-        builder.<String>withRequestField("commit_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskResultCommitRequest::getCommitId, ShowTaskResultCommitRequest::setCommitId));
-        builder.<Integer>withRequestField("iteration",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ShowTaskResultCommitRequest::getIteration,
-                ShowTaskResultCommitRequest::setIteration));
-        builder.<ShowTaskResultCommitRequest.TypeEnum>withRequestField("type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(ShowTaskResultCommitRequest.TypeEnum.class),
-            f -> f.withMarshaller(ShowTaskResultCommitRequest::getType, ShowTaskResultCommitRequest::setType));
-        builder.<String>withRequestField("file_path",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskResultCommitRequest::getFilePath, ShowTaskResultCommitRequest::setFilePath));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowTaskResultListRequest, ShowTaskResultListResponse> showTaskResultList =
-        genForShowTaskResultList();
-
-    private static HttpRequestDef<ShowTaskResultListRequest, ShowTaskResultListResponse> genForShowTaskResultList() {
-        // basic
-        HttpRequestDef.Builder<ShowTaskResultListRequest, ShowTaskResultListResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ShowTaskResultListRequest.class, ShowTaskResultListResponse.class)
-                .withName("ShowTaskResultList")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskResultListRequest::getEvolveTaskId,
-                ShowTaskResultListRequest::setEvolveTaskId));
-        builder.<Integer>withRequestField("iteration",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ShowTaskResultListRequest::getIteration, ShowTaskResultListRequest::setIteration));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> showTaskRunningDetails =
-        genForShowTaskRunningDetails();
-
-    private static HttpRequestDef<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> genForShowTaskRunningDetails() {
-        // basic
-        HttpRequestDef.Builder<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> builder = HttpRequestDef
-            .builder(HttpMethod.GET, ShowTaskRunningDetailsRequest.class, ShowTaskRunningDetailsResponse.class)
-            .withName("ShowTaskRunningDetails")
-            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/stats")
-            .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskRunningDetailsRequest::getEvolveTaskId,
-                ShowTaskRunningDetailsRequest::setEvolveTaskId));
-        builder.<ShowTaskRunningDetailsRequest.TypeEnum>withRequestField("type",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(ShowTaskRunningDetailsRequest.TypeEnum.class),
-            f -> f.withMarshaller(ShowTaskRunningDetailsRequest::getType, ShowTaskRunningDetailsRequest::setType));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> showTaskRunningLog =
-        genForShowTaskRunningLog();
-
-    private static HttpRequestDef<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> genForShowTaskRunningLog() {
-        // basic
-        HttpRequestDef.Builder<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ShowTaskRunningLogRequest.class, ShowTaskRunningLogResponse.class)
-                .withName("ShowTaskRunningLog")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/log")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowTaskRunningLogRequest::getEvolveTaskId,
-                ShowTaskRunningLogRequest::setEvolveTaskId));
-        builder.<Long>withRequestField("start_byte",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Long.class),
-            f -> f.withMarshaller(ShowTaskRunningLogRequest::getStartByte, ShowTaskRunningLogRequest::setStartByte));
-        builder.<Long>withRequestField("end_byte",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Long.class),
-            f -> f.withMarshaller(ShowTaskRunningLogRequest::getEndByte, ShowTaskRunningLogRequest::setEndByte));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<StartEvolveTaskRequest, StartEvolveTaskResponse> startEvolveTask =
-        genForStartEvolveTask();
-
-    private static HttpRequestDef<StartEvolveTaskRequest, StartEvolveTaskResponse> genForStartEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<StartEvolveTaskRequest, StartEvolveTaskResponse> builder =
-            HttpRequestDef.builder(HttpMethod.POST, StartEvolveTaskRequest.class, StartEvolveTaskResponse.class)
-                .withName("StartEvolveTask")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/start")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(StartEvolveTaskRequest::getEvolveTaskId, StartEvolveTaskRequest::setEvolveTaskId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<StopEvolveTaskRequest, StopEvolveTaskResponse> stopEvolveTask =
-        genForStopEvolveTask();
-
-    private static HttpRequestDef<StopEvolveTaskRequest, StopEvolveTaskResponse> genForStopEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<StopEvolveTaskRequest, StopEvolveTaskResponse> builder =
-            HttpRequestDef.builder(HttpMethod.POST, StopEvolveTaskRequest.class, StopEvolveTaskResponse.class)
-                .withName("StopEvolveTask")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/stop")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(StopEvolveTaskRequest::getEvolveTaskId, StopEvolveTaskRequest::setEvolveTaskId));
-
-        // response
-
-        return builder.build();
-    }
-
     public static final HttpRequestDef<UpdateAlgorithmRequest, UpdateAlgorithmResponse> updateAlgorithm =
         genForUpdateAlgorithm();
 
@@ -831,34 +439,6 @@ public class OptVerseMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UpdateAlgorithmDto.class),
             f -> f.withMarshaller(UpdateAlgorithmRequest::getBody, UpdateAlgorithmRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> updateEvolveTask =
-        genForUpdateEvolveTask();
-
-    private static HttpRequestDef<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> genForUpdateEvolveTask() {
-        // basic
-        HttpRequestDef.Builder<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> builder =
-            HttpRequestDef.builder(HttpMethod.PATCH, UpdateEvolveTaskRequest.class, UpdateEvolveTaskResponse.class)
-                .withName("UpdateEvolveTask")
-                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("evolve_task_id",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(UpdateEvolveTaskRequest::getEvolveTaskId, UpdateEvolveTaskRequest::setEvolveTaskId));
-        builder.<EvolveTaskCreateReq>withRequestField("body",
-            LocationType.Body,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(EvolveTaskCreateReq.class),
-            f -> f.withMarshaller(UpdateEvolveTaskRequest::getBody, UpdateEvolveTaskRequest::setBody));
 
         // response
 
@@ -905,10 +485,10 @@ public class OptVerseMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListModelAssetsRequest::getAssetCode, ListModelAssetsRequest::setAssetCode));
-        builder.<String>withRequestField("asset_source",
+        builder.<ListModelAssetsRequest.AssetSourceEnum>withRequestField("asset_source",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(ListModelAssetsRequest.AssetSourceEnum.class),
             f -> f.withMarshaller(ListModelAssetsRequest::getAssetSource, ListModelAssetsRequest::setAssetSource));
         builder.<String>withRequestField("asset_type",
             LocationType.Query,
@@ -945,10 +525,10 @@ public class OptVerseMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListModelAssetsRequest::getLimit, ListModelAssetsRequest::setLimit));
-        builder.<String>withRequestField("sort_dir",
+        builder.<ListModelAssetsRequest.SortDirEnum>withRequestField("sort_dir",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(ListModelAssetsRequest.SortDirEnum.class),
             f -> f.withMarshaller(ListModelAssetsRequest::getSortDir, ListModelAssetsRequest::setSortDir));
 
         // response
@@ -956,23 +536,23 @@ public class OptVerseMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<ShowModelAssetDetailRequest, ShowModelAssetDetailResponse> showModelAssetDetail =
-        genForShowModelAssetDetail();
+    public static final HttpRequestDef<ShowModelAssetRequest, ShowModelAssetResponse> showModelAsset =
+        genForShowModelAsset();
 
-    private static HttpRequestDef<ShowModelAssetDetailRequest, ShowModelAssetDetailResponse> genForShowModelAssetDetail() {
+    private static HttpRequestDef<ShowModelAssetRequest, ShowModelAssetResponse> genForShowModelAsset() {
         // basic
-        HttpRequestDef.Builder<ShowModelAssetDetailRequest, ShowModelAssetDetailResponse> builder = HttpRequestDef
-            .builder(HttpMethod.GET, ShowModelAssetDetailRequest.class, ShowModelAssetDetailResponse.class)
-            .withName("ShowModelAssetDetail")
-            .withUri("/v1/{project_id}/asset-manager/model-assets/{asset_id}")
-            .withContentType("application/json");
+        HttpRequestDef.Builder<ShowModelAssetRequest, ShowModelAssetResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowModelAssetRequest.class, ShowModelAssetResponse.class)
+                .withName("ShowModelAsset")
+                .withUri("/v1/{project_id}/asset-manager/model-assets/{asset_id}")
+                .withContentType("application/json");
 
         // requests
         builder.<String>withRequestField("asset_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelAssetDetailRequest::getAssetId, ShowModelAssetDetailRequest::setAssetId));
+            f -> f.withMarshaller(ShowModelAssetRequest::getAssetId, ShowModelAssetRequest::setAssetId));
 
         // response
 
@@ -1001,6 +581,119 @@ public class OptVerseMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(UpdateModelAssetReq.class),
             f -> f.withMarshaller(UpdateModelAssetRequest::getBody, UpdateModelAssetRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<AuthorizePermissionRequest, AuthorizePermissionResponse> authorizePermission =
+        genForAuthorizePermission();
+
+    private static HttpRequestDef<AuthorizePermissionRequest, AuthorizePermissionResponse> genForAuthorizePermission() {
+        // basic
+        HttpRequestDef.Builder<AuthorizePermissionRequest, AuthorizePermissionResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, AuthorizePermissionRequest.class, AuthorizePermissionResponse.class)
+                .withName("AuthorizePermission")
+                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("bucket",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(AuthorizePermissionRequest::getBucket, AuthorizePermissionRequest::setBucket));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListBucketsRequest, ListBucketsResponse> listBuckets = genForListBuckets();
+
+    private static HttpRequestDef<ListBucketsRequest, ListBucketsResponse> genForListBuckets() {
+        // basic
+        HttpRequestDef.Builder<ListBucketsRequest, ListBucketsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListBucketsRequest.class, ListBucketsResponse.class)
+                .withName("ListBuckets")
+                .withUri("/v1/{project_id}/llm4ad/obs/buckets")
+                .withContentType("application/json");
+
+        // requests
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListObjectRequest, ListObjectResponse> listObject = genForListObject();
+
+    private static HttpRequestDef<ListObjectRequest, ListObjectResponse> genForListObject() {
+        // basic
+        HttpRequestDef.Builder<ListObjectRequest, ListObjectResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListObjectRequest.class, ListObjectResponse.class)
+                .withName("ListObject")
+                .withUri("/v1/{project_id}/llm4ad/obs/objects")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("bucket",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListObjectRequest::getBucket, ListObjectRequest::setBucket));
+        builder.<String>withRequestField("key",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListObjectRequest::getKey, ListObjectRequest::setKey));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListPermissionRequest, ListPermissionResponse> listPermission =
+        genForListPermission();
+
+    private static HttpRequestDef<ListPermissionRequest, ListPermissionResponse> genForListPermission() {
+        // basic
+        HttpRequestDef.Builder<ListPermissionRequest, ListPermissionResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListPermissionRequest.class, ListPermissionResponse.class)
+                .withName("ListPermission")
+                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("bucket",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListPermissionRequest::getBucket, ListPermissionRequest::setBucket));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<RevokePermissionRequest, RevokePermissionResponse> revokePermission =
+        genForRevokePermission();
+
+    private static HttpRequestDef<RevokePermissionRequest, RevokePermissionResponse> genForRevokePermission() {
+        // basic
+        HttpRequestDef.Builder<RevokePermissionRequest, RevokePermissionResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, RevokePermissionRequest.class, RevokePermissionResponse.class)
+                .withName("RevokePermission")
+                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("bucket",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(RevokePermissionRequest::getBucket, RevokePermissionRequest::setBucket));
 
         // response
 
@@ -1160,20 +853,20 @@ public class OptVerseMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListChatRequest::getOffset, ListChatRequest::setOffset));
-        builder.<String>withRequestField("sort_dir",
+        builder.<ListChatRequest.SortDirEnum>withRequestField("sort_dir",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(ListChatRequest.SortDirEnum.class),
             f -> f.withMarshaller(ListChatRequest::getSortDir, ListChatRequest::setSortDir));
         builder.<String>withRequestField("title",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListChatRequest::getTitle, ListChatRequest::setTitle));
-        builder.<String>withRequestField("agent_type",
+        builder.<ListChatRequest.AgentTypeEnum>withRequestField("agent_type",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
+            TypeCasts.uncheckedConversion(ListChatRequest.AgentTypeEnum.class),
             f -> f.withMarshaller(ListChatRequest::getAgentType, ListChatRequest::setAgentType));
         builder.<String>withRequestField("domain_type",
             LocationType.Query,
@@ -1196,13 +889,14 @@ public class OptVerseMeta {
         return builder.build();
     }
 
-    public static final HttpRequestDef<PublishChatRequest, PublishChatResponse> publishChat = genForPublishChat();
+    public static final HttpRequestDef<PublishChatModelRequest, PublishChatModelResponse> publishChatModel =
+        genForPublishChatModel();
 
-    private static HttpRequestDef<PublishChatRequest, PublishChatResponse> genForPublishChat() {
+    private static HttpRequestDef<PublishChatModelRequest, PublishChatModelResponse> genForPublishChatModel() {
         // basic
-        HttpRequestDef.Builder<PublishChatRequest, PublishChatResponse> builder =
-            HttpRequestDef.builder(HttpMethod.POST, PublishChatRequest.class, PublishChatResponse.class)
-                .withName("PublishChat")
+        HttpRequestDef.Builder<PublishChatModelRequest, PublishChatModelResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, PublishChatModelRequest.class, PublishChatModelResponse.class)
+                .withName("PublishChatModel")
                 .withUri("/v1/{project_id}/chats/{chat_id}/publish")
                 .withContentType("application/json");
 
@@ -1211,12 +905,12 @@ public class OptVerseMeta {
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(PublishChatRequest::getChatId, PublishChatRequest::setChatId));
+            f -> f.withMarshaller(PublishChatModelRequest::getChatId, PublishChatModelRequest::setChatId));
         builder.<PublishChatReq>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(PublishChatReq.class),
-            f -> f.withMarshaller(PublishChatRequest::getBody, PublishChatRequest::setBody));
+            f -> f.withMarshaller(PublishChatModelRequest::getBody, PublishChatModelRequest::setBody));
 
         // response
 
@@ -1298,6 +992,422 @@ public class OptVerseMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UploadFileRequestBody.class),
             f -> f.withMarshaller(UploadFileRequest::getBody, UploadFileRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> batchDeleteEvolveTask =
+        genForBatchDeleteEvolveTask();
+
+    private static HttpRequestDef<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> genForBatchDeleteEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteEvolveTaskRequest, BatchDeleteEvolveTaskResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, BatchDeleteEvolveTaskRequest.class, BatchDeleteEvolveTaskResponse.class)
+            .withName("BatchDeleteEvolveTask")
+            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/batch-delete")
+            .withContentType("application/json");
+
+        // requests
+        builder.<EvolveTaskBatchDeleteReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(EvolveTaskBatchDeleteReq.class),
+            f -> f.withMarshaller(BatchDeleteEvolveTaskRequest::getBody, BatchDeleteEvolveTaskRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateEvolveTaskRequest, CreateEvolveTaskResponse> createEvolveTask =
+        genForCreateEvolveTask();
+
+    private static HttpRequestDef<CreateEvolveTaskRequest, CreateEvolveTaskResponse> genForCreateEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<CreateEvolveTaskRequest, CreateEvolveTaskResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, CreateEvolveTaskRequest.class, CreateEvolveTaskResponse.class)
+                .withName("CreateEvolveTask")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks")
+                .withContentType("application/json");
+
+        // requests
+        builder.<EvolveTaskCreateReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(EvolveTaskCreateReq.class),
+            f -> f.withMarshaller(CreateEvolveTaskRequest::getBody, CreateEvolveTaskRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> deleteEvolveTask =
+        genForDeleteEvolveTask();
+
+    private static HttpRequestDef<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> genForDeleteEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<DeleteEvolveTaskRequest, DeleteEvolveTaskResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeleteEvolveTaskRequest.class, DeleteEvolveTaskResponse.class)
+                .withName("DeleteEvolveTask")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteEvolveTaskRequest::getEvolveTaskId, DeleteEvolveTaskRequest::setEvolveTaskId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> listDirectoryByResultCommitId =
+        genForListDirectoryByResultCommitId();
+
+    private static HttpRequestDef<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> genForListDirectoryByResultCommitId() {
+        // basic
+        HttpRequestDef.Builder<ListDirectoryByResultCommitIdRequest, ListDirectoryByResultCommitIdResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ListDirectoryByResultCommitIdRequest.class,
+                    ListDirectoryByResultCommitIdResponse.class)
+                .withName("ListDirectoryByResultCommitId")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result/{commit_id}/root")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getEvolveTaskId,
+                ListDirectoryByResultCommitIdRequest::setEvolveTaskId));
+        builder.<String>withRequestField("commit_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getCommitId,
+                ListDirectoryByResultCommitIdRequest::setCommitId));
+        builder.<Integer>withRequestField("iteration",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListDirectoryByResultCommitIdRequest::getIteration,
+                ListDirectoryByResultCommitIdRequest::setIteration));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> listEvolveTaskMetas =
+        genForListEvolveTaskMetas();
+
+    private static HttpRequestDef<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> genForListEvolveTaskMetas() {
+        // basic
+        HttpRequestDef.Builder<ListEvolveTaskMetasRequest, ListEvolveTaskMetasResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListEvolveTaskMetasRequest.class, ListEvolveTaskMetasResponse.class)
+                .withName("ListEvolveTaskMetas")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ListEvolveTaskMetasRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListEvolveTaskMetasRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getSortDir, ListEvolveTaskMetasRequest::setSortDir));
+        builder.<String>withRequestField("algorithm_id",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getAlgorithmId,
+                ListEvolveTaskMetasRequest::setAlgorithmId));
+        builder.<String>withRequestField("task_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getTaskName, ListEvolveTaskMetasRequest::setTaskName));
+        builder.<List<ListEvolveTaskMetasRequest.StatusListEnum>>withRequestField("status_list",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getStatusList,
+                ListEvolveTaskMetasRequest::setStatusList));
+        builder.<String>withRequestField("user_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getUserName, ListEvolveTaskMetasRequest::setUserName));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getLimit, ListEvolveTaskMetasRequest::setLimit));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListEvolveTaskMetasRequest::getOffset, ListEvolveTaskMetasRequest::setOffset));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> listEvolveTaskStats =
+        genForListEvolveTaskStats();
+
+    private static HttpRequestDef<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> genForListEvolveTaskStats() {
+        // basic
+        HttpRequestDef.Builder<ListEvolveTaskStatsRequest, ListEvolveTaskStatsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListEvolveTaskStatsRequest.class, ListEvolveTaskStatsResponse.class)
+                .withName("ListEvolveTaskStats")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/stats")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("algorithm_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListEvolveTaskStatsRequest::getAlgorithmId,
+                ListEvolveTaskStatsRequest::setAlgorithmId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowTaskDetailsRequest, ShowTaskDetailsResponse> showTaskDetails =
+        genForShowTaskDetails();
+
+    private static HttpRequestDef<ShowTaskDetailsRequest, ShowTaskDetailsResponse> genForShowTaskDetails() {
+        // basic
+        HttpRequestDef.Builder<ShowTaskDetailsRequest, ShowTaskDetailsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowTaskDetailsRequest.class, ShowTaskDetailsResponse.class)
+                .withName("ShowTaskDetails")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskDetailsRequest::getEvolveTaskId, ShowTaskDetailsRequest::setEvolveTaskId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> showTaskResultCommit =
+        genForShowTaskResultCommit();
+
+    private static HttpRequestDef<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> genForShowTaskResultCommit() {
+        // basic
+        HttpRequestDef.Builder<ShowTaskResultCommitRequest, ShowTaskResultCommitResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowTaskResultCommitRequest.class, ShowTaskResultCommitResponse.class)
+            .withName("ShowTaskResultCommit")
+            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result/{commit_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskResultCommitRequest::getEvolveTaskId,
+                ShowTaskResultCommitRequest::setEvolveTaskId));
+        builder.<String>withRequestField("commit_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskResultCommitRequest::getCommitId, ShowTaskResultCommitRequest::setCommitId));
+        builder.<Integer>withRequestField("iteration",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowTaskResultCommitRequest::getIteration,
+                ShowTaskResultCommitRequest::setIteration));
+        builder.<ShowTaskResultCommitRequest.TypeEnum>withRequestField("type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ShowTaskResultCommitRequest.TypeEnum.class),
+            f -> f.withMarshaller(ShowTaskResultCommitRequest::getType, ShowTaskResultCommitRequest::setType));
+        builder.<String>withRequestField("file_path",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskResultCommitRequest::getFilePath, ShowTaskResultCommitRequest::setFilePath));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowTaskResultListRequest, ShowTaskResultListResponse> showTaskResultList =
+        genForShowTaskResultList();
+
+    private static HttpRequestDef<ShowTaskResultListRequest, ShowTaskResultListResponse> genForShowTaskResultList() {
+        // basic
+        HttpRequestDef.Builder<ShowTaskResultListRequest, ShowTaskResultListResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowTaskResultListRequest.class, ShowTaskResultListResponse.class)
+                .withName("ShowTaskResultList")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/result")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskResultListRequest::getEvolveTaskId,
+                ShowTaskResultListRequest::setEvolveTaskId));
+        builder.<Integer>withRequestField("iteration",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ShowTaskResultListRequest::getIteration, ShowTaskResultListRequest::setIteration));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> showTaskRunningDetails =
+        genForShowTaskRunningDetails();
+
+    private static HttpRequestDef<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> genForShowTaskRunningDetails() {
+        // basic
+        HttpRequestDef.Builder<ShowTaskRunningDetailsRequest, ShowTaskRunningDetailsResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowTaskRunningDetailsRequest.class, ShowTaskRunningDetailsResponse.class)
+            .withName("ShowTaskRunningDetails")
+            .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/stats")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskRunningDetailsRequest::getEvolveTaskId,
+                ShowTaskRunningDetailsRequest::setEvolveTaskId));
+        builder.<ShowTaskRunningDetailsRequest.TypeEnum>withRequestField("type",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ShowTaskRunningDetailsRequest.TypeEnum.class),
+            f -> f.withMarshaller(ShowTaskRunningDetailsRequest::getType, ShowTaskRunningDetailsRequest::setType));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> showTaskRunningLog =
+        genForShowTaskRunningLog();
+
+    private static HttpRequestDef<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> genForShowTaskRunningLog() {
+        // basic
+        HttpRequestDef.Builder<ShowTaskRunningLogRequest, ShowTaskRunningLogResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowTaskRunningLogRequest.class, ShowTaskRunningLogResponse.class)
+                .withName("ShowTaskRunningLog")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/log")
+                .withContentType("application/x-www-form-urlencoded");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskRunningLogRequest::getEvolveTaskId,
+                ShowTaskRunningLogRequest::setEvolveTaskId));
+        builder.<ShowTaskRunningLogRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ShowTaskRunningLogRequestBody.class),
+            f -> f.withMarshaller(ShowTaskRunningLogRequest::getBody, ShowTaskRunningLogRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<StartEvolveTaskRequest, StartEvolveTaskResponse> startEvolveTask =
+        genForStartEvolveTask();
+
+    private static HttpRequestDef<StartEvolveTaskRequest, StartEvolveTaskResponse> genForStartEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<StartEvolveTaskRequest, StartEvolveTaskResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, StartEvolveTaskRequest.class, StartEvolveTaskResponse.class)
+                .withName("StartEvolveTask")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/start")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(StartEvolveTaskRequest::getEvolveTaskId, StartEvolveTaskRequest::setEvolveTaskId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<StopEvolveTaskRequest, StopEvolveTaskResponse> stopEvolveTask =
+        genForStopEvolveTask();
+
+    private static HttpRequestDef<StopEvolveTaskRequest, StopEvolveTaskResponse> genForStopEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<StopEvolveTaskRequest, StopEvolveTaskResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, StopEvolveTaskRequest.class, StopEvolveTaskResponse.class)
+                .withName("StopEvolveTask")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}/stop")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(StopEvolveTaskRequest::getEvolveTaskId, StopEvolveTaskRequest::setEvolveTaskId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> updateEvolveTask =
+        genForUpdateEvolveTask();
+
+    private static HttpRequestDef<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> genForUpdateEvolveTask() {
+        // basic
+        HttpRequestDef.Builder<UpdateEvolveTaskRequest, UpdateEvolveTaskResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PATCH, UpdateEvolveTaskRequest.class, UpdateEvolveTaskResponse.class)
+                .withName("UpdateEvolveTask")
+                .withUri("/v1/{project_id}/llm4ad/evolve-tasks/{evolve_task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("evolve_task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateEvolveTaskRequest::getEvolveTaskId, UpdateEvolveTaskRequest::setEvolveTaskId));
+        builder.<EvolveTaskCreateReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(EvolveTaskCreateReq.class),
+            f -> f.withMarshaller(UpdateEvolveTaskRequest::getBody, UpdateEvolveTaskRequest::setBody));
 
         // response
 
@@ -1403,6 +1513,90 @@ public class OptVerseMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ListModelServicesRequest, ListModelServicesResponse> listModelServices =
+        genForListModelServices();
+
+    private static HttpRequestDef<ListModelServicesRequest, ListModelServicesResponse> genForListModelServices() {
+        // basic
+        HttpRequestDef.Builder<ListModelServicesRequest, ListModelServicesResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ListModelServicesRequest.class, ListModelServicesResponse.class)
+                .withName("ListModelServices")
+                .withUri("/v1/{project_id}/model-service/services")
+                .withContentType("application/json");
+
+        // requests
+        builder.<ListModelServicesRequest.InferTypeEnum>withRequestField("infer_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListModelServicesRequest.InferTypeEnum.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getInferType, ListModelServicesRequest::setInferType));
+        builder.<String>withRequestField("asset_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getAssetId, ListModelServicesRequest::setAssetId));
+        builder.<String>withRequestField("asset_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getAssetType, ListModelServicesRequest::setAssetType));
+        builder.<String>withRequestField("asset_sub_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getAssetSubType,
+                ListModelServicesRequest::setAssetSubType));
+        builder.<String>withRequestField("chip_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getChipType, ListModelServicesRequest::setChipType));
+        builder.<ListModelServicesRequest.PlatformEnum>withRequestField("platform",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListModelServicesRequest.PlatformEnum.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getPlatform, ListModelServicesRequest::setPlatform));
+        builder.<String>withRequestField("status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getStatus, ListModelServicesRequest::setStatus));
+        builder.<String>withRequestField("use_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getUseType, ListModelServicesRequest::setUseType));
+        builder.<String>withRequestField("model_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getModelName, ListModelServicesRequest::setModelName));
+        builder.<String>withRequestField("service_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getServiceName, ListModelServicesRequest::setServiceName));
+        builder.<Integer>withRequestField("offset",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getOffset, ListModelServicesRequest::setOffset));
+        builder.<Integer>withRequestField("limit",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(Integer.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getLimit, ListModelServicesRequest::setLimit));
+        builder.<ListModelServicesRequest.SortDirEnum>withRequestField("sort_dir",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(ListModelServicesRequest.SortDirEnum.class),
+            f -> f.withMarshaller(ListModelServicesRequest::getSortDir, ListModelServicesRequest::setSortDir));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowModelServiceDetailRequest, ShowModelServiceDetailResponse> showModelServiceDetail =
         genForShowModelServiceDetail();
 
@@ -1421,94 +1615,6 @@ public class OptVerseMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowModelServiceDetailRequest::getServiceId,
                 ShowModelServiceDetailRequest::setServiceId));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ShowModelServiceListRequest, ShowModelServiceListResponse> showModelServiceList =
-        genForShowModelServiceList();
-
-    private static HttpRequestDef<ShowModelServiceListRequest, ShowModelServiceListResponse> genForShowModelServiceList() {
-        // basic
-        HttpRequestDef.Builder<ShowModelServiceListRequest, ShowModelServiceListResponse> builder = HttpRequestDef
-            .builder(HttpMethod.GET, ShowModelServiceListRequest.class, ShowModelServiceListResponse.class)
-            .withName("ShowModelServiceList")
-            .withUri("/v1/{project_id}/model-service/services")
-            .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("infer_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getInferType,
-                ShowModelServiceListRequest::setInferType));
-        builder.<String>withRequestField("asset_id",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getAssetId, ShowModelServiceListRequest::setAssetId));
-        builder.<String>withRequestField("asset_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getAssetType,
-                ShowModelServiceListRequest::setAssetType));
-        builder.<String>withRequestField("asset_sub_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getAssetSubType,
-                ShowModelServiceListRequest::setAssetSubType));
-        builder.<String>withRequestField("chip_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getChipType, ShowModelServiceListRequest::setChipType));
-        builder.<String>withRequestField("platform",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getPlatform, ShowModelServiceListRequest::setPlatform));
-        builder.<String>withRequestField("status",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getStatus, ShowModelServiceListRequest::setStatus));
-        builder.<String>withRequestField("use_type",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getUseType, ShowModelServiceListRequest::setUseType));
-        builder.<String>withRequestField("model_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getModelName,
-                ShowModelServiceListRequest::setModelName));
-        builder.<String>withRequestField("service_name",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getServiceName,
-                ShowModelServiceListRequest::setServiceName));
-        builder.<Integer>withRequestField("offset",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getOffset, ShowModelServiceListRequest::setOffset));
-        builder.<Integer>withRequestField("limit",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(Integer.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getLimit, ShowModelServiceListRequest::setLimit));
-        builder.<String>withRequestField("sort_dir",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ShowModelServiceListRequest::getSortDir, ShowModelServiceListRequest::setSortDir));
 
         // response
 
@@ -1667,119 +1773,6 @@ public class OptVerseMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(PublishModelReq.class),
             f -> f.withMarshaller(PublishModelRequest::getBody, PublishModelRequest::setBody));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<AuthorizePermissionRequest, AuthorizePermissionResponse> authorizePermission =
-        genForAuthorizePermission();
-
-    private static HttpRequestDef<AuthorizePermissionRequest, AuthorizePermissionResponse> genForAuthorizePermission() {
-        // basic
-        HttpRequestDef.Builder<AuthorizePermissionRequest, AuthorizePermissionResponse> builder =
-            HttpRequestDef.builder(HttpMethod.PUT, AuthorizePermissionRequest.class, AuthorizePermissionResponse.class)
-                .withName("AuthorizePermission")
-                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("bucket",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(AuthorizePermissionRequest::getBucket, AuthorizePermissionRequest::setBucket));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListBucketsRequest, ListBucketsResponse> listBuckets = genForListBuckets();
-
-    private static HttpRequestDef<ListBucketsRequest, ListBucketsResponse> genForListBuckets() {
-        // basic
-        HttpRequestDef.Builder<ListBucketsRequest, ListBucketsResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListBucketsRequest.class, ListBucketsResponse.class)
-                .withName("ListBuckets")
-                .withUri("/v1/{project_id}/llm4ad/obs/buckets")
-                .withContentType("application/json");
-
-        // requests
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListObjectRequest, ListObjectResponse> listObject = genForListObject();
-
-    private static HttpRequestDef<ListObjectRequest, ListObjectResponse> genForListObject() {
-        // basic
-        HttpRequestDef.Builder<ListObjectRequest, ListObjectResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListObjectRequest.class, ListObjectResponse.class)
-                .withName("ListObject")
-                .withUri("/v1/{project_id}/llm4ad/obs/objects")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("bucket",
-            LocationType.Query,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListObjectRequest::getBucket, ListObjectRequest::setBucket));
-        builder.<String>withRequestField("key",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListObjectRequest::getKey, ListObjectRequest::setKey));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<ListPermissionRequest, ListPermissionResponse> listPermission =
-        genForListPermission();
-
-    private static HttpRequestDef<ListPermissionRequest, ListPermissionResponse> genForListPermission() {
-        // basic
-        HttpRequestDef.Builder<ListPermissionRequest, ListPermissionResponse> builder =
-            HttpRequestDef.builder(HttpMethod.GET, ListPermissionRequest.class, ListPermissionResponse.class)
-                .withName("ListPermission")
-                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("bucket",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListPermissionRequest::getBucket, ListPermissionRequest::setBucket));
-
-        // response
-
-        return builder.build();
-    }
-
-    public static final HttpRequestDef<RevokePermissionRequest, RevokePermissionResponse> revokePermission =
-        genForRevokePermission();
-
-    private static HttpRequestDef<RevokePermissionRequest, RevokePermissionResponse> genForRevokePermission() {
-        // basic
-        HttpRequestDef.Builder<RevokePermissionRequest, RevokePermissionResponse> builder =
-            HttpRequestDef.builder(HttpMethod.DELETE, RevokePermissionRequest.class, RevokePermissionResponse.class)
-                .withName("RevokePermission")
-                .withUri("/v1/{project_id}/llm4ad/obs/permission/{bucket}")
-                .withContentType("application/json");
-
-        // requests
-        builder.<String>withRequestField("bucket",
-            LocationType.Path,
-            FieldExistence.NON_NULL_NON_EMPTY,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(RevokePermissionRequest::getBucket, RevokePermissionRequest::setBucket));
 
         // response
 

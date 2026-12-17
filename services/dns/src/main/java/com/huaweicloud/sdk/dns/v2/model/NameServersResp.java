@@ -34,7 +34,7 @@ public class NameServersResp {
     }
 
     /**
-     * 待查询名称服务器的类型。  取值范围: public, private。  如果为空，表示查询所有类型的名称服务器。 如果为public，表示查询公网的名称服务器。  如果为private，表示查询内网的名称服务器。
+     * **参数解释：** 待查询名称服务器的类型。如果为空，表示查询所有类型的名称服务器。 **取值范围：** - public：表示查询公网的名称服务器。 - private：表示查询内网的名称服务器。
      * @return type
      */
     public String getType() {
@@ -51,7 +51,7 @@ public class NameServersResp {
     }
 
     /**
-     * 待查询的region ID。  当查询公网的名称服务器时，此处不填。
+     * **参数解释：** 待查询的region ID。当查询公网的名称服务器时，此处不填。 **取值范围：** 不涉及。
      * @return region
      */
     public String getRegion() {
@@ -84,7 +84,7 @@ public class NameServersResp {
     }
 
     /**
-     * 名称服务器列表。
+     * **参数解释：** 名称服务器列表。 该字段为数组，每个元素包含主机记录与DNS名称服务器地址，用于子域名委派解析。
      * @return nsRecords
      */
     public List<NsRecords> getNsRecords() {

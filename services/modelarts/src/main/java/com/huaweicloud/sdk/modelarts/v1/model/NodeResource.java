@@ -35,6 +35,16 @@ public class NodeResource {
 
     private String huaweiComAscendSnt9;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "huawei.com/ascend-1980")
+
+    private String huaweiComAscend1980;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "card")
+
+    private String card;
+
     public NodeResource withCpu(String cpu) {
         this.cpu = cpu;
         return this;
@@ -120,6 +130,40 @@ public class NodeResource {
         this.huaweiComAscendSnt9 = huaweiComAscendSnt9;
     }
 
+    public NodeResource withHuaweiComAscend1980(String huaweiComAscend1980) {
+        this.huaweiComAscend1980 = huaweiComAscend1980;
+        return this;
+    }
+
+    /**
+     * **参数解释**：昇腾1980节点的NPU资源量，包括ascend-1980。 **取值范围**：不涉及。
+     * @return huaweiComAscend1980
+     */
+    public String getHuaweiComAscend1980() {
+        return huaweiComAscend1980;
+    }
+
+    public void setHuaweiComAscend1980(String huaweiComAscend1980) {
+        this.huaweiComAscend1980 = huaweiComAscend1980;
+    }
+
+    public NodeResource withCard(String card) {
+        this.card = card;
+        return this;
+    }
+
+    /**
+     * **参数解释**：节点上加速卡的物理卡数量。 **取值范围**：不涉及。
+     * @return card
+     */
+    public String getCard() {
+        return card;
+    }
+
+    public void setCard(String card) {
+        this.card = card;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -132,12 +176,15 @@ public class NodeResource {
         return Objects.equals(this.cpu, that.cpu) && Objects.equals(this.memory, that.memory)
             && Objects.equals(this.nvidiaComGpu, that.nvidiaComGpu)
             && Objects.equals(this.huaweiComAscendSnt3, that.huaweiComAscendSnt3)
-            && Objects.equals(this.huaweiComAscendSnt9, that.huaweiComAscendSnt9);
+            && Objects.equals(this.huaweiComAscendSnt9, that.huaweiComAscendSnt9)
+            && Objects.equals(this.huaweiComAscend1980, that.huaweiComAscend1980)
+            && Objects.equals(this.card, that.card);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(cpu, memory, nvidiaComGpu, huaweiComAscendSnt3, huaweiComAscendSnt9);
+        return Objects
+            .hash(cpu, memory, nvidiaComGpu, huaweiComAscendSnt3, huaweiComAscendSnt9, huaweiComAscend1980, card);
     }
 
     @Override
@@ -149,6 +196,8 @@ public class NodeResource {
         sb.append("    nvidiaComGpu: ").append(toIndentedString(nvidiaComGpu)).append("\n");
         sb.append("    huaweiComAscendSnt3: ").append(toIndentedString(huaweiComAscendSnt3)).append("\n");
         sb.append("    huaweiComAscendSnt9: ").append(toIndentedString(huaweiComAscendSnt9)).append("\n");
+        sb.append("    huaweiComAscend1980: ").append(toIndentedString(huaweiComAscend1980)).append("\n");
+        sb.append("    card: ").append(toIndentedString(card)).append("\n");
         sb.append("}");
         return sb.toString();
     }

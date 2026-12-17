@@ -16,7 +16,7 @@ import java.util.Objects;
 public class NoticeTypeNotificationTemplateList {
 
     /**
-     * 通知类型, sms(短信)/email/http(s)/smn/welink/dingding(钉钉)/wechat(微信)/feishu(飞书)/wecomgroup(微信企业版)
+     * **参数解释**： 通知类型 **约束限制**： 不涉及。 **取值范围**： - sms:短信 - email: 邮件 - http(s)：http或者https - smn：SMN - welink：Welink - dingding：钉钉 - wechat：企业微信 - feishu：飞书: **默认取值**： 不涉及 
      */
     public static final class NoticeTypeEnum {
 
@@ -148,7 +148,7 @@ public class NoticeTypeNotificationTemplateList {
     }
 
     /**
-     * 通知类型, sms(短信)/email/http(s)/smn/welink/dingding(钉钉)/wechat(微信)/feishu(飞书)/wecomgroup(微信企业版)
+     * **参数解释**： 通知类型 **约束限制**： 不涉及。 **取值范围**： - sms:短信 - email: 邮件 - http(s)：http或者https - smn：SMN - welink：Welink - dingding：钉钉 - wechat：企业微信 - feishu：飞书: **默认取值**： 不涉及 
      * @return noticeType
      */
     public NoticeTypeEnum getNoticeType() {
@@ -165,7 +165,7 @@ public class NoticeTypeNotificationTemplateList {
     }
 
     /**
-     * **参数解释**： 通知模板id **约束限制**： 不涉及。 **取值范围**： 长度为[3,64]个字符。 **默认取值**： 不涉及 
+     * **参数解释**： 通知模板ID。 **约束限制**： 不涉及。 **取值范围**： 长度为3到64个字符。 **默认取值**： 不涉及 
      * @return alarmNotificationTemplateId
      */
     public String getAlarmNotificationTemplateId() {
@@ -182,7 +182,7 @@ public class NoticeTypeNotificationTemplateList {
     }
 
     /**
-     * **参数解释**： 通知模板名 **约束限制**： 不涉及。 **取值范围**： 长度为[1,200]个字符。 **默认取值**： 不涉及 
+     * **参数解释**： 通知模板名 **约束限制**： 不涉及。 **取值范围**： 长度为1到200个字符。 **默认取值**： 不涉及 
      * @return alarmNotificationTemplateName
      */
     public String getAlarmNotificationTemplateName() {

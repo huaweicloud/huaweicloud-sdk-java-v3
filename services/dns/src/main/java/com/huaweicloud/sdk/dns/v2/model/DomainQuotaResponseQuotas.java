@@ -53,7 +53,7 @@ public class DomainQuotaResponseQuotas {
     }
 
     /**
-     * 资源配额的最大值。
+     * **参数解释：** 资源配额的最大值。 **取值范围：** 不涉及。
      * @return quotaLimit
      */
     public Integer getQuotaLimit() {
@@ -70,7 +70,7 @@ public class DomainQuotaResponseQuotas {
     }
 
     /**
-     * 配额已使用数量。
+     * **参数解释：** 配额已使用数量。 **取值范围：** 不涉及。
      * @return used
      */
     public Integer getUsed() {
@@ -87,7 +87,7 @@ public class DomainQuotaResponseQuotas {
     }
 
     /**
-     * 配额统计单位，取固定值“count”。
+     * **参数解释：** 配额统计单位，取固定值“count”。 **取值范围：** - count：配额统计单位。
      * @return unit
      */
     public String getUnit() {

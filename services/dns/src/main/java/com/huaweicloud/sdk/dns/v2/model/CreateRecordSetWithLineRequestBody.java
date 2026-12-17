@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreateRecordSetWithLineRequestBody
+ * **参数解释：** 创建带线路的记录集请求，包含记录集名称、类型、TTL、解析记录值及线路等信息。 **约束限制：** 不涉及。
  */
 public class CreateRecordSetWithLineRequestBody {
 
@@ -51,7 +51,7 @@ public class CreateRecordSetWithLineRequestBody {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
 
-    private List<Tag> tags = null;
+    private List<TagReq> tags = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "weight")
@@ -61,7 +61,7 @@ public class CreateRecordSetWithLineRequestBody {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "alias_target")
 
-    private AliasTarget aliasTarget;
+    private AliasTargetReq aliasTarget;
 
     public CreateRecordSetWithLineRequestBody withName(String name) {
         this.name = name;
@@ -170,7 +170,7 @@ public class CreateRecordSetWithLineRequestBody {
     }
 
     /**
-     * **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 该字段为字符串数组，每个元素为一条解析记录值[，填写规则请参见](tag:hws,hws_hk,hws_eu)[[添加公网域名解析记录](https://support.huaweicloud.com/usermanual-dns/dns_usermanual_0006.html)或[添加内网域名解析记录](https://support.huaweicloud.com/usermanual-dns/dns_usermanual_2513.html)](tag:hws)[[添加公网域名解析记录](https://support.huaweicloud.com/intl/zh-cn/usermanual-dns/dns_usermanual_0006.html)或[添加内网域名解析记录](https://support.huaweicloud.com/intl/zh-cn/usermanual-dns/dns_usermanual_2513.html)](tag:hws_hk)[[添加公网域名解析记录](https://support.huaweicloud.com/eu/usermanual-dns/dns_usermanual_0006.html)或[添加内网域名解析记录](https://support.huaweicloud.com/eu/usermanual-dns/dns_usermanual_2513.html)](tag:hws_eu)。  **约束限制：** 不涉及。
      * @return records
      */
     public List<String> getRecords() {
@@ -187,7 +187,7 @@ public class CreateRecordSetWithLineRequestBody {
     }
 
     /**
-     * **参数解释：** 解析线路ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 解析线路ID[，获取线路ID请参见](tag:hws,hws_hk,hws_eu)[[获取线路ID](https://support.huaweicloud.com/api-dns/zh-cn_topic_0085546214.html)](tag:hws)[[获取线路ID](https://support.huaweicloud.com/intl/zh-cn/api-dns/zh-cn_topic_0085546214.html)](tag:hws_hk)[[获取线路ID](https://support.huaweicloud.com/eu/api-dns/en-us_topic_0085546214.html)](tag:hws_eu)[，也可通过查询自定义线路（ListCustomLine）或查询线路分组列表（ListLineGroups）接口获取](tag:hws,hws_hk,hws_eu)。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return line
      */
     public String getLine() {
@@ -198,12 +198,12 @@ public class CreateRecordSetWithLineRequestBody {
         this.line = line;
     }
 
-    public CreateRecordSetWithLineRequestBody withTags(List<Tag> tags) {
+    public CreateRecordSetWithLineRequestBody withTags(List<TagReq> tags) {
         this.tags = tags;
         return this;
     }
 
-    public CreateRecordSetWithLineRequestBody addTagsItem(Tag tagsItem) {
+    public CreateRecordSetWithLineRequestBody addTagsItem(TagReq tagsItem) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -211,7 +211,7 @@ public class CreateRecordSetWithLineRequestBody {
         return this;
     }
 
-    public CreateRecordSetWithLineRequestBody withTags(Consumer<List<Tag>> tagsSetter) {
+    public CreateRecordSetWithLineRequestBody withTags(Consumer<List<TagReq>> tagsSetter) {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
@@ -220,14 +220,14 @@ public class CreateRecordSetWithLineRequestBody {
     }
 
     /**
-     * **参数解释：** 资源标签。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 最多可以添加20个标签。
      * @return tags
      */
-    public List<Tag> getTags() {
+    public List<TagReq> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<TagReq> tags) {
         this.tags = tags;
     }
 
@@ -248,14 +248,14 @@ public class CreateRecordSetWithLineRequestBody {
         this.weight = weight;
     }
 
-    public CreateRecordSetWithLineRequestBody withAliasTarget(AliasTarget aliasTarget) {
+    public CreateRecordSetWithLineRequestBody withAliasTarget(AliasTargetReq aliasTarget) {
         this.aliasTarget = aliasTarget;
         return this;
     }
 
-    public CreateRecordSetWithLineRequestBody withAliasTarget(Consumer<AliasTarget> aliasTargetSetter) {
+    public CreateRecordSetWithLineRequestBody withAliasTarget(Consumer<AliasTargetReq> aliasTargetSetter) {
         if (this.aliasTarget == null) {
-            this.aliasTarget = new AliasTarget();
+            this.aliasTarget = new AliasTargetReq();
             aliasTargetSetter.accept(this.aliasTarget);
         }
 
@@ -266,11 +266,11 @@ public class CreateRecordSetWithLineRequestBody {
      * Get aliasTarget
      * @return aliasTarget
      */
-    public AliasTarget getAliasTarget() {
+    public AliasTargetReq getAliasTarget() {
         return aliasTarget;
     }
 
-    public void setAliasTarget(AliasTarget aliasTarget) {
+    public void setAliasTarget(AliasTargetReq aliasTarget) {
         this.aliasTarget = aliasTarget;
     }
 

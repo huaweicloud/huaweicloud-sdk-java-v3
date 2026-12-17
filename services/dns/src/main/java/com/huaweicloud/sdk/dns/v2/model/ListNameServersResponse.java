@@ -41,7 +41,7 @@ public class ListNameServersResponse extends SdkResponse {
     }
 
     /**
-     * name server列表对象。
+     * **参数解释：** 名称服务器列表对象。 该字段为数组，每个元素包含DNS名称服务器的优先级和地址等信息，用于解析该域名的DNS请求。
      * @return nameservers
      */
     public List<NameServersResp> getNameservers() {

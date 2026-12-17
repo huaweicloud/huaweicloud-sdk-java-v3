@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * **参数解释** 监控视图图表坐标 **约束限制** 不涉及 
+ * **参数解释**： 监控视图图表坐标。 **约束限制**： 不涉及。 
  */
 public class BaseWidgetInfoLocation {
 
@@ -36,7 +36,7 @@ public class BaseWidgetInfoLocation {
     }
 
     /**
-     * **参数解释** 监控视图的上坐标 **约束限制** 不涉及               **取值范围** 最小值为0，最大值为2147483647 **默认取值** 不涉及 
+     * **参数解释**： 监控视图的上坐标。 **约束限制**： 不涉及。      **取值范围**： 最小值为0，最大值为2147483647。 **默认取值**： 不涉及。 
      * minimum: 0
      * maximum: 2147483647
      * @return top
@@ -55,7 +55,7 @@ public class BaseWidgetInfoLocation {
     }
 
     /**
-     * **参数解释** 监控视图的左坐标 **约束限制** 不涉及               **取值范围** 最小值为0，最大值为9 **默认取值** 不涉及 
+     * **参数解释**： 监控视图的左坐标。 **约束限制**： 不涉及。 **取值范围**： 最小值为0，最大值为9。 **默认取值**： 不涉及。 
      * minimum: 0
      * maximum: 9
      * @return left
@@ -74,7 +74,7 @@ public class BaseWidgetInfoLocation {
     }
 
     /**
-     * **参数解释** 监控视图图表宽度 **约束限制** 不涉及               **取值范围** 最小值为3，最大值为12 **默认取值** 不涉及 
+     * **参数解释**： 监控视图图表宽度。 **约束限制**： 不涉及。 **取值范围**： 最小值为3，最大值为12。 **默认取值**： 不涉及。 
      * minimum: 3
      * maximum: 12
      * @return width
@@ -93,7 +93,7 @@ public class BaseWidgetInfoLocation {
     }
 
     /**
-     * **参数解释** 监控视图图表高度 **约束限制** 不涉及               **取值范围** 最小值为3，最大值为2147483647 **默认取值** 不涉及 
+     * **参数解释**： 监控视图图表高度。 **约束限制**： 不涉及。      **取值范围**： 最小值为3，最大值为2147483647。 **默认取值**： 不涉及。 
      * minimum: 3
      * maximum: 2147483647
      * @return height

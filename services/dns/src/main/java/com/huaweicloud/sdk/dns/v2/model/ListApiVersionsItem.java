@@ -51,7 +51,7 @@ public class ListApiVersionsItem {
     }
 
     /**
-     * **参数解释：** 版本号。 **取值范围：** v2。
+     * **参数解释：** 版本号。 **取值范围：** - v2：当前API版本号。
      * @return id
      */
     public String getId() {
@@ -84,7 +84,7 @@ public class ListApiVersionsItem {
     }
 
     /**
-     * **参数解释：** 指向当前版本的URL。 **取值范围：** 不涉及。
+     * **参数解释：** 指向当前版本的URL。 该字段为数组，每个元素包含链接地址及链接关系。
      * @return links
      */
     public List<LinksItem> getLinks() {

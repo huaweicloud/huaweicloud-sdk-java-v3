@@ -37,7 +37,7 @@ public class ShowEventItemResp {
     }
 
     /**
-     * **参数解释**： 事件名称。 **取值范围**： 必须以字母开头，只能包含0-9/a-z/A-Z/_，长度为[1,64]个字符。 
+     * **参数解释**： 事件名称。 **取值范围**： 必须以字母开头，只能包含0-9/a-z/A-Z/_，长度为1~64个字符。 
      * @return eventName
      */
     public String getEventName() {
@@ -54,7 +54,7 @@ public class ShowEventItemResp {
     }
 
     /**
-     * **参数解释**： 事件来源。 **取值范围**： 格式为service.item。service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_，长度为[3,32]个字符。 
+     * **参数解释**： 事件来源。 **取值范围**： 格式为service.item，如SYS.ECS（弹性云服务器）。service和item必须是字符串，必须以字母开头，只能包含0-9/a-z/A-Z/_，长度为3~32个字符。 
      * @return eventSource
      */
     public String getEventSource() {

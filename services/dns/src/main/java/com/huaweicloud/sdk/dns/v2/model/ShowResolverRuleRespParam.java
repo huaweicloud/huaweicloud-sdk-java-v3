@@ -74,7 +74,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 转发规则的ID，UUID形式的一个资源标识。
+     * **参数解释：** 转发规则的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -91,7 +91,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 规则名称。
+     * **参数解释：** 规则名称。 **取值范围：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -108,7 +108,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 域名。
+     * **参数解释：** 域名。 **取值范围：** 不涉及。
      * @return domainName
      */
     public String getDomainName() {
@@ -125,7 +125,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 当前规则所属的终端节点ID。
+     * **参数解释：** 当前规则所属的终端节点ID。 **取值范围：** 不涉及。
      * @return endpointId
      */
     public String getEndpointId() {
@@ -159,7 +159,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 规则类型。 预留字段，当前默认为FORWARD。
+     * **参数解释：** 规则类型，预留字段，当前默认为FORWARD。 **取值范围：** - FORWARD：转发规则（当前仅支持此取值）。
      * @return ruleType
      */
     public String getRuleType() {
@@ -176,7 +176,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 当前规则下的IP地址数量。
+     * **参数解释：** 当前规则下的IP地址数量。 **取值范围：** 不涉及。
      * @return ipaddressCount
      */
     public Integer getIpaddressCount() {
@@ -209,7 +209,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 规则的目标IP地址。
+     * **参数解释：** 规则的目标IP地址。 该字段为数组，每个元素包含IP地址。
      * @return ipaddresses
      */
     public List<IpValue> getIpaddresses() {
@@ -242,7 +242,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 关联的VPC信息。
+     * **参数解释：** 关联的VPC信息。
      * @return routers
      */
     public List<Router> getRouters() {
@@ -259,7 +259,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return createTime
      */
     public String getCreateTime() {
@@ -276,7 +276,7 @@ public class ShowResolverRuleRespParam {
     }
 
     /**
-     * 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。
+     * **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
      * @return updateTime
      */
     public String getUpdateTime() {

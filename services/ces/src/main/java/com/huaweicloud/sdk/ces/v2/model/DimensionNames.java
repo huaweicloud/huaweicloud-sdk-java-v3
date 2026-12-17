@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * 启用一键告警关联告警规则的维度列表，包括指标告警&amp;事件告警，且至少开启一个
+ * **参数解释**： 启用一键告警关联告警规则的维度列表，包括指标告警&amp;事件告警，且至少开启一个。 **约束限制**： 不涉及。 
  */
 public class DimensionNames {
 
@@ -45,7 +45,7 @@ public class DimensionNames {
     }
 
     /**
-     * 启用一键告警关联指标告警规则的维度列表，未指定的维度默认不开启
+     * **参数解释**： 启用一键告警关联指标告警规则的维度列表，未指定的维度默认不开启。 **约束限制**： 不超过100个指标名称。 
      * @return metric
      */
     public List<String> getMetric() {
@@ -78,7 +78,7 @@ public class DimensionNames {
     }
 
     /**
-     * 启用一键告警关联事件告警规则的维度列表，未指定的维度默认不开启，其中\"\"代表全部资源
+     * **参数解释**： 启用一键告警关联事件告警规则的维度列表，未指定的维度默认不开启，其中\"\"代表全部资源。 **约束限制**： 不超过100个事件名称。 
      * @return event
      */
     public List<String> getEvent() {

@@ -11,9 +11,9 @@ import java.util.Objects;
 public class DeleteInferDeploymentPodRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "id")
+    @JsonProperty(value = "service_id")
 
-    private String id;
+    private String serviceId;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "deployment_name")
@@ -35,21 +35,21 @@ public class DeleteInferDeploymentPodRequest {
 
     private Boolean force;
 
-    public DeleteInferDeploymentPodRequest withId(String id) {
-        this.id = id;
+    public DeleteInferDeploymentPodRequest withServiceId(String serviceId) {
+        this.serviceId = serviceId;
         return this;
     }
 
     /**
-     * **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @return id
+     * **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @return serviceId
      */
-    public String getId() {
-        return id;
+    public String getServiceId() {
+        return serviceId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setServiceId(String serviceId) {
+        this.serviceId = serviceId;
     }
 
     public DeleteInferDeploymentPodRequest withDeploymentName(String deploymentName) {
@@ -58,7 +58,7 @@ public class DeleteInferDeploymentPodRequest {
     }
 
     /**
-     * **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** \"infer-\"+部署id，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return deploymentName
      */
     public String getDeploymentName() {
@@ -129,21 +129,22 @@ public class DeleteInferDeploymentPodRequest {
             return false;
         }
         DeleteInferDeploymentPodRequest that = (DeleteInferDeploymentPodRequest) obj;
-        return Objects.equals(this.id, that.id) && Objects.equals(this.deploymentName, that.deploymentName)
+        return Objects.equals(this.serviceId, that.serviceId)
+            && Objects.equals(this.deploymentName, that.deploymentName)
             && Objects.equals(this.instanceName, that.instanceName) && Objects.equals(this.name, that.name)
             && Objects.equals(this.force, that.force);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, deploymentName, instanceName, name, force);
+        return Objects.hash(serviceId, deploymentName, instanceName, name, force);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class DeleteInferDeploymentPodRequest {\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
+        sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
         sb.append("    deploymentName: ").append(toIndentedString(deploymentName)).append("\n");
         sb.append("    instanceName: ").append(toIndentedString(instanceName)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");

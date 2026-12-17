@@ -14,12 +14,12 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释** 额外信息 
+ * **参数解释**： 额外信息。 
  */
 public class BaseWidgetInfoRespProperties {
 
     /**
-     * **参数解释** 聚合类型 **取值范围** 目前只有TopN这一种类型，折线图不支持该参数 
+     * **参数解释**： 聚合类型。 **取值范围**： 目前只有TopN这一种类型，折线图不支持该参数。 
      */
     public static final class FilterEnum {
 
@@ -93,7 +93,7 @@ public class BaseWidgetInfoRespProperties {
     private Integer topN;
 
     /**
-     * **参数解释** 排序字段 **取值范围** - asc:正序 - desc:倒序 
+     * **参数解释**： 排序字段。 **取值范围**： - asc：正序 - desc：倒序 
      */
     public static final class OrderEnum {
 
@@ -183,7 +183,7 @@ public class BaseWidgetInfoRespProperties {
     private Boolean yesterdayCompareEnable;
 
     /**
-     * **参数解释** 图例位置标记 **取值范围** - hide:表示隐藏图例 - right:表示图例放在监控视图右侧 - bottom:表示图例放在监控视图底部 
+     * **参数解释**： 图例位置标记。 **取值范围**： - hide：表示隐藏图例 - right：表示图例放在监控视图右侧 - bottom：表示图例放在监控视图底部 
      */
     public static final class LegendLocationEnum {
 
@@ -264,7 +264,7 @@ public class BaseWidgetInfoRespProperties {
     private LegendLocationEnum legendLocation;
 
     /**
-     * **参数解释** 统计值名称 **取值范围** - last:当前值 - max:最大值 - min:最小值 - avg:平均值 - sum:求和值 
+     * **参数解释**： 统计值名称。 **取值范围**： - last：当前值 - max：最大值 - min：最小值 - avg：平均值 - sum：求和值 
      */
     public static final class LegendValuesEnum {
 
@@ -372,7 +372,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 聚合类型 **取值范围** 目前只有TopN这一种类型，折线图不支持该参数 
+     * **参数解释**： 聚合类型。 **取值范围**： 目前只有TopN这一种类型，折线图不支持该参数。 
      * @return filter
      */
     public FilterEnum getFilter() {
@@ -389,7 +389,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** Top前N个；折线图时为随机展示的时序数据条数 **取值范围** 最小值为1，最大值为2147483647 
+     * **参数解释**： Top前N个；折线图时为随机展示的时序数据条数。 **取值范围**： 最小值为1，最大值为2147483647。 
      * minimum: 1
      * maximum: 2147483647
      * @return topN
@@ -408,7 +408,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 排序字段 **取值范围** - asc:正序 - desc:倒序 
+     * **参数解释**： 排序字段。 **取值范围**： - asc：正序 - desc：倒序 
      * @return order
      */
     public OrderEnum getOrder() {
@@ -425,7 +425,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 监控视图的描述信息 **取值范围** 长度为[0,200]个字符 
+     * **参数解释**： 监控视图的描述信息。 **取值范围**： 长度为0到200个字符。 
      * @return description
      */
     public String getDescription() {
@@ -442,7 +442,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 是否展示同比（上周同一时间）数据 **取值范围** - true:展示 - false:不展示 
+     * **参数解释**： 是否展示同比（上周同一时间）数据。 **取值范围**： - true：展示 - false：不展示 
      * @return lastWeekCompareEnable
      */
     public Boolean getLastWeekCompareEnable() {
@@ -459,7 +459,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 是否展示环比（昨天同一时间）数据 **取值范围** - true:展示 - false:不展示 
+     * **参数解释**： 是否展示环比（昨天同一时间）数据。 **取值范围**： - true：展示 - false：不展示 
      * @return yesterdayCompareEnable
      */
     public Boolean getYesterdayCompareEnable() {
@@ -476,7 +476,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 图例位置标记 **取值范围** - hide:表示隐藏图例 - right:表示图例放在监控视图右侧 - bottom:表示图例放在监控视图底部 
+     * **参数解释**： 图例位置标记。 **取值范围**： - hide：表示隐藏图例 - right：表示图例放在监控视图右侧 - bottom：表示图例放在监控视图底部 
      * @return legendLocation
      */
     public LegendLocationEnum getLegendLocation() {
@@ -509,7 +509,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 当前时序数据需要在图例中展示的统计值名称列表 
+     * **参数解释**： 当前时序数据需要在图例中展示的统计值名称列表。 
      * @return legendValues
      */
     public List<LegendValuesEnum> getLegendValues() {
@@ -542,7 +542,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 监控视图的阈值辅助线配置 
+     * **参数解释**： 监控视图的阈值辅助线配置。 
      * @return thresholds
      */
     public List<ThresholdInfoResp> getThresholds() {
@@ -559,7 +559,7 @@ public class BaseWidgetInfoRespProperties {
     }
 
     /**
-     * **参数解释** 同比环比总开关是否生效 **取值范围** - true:生效 - false:不生效 
+     * **参数解释**： 同比环比总开关是否生效。 **取值范围**： - true：生效 - false：不生效 
      * @return isAllCompareEnable
      */
     public Boolean getIsAllCompareEnable() {

@@ -31,7 +31,7 @@ public class PublicIpRes {
     }
 
     /**
-     * 弹性公网IP（EIP）所属的区域。
+     * **参数解释：** 弹性公网IP（EIP）所属的区域。 **取值范围：** 不涉及。
      * @return region
      */
     public String getRegion() {
@@ -48,7 +48,7 @@ public class PublicIpRes {
     }
 
     /**
-     * 弹性公网IP（EIP）的ID。
+     * **参数解释：** 弹性公网IP（EIP）的ID。 **取值范围：** 不涉及。
      * @return id
      */
     public String getId() {
@@ -65,7 +65,7 @@ public class PublicIpRes {
     }
 
     /**
-     * 弹性公网IP（EIP）。
+     * **参数解释：** 弹性公网IP（EIP）的IP地址。 **取值范围：** 不涉及。
      * @return address
      */
     public String getAddress() {

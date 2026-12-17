@@ -30,6 +30,11 @@ public class ImageInfoResponse {
 
     private String category;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os_warm_up_name")
+
+    private String osWarmUpName;
+
     public ImageInfoResponse withId(String id) {
         this.id = id;
         return this;
@@ -53,7 +58,7 @@ public class ImageInfoResponse {
     }
 
     /**
-     * **参数解释：** 镜像类别，标识镜像来源。 **取值范围：** - SWR：软件仓库服务。
+     * **参数解释：** 镜像类别，标识镜像来源。 **约束限制：** 不涉及。 **取值范围：** - SWR：软件仓库服务。 - [IMAGE：[通用镜像]。](tag:hws,hws_hk) - SWR_PRO：企业镜像服务。 **默认取值：** 不涉及。
      * @return source
      */
     public String getSource() {
@@ -98,6 +103,23 @@ public class ImageInfoResponse {
         this.category = category;
     }
 
+    public ImageInfoResponse withOsWarmUpName(String osWarmUpName) {
+        this.osWarmUpName = osWarmUpName;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 预热镜像名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @return osWarmUpName
+     */
+    public String getOsWarmUpName() {
+        return osWarmUpName;
+    }
+
+    public void setOsWarmUpName(String osWarmUpName) {
+        this.osWarmUpName = osWarmUpName;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -108,12 +130,13 @@ public class ImageInfoResponse {
         }
         ImageInfoResponse that = (ImageInfoResponse) obj;
         return Objects.equals(this.id, that.id) && Objects.equals(this.source, that.source)
-            && Objects.equals(this.swrPath, that.swrPath) && Objects.equals(this.category, that.category);
+            && Objects.equals(this.swrPath, that.swrPath) && Objects.equals(this.category, that.category)
+            && Objects.equals(this.osWarmUpName, that.osWarmUpName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, source, swrPath, category);
+        return Objects.hash(id, source, swrPath, category, osWarmUpName);
     }
 
     @Override
@@ -124,6 +147,7 @@ public class ImageInfoResponse {
         sb.append("    source: ").append(toIndentedString(source)).append("\n");
         sb.append("    swrPath: ").append(toIndentedString(swrPath)).append("\n");
         sb.append("    category: ").append(toIndentedString(category)).append("\n");
+        sb.append("    osWarmUpName: ").append(toIndentedString(osWarmUpName)).append("\n");
         sb.append("}");
         return sb.toString();
     }

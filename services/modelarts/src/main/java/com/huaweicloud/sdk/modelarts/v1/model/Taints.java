@@ -3,6 +3,7 @@ package com.huaweicloud.sdk.modelarts.v1.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
@@ -24,6 +25,11 @@ public class Taints {
     @JsonProperty(value = "effect")
 
     private String effect;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "timeAdded")
+
+    private OffsetDateTime timeAdded;
 
     public Taints withKey(String key) {
         this.key = key;
@@ -76,6 +82,23 @@ public class Taints {
         this.effect = effect;
     }
 
+    public Taints withTimeAdded(OffsetDateTime timeAdded) {
+        this.timeAdded = timeAdded;
+        return this;
+    }
+
+    /**
+     * **参数解释**：添加污点的时间。
+     * @return timeAdded
+     */
+    public OffsetDateTime getTimeAdded() {
+        return timeAdded;
+    }
+
+    public void setTimeAdded(OffsetDateTime timeAdded) {
+        this.timeAdded = timeAdded;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -86,12 +109,12 @@ public class Taints {
         }
         Taints that = (Taints) obj;
         return Objects.equals(this.key, that.key) && Objects.equals(this.value, that.value)
-            && Objects.equals(this.effect, that.effect);
+            && Objects.equals(this.effect, that.effect) && Objects.equals(this.timeAdded, that.timeAdded);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(key, value, effect);
+        return Objects.hash(key, value, effect, timeAdded);
     }
 
     @Override
@@ -101,6 +124,7 @@ public class Taints {
         sb.append("    key: ").append(toIndentedString(key)).append("\n");
         sb.append("    value: ").append(toIndentedString(value)).append("\n");
         sb.append("    effect: ").append(toIndentedString(effect)).append("\n");
+        sb.append("    timeAdded: ").append(toIndentedString(timeAdded)).append("\n");
         sb.append("}");
         return sb.toString();
     }

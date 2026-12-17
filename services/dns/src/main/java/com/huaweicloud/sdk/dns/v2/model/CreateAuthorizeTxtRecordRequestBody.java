@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * CreateAuthorizeTxtRecordRequestBody
+ * **参数解释：** 创建公网子域名授权请求，包含待授权的域名。 **约束限制：** 不涉及。
  */
 public class CreateAuthorizeTxtRecordRequestBody {
 

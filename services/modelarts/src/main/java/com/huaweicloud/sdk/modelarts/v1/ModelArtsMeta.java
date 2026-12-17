@@ -29,11 +29,14 @@ import com.huaweicloud.sdk.modelarts.v1.model.BatchCreatePoolTagsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchCreatePoolTagsResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchCreateServiceOpensRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchCreateServiceOpensResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferDeploymentPodRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferDeploymentPodResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferIntranetConnectionsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferIntranetConnectionsResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferServicesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteInferServicesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeleteJobsReq;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchDeletePodRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeletePoolNodesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeletePoolNodesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchDeletePoolTagsRequest;
@@ -55,6 +58,9 @@ import com.huaweicloud.sdk.modelarts.v1.model.BatchRebootPoolNodesRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchRebootPoolNodesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchResetPoolNodesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchResetPoolNodesResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchResizeEvaluatePoolNodesRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchResizeEvaluatePoolNodesResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.BatchResizeEvaluationPoolNodesRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchResizePoolNodesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchResizePoolNodesResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.BatchResizeRequestBody;
@@ -236,6 +242,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.DeleteNotebookRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteNotebookResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteNotebookTagsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteNotebookTagsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.DeletePluginRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.DeletePluginResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeletePoolRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.DeletePoolResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.DeleteServicesRequest;
@@ -454,6 +462,7 @@ import com.huaweicloud.sdk.modelarts.v1.model.ModifyTrainingQuotaRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ModifyTrainingQuotasRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ModifyTrainingQuotasResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.NetworkCreationRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.NetworkTopologyNode;
 import com.huaweicloud.sdk.modelarts.v1.model.NetworkUpdateRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.NodeBatchMigrationRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.NodeconfigUpdate;
@@ -469,6 +478,9 @@ import com.huaweicloud.sdk.modelarts.v1.model.PatchNodeConfigResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.PatchNodePoolRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.PatchNodePoolRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.PatchNodePoolResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.PatchPluginRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.PatchPluginRequestBody;
+import com.huaweicloud.sdk.modelarts.v1.model.PatchPluginResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.PatchPoolRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.PatchPoolResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.PoolUpdateRequest;
@@ -490,6 +502,9 @@ import com.huaweicloud.sdk.modelarts.v1.model.RenewLeaseResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ReportEventBody;
 import com.huaweicloud.sdk.modelarts.v1.model.ResetNodesRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ResourceInstancesFilterReq;
+import com.huaweicloud.sdk.modelarts.v1.model.RetryEnablePoolScopeRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.RetryEnablePoolScopeResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.RetryScopeRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ScaleDownHyperinstanceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ScaleDownHyperinstanceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ScaleUpHyperinstanceRequest;
@@ -558,10 +573,14 @@ import com.huaweicloud.sdk.modelarts.v1.model.ShowInferHraRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferHraResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceClusterRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceClusterResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceExecutionRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceExecutionResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceTagsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowInferServiceTagsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowJobRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowJobResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowLeaseRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowLeaseResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowNetworkAvailableIpRequest;
@@ -582,10 +601,14 @@ import com.huaweicloud.sdk.modelarts.v1.model.ShowOsConfigRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowOsConfigResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowOsQuotaRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowOsQuotaResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowPluginRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowPluginResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPluginTemplateRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPluginTemplateResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolMonitorRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolMonitorResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolNetworkTopologyRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolNetworkTopologyResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolNodeConfigRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolNodeConfigResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolNodeConfigTemplateRequest;
@@ -600,6 +623,8 @@ import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolStatisticsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolStatisticsResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolTagsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowPoolTagsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowResourceFlavorRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.ShowResourceFlavorResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowSaveImageJobRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowSaveImageJobResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.ShowSearchAlgorithmsRequest;
@@ -720,6 +745,9 @@ import com.huaweicloud.sdk.modelarts.v1.model.UpdateInferServiceResponse;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateIntranetConnectionRequestBody;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateNotebookRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateNotebookResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdatePoolTagsRequest;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdatePoolTagsResponse;
+import com.huaweicloud.sdk.modelarts.v1.model.UpdateResourceTagsRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateServerRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateWorkflowExecutionRequest;
 import com.huaweicloud.sdk.modelarts.v1.model.UpdateWorkflowExecutionResponse;
@@ -995,6 +1023,52 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(ServiceBatchOpenRequest.class),
             f -> f.withMarshaller(BatchCreateServiceOpensRequest::getBody, BatchCreateServiceOpensRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchDeleteInferDeploymentPodRequest, BatchDeleteInferDeploymentPodResponse> batchDeleteInferDeploymentPod =
+        genForBatchDeleteInferDeploymentPod();
+
+    private static HttpRequestDef<BatchDeleteInferDeploymentPodRequest, BatchDeleteInferDeploymentPodResponse> genForBatchDeleteInferDeploymentPod() {
+        // basic
+        HttpRequestDef.Builder<BatchDeleteInferDeploymentPodRequest, BatchDeleteInferDeploymentPodResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchDeleteInferDeploymentPodRequest.class,
+                    BatchDeleteInferDeploymentPodResponse.class)
+                .withName("BatchDeleteInferDeploymentPod")
+                .withUri(
+                    "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/batch-delete")
+                .withContentType("application/json;charset=utf-8");
+
+        // requests
+        builder.<String>withRequestField("service_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchDeleteInferDeploymentPodRequest::getServiceId,
+                BatchDeleteInferDeploymentPodRequest::setServiceId));
+        builder.<String>withRequestField("deployment_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchDeleteInferDeploymentPodRequest::getDeploymentName,
+                BatchDeleteInferDeploymentPodRequest::setDeploymentName));
+        builder.<String>withRequestField("instance_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchDeleteInferDeploymentPodRequest::getInstanceName,
+                BatchDeleteInferDeploymentPodRequest::setInstanceName));
+        builder.<BatchDeletePodRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchDeletePodRequestBody.class),
+            f -> f.withMarshaller(BatchDeleteInferDeploymentPodRequest::getBody,
+                BatchDeleteInferDeploymentPodRequest::setBody));
 
         // response
 
@@ -1300,6 +1374,39 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(ResetNodesRequest.class),
             f -> f.withMarshaller(BatchResetPoolNodesRequest::getBody, BatchResetPoolNodesRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchResizeEvaluatePoolNodesRequest, BatchResizeEvaluatePoolNodesResponse> batchResizeEvaluatePoolNodes =
+        genForBatchResizeEvaluatePoolNodes();
+
+    private static HttpRequestDef<BatchResizeEvaluatePoolNodesRequest, BatchResizeEvaluatePoolNodesResponse> genForBatchResizeEvaluatePoolNodes() {
+        // basic
+        HttpRequestDef.Builder<BatchResizeEvaluatePoolNodesRequest, BatchResizeEvaluatePoolNodesResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchResizeEvaluatePoolNodesRequest.class,
+                    BatchResizeEvaluatePoolNodesResponse.class)
+                .withName("BatchResizeEvaluatePoolNodes")
+                .withUri("/v2/{project_id}/pools/{pool_name}/nodes/batch-resize-evaluation")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchResizeEvaluatePoolNodesRequest::getPoolName,
+                BatchResizeEvaluatePoolNodesRequest::setPoolName));
+        builder.<BatchResizeEvaluationPoolNodesRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchResizeEvaluationPoolNodesRequestBody.class),
+            f -> f.withMarshaller(BatchResizeEvaluatePoolNodesRequest::getBody,
+                BatchResizeEvaluatePoolNodesRequest::setBody));
 
         // response
 
@@ -2969,15 +3076,16 @@ public class ModelArtsMeta {
                     DeleteInferDeploymentPodResponse.class)
                 .withName("DeleteInferDeploymentPod")
                 .withUri(
-                    "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}")
+                    "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}")
                 .withContentType("application/json");
 
         // requests
-        builder.<String>withRequestField("id",
+        builder.<String>withRequestField("service_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(DeleteInferDeploymentPodRequest::getId, DeleteInferDeploymentPodRequest::setId));
+            f -> f.withMarshaller(DeleteInferDeploymentPodRequest::getServiceId,
+                DeleteInferDeploymentPodRequest::setServiceId));
         builder.<String>withRequestField("deployment_name",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -3126,6 +3234,33 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(DeleteNodePoolRequest::getNodepoolName, DeleteNodePoolRequest::setNodepoolName));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeletePluginRequest, DeletePluginResponse> deletePlugin = genForDeletePlugin();
+
+    private static HttpRequestDef<DeletePluginRequest, DeletePluginResponse> genForDeletePlugin() {
+        // basic
+        HttpRequestDef.Builder<DeletePluginRequest, DeletePluginResponse> builder =
+            HttpRequestDef.builder(HttpMethod.DELETE, DeletePluginRequest.class, DeletePluginResponse.class)
+                .withName("DeletePlugin")
+                .withUri("/v2/{project_id}/pools/{pool_name}/plugins/{template_name}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeletePluginRequest::getPoolName, DeletePluginRequest::setPoolName));
+        builder.<String>withRequestField("template_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeletePluginRequest::getTemplateName, DeletePluginRequest::setTemplateName));
 
         // response
 
@@ -4930,22 +5065,22 @@ public class ModelArtsMeta {
                     ListInferDeploymentInstancesRequest.class,
                     ListInferDeploymentInstancesResponse.class)
                 .withName("ListInferDeploymentInstances")
-                .withUri("/v2/{project_id}/services/{id}/deployments/{name}/instances")
+                .withUri("/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances")
                 .withContentType("application/json");
 
         // requests
-        builder.<String>withRequestField("id",
+        builder.<String>withRequestField("service_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListInferDeploymentInstancesRequest::getId,
-                ListInferDeploymentInstancesRequest::setId));
-        builder.<String>withRequestField("name",
+            f -> f.withMarshaller(ListInferDeploymentInstancesRequest::getServiceId,
+                ListInferDeploymentInstancesRequest::setServiceId));
+        builder.<String>withRequestField("deployment_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListInferDeploymentInstancesRequest::getName,
-                ListInferDeploymentInstancesRequest::setName));
+            f -> f.withMarshaller(ListInferDeploymentInstancesRequest::getDeploymentId,
+                ListInferDeploymentInstancesRequest::setDeploymentId));
         builder.<List<String>>withRequestField("status",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -4988,16 +5123,16 @@ public class ModelArtsMeta {
                     ListInferDeploymentPodEventsResponse.class)
                 .withName("ListInferDeploymentPodEvents")
                 .withUri(
-                    "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events")
+                    "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events")
                 .withContentType("application/json");
 
         // requests
-        builder.<String>withRequestField("id",
+        builder.<String>withRequestField("service_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListInferDeploymentPodEventsRequest::getId,
-                ListInferDeploymentPodEventsRequest::setId));
+            f -> f.withMarshaller(ListInferDeploymentPodEventsRequest::getServiceId,
+                ListInferDeploymentPodEventsRequest::setServiceId));
         builder.<String>withRequestField("deployment_name",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -5050,21 +5185,22 @@ public class ModelArtsMeta {
         HttpRequestDef.Builder<ListInferDeploymentPodsRequest, ListInferDeploymentPodsResponse> builder = HttpRequestDef
             .builder(HttpMethod.GET, ListInferDeploymentPodsRequest.class, ListInferDeploymentPodsResponse.class)
             .withName("ListInferDeploymentPods")
-            .withUri("/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{name}/pods")
+            .withUri("/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances/{name}/pods")
             .withContentType("application/json");
 
         // requests
-        builder.<String>withRequestField("id",
+        builder.<String>withRequestField("service_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListInferDeploymentPodsRequest::getId, ListInferDeploymentPodsRequest::setId));
-        builder.<String>withRequestField("deployment_name",
+            f -> f.withMarshaller(ListInferDeploymentPodsRequest::getServiceId,
+                ListInferDeploymentPodsRequest::setServiceId));
+        builder.<String>withRequestField("deployment_id",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(ListInferDeploymentPodsRequest::getDeploymentName,
-                ListInferDeploymentPodsRequest::setDeploymentName));
+            f -> f.withMarshaller(ListInferDeploymentPodsRequest::getDeploymentId,
+                ListInferDeploymentPodsRequest::setDeploymentId));
         builder.<String>withRequestField("name",
             LocationType.Path,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -5116,6 +5252,11 @@ public class ModelArtsMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListInferDeploymentPodsRequest::getPodRoleName,
                 ListInferDeploymentPodsRequest::setPodRoleName));
+        builder.<String>withRequestField("pod_ip",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferDeploymentPodsRequest::getPodIp, ListInferDeploymentPodsRequest::setPodIp));
 
         // response
 
@@ -5608,6 +5749,34 @@ public class ModelArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListInferServicesRequest::getNodeIp, ListInferServicesRequest::setNodeIp));
+        builder.<String>withRequestField("os_warm_up_task_name",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferServicesRequest::getOsWarmUpTaskName,
+                ListInferServicesRequest::setOsWarmUpTaskName));
+        builder.<String>withRequestField("service_access_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferServicesRequest::getServiceAccessType,
+                ListInferServicesRequest::setServiceAccessType));
+        builder.<String>withRequestField("task_type",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferServicesRequest::getTaskType, ListInferServicesRequest::setTaskType));
+        builder.<String>withRequestField("user_id",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferServicesRequest::getUserId, ListInferServicesRequest::setUserId));
+        builder.<String>withRequestField("deploy_status",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListInferServicesRequest::getDeployStatus,
+                ListInferServicesRequest::setDeployStatus));
         builder.<String>withRequestField("sort_dir",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -6394,6 +6563,11 @@ public class ModelArtsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListWorkloadsRequest::getType, ListWorkloadsRequest::setType));
+        builder.<String>withRequestField("userName",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListWorkloadsRequest::getUserName, ListWorkloadsRequest::setUserName));
         builder.<String>withRequestField("status",
             LocationType.Query,
             FieldExistence.NULL_IGNORE,
@@ -6674,6 +6848,38 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<PatchPluginRequest, PatchPluginResponse> patchPlugin = genForPatchPlugin();
+
+    private static HttpRequestDef<PatchPluginRequest, PatchPluginResponse> genForPatchPlugin() {
+        // basic
+        HttpRequestDef.Builder<PatchPluginRequest, PatchPluginResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PATCH, PatchPluginRequest.class, PatchPluginResponse.class)
+                .withName("PatchPlugin")
+                .withUri("/v2/{project_id}/pools/{pool_name}/plugins/{template_name}")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(PatchPluginRequest::getPoolName, PatchPluginRequest::setPoolName));
+        builder.<String>withRequestField("template_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(PatchPluginRequest::getTemplateName, PatchPluginRequest::setTemplateName));
+        builder.<PatchPluginRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(PatchPluginRequestBody.class),
+            f -> f.withMarshaller(PatchPluginRequest::getBody, PatchPluginRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<PatchPoolRequest, PatchPoolResponse> patchPool = genForPatchPool();
 
     private static HttpRequestDef<PatchPoolRequest, PatchPoolResponse> genForPatchPool() {
@@ -6846,6 +7052,39 @@ public class ModelArtsMeta {
             String.class,
             f -> f.withMarshaller(ReinstallDevServerOSResponse::getXRequestId,
                 ReinstallDevServerOSResponse::setXRequestId));
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<RetryEnablePoolScopeRequest, RetryEnablePoolScopeResponse> retryEnablePoolScope =
+        genForRetryEnablePoolScope();
+
+    private static HttpRequestDef<RetryEnablePoolScopeRequest, RetryEnablePoolScopeResponse> genForRetryEnablePoolScope() {
+        // basic
+        HttpRequestDef.Builder<RetryEnablePoolScopeRequest, RetryEnablePoolScopeResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, RetryEnablePoolScopeRequest.class, RetryEnablePoolScopeResponse.class)
+            .withName("RetryEnablePoolScope")
+            .withUri("/v2/{project_id}/pools/{pool_name}/retry-scope")
+            .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(RetryEnablePoolScopeRequest::getPoolName, RetryEnablePoolScopeRequest::setPoolName));
+        builder.<RetryScopeRequest>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(RetryScopeRequest.class),
+            f -> f.withMarshaller(RetryEnablePoolScopeRequest::getBody, RetryEnablePoolScopeRequest::setBody));
+
+        // response
+        builder.<Object>withResponseField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            Object.class,
+            f -> f.withMarshaller(RetryEnablePoolScopeResponse::getBody, RetryEnablePoolScopeResponse::setBody));
+
         return builder.build();
     }
 
@@ -7595,6 +7834,51 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowInferServiceExecutionRequest, ShowInferServiceExecutionResponse> showInferServiceExecution =
+        genForShowInferServiceExecution();
+
+    private static HttpRequestDef<ShowInferServiceExecutionRequest, ShowInferServiceExecutionResponse> genForShowInferServiceExecution() {
+        // basic
+        HttpRequestDef.Builder<ShowInferServiceExecutionRequest, ShowInferServiceExecutionResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET,
+                    ShowInferServiceExecutionRequest.class,
+                    ShowInferServiceExecutionResponse.class)
+                .withName("ShowInferServiceExecution")
+                .withUri("/v2/{project_id}/services/{service_id}/exec")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("service_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInferServiceExecutionRequest::getServiceId,
+                ShowInferServiceExecutionRequest::setServiceId));
+        builder.<String>withRequestField("instance_group",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInferServiceExecutionRequest::getInstanceGroup,
+                ShowInferServiceExecutionRequest::setInstanceGroup));
+        builder.<String>withRequestField("instance_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInferServiceExecutionRequest::getInstanceName,
+                ShowInferServiceExecutionRequest::setInstanceName));
+        builder.<String>withRequestField("pod_name",
+            LocationType.Query,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowInferServiceExecutionRequest::getPodName,
+                ShowInferServiceExecutionRequest::setPodName));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowInferServiceTagsRequest, ShowInferServiceTagsResponse> showInferServiceTags =
         genForShowInferServiceTags();
 
@@ -7619,6 +7903,28 @@ public class ModelArtsMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowInferServiceTagsRequest::getWorkspaceId,
                 ShowInferServiceTagsRequest::setWorkspaceId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowJobRequest, ShowJobResponse> showJob = genForShowJob();
+
+    private static HttpRequestDef<ShowJobRequest, ShowJobResponse> genForShowJob() {
+        // basic
+        HttpRequestDef.Builder<ShowJobRequest, ShowJobResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowJobRequest.class, ShowJobResponse.class)
+                .withName("ShowJob")
+                .withUri("/v2/{project_id}/jobs/{job_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("job_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowJobRequest::getJobId, ShowJobRequest::setJobId));
 
         // response
 
@@ -7794,6 +8100,38 @@ public class ModelArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowPluginRequest, ShowPluginResponse> showPlugin = genForShowPlugin();
+
+    private static HttpRequestDef<ShowPluginRequest, ShowPluginResponse> genForShowPlugin() {
+        // basic
+        HttpRequestDef.Builder<ShowPluginRequest, ShowPluginResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowPluginRequest.class, ShowPluginResponse.class)
+                .withName("ShowPlugin")
+                .withUri("/v2/{project_id}/pools/{pool_name}/plugins/{template_name}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowPluginRequest::getPoolName, ShowPluginRequest::setPoolName));
+        builder.<String>withRequestField("template_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowPluginRequest::getTemplateName, ShowPluginRequest::setTemplateName));
+        builder.<String>withRequestField("detail",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowPluginRequest::getDetail, ShowPluginRequest::setDetail));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowPluginTemplateRequest, ShowPluginTemplateResponse> showPluginTemplate =
         genForShowPluginTemplate();
 
@@ -7879,6 +8217,36 @@ public class ModelArtsMeta {
             f -> f.withMarshaller(ShowPoolMonitorRequest::getPeriod, ShowPoolMonitorRequest::setPeriod));
 
         // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowPoolNetworkTopologyRequest, ShowPoolNetworkTopologyResponse> showPoolNetworkTopology =
+        genForShowPoolNetworkTopology();
+
+    private static HttpRequestDef<ShowPoolNetworkTopologyRequest, ShowPoolNetworkTopologyResponse> genForShowPoolNetworkTopology() {
+        // basic
+        HttpRequestDef.Builder<ShowPoolNetworkTopologyRequest, ShowPoolNetworkTopologyResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowPoolNetworkTopologyRequest.class, ShowPoolNetworkTopologyResponse.class)
+            .withName("ShowPoolNetworkTopology")
+            .withUri("/v2/{project_id}/pools/{pool_name}/networktopology")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowPoolNetworkTopologyRequest::getPoolName,
+                ShowPoolNetworkTopologyRequest::setPoolName));
+
+        // response
+        builder.<List<NetworkTopologyNode>>withResponseField("body",
+            LocationType.Body,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ShowPoolNetworkTopologyResponse::getBody, ShowPoolNetworkTopologyResponse::setBody)
+                .withInnerContainerType(NetworkTopologyNode.class));
 
         return builder.build();
     }
@@ -8030,6 +8398,40 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowPoolTagsRequest::getPoolName, ShowPoolTagsRequest::setPoolName));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowResourceFlavorRequest, ShowResourceFlavorResponse> showResourceFlavor =
+        genForShowResourceFlavor();
+
+    private static HttpRequestDef<ShowResourceFlavorRequest, ShowResourceFlavorResponse> genForShowResourceFlavor() {
+        // basic
+        HttpRequestDef.Builder<ShowResourceFlavorRequest, ShowResourceFlavorResponse> builder =
+            HttpRequestDef.builder(HttpMethod.GET, ShowResourceFlavorRequest.class, ShowResourceFlavorResponse.class)
+                .withName("ShowResourceFlavor")
+                .withUri("/v1/{project_id}/resourceflavors/{resourceflavor_name}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("resourceflavor_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowResourceFlavorRequest::getResourceflavorName,
+                ShowResourceFlavorRequest::setResourceflavorName));
+        builder.<String>withRequestField("pool",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowResourceFlavorRequest::getPool, ShowResourceFlavorRequest::setPool));
+        builder.<String>withRequestField("nodePool",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowResourceFlavorRequest::getNodePool, ShowResourceFlavorRequest::setNodePool));
 
         // response
 
@@ -8417,6 +8819,11 @@ public class ModelArtsMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowWorkloadStatisticsRequest::getPoolName,
                 ShowWorkloadStatisticsRequest::setPoolName));
+        builder.<List<String>>withRequestField("hostip",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(List.class),
+            f -> f.withMarshaller(ShowWorkloadStatisticsRequest::getHostip, ShowWorkloadStatisticsRequest::setHostip));
 
         // response
 
@@ -9144,6 +9551,34 @@ public class ModelArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(ServiceUpdateRequest.class),
             f -> f.withMarshaller(UpdateInferServiceRequest::getBody, UpdateInferServiceRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdatePoolTagsRequest, UpdatePoolTagsResponse> updatePoolTags =
+        genForUpdatePoolTags();
+
+    private static HttpRequestDef<UpdatePoolTagsRequest, UpdatePoolTagsResponse> genForUpdatePoolTags() {
+        // basic
+        HttpRequestDef.Builder<UpdatePoolTagsRequest, UpdatePoolTagsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, UpdatePoolTagsRequest.class, UpdatePoolTagsResponse.class)
+                .withName("UpdatePoolTags")
+                .withUri("/v1/{project_id}/pools/{pool_name}/tags")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("pool_name",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdatePoolTagsRequest::getPoolName, UpdatePoolTagsRequest::setPoolName));
+        builder.<UpdateResourceTagsRequest>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateResourceTagsRequest.class),
+            f -> f.withMarshaller(UpdatePoolTagsRequest::getBody, UpdatePoolTagsRequest::setBody));
 
         // response
 

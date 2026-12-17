@@ -22,7 +22,7 @@ public class PublishModelResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**： 生成的模型ID。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+     * **参数解释**： 生成的模型ID。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return modelId
      */
     public String getModelId() {

@@ -45,6 +45,11 @@ public class ChatRsp {
 
     private String topTime;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "domain_type")
+
+    private DomainType domainType;
+
     public ChatRsp withId(String id) {
         this.id = id;
         return this;
@@ -164,6 +169,23 @@ public class ChatRsp {
         this.topTime = topTime;
     }
 
+    public ChatRsp withDomainType(DomainType domainType) {
+        this.domainType = domainType;
+        return this;
+    }
+
+    /**
+     * Get domainType
+     * @return domainType
+     */
+    public DomainType getDomainType() {
+        return domainType;
+    }
+
+    public void setDomainType(DomainType domainType) {
+        this.domainType = domainType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -176,12 +198,12 @@ public class ChatRsp {
         return Objects.equals(this.id, that.id) && Objects.equals(this.title, that.title)
             && Objects.equals(this.alias, that.alias) && Objects.equals(this.creator, that.creator)
             && Objects.equals(this.createTime, that.createTime) && Objects.equals(this.updateTime, that.updateTime)
-            && Objects.equals(this.topTime, that.topTime);
+            && Objects.equals(this.topTime, that.topTime) && Objects.equals(this.domainType, that.domainType);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, alias, creator, createTime, updateTime, topTime);
+        return Objects.hash(id, title, alias, creator, createTime, updateTime, topTime, domainType);
     }
 
     @Override
@@ -195,6 +217,7 @@ public class ChatRsp {
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
         sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
         sb.append("    topTime: ").append(toIndentedString(topTime)).append("\n");
+        sb.append("    domainType: ").append(toIndentedString(domainType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

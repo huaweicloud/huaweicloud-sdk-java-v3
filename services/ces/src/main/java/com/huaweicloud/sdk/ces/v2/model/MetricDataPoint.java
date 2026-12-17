@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释**： 监控数据点 
+ * **参数解释**： 监控数据点。 
  */
 public class MetricDataPoint {
 
@@ -55,7 +55,7 @@ public class MetricDataPoint {
     }
 
     /**
-     * **参数解释**： 维度信息 
+     * **参数解释**： 维度信息。 
      * @return dimensions
      */
     public List<MetricDataPointDimensions> getDimensions() {
@@ -72,7 +72,7 @@ public class MetricDataPoint {
     }
 
     /**
-     * **参数解释**： 指标采集时间 **取值范围**： 最小值为0 
+     * **参数解释**： 指标采集时间。 **取值范围**： 最小值为0。 
      * minimum: 0
      * @return timestamp
      */
@@ -90,7 +90,7 @@ public class MetricDataPoint {
     }
 
     /**
-     * **参数解释**： 指标值 **取值范围**： 不涉及 
+     * **参数解释**： 指标值。 **取值范围**： 不涉及。 
      * @return value
      */
     public Double getValue() {
@@ -107,7 +107,7 @@ public class MetricDataPoint {
     }
 
     /**
-     * **参数解释**： 数据的单位。    **取值范围**： 长度为[0,32]个字符。 
+     * **参数解释**： 数据的单位。    **取值范围**： 长度为0到32个字符。 
      * @return unit
      */
     public String getUnit() {

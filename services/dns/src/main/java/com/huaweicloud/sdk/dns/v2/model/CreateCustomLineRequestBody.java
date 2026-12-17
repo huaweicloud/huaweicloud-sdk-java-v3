@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * CreateCustomLineRequestBody
+ * **参数解释：** 创建自定义线路请求，包含自定义线路名称及IP地址段。 **约束限制：** 不涉及。
  */
 public class CreateCustomLineRequestBody {
 
@@ -34,7 +34,7 @@ public class CreateCustomLineRequestBody {
     }
 
     /**
-     * 解析线路名称。  长度限制为1-80个字符，只允许包含中文、字母、数字、'-'、'_'、'.'字符。  租户内，解析线路名称是唯一的。
+     * **参数解释：** 解析线路名称。 **约束限制：** 租户内，解析线路名称是唯一的。 **取值范围：** 长度限制为1~80个字符，只允许包含中文、字母、数字、'-'、'_'、'.'字符。 **默认取值：** 不涉及。
      * @return name
      */
     public String getName() {
@@ -67,7 +67,7 @@ public class CreateCustomLineRequestBody {
     }
 
     /**
-     * IP地址段。  以“-”分隔，小IP地址在前，大IP地址在后。IP段之间不能有交叉。当只有一个IP时，填写IP1-IP1。 目前只支持IPV4。  最多支持50个。
+     * **参数解释：** IP地址段。 该字段为字符串数组，每个元素为一个IP地址段，用于自定义线路的IP解析范围。 **约束限制：** - 以“-”分隔，小IP地址在前，大IP地址在后。 - IP段之间不能有交叉。 - 当只有一个IP时，填写IP1-IP1。 - 目前只支持IPv4。 - 最多支持50个。
      * @return ipSegments
      */
     public List<String> getIpSegments() {
@@ -84,7 +84,7 @@ public class CreateCustomLineRequestBody {
     }
 
     /**
-     * 自定义线路的描述信息。长度不超过255个字符。  默认值为空。
+     * **参数解释：** 自定义线路的描述信息。 **约束限制：** 不涉及。 **取值范围：** 长度不超过255个字符。 **默认取值：** 空。
      * @return description
      */
     public String getDescription() {

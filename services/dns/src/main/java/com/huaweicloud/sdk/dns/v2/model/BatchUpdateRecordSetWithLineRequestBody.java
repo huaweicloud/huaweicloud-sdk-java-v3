@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * BatchUpdateRecordSetWithLineRequestBody
+ * **参数解释：** 批量修改记录集请求，包含待修改的记录集列表。 **约束限制：** 不涉及。
  */
 public class BatchUpdateRecordSetWithLineRequestBody {
 
@@ -41,7 +41,7 @@ public class BatchUpdateRecordSetWithLineRequestBody {
     }
 
     /**
-     * **参数解释：** 记录集列表。 **约束限制：**  最多支持50个。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * **参数解释：** 记录集列表。 该字段为数组，每个元素包含记录集ID、名称、类型、TTL及解析记录值列表等字段。 **约束限制：**  最多支持50个。
      * @return recordsets
      */
     public List<BatchUpdateRecordSet> getRecordsets() {

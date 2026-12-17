@@ -53,7 +53,7 @@ public class MigrateResourceSpec {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "taints")
 
-    private List<Taints> taints = null;
+    private List<Taint> taints = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "tags")
@@ -255,12 +255,12 @@ public class MigrateResourceSpec {
         this.labels = labels;
     }
 
-    public MigrateResourceSpec withTaints(List<Taints> taints) {
+    public MigrateResourceSpec withTaints(List<Taint> taints) {
         this.taints = taints;
         return this;
     }
 
-    public MigrateResourceSpec addTaintsItem(Taints taintsItem) {
+    public MigrateResourceSpec addTaintsItem(Taint taintsItem) {
         if (this.taints == null) {
             this.taints = new ArrayList<>();
         }
@@ -268,7 +268,7 @@ public class MigrateResourceSpec {
         return this;
     }
 
-    public MigrateResourceSpec withTaints(Consumer<List<Taints>> taintsSetter) {
+    public MigrateResourceSpec withTaints(Consumer<List<Taint>> taintsSetter) {
         if (this.taints == null) {
             this.taints = new ArrayList<>();
         }
@@ -280,11 +280,11 @@ public class MigrateResourceSpec {
      * **参数解释**：支持给创建出来的节点加taints来设置反亲和性，非特权池不能指定。新建节点池时有效。 **约束限制**：不涉及。
      * @return taints
      */
-    public List<Taints> getTaints() {
+    public List<Taint> getTaints() {
         return taints;
     }
 
-    public void setTaints(List<Taints> taints) {
+    public void setTaints(List<Taint> taints) {
         this.taints = taints;
     }
 

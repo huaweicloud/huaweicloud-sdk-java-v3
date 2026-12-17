@@ -49,7 +49,7 @@ public class VersionItem {
     }
 
     /**
-     * **参数解释：** 版本号。 **取值范围：** v2。
+     * **参数解释：** 版本号。 **取值范围：** - v2：当前API版本号。
      * @return id
      */
     public String getId() {
@@ -99,7 +99,7 @@ public class VersionItem {
     }
 
     /**
-     * **参数解释：** API的URL地址。 **取值范围：** 不涉及。
+     * **参数解释：** API的URL地址。 该字段为数组，每个元素包含链接地址及链接关系。
      * @return links
      */
     public List<LinksItem> getLinks() {
@@ -116,7 +116,7 @@ public class VersionItem {
     }
 
     /**
-     * **参数解释：** 版本发布时间。 **取值范围：** 不涉及。
+     * **参数解释：** 版本发布时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss'Z'，例如：2018-09-18T00:00:00Z。 **取值范围：** 不涉及。
      * @return updated
      */
     public String getUpdated() {
@@ -133,7 +133,7 @@ public class VersionItem {
     }
 
     /**
-     * **参数解释：** 支持的最大微版本号。 **取值范围：** 若该版本API不支持微版本，则为空。
+     * **参数解释：** 支持的最大微版本号。若该版本API不支持微版本，则为空。 **取值范围：** 不涉及。
      * @return version
      */
     public String getVersion() {
@@ -150,7 +150,7 @@ public class VersionItem {
     }
 
     /**
-     * **参数解释：** 支持的最小微版本号。 **取值范围：** 若该版本API不支持微版本，则为空。
+     * **参数解释：** 支持的最小微版本号。若该版本API不支持微版本，则为空。 **取值范围：** 不涉及。
      * @return minVersion
      */
     public String getMinVersion() {

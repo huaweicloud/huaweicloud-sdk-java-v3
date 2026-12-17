@@ -48,6 +48,11 @@ public class InstanceInfo {
 
     private String enterpriseProjectId;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "overseas_type")
+
+    private Integer overseasType;
+
     public InstanceInfo withInstanceId(String instanceId) {
         this.instanceId = instanceId;
         return this;
@@ -183,6 +188,23 @@ public class InstanceInfo {
         this.enterpriseProjectId = enterpriseProjectId;
     }
 
+    public InstanceInfo withOverseasType(Integer overseasType) {
+        this.overseasType = overseasType;
+        return this;
+    }
+
+    /**
+     * 实例类型，0-大陆，1-海外
+     * @return overseasType
+     */
+    public Integer getOverseasType() {
+        return overseasType;
+    }
+
+    public void setOverseasType(Integer overseasType) {
+        this.overseasType = overseasType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -196,13 +218,20 @@ public class InstanceInfo {
             && Objects.equals(this.ips, that.ips) && Objects.equals(this.expireTime, that.expireTime)
             && Objects.equals(this.serviceBandwidth, that.serviceBandwidth)
             && Objects.equals(this.instanceStatus, that.instanceStatus)
-            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId);
+            && Objects.equals(this.enterpriseProjectId, that.enterpriseProjectId)
+            && Objects.equals(this.overseasType, that.overseasType);
     }
 
     @Override
     public int hashCode() {
-        return Objects
-            .hash(instanceId, instanceName, ips, expireTime, serviceBandwidth, instanceStatus, enterpriseProjectId);
+        return Objects.hash(instanceId,
+            instanceName,
+            ips,
+            expireTime,
+            serviceBandwidth,
+            instanceStatus,
+            enterpriseProjectId,
+            overseasType);
     }
 
     @Override
@@ -216,6 +245,7 @@ public class InstanceInfo {
         sb.append("    serviceBandwidth: ").append(toIndentedString(serviceBandwidth)).append("\n");
         sb.append("    instanceStatus: ").append(toIndentedString(instanceStatus)).append("\n");
         sb.append("    enterpriseProjectId: ").append(toIndentedString(enterpriseProjectId)).append("\n");
+        sb.append("    overseasType: ").append(toIndentedString(overseasType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

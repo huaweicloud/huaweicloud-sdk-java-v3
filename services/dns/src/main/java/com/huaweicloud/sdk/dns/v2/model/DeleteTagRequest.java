@@ -48,7 +48,7 @@ public class DeleteTagRequest {
     }
 
     /**
-     * 资源ID。
+     * **参数解释：** 资源ID。 获取方式：通过查询对应资源类型的列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @return resourceId
      */
     public String getResourceId() {
@@ -65,7 +65,7 @@ public class DeleteTagRequest {
     }
 
     /**
-     * 标签key。  标签key不能为空或者空字符串。
+     * **参数解释：** 标签键。 **约束限制：** - 不能为空。 - 对于同一资源键的取值唯一。 - 首尾不能含有空格，不能以_sys_开头。  **取值范围：** - 长度不超过128个字符。 - 取值可以包含任意语种字母、数字、空格，以及_ . : = + - @特殊字符。  **默认取值：** 不涉及。
      * @return key
      */
     public String getKey() {
