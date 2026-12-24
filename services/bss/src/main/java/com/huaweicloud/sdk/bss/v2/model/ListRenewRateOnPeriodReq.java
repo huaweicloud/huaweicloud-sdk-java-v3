@@ -91,7 +91,7 @@ public class ListRenewRateOnPeriodReq {
     }
 
     /**
-     * 周期数目。如果是月，目前支持1-11 如果是年，目前支持1-3
+     * 周期数目。如果是月，目前支持1-11 如果是年，目前支持1-5
      * minimum: 1
      * maximum: 11
      * @return periodNum

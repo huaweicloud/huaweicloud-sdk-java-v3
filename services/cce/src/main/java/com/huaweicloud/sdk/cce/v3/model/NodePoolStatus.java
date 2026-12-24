@@ -53,6 +53,16 @@ public class NodePoolStatus {
 
     private Integer configurationSyncedNodeCount;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "postPaidNodeCount")
+
+    private Integer postPaidNodeCount;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "prePaidNodeCount")
+
+    private Integer prePaidNodeCount;
+
     /**
      * 节点池状态。 - 空值：可用（节点池当前节点数已达到预期，且无伸缩中的节点） - Synchronizing：伸缩中（节点池当前节点数未达到预期，且无伸缩中的节点） - Synchronized：伸缩等待中（节点池当前节点数未达到预期，或者存在伸缩中的节点） - SoldOut：节点池当前不可扩容（兼容字段，标记节点池资源售罄、资源配额不足等不可扩容状态） > 上述节点池状态已废弃，仅兼容保留，不建议使用，替代感知方式如下： > - 节点池扩缩状态：可通过currentNode/creatingNode/deletingNode节点状态统计信息，精确感知当前节点池扩缩状态。 > - 节点池可扩容状态：可通过conditions感知节点池详细状态，其中\"Scalable\"可替代SoldOut语义。 - Deleting：删除中 - Error：错误 
      */
@@ -280,6 +290,40 @@ public class NodePoolStatus {
         this.configurationSyncedNodeCount = configurationSyncedNodeCount;
     }
 
+    public NodePoolStatus withPostPaidNodeCount(Integer postPaidNodeCount) {
+        this.postPaidNodeCount = postPaidNodeCount;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 节点池中按需计费模式的节点数量。 **约束限制**： 删除中的节点不计入该统计。 **取值范围**： 不涉及 **默认取值**： 不涉及
+     * @return postPaidNodeCount
+     */
+    public Integer getPostPaidNodeCount() {
+        return postPaidNodeCount;
+    }
+
+    public void setPostPaidNodeCount(Integer postPaidNodeCount) {
+        this.postPaidNodeCount = postPaidNodeCount;
+    }
+
+    public NodePoolStatus withPrePaidNodeCount(Integer prePaidNodeCount) {
+        this.prePaidNodeCount = prePaidNodeCount;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 节点池中包周期计费模式的节点数量。 **约束限制**： 删除中的节点不计入该统计。 **取值范围**： 不涉及 **默认取值**： 不涉及
+     * @return prePaidNodeCount
+     */
+    public Integer getPrePaidNodeCount() {
+        return prePaidNodeCount;
+    }
+
+    public void setPrePaidNodeCount(Integer prePaidNodeCount) {
+        this.prePaidNodeCount = prePaidNodeCount;
+    }
+
     public NodePoolStatus withPhase(PhaseEnum phase) {
         this.phase = phase;
         return this;
@@ -395,8 +439,9 @@ public class NodePoolStatus {
             && Objects.equals(this.repairingNode, that.repairingNode)
             && Objects.equals(this.repairFailedNode, that.repairFailedNode)
             && Objects.equals(this.configurationSyncedNodeCount, that.configurationSyncedNodeCount)
-            && Objects.equals(this.phase, that.phase) && Objects.equals(this.jobId, that.jobId)
-            && Objects.equals(this.conditions, that.conditions)
+            && Objects.equals(this.postPaidNodeCount, that.postPaidNodeCount)
+            && Objects.equals(this.prePaidNodeCount, that.prePaidNodeCount) && Objects.equals(this.phase, that.phase)
+            && Objects.equals(this.jobId, that.jobId) && Objects.equals(this.conditions, that.conditions)
             && Objects.equals(this.scaleGroupStatuses, that.scaleGroupStatuses);
     }
 
@@ -409,6 +454,8 @@ public class NodePoolStatus {
             repairingNode,
             repairFailedNode,
             configurationSyncedNodeCount,
+            postPaidNodeCount,
+            prePaidNodeCount,
             phase,
             jobId,
             conditions,
@@ -428,6 +475,8 @@ public class NodePoolStatus {
         sb.append("    configurationSyncedNodeCount: ")
             .append(toIndentedString(configurationSyncedNodeCount))
             .append("\n");
+        sb.append("    postPaidNodeCount: ").append(toIndentedString(postPaidNodeCount)).append("\n");
+        sb.append("    prePaidNodeCount: ").append(toIndentedString(prePaidNodeCount)).append("\n");
         sb.append("    phase: ").append(toIndentedString(phase)).append("\n");
         sb.append("    jobId: ").append(toIndentedString(jobId)).append("\n");
         sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");

@@ -59,7 +59,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：负载均衡器id。  **取值范围**：不涉及
+     * **参数解释**： 负载均衡器ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -76,7 +76,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：负载均衡器名称。  **取值范围**：不涉及
+     * **参数解释**： 负载均衡器名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -93,7 +93,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：是否独享型LB。  **取值范围**： - false：共享型。 - true：独享型。
+     * **参数解释**： 是否独享型LB。  **取值范围**： - false：共享型。 - true：独享型。
      * @return guaranteed
      */
     public Boolean getGuaranteed() {
@@ -110,7 +110,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：网络型规格ID。  **取值范围**：不涉及
+     * **参数解释**： 网络型规格ID。  **取值范围**： 不涉及
      * @return l4FlavorId
      */
     public String getL4FlavorId() {
@@ -127,7 +127,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：应用型规格ID。  **取值范围**：不涉及
+     * **参数解释**： 应用型规格ID。  **取值范围**： 不涉及
      * @return l7FlavorId
      */
     public String getL7FlavorId() {
@@ -144,7 +144,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：ipv4地址。  **取值范围**：不涉及
+     * **参数解释**： IPv4地址。  **取值范围**： 不涉及
      * @return vipAddress
      */
     public String getVipAddress() {
@@ -161,7 +161,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：ipv6地址。  **取值范围**：不涉及
+     * **参数解释**： IPv6地址。  **取值范围**： 不涉及
      * @return ipv6VipAddress
      */
     public String getIpv6VipAddress() {
@@ -194,7 +194,7 @@ public class LoadBalancerNode {
     }
 
     /**
-     * **参数解释**：负载均衡器所在的可用区列表。  **取值范围**：不涉及
+     * **参数解释**： 负载均衡器所在的可用区列表。  **取值范围**： 不涉及
      * @return availabilityZoneList
      */
     public List<String> getAvailabilityZoneList() {

@@ -11,6 +11,11 @@ import java.util.Objects;
 public class SetDefaulTemplateRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "project_id")
 
     private String projectId;
@@ -24,6 +29,25 @@ public class SetDefaulTemplateRequest {
     @JsonProperty(value = "language")
 
     private String language;
+
+    public SetDefaulTemplateRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public SetDefaulTemplateRequest withProjectId(String projectId) {
         this.projectId = projectId;
@@ -85,19 +109,20 @@ public class SetDefaulTemplateRequest {
             return false;
         }
         SetDefaulTemplateRequest that = (SetDefaulTemplateRequest) obj;
-        return Objects.equals(this.projectId, that.projectId) && Objects.equals(this.rulesetId, that.rulesetId)
-            && Objects.equals(this.language, that.language);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.projectId, that.projectId)
+            && Objects.equals(this.rulesetId, that.rulesetId) && Objects.equals(this.language, that.language);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(projectId, rulesetId, language);
+        return Objects.hash(xLanguage, projectId, rulesetId, language);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class SetDefaulTemplateRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    rulesetId: ").append(toIndentedString(rulesetId)).append("\n");
         sb.append("    language: ").append(toIndentedString(language)).append("\n");

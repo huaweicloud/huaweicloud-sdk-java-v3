@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ListCriterionSetsByLanguageRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "language")
 
     private String language;
@@ -39,6 +44,25 @@ public class ListCriterionSetsByLanguageRequest {
     @JsonProperty(value = "is_reliable")
 
     private String isReliable;
+
+    public ListCriterionSetsByLanguageRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ListCriterionSetsByLanguageRequest withLanguage(String language) {
         this.language = language;
@@ -151,20 +175,22 @@ public class ListCriterionSetsByLanguageRequest {
             return false;
         }
         ListCriterionSetsByLanguageRequest that = (ListCriterionSetsByLanguageRequest) obj;
-        return Objects.equals(this.language, that.language) && Objects.equals(this.search, that.search)
-            && Objects.equals(this.pageSize, that.pageSize) && Objects.equals(this.page, that.page)
-            && Objects.equals(this.projectId, that.projectId) && Objects.equals(this.isReliable, that.isReliable);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.language, that.language)
+            && Objects.equals(this.search, that.search) && Objects.equals(this.pageSize, that.pageSize)
+            && Objects.equals(this.page, that.page) && Objects.equals(this.projectId, that.projectId)
+            && Objects.equals(this.isReliable, that.isReliable);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(language, search, pageSize, page, projectId, isReliable);
+        return Objects.hash(xLanguage, language, search, pageSize, page, projectId, isReliable);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListCriterionSetsByLanguageRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    language: ").append(toIndentedString(language)).append("\n");
         sb.append("    search: ").append(toIndentedString(search)).append("\n");
         sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");

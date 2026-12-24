@@ -123,6 +123,9 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchUpdateOpsEvaluationTaskCustom
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateAgentRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentProjectTaskRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentProjectTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserProfileRequest;
@@ -545,6 +548,10 @@ import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentVersionRequest;
@@ -716,6 +723,12 @@ import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelRequestBody;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateAgentRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskStatusRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskStatusRequestBody;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskStatusResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreBrowserRequest;
@@ -1496,6 +1509,39 @@ public class AgentArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(CreateAgentRequestBody.class),
             f -> f.withMarshaller(CreateCoreAgentRequest::getBody, CreateCoreAgentRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateCoreAgentProjectTaskRequest, CreateCoreAgentProjectTaskResponse> createCoreAgentProjectTask =
+        genForCreateCoreAgentProjectTask();
+
+    private static HttpRequestDef<CreateCoreAgentProjectTaskRequest, CreateCoreAgentProjectTaskResponse> genForCreateCoreAgentProjectTask() {
+        // basic
+        HttpRequestDef.Builder<CreateCoreAgentProjectTaskRequest, CreateCoreAgentProjectTaskResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateCoreAgentProjectTaskRequest.class,
+                    CreateCoreAgentProjectTaskResponse.class)
+                .withName("CreateCoreAgentProjectTask")
+                .withUri("/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_project_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(CreateCoreAgentProjectTaskRequest::getAgentProjectId,
+                CreateCoreAgentProjectTaskRequest::setAgentProjectId));
+        builder.<CreateCoreAgentProjectTaskRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateCoreAgentProjectTaskRequestBody.class),
+            f -> f.withMarshaller(CreateCoreAgentProjectTaskRequest::getBody,
+                CreateCoreAgentProjectTaskRequest::setBody));
 
         // response
 
@@ -4718,6 +4764,61 @@ public class AgentArtsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<ShowCoreAgentProjectRequest, ShowCoreAgentProjectResponse> showCoreAgentProject =
+        genForShowCoreAgentProject();
+
+    private static HttpRequestDef<ShowCoreAgentProjectRequest, ShowCoreAgentProjectResponse> genForShowCoreAgentProject() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreAgentProjectRequest, ShowCoreAgentProjectResponse> builder = HttpRequestDef
+            .builder(HttpMethod.GET, ShowCoreAgentProjectRequest.class, ShowCoreAgentProjectResponse.class)
+            .withName("ShowCoreAgentProject")
+            .withUri("/v1/core/workspaces/default/agent-projects/{agent_project_id}")
+            .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_project_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreAgentProjectRequest::getAgentProjectId,
+                ShowCoreAgentProjectRequest::setAgentProjectId));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ShowCoreAgentProjectTaskRequest, ShowCoreAgentProjectTaskResponse> showCoreAgentProjectTask =
+        genForShowCoreAgentProjectTask();
+
+    private static HttpRequestDef<ShowCoreAgentProjectTaskRequest, ShowCoreAgentProjectTaskResponse> genForShowCoreAgentProjectTask() {
+        // basic
+        HttpRequestDef.Builder<ShowCoreAgentProjectTaskRequest, ShowCoreAgentProjectTaskResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.GET, ShowCoreAgentProjectTaskRequest.class, ShowCoreAgentProjectTaskResponse.class)
+                .withName("ShowCoreAgentProjectTask")
+                .withUri("/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_project_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreAgentProjectTaskRequest::getAgentProjectId,
+                ShowCoreAgentProjectTaskRequest::setAgentProjectId));
+        builder.<UUID>withRequestField("task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(ShowCoreAgentProjectTaskRequest::getTaskId,
+                ShowCoreAgentProjectTaskRequest::setTaskId));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ShowCoreAgentVersionRequest, ShowCoreAgentVersionResponse> showCoreAgentVersion =
         genForShowCoreAgentVersion();
 
@@ -5490,6 +5591,84 @@ public class AgentArtsMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(UpdateAgentRequestBody.class),
             f -> f.withMarshaller(UpdateCoreAgentRequest::getBody, UpdateCoreAgentRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCoreAgentProjectTaskRequest, UpdateCoreAgentProjectTaskResponse> updateCoreAgentProjectTask =
+        genForUpdateCoreAgentProjectTask();
+
+    private static HttpRequestDef<UpdateCoreAgentProjectTaskRequest, UpdateCoreAgentProjectTaskResponse> genForUpdateCoreAgentProjectTask() {
+        // basic
+        HttpRequestDef.Builder<UpdateCoreAgentProjectTaskRequest, UpdateCoreAgentProjectTaskResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateCoreAgentProjectTaskRequest.class,
+                    UpdateCoreAgentProjectTaskResponse.class)
+                .withName("UpdateCoreAgentProjectTask")
+                .withUri("/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_project_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskRequest::getAgentProjectId,
+                UpdateCoreAgentProjectTaskRequest::setAgentProjectId));
+        builder.<UUID>withRequestField("task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskRequest::getTaskId,
+                UpdateCoreAgentProjectTaskRequest::setTaskId));
+        builder.<UpdateCoreAgentProjectTaskRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateCoreAgentProjectTaskRequestBody.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskRequest::getBody,
+                UpdateCoreAgentProjectTaskRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateCoreAgentProjectTaskStatusRequest, UpdateCoreAgentProjectTaskStatusResponse> updateCoreAgentProjectTaskStatus =
+        genForUpdateCoreAgentProjectTaskStatus();
+
+    private static HttpRequestDef<UpdateCoreAgentProjectTaskStatusRequest, UpdateCoreAgentProjectTaskStatusResponse> genForUpdateCoreAgentProjectTaskStatus() {
+        // basic
+        HttpRequestDef.Builder<UpdateCoreAgentProjectTaskStatusRequest, UpdateCoreAgentProjectTaskStatusResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PATCH,
+                    UpdateCoreAgentProjectTaskStatusRequest.class,
+                    UpdateCoreAgentProjectTaskStatusResponse.class)
+                .withName("UpdateCoreAgentProjectTaskStatus")
+                .withUri("/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<UUID>withRequestField("agent_project_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskStatusRequest::getAgentProjectId,
+                UpdateCoreAgentProjectTaskStatusRequest::setAgentProjectId));
+        builder.<UUID>withRequestField("task_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UUID.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskStatusRequest::getTaskId,
+                UpdateCoreAgentProjectTaskStatusRequest::setTaskId));
+        builder.<UpdateCoreAgentProjectTaskStatusRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateCoreAgentProjectTaskStatusRequestBody.class),
+            f -> f.withMarshaller(UpdateCoreAgentProjectTaskStatusRequest::getBody,
+                UpdateCoreAgentProjectTaskStatusRequest::setBody));
 
         // response
 

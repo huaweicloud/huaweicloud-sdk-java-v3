@@ -53,6 +53,9 @@ import com.huaweicloud.sdk.dataartsstudio.v1.model.AuthorizeApiToInstanceRequest
 import com.huaweicloud.sdk.dataartsstudio.v1.model.AuthorizeApiToInstanceResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApplyRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApplyResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApprovalOpenApiRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApprovalOpenApiResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveOrdersBody;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveRequestBody;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveSecurityApplicationsRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveSecurityApplicationsResponse;
@@ -100,6 +103,9 @@ import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchOfflineResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchPublishRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchPublishResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRecommendationRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectApprovalOpenApiRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectApprovalOpenApiResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectOrdersBody;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectSecurityApplicationsRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectSecurityApplicationsResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchSyncMetadataRequest;
@@ -1315,6 +1321,39 @@ public class DataArtsStudioMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<BatchApproveApprovalOpenApiRequest, BatchApproveApprovalOpenApiResponse> batchApproveApprovalOpenApi =
+        genForBatchApproveApprovalOpenApi();
+
+    private static HttpRequestDef<BatchApproveApprovalOpenApiRequest, BatchApproveApprovalOpenApiResponse> genForBatchApproveApprovalOpenApi() {
+        // basic
+        HttpRequestDef.Builder<BatchApproveApprovalOpenApiRequest, BatchApproveApprovalOpenApiResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchApproveApprovalOpenApiRequest.class,
+                    BatchApproveApprovalOpenApiResponse.class)
+                .withName("BatchApproveApprovalOpenApi")
+                .withUri("/v1/{project_id}/datamap/approval/batch-approve")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance",
+            LocationType.Header,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchApproveApprovalOpenApiRequest::getInstance,
+                BatchApproveApprovalOpenApiRequest::setInstance));
+        builder.<BatchApproveOrdersBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchApproveOrdersBody.class),
+            f -> f.withMarshaller(BatchApproveApprovalOpenApiRequest::getBody,
+                BatchApproveApprovalOpenApiRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<BatchApproveSecurityApplicationsRequest, BatchApproveSecurityApplicationsResponse> batchApproveSecurityApplications =
         genForBatchApproveSecurityApplications();
 
@@ -1943,6 +1982,39 @@ public class DataArtsStudioMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(ApprovalBatchParam.class),
             f -> f.withMarshaller(BatchPublishRequest::getBody, BatchPublishRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<BatchRejectApprovalOpenApiRequest, BatchRejectApprovalOpenApiResponse> batchRejectApprovalOpenApi =
+        genForBatchRejectApprovalOpenApi();
+
+    private static HttpRequestDef<BatchRejectApprovalOpenApiRequest, BatchRejectApprovalOpenApiResponse> genForBatchRejectApprovalOpenApi() {
+        // basic
+        HttpRequestDef.Builder<BatchRejectApprovalOpenApiRequest, BatchRejectApprovalOpenApiResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    BatchRejectApprovalOpenApiRequest.class,
+                    BatchRejectApprovalOpenApiResponse.class)
+                .withName("BatchRejectApprovalOpenApi")
+                .withUri("/v1/{project_id}/datamap/approval/batch-reject")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance",
+            LocationType.Header,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(BatchRejectApprovalOpenApiRequest::getInstance,
+                BatchRejectApprovalOpenApiRequest::setInstance));
+        builder.<BatchRejectOrdersBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(BatchRejectOrdersBody.class),
+            f -> f.withMarshaller(BatchRejectApprovalOpenApiRequest::getBody,
+                BatchRejectApprovalOpenApiRequest::setBody));
 
         // response
 

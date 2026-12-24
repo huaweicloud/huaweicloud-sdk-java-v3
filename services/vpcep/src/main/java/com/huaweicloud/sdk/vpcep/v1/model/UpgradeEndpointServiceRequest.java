@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Request Object
@@ -14,6 +15,11 @@ public class UpgradeEndpointServiceRequest {
     @JsonProperty(value = "vpc_endpoint_service_id")
 
     private String vpcEndpointServiceId;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "body")
+
+    private UpgradeEndpointServiceRequestBody body;
 
     public UpgradeEndpointServiceRequest withVpcEndpointServiceId(String vpcEndpointServiceId) {
         this.vpcEndpointServiceId = vpcEndpointServiceId;
@@ -32,6 +38,32 @@ public class UpgradeEndpointServiceRequest {
         this.vpcEndpointServiceId = vpcEndpointServiceId;
     }
 
+    public UpgradeEndpointServiceRequest withBody(UpgradeEndpointServiceRequestBody body) {
+        this.body = body;
+        return this;
+    }
+
+    public UpgradeEndpointServiceRequest withBody(Consumer<UpgradeEndpointServiceRequestBody> bodySetter) {
+        if (this.body == null) {
+            this.body = new UpgradeEndpointServiceRequestBody();
+            bodySetter.accept(this.body);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get body
+     * @return body
+     */
+    public UpgradeEndpointServiceRequestBody getBody() {
+        return body;
+    }
+
+    public void setBody(UpgradeEndpointServiceRequestBody body) {
+        this.body = body;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -41,12 +73,13 @@ public class UpgradeEndpointServiceRequest {
             return false;
         }
         UpgradeEndpointServiceRequest that = (UpgradeEndpointServiceRequest) obj;
-        return Objects.equals(this.vpcEndpointServiceId, that.vpcEndpointServiceId);
+        return Objects.equals(this.vpcEndpointServiceId, that.vpcEndpointServiceId)
+            && Objects.equals(this.body, that.body);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(vpcEndpointServiceId);
+        return Objects.hash(vpcEndpointServiceId, body);
     }
 
     @Override
@@ -54,6 +87,7 @@ public class UpgradeEndpointServiceRequest {
         StringBuilder sb = new StringBuilder();
         sb.append("class UpgradeEndpointServiceRequest {\n");
         sb.append("    vpcEndpointServiceId: ").append(toIndentedString(vpcEndpointServiceId)).append("\n");
+        sb.append("    body: ").append(toIndentedString(body)).append("\n");
         sb.append("}");
         return sb.toString();
     }

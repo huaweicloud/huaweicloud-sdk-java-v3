@@ -41,7 +41,7 @@ public class PoolNode {
     }
 
     /**
-     * **取值范围**：后端服务器组id。  **取值范围**：不涉及
+     * **参数解释**： 后端服务器组ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -58,7 +58,7 @@ public class PoolNode {
     }
 
     /**
-     * **取值范围**：后端服务器组名称。  **取值范围**：不涉及
+     * **参数解释**： 后端服务器组名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -75,7 +75,7 @@ public class PoolNode {
     }
 
     /**
-     * **取值范围**：后端服务器组协议。  **取值范围**：不涉及
+     * **参数解释**： 后端服务器组协议。  **取值范围**： 不涉及
      * @return protocol
      */
     public String getProtocol() {
@@ -92,7 +92,7 @@ public class PoolNode {
     }
 
     /**
-     * **取值范围**：后端服务器组类型。  **取值范围**：不涉及
+     * **参数解释**： 后端服务器组类型。  **取值范围**： 不涉及
      * @return type
      */
     public String getType() {
@@ -109,7 +109,7 @@ public class PoolNode {
     }
 
     /**
-     * **取值范围**：后端服务器组负载均衡算法。  **取值范围**：不涉及
+     * **参数解释**： 后端服务器组负载均衡算法。  **取值范围**： 不涉及
      * @return lbAlgorithm
      */
     public String getLbAlgorithm() {

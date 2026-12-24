@@ -74,6 +74,8 @@ import com.huaweicloud.sdk.rds.v3.model.CheckInstanceForUpgradeResponse;
 import com.huaweicloud.sdk.rds.v3.model.CheckWeakPasswordRequest;
 import com.huaweicloud.sdk.rds.v3.model.CheckWeakpwdRequest;
 import com.huaweicloud.sdk.rds.v3.model.CheckWeakpwdResponse;
+import com.huaweicloud.sdk.rds.v3.model.CloseAutoSqlLimitingRequest;
+import com.huaweicloud.sdk.rds.v3.model.CloseAutoSqlLimitingResponse;
 import com.huaweicloud.sdk.rds.v3.model.CollectInstanceStatisticRequest;
 import com.huaweicloud.sdk.rds.v3.model.CollectInstanceStatisticResponse;
 import com.huaweicloud.sdk.rds.v3.model.CollectPublicationMonitorRequest;
@@ -524,6 +526,8 @@ import com.huaweicloud.sdk.rds.v3.model.MultipleDeleteInsReq;
 import com.huaweicloud.sdk.rds.v3.model.MysqlReadOnlySwitch;
 import com.huaweicloud.sdk.rds.v3.model.NotifyReplaceNodeRequest;
 import com.huaweicloud.sdk.rds.v3.model.NotifyReplaceNodeResponse;
+import com.huaweicloud.sdk.rds.v3.model.OpenAutoSqlLimitingRequest;
+import com.huaweicloud.sdk.rds.v3.model.OpenAutoSqlLimitingResponse;
 import com.huaweicloud.sdk.rds.v3.model.OpenProxyRequest;
 import com.huaweicloud.sdk.rds.v3.model.OperateEventReq;
 import com.huaweicloud.sdk.rds.v3.model.OpsWindowRequest;
@@ -837,6 +841,7 @@ import com.huaweicloud.sdk.rds.v3.model.TransferBackupResponse;
 import com.huaweicloud.sdk.rds.v3.model.UnlockNodeReadonlyStatusRequest;
 import com.huaweicloud.sdk.rds.v3.model.UnlockNodeReadonlyStatusRequestBody;
 import com.huaweicloud.sdk.rds.v3.model.UnlockNodeReadonlyStatusResponse;
+import com.huaweicloud.sdk.rds.v3.model.UpdateAutoSqlLimitingReq;
 import com.huaweicloud.sdk.rds.v3.model.UpdateBackupUsageAlarmConfigRequest;
 import com.huaweicloud.sdk.rds.v3.model.UpdateBackupUsageAlarmConfigRequestBody;
 import com.huaweicloud.sdk.rds.v3.model.UpdateBackupUsageAlarmConfigResponse;
@@ -11710,6 +11715,36 @@ public class RdsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CloseAutoSqlLimitingRequest, CloseAutoSqlLimitingResponse> closeAutoSqlLimiting =
+        genForCloseAutoSqlLimiting();
+
+    private static HttpRequestDef<CloseAutoSqlLimitingRequest, CloseAutoSqlLimitingResponse> genForCloseAutoSqlLimiting() {
+        // basic
+        HttpRequestDef.Builder<CloseAutoSqlLimitingRequest, CloseAutoSqlLimitingResponse> builder = HttpRequestDef
+            .builder(HttpMethod.DELETE, CloseAutoSqlLimitingRequest.class, CloseAutoSqlLimitingResponse.class)
+            .withName("CloseAutoSqlLimiting")
+            .withUri("/v3/{project_id}/instances/{instance_id}/ops/auto-sql-limiting")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CloseAutoSqlLimitingRequest::getInstanceId,
+                CloseAutoSqlLimitingRequest::setInstanceId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CloseAutoSqlLimitingRequest::getXLanguage,
+                CloseAutoSqlLimitingRequest::setXLanguage));
+
+        // response
+
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ListSqlStatisticsRequest, ListSqlStatisticsResponse> listSqlStatistics =
         genForListSqlStatistics();
 
@@ -11737,6 +11772,40 @@ public class RdsMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListSqlStatisticsRequest::getLimit, ListSqlStatisticsRequest::setLimit));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<OpenAutoSqlLimitingRequest, OpenAutoSqlLimitingResponse> openAutoSqlLimiting =
+        genForOpenAutoSqlLimiting();
+
+    private static HttpRequestDef<OpenAutoSqlLimitingRequest, OpenAutoSqlLimitingResponse> genForOpenAutoSqlLimiting() {
+        // basic
+        HttpRequestDef.Builder<OpenAutoSqlLimitingRequest, OpenAutoSqlLimitingResponse> builder =
+            HttpRequestDef.builder(HttpMethod.PUT, OpenAutoSqlLimitingRequest.class, OpenAutoSqlLimitingResponse.class)
+                .withName("OpenAutoSqlLimiting")
+                .withUri("/v3/{project_id}/instances/{instance_id}/ops/auto-sql-limiting")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(OpenAutoSqlLimitingRequest::getInstanceId,
+                OpenAutoSqlLimitingRequest::setInstanceId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(OpenAutoSqlLimitingRequest::getXLanguage, OpenAutoSqlLimitingRequest::setXLanguage));
+        builder.<UpdateAutoSqlLimitingReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateAutoSqlLimitingReq.class),
+            f -> f.withMarshaller(OpenAutoSqlLimitingRequest::getBody, OpenAutoSqlLimitingRequest::setBody));
 
         // response
 

@@ -319,7 +319,7 @@ public class StopDevServerResponse extends SdkResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "endpoints")
 
-    private List<EndpointsRes> endpoints = null;
+    private List<ServerEndpoint> endpoints = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "volumes")
@@ -618,12 +618,12 @@ public class StopDevServerResponse extends SdkResponse {
         this.vpcId = vpcId;
     }
 
-    public StopDevServerResponse withEndpoints(List<EndpointsRes> endpoints) {
+    public StopDevServerResponse withEndpoints(List<ServerEndpoint> endpoints) {
         this.endpoints = endpoints;
         return this;
     }
 
-    public StopDevServerResponse addEndpointsItem(EndpointsRes endpointsItem) {
+    public StopDevServerResponse addEndpointsItem(ServerEndpoint endpointsItem) {
         if (this.endpoints == null) {
             this.endpoints = new ArrayList<>();
         }
@@ -631,7 +631,7 @@ public class StopDevServerResponse extends SdkResponse {
         return this;
     }
 
-    public StopDevServerResponse withEndpoints(Consumer<List<EndpointsRes>> endpointsSetter) {
+    public StopDevServerResponse withEndpoints(Consumer<List<ServerEndpoint>> endpointsSetter) {
         if (this.endpoints == null) {
             this.endpoints = new ArrayList<>();
         }
@@ -643,11 +643,11 @@ public class StopDevServerResponse extends SdkResponse {
      * **参数解释**：服务器私有IP信息。
      * @return endpoints
      */
-    public List<EndpointsRes> getEndpoints() {
+    public List<ServerEndpoint> getEndpoints() {
         return endpoints;
     }
 
-    public void setEndpoints(List<EndpointsRes> endpoints) {
+    public void setEndpoints(List<ServerEndpoint> endpoints) {
         this.endpoints = endpoints;
     }
 

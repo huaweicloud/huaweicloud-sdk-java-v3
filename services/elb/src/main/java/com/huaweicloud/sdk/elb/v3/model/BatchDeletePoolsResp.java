@@ -31,7 +31,7 @@ public class BatchDeletePoolsResp {
     }
 
     /**
-     * 被删除的后端服务器组id。
+     * **参数解释**： 被删除的后端服务器组ID。 **取值范围**： 不涉及。
      * @return id
      */
     public String getId() {
@@ -48,7 +48,7 @@ public class BatchDeletePoolsResp {
     }
 
     /**
-     * 对应id的后端服务器组删除后的结果，not found表示后端服务器组不存在，successful表示删除成功
+     * **参数解释**： 对应id的后端服务器组删除后的结果。 **取值范围**： - not found：后端服务器组不存在。 - successful：删除成功。
      * @return retStatus
      */
     public String getRetStatus() {
@@ -65,7 +65,7 @@ public class BatchDeletePoolsResp {
     }
 
     /**
-     * 错误码，删除失败时返回此字段
+     * **参数解释**： 错误码，删除失败时返回此字段。 **取值范围**： 不涉及。
      * @return retCode
      */
     public String getRetCode() {

@@ -31,7 +31,7 @@ public class EipInfo {
     }
 
     /**
-     * **参数解释**：弹性IP的ID。  **取值范围**：不涉及
+     * **参数解释**： 弹性IP的ID。  **取值范围**： 不涉及
      * @return eipId
      */
     public String getEipId() {
@@ -48,7 +48,7 @@ public class EipInfo {
     }
 
     /**
-     * **参数解释**：弹性IP的IP地址。  **取值范围**：不涉及
+     * **参数解释**： 弹性IP的IP地址。  **取值范围**： 不涉及
      * @return eipAddress
      */
     public String getEipAddress() {
@@ -65,7 +65,7 @@ public class EipInfo {
     }
 
     /**
-     * **参数解释**：IP版本号。  **取值范围**： - 4：表示IPv4地址。 - 6：表示IPv6地址。  [不支持IPv6，请勿设置为6。](tag:dt)
+     * **参数解释**： IP版本号。  **取值范围**： - 4：表示IPv4地址。 - 6：表示IPv6地址。  [不支持IPv6，请勿设置为6。](tag:dt)
      * @return ipVersion
      */
     public Integer getIpVersion() {

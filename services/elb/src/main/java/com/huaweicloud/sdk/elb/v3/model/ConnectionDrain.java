@@ -26,7 +26,7 @@ public class ConnectionDrain {
     }
 
     /**
-     * **参数解释**：延迟注销功能开关。  **约束限制**：不涉及  **取值范围**：true 开启，false 关闭。  **默认取值**：不涉及
+     * **参数解释**： 延迟注销功能开关。  **约束限制**： 不涉及  **取值范围**： true 开启，false 关闭。  **默认取值**： 不涉及
      * @return enable
      */
     public Boolean getEnable() {
@@ -43,7 +43,7 @@ public class ConnectionDrain {
     }
 
     /**
-     * **参数解释**：延迟注销时间。  **约束限制**：不涉及  **取值范围**：10~4000，单位：秒。  **默认取值**：不涉及
+     * **参数解释**： 延迟注销时间。  **约束限制**： 不涉及  **取值范围**： 10~4000，单位：秒。  **默认取值**： 不涉及
      * @return timeout
      */
     public Integer getTimeout() {

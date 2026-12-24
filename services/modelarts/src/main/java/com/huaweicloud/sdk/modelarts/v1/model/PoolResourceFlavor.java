@@ -36,6 +36,11 @@ public class PoolResourceFlavor {
 
     private Os os;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "driver")
+
+    private NodeDriver driver;
+
     public PoolResourceFlavor withFlavor(String flavor) {
         this.flavor = flavor;
         return this;
@@ -139,6 +144,32 @@ public class PoolResourceFlavor {
         this.os = os;
     }
 
+    public PoolResourceFlavor withDriver(NodeDriver driver) {
+        this.driver = driver;
+        return this;
+    }
+
+    public PoolResourceFlavor withDriver(Consumer<NodeDriver> driverSetter) {
+        if (this.driver == null) {
+            this.driver = new NodeDriver();
+            driverSetter.accept(this.driver);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get driver
+     * @return driver
+     */
+    public NodeDriver getDriver() {
+        return driver;
+    }
+
+    public void setDriver(NodeDriver driver) {
+        this.driver = driver;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -150,12 +181,12 @@ public class PoolResourceFlavor {
         PoolResourceFlavor that = (PoolResourceFlavor) obj;
         return Objects.equals(this.flavor, that.flavor) && Objects.equals(this.count, that.count)
             && Objects.equals(this.maxCount, that.maxCount) && Objects.equals(this.extendParams, that.extendParams)
-            && Objects.equals(this.os, that.os);
+            && Objects.equals(this.os, that.os) && Objects.equals(this.driver, that.driver);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(flavor, count, maxCount, extendParams, os);
+        return Objects.hash(flavor, count, maxCount, extendParams, os, driver);
     }
 
     @Override
@@ -167,6 +198,7 @@ public class PoolResourceFlavor {
         sb.append("    maxCount: ").append(toIndentedString(maxCount)).append("\n");
         sb.append("    extendParams: ").append(toIndentedString(extendParams)).append("\n");
         sb.append("    os: ").append(toIndentedString(os)).append("\n");
+        sb.append("    driver: ").append(toIndentedString(driver)).append("\n");
         sb.append("}");
         return sb.toString();
     }

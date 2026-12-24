@@ -117,6 +117,11 @@ public class NodePoolUpdateExtendParam {
 
     private String alphaCceNodeImageID;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enabledCESMonitoring")
+
+    private Boolean enabledCESMonitoring;
+
     public NodePoolUpdateExtendParam withAgencyName(String agencyName) {
         this.agencyName = agencyName;
         return this;
@@ -220,6 +225,23 @@ public class NodePoolUpdateExtendParam {
         this.alphaCceNodeImageID = alphaCceNodeImageID;
     }
 
+    public NodePoolUpdateExtendParam withEnabledCESMonitoring(Boolean enabledCESMonitoring) {
+        this.enabledCESMonitoring = enabledCESMonitoring;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 是否开启云监控（CES）。开启后，节点安装完成时将自动安装 CES Agent，用户可在 CES 控制台查看主机监控指标和告警。  **约束限制**： - 该配置仅在镜像已内置 UniAgent 时生效。部分公共镜像已内置，[例如 Huawei Cloud EulerOS 2.0、Ubuntu 22.04 等，](tag:hws,hws_hk)私有镜像需用户自行内置。 - 更新节点池时，该配置仅对新扩容的节点生效；存量节点需通过重置或滚动升级方式生效。  **取值范围**： - true：开启 CES 监控 - false：关闭 CES 监控  **默认取值**： false
+     * @return enabledCESMonitoring
+     */
+    public Boolean getEnabledCESMonitoring() {
+        return enabledCESMonitoring;
+    }
+
+    public void setEnabledCESMonitoring(Boolean enabledCESMonitoring) {
+        this.enabledCESMonitoring = enabledCESMonitoring;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -234,7 +256,8 @@ public class NodePoolUpdateExtendParam {
             && Objects.equals(this.alphaCcePostInstall, that.alphaCcePostInstall)
             && Objects.equals(this.spotPrice, that.spotPrice)
             && Objects.equals(this.securityReinforcementType, that.securityReinforcementType)
-            && Objects.equals(this.alphaCceNodeImageID, that.alphaCceNodeImageID);
+            && Objects.equals(this.alphaCceNodeImageID, that.alphaCceNodeImageID)
+            && Objects.equals(this.enabledCESMonitoring, that.enabledCESMonitoring);
     }
 
     @Override
@@ -244,7 +267,8 @@ public class NodePoolUpdateExtendParam {
             alphaCcePostInstall,
             spotPrice,
             securityReinforcementType,
-            alphaCceNodeImageID);
+            alphaCceNodeImageID,
+            enabledCESMonitoring);
     }
 
     @Override
@@ -257,6 +281,7 @@ public class NodePoolUpdateExtendParam {
         sb.append("    spotPrice: ").append(toIndentedString(spotPrice)).append("\n");
         sb.append("    securityReinforcementType: ").append(toIndentedString(securityReinforcementType)).append("\n");
         sb.append("    alphaCceNodeImageID: ").append(toIndentedString(alphaCceNodeImageID)).append("\n");
+        sb.append("    enabledCESMonitoring: ").append(toIndentedString(enabledCESMonitoring)).append("\n");
         sb.append("}");
         return sb.toString();
     }

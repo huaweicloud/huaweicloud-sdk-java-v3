@@ -76,6 +76,11 @@ public class PoolMetaAnnotations {
     private String osModelartsPoolSubpoolsCount;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "os.modelarts.io/pool.elastic.quota")
+
+    private String osModelartsIoPoolElasticQuota;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "os.modelarts/tenant.domain.name")
 
     private String osModelartsTenantDomainName;
@@ -307,6 +312,23 @@ public class PoolMetaAnnotations {
         this.osModelartsPoolSubpoolsCount = osModelartsPoolSubpoolsCount;
     }
 
+    public PoolMetaAnnotations withOsModelartsIoPoolElasticQuota(String osModelartsIoPoolElasticQuota) {
+        this.osModelartsIoPoolElasticQuota = osModelartsIoPoolElasticQuota;
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源池的弹性配额，值为 JSON 字符串（与同名注解同义）。其中 flavors[].name 已映射为规格展示名，与 spec.resources[].flavor 口径一致。 **约束限制**：仅配置了弹性配额的父池返回；子池或未配置弹性配额的资源池不返回该字段。配额注解非法时返回注解原文。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @return osModelartsIoPoolElasticQuota
+     */
+    public String getOsModelartsIoPoolElasticQuota() {
+        return osModelartsIoPoolElasticQuota;
+    }
+
+    public void setOsModelartsIoPoolElasticQuota(String osModelartsIoPoolElasticQuota) {
+        this.osModelartsIoPoolElasticQuota = osModelartsIoPoolElasticQuota;
+    }
+
     public PoolMetaAnnotations withOsModelartsTenantDomainName(String osModelartsTenantDomainName) {
         this.osModelartsTenantDomainName = osModelartsTenantDomainName;
         return this;
@@ -365,6 +387,7 @@ public class PoolMetaAnnotations {
             && Objects.equals(this.osModelartsPoolSchedulerQueueStrategyConfig,
                 that.osModelartsPoolSchedulerQueueStrategyConfig)
             && Objects.equals(this.osModelartsPoolSubpoolsCount, that.osModelartsPoolSubpoolsCount)
+            && Objects.equals(this.osModelartsIoPoolElasticQuota, that.osModelartsIoPoolElasticQuota)
             && Objects.equals(this.osModelartsTenantDomainName, that.osModelartsTenantDomainName)
             && Objects.equals(this.osModelartsPoolScopeExternalDependencyTrain,
                 that.osModelartsPoolScopeExternalDependencyTrain);
@@ -385,6 +408,7 @@ public class PoolMetaAnnotations {
             osModelartsPoolSchedulerQueueStrategy,
             osModelartsPoolSchedulerQueueStrategyConfig,
             osModelartsPoolSubpoolsCount,
+            osModelartsIoPoolElasticQuota,
             osModelartsTenantDomainName,
             osModelartsPoolScopeExternalDependencyTrain);
     }
@@ -415,6 +439,9 @@ public class PoolMetaAnnotations {
             .append("\n");
         sb.append("    osModelartsPoolSubpoolsCount: ")
             .append(toIndentedString(osModelartsPoolSubpoolsCount))
+            .append("\n");
+        sb.append("    osModelartsIoPoolElasticQuota: ")
+            .append(toIndentedString(osModelartsIoPoolElasticQuota))
             .append("\n");
         sb.append("    osModelartsTenantDomainName: ")
             .append(toIndentedString(osModelartsTenantDomainName))

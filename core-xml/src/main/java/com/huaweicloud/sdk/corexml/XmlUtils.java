@@ -32,6 +32,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.ser.impl.SimpleFilterProvider;
 import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.huaweicloud.sdk.core.exception.SdkException;
@@ -56,8 +57,9 @@ public final class XmlUtils {
         JacksonXmlModule xmlModule = new JacksonXmlModule();
         xmlModule.setDefaultUseWrapper(false);
 
-        ObjectMapper mapper = new XmlMapper(xmlModule).configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,
-                        false)
+        ObjectMapper mapper = new XmlMapper(xmlModule)
+                .configure(ToXmlGenerator.Feature.WRITE_XML_DECLARATION, false)
+                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                 .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
                 .configure(DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE, false)
                 .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
@@ -68,7 +70,8 @@ public final class XmlUtils {
         DeserializationConfig readConfig = mapper.getDeserializationConfig()
                 .with(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS);
 
-        SerializationConfig writeConfig = mapper.getSerializationConfig().with(JsonWriteFeature.ESCAPE_NON_ASCII);
+        SerializationConfig writeConfig = mapper.getSerializationConfig().with(JsonWriteFeature.ESCAPE_NON_ASCII)
+                .without(ToXmlGenerator.Feature.WRITE_XML_DECLARATION);
         return mapper.setConfig(readConfig).setConfig(writeConfig);
     }
 

@@ -102,7 +102,7 @@ public class CoreRunInvokeConfigResp {
     private CoreRunFileTransferConfig fileTransferConfig;
 
     /**
-     * **参数解释**: 智能体运行时调用URL的匹配模式。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH 
+     * **参数解释**: 智能体运行时调用URL的匹配模式。 **约束限制**: 不涉及。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH **默认值**: ACCURATE_MATCH 
      */
     public static final class UrlMatchTypeEnum {
 
@@ -245,7 +245,7 @@ public class CoreRunInvokeConfigResp {
     }
 
     /**
-     * **参数解释**: 智能体运行时调用URL的匹配模式。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH 
+     * **参数解释**: 智能体运行时调用URL的匹配模式。 **约束限制**: 不涉及。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH **默认值**: ACCURATE_MATCH 
      * @return urlMatchType
      */
     public UrlMatchTypeEnum getUrlMatchType() {

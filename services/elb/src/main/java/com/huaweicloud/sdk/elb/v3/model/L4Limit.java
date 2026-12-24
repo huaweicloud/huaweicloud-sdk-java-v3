@@ -26,7 +26,7 @@ public class L4Limit {
     }
 
     /**
-     * **参数解释**：负载均衡实例的四层规格的最大并发连接数限速值。  **取值范围**：不涉及
+     * **参数解释**： 负载均衡实例的四层规格的最大并发连接数限速值。  **取值范围**： 不涉及
      * @return connection
      */
     public Integer getConnection() {
@@ -43,7 +43,7 @@ public class L4Limit {
     }
 
     /**
-     * **参数解释**：负载均衡实例的四层规格的每秒新建连接数限速值。  **取值范围**：不涉及
+     * **参数解释**： 负载均衡实例的四层规格的每秒新建连接数限速值。  **取值范围**： 不涉及
      * @return cps
      */
     public Integer getCps() {

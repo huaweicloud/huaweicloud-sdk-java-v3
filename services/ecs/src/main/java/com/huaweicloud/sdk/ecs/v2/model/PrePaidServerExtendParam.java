@@ -434,6 +434,75 @@ public class PrePaidServerExtendParam {
 
     private Integer spotDurationCount;
 
+    /**
+     * 费用分期模式。
+     */
+    public static final class FeeInstallModeEnum {
+
+        /**
+         * Enum ZERO_PAY for value: "zero_pay"
+         */
+        public static final FeeInstallModeEnum ZERO_PAY = new FeeInstallModeEnum("zero_pay");
+
+        private static final Map<String, FeeInstallModeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, FeeInstallModeEnum> createStaticFields() {
+            Map<String, FeeInstallModeEnum> map = new HashMap<>();
+            map.put("zero_pay", ZERO_PAY);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        FeeInstallModeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static FeeInstallModeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new FeeInstallModeEnum(value));
+        }
+
+        public static FeeInstallModeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof FeeInstallModeEnum) {
+                return this.value.equals(((FeeInstallModeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "fee_install_mode")
+
+    private FeeInstallModeEnum feeInstallMode;
+
     public PrePaidServerExtendParam withChargingMode(ChargingModeEnum chargingMode) {
         this.chargingMode = chargingMode;
         return this;
@@ -691,6 +760,23 @@ public class PrePaidServerExtendParam {
         this.spotDurationCount = spotDurationCount;
     }
 
+    public PrePaidServerExtendParam withFeeInstallMode(FeeInstallModeEnum feeInstallMode) {
+        this.feeInstallMode = feeInstallMode;
+        return this;
+    }
+
+    /**
+     * 费用分期模式。
+     * @return feeInstallMode
+     */
+    public FeeInstallModeEnum getFeeInstallMode() {
+        return feeInstallMode;
+    }
+
+    public void setFeeInstallMode(FeeInstallModeEnum feeInstallMode) {
+        this.feeInstallMode = feeInstallMode;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -710,7 +796,8 @@ public class PrePaidServerExtendParam {
             && Objects.equals(this.spotDurationHours, that.spotDurationHours)
             && Objects.equals(this.interruptionPolicy, that.interruptionPolicy)
             && Objects.equals(this.cbCsbsBackup, that.cbCsbsBackup)
-            && Objects.equals(this.spotDurationCount, that.spotDurationCount);
+            && Objects.equals(this.spotDurationCount, that.spotDurationCount)
+            && Objects.equals(this.feeInstallMode, that.feeInstallMode);
     }
 
     @Override
@@ -729,7 +816,8 @@ public class PrePaidServerExtendParam {
             spotDurationHours,
             interruptionPolicy,
             cbCsbsBackup,
-            spotDurationCount);
+            spotDurationCount,
+            feeInstallMode);
     }
 
     @Override
@@ -751,6 +839,7 @@ public class PrePaidServerExtendParam {
         sb.append("    interruptionPolicy: ").append(toIndentedString(interruptionPolicy)).append("\n");
         sb.append("    cbCsbsBackup: ").append(toIndentedString(cbCsbsBackup)).append("\n");
         sb.append("    spotDurationCount: ").append(toIndentedString(spotDurationCount)).append("\n");
+        sb.append("    feeInstallMode: ").append(toIndentedString(feeInstallMode)).append("\n");
         sb.append("}");
         return sb.toString();
     }

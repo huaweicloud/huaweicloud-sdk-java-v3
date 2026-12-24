@@ -46,7 +46,7 @@ public class BatchDisableDomainIPsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**：负载均衡器域名解析的IP地址列表。  **约束限制**：如果负载均衡器的公网域名和私网域名域名解析开关都没有打开，则为空列表。  **取值范围**：不涉及  **默认取值**：不涉及
+     * **参数解释**： 负载均衡器域名解析的IP地址列表。  **约束限制**： 如果负载均衡器的公网域名和私网域名域名解析开关都没有打开，则为空列表。  **取值范围**： 不涉及  **默认取值**： 不涉及
      * @return ips
      */
     public List<DnsIpResponse> getIps() {
@@ -63,7 +63,7 @@ public class BatchDisableDomainIPsResponse extends SdkResponse {
     }
 
     /**
-     * **参数解释**：请求ID。  **取值范围**：由数字、小写字母和中划线（-）组成的字符串，自动生成。
+     * **参数解释**： 请求ID。  **取值范围**： 由数字、小写字母和中划线（-）组成的字符串，自动生成。
      * @return requestId
      */
     public String getRequestId() {

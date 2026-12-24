@@ -39,7 +39,7 @@ public class CloneListenerResp {
     }
 
     /**
-     * **参数解释**：新监听器ID。 **取值范围**：标准的UUID格式，长度为36个字符。
+     * **参数解释**： 新监听器ID。 **取值范围**： 标准的UUID格式，长度为36个字符。
      * @return id
      */
     public String getId() {
@@ -56,7 +56,7 @@ public class CloneListenerResp {
     }
 
     /**
-     * **参数解释**：目的负载均衡器ID。 **取值范围**：标准的UUID格式，长度为36个字符。
+     * **参数解释**： 目的负载均衡器ID。 **取值范围**： 标准的UUID格式，长度为36个字符。
      * @return loadbalancerId
      */
     public String getLoadbalancerId() {
@@ -73,7 +73,7 @@ public class CloneListenerResp {
     }
 
     /**
-     * **参数解释**：新监听器监听端口。 **取值范围**：1-65535
+     * **参数解释**： 新监听器监听端口。 **取值范围**： 1-65535
      * minimum: 1
      * maximum: 65535
      * @return protocolPort
@@ -108,7 +108,7 @@ public class CloneListenerResp {
     }
 
     /**
-     * **参数解释**：端口监听范围（闭区间)。
+     * **参数解释**：端口监听范围（闭区间）。
      * @return portRanges
      */
     public List<ResPortRange> getPortRanges() {

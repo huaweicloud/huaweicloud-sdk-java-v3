@@ -55,7 +55,7 @@ public class TopologyNodes {
     }
 
     /**
-     * **取值范围**：拓扑LB节点信息。
+     * **参数解释**：拓扑LB节点信息。
      * @return loadbalancers
      */
     public List<LoadBalancerNode> getLoadbalancers() {
@@ -88,7 +88,7 @@ public class TopologyNodes {
     }
 
     /**
-     * **取值范围**：拓扑EIP节点信息。
+     * **参数解释**：拓扑EIP节点信息。
      * @return eips
      */
     public List<EipNode> getEips() {
@@ -121,7 +121,7 @@ public class TopologyNodes {
     }
 
     /**
-     * **取值范围**：拓扑监听器节点信息。
+     * **参数解释**：拓扑监听器节点信息。
      * @return listeners
      */
     public List<ListenerNode> getListeners() {
@@ -154,7 +154,7 @@ public class TopologyNodes {
     }
 
     /**
-     * **取值范围**：拓扑后端服务器组节点信息。
+     * **参数解释**：拓扑后端服务器组节点信息。
      * @return pools
      */
     public List<PoolNode> getPools() {

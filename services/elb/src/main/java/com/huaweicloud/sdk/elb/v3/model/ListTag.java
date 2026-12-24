@@ -29,7 +29,7 @@ public class ListTag {
     }
 
     /**
-     * **参数解释**：标签的键。  **取值范围**：最大长度36个unicode字符。
+     * **参数解释**： 标签的键。  **取值范围**： 最大长度36个unicode字符。
      * @return key
      */
     public String getKey() {
@@ -62,7 +62,7 @@ public class ListTag {
     }
 
     /**
-     * **参数解释**：标签的值列表。  **取值范围**：列表中的每个值最大长度43个unicode字符，可以为空字符串。
+     * **参数解释**： 标签的值列表。  **取值范围**： 列表中的每个值最大长度43个unicode字符，可以为空字符串。
      * @return values
      */
     public List<String> getValues() {

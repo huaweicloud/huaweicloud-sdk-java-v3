@@ -24,7 +24,7 @@ This document introduces how to obtain and use Huawei Cloud Java SDK.
 - To use Huawei Cloud Java SDK to access the APIs of specific service, please make sure you do have activated the
   service in [Huawei Cloud console](https://console.huaweicloud.com/?locale=en-us) if needed.
 
-- Huawei Cloud Java SDK requires **Java JDK 1.8** or later.
+- Starting from version 3.2.228, Huawei Cloud Java SDK requires **Java JDK 17** or later, **JDK 1.8 (Java 8) is no longer supported**.
 
 ## Privacy Statement
 - Purpose: This SDK provides Java developers with official integration capabilities for programmatic access to and management of Huawei Cloud resources and services.

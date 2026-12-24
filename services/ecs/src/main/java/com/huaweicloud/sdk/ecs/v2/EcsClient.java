@@ -39,6 +39,8 @@ import com.huaweicloud.sdk.ecs.v2.model.BatchStopServersRequest;
 import com.huaweicloud.sdk.ecs.v2.model.BatchStopServersResponse;
 import com.huaweicloud.sdk.ecs.v2.model.BatchUpdateServersNameRequest;
 import com.huaweicloud.sdk.ecs.v2.model.BatchUpdateServersNameResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CancelScheduledEventRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CancelScheduledEventResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerChargeModeRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerChargeModeResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerNetworkInterfaceRequest;
@@ -51,12 +53,18 @@ import com.huaweicloud.sdk.ecs.v2.model.ChangeVpcRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeVpcResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateVersionRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateVersionResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreatePostPaidServersRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreatePostPaidServersResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CreateScheduledEventRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CreateScheduledEventResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServerGroupRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServerGroupResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServersRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServersResponse;
+import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplateVersionsRequest;
+import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplateVersionsResponse;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplatesRequest;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplatesResponse;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteRecycleBinServerRequest;
@@ -195,6 +203,8 @@ import com.huaweicloud.sdk.ecs.v2.model.ShowServerRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerTagsRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerTagsResponse;
+import com.huaweicloud.sdk.ecs.v2.model.UpdateLaunchTemplateDefaultVersionRequest;
+import com.huaweicloud.sdk.ecs.v2.model.UpdateLaunchTemplateDefaultVersionResponse;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateMetadataOptionsRequest;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateMetadataOptionsResponse;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateRecycleBinPolicyRequest;
@@ -777,6 +787,33 @@ public class EcsClient {
     }
 
     /**
+     * 取消计划事件操作
+     *
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CancelScheduledEventRequest 请求对象
+     * @return CancelScheduledEventResponse
+     */
+    public CancelScheduledEventResponse cancelScheduledEvent(CancelScheduledEventRequest request) {
+        return hcClient.syncInvokeHttp(request, EcsMeta.cancelScheduledEvent);
+    }
+
+    /**
+     * 取消计划事件操作
+     *
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CancelScheduledEventRequest 请求对象
+     * @return SyncInvoker<CancelScheduledEventRequest, CancelScheduledEventResponse>
+     */
+    public SyncInvoker<CancelScheduledEventRequest, CancelScheduledEventResponse> cancelScheduledEventInvoker(
+        CancelScheduledEventRequest request) {
+        return new SyncInvoker<>(request, EcsMeta.cancelScheduledEvent, hcClient);
+    }
+
+    /**
      * 更换云服务器计费模式
      *
      * 更换云服务器的计费模式
@@ -960,6 +997,35 @@ public class EcsClient {
     }
 
     /**
+     * 创建模板版本
+     *
+     * 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateLaunchTemplateVersionRequest 请求对象
+     * @return CreateLaunchTemplateVersionResponse
+     */
+    public CreateLaunchTemplateVersionResponse createLaunchTemplateVersion(CreateLaunchTemplateVersionRequest request) {
+        return hcClient.syncInvokeHttp(request, EcsMeta.createLaunchTemplateVersion);
+    }
+
+    /**
+     * 创建模板版本
+     *
+     * 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateLaunchTemplateVersionRequest 请求对象
+     * @return SyncInvoker<CreateLaunchTemplateVersionRequest, CreateLaunchTemplateVersionResponse>
+     */
+    public SyncInvoker<CreateLaunchTemplateVersionRequest, CreateLaunchTemplateVersionResponse> createLaunchTemplateVersionInvoker(
+        CreateLaunchTemplateVersionRequest request) {
+        return new SyncInvoker<>(request, EcsMeta.createLaunchTemplateVersion, hcClient);
+    }
+
+    /**
      * 创建云服务器(按需)
      *
      * 创建一台或多台[按需付费](https://support.huaweicloud.com/productdesc-ecs/ecs_01_0065.html)方式的云服务器。
@@ -1012,6 +1078,35 @@ public class EcsClient {
     public SyncInvoker<CreatePostPaidServersRequest, CreatePostPaidServersResponse> createPostPaidServersInvoker(
         CreatePostPaidServersRequest request) {
         return new SyncInvoker<>(request, EcsMeta.createPostPaidServers, hcClient);
+    }
+
+    /**
+     * 创建计划事件
+     *
+     * 创建计划事件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateScheduledEventRequest 请求对象
+     * @return CreateScheduledEventResponse
+     */
+    public CreateScheduledEventResponse createScheduledEvent(CreateScheduledEventRequest request) {
+        return hcClient.syncInvokeHttp(request, EcsMeta.createScheduledEvent);
+    }
+
+    /**
+     * 创建计划事件
+     *
+     * 创建计划事件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateScheduledEventRequest 请求对象
+     * @return SyncInvoker<CreateScheduledEventRequest, CreateScheduledEventResponse>
+     */
+    public SyncInvoker<CreateScheduledEventRequest, CreateScheduledEventResponse> createScheduledEventInvoker(
+        CreateScheduledEventRequest request) {
+        return new SyncInvoker<>(request, EcsMeta.createScheduledEvent, hcClient);
     }
 
     /**
@@ -1117,6 +1212,36 @@ public class EcsClient {
      */
     public SyncInvoker<CreateServersRequest, CreateServersResponse> createServersInvoker(CreateServersRequest request) {
         return new SyncInvoker<>(request, EcsMeta.createServers, hcClient);
+    }
+
+    /**
+     * 删除模板版本
+     *
+     * 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteLaunchTemplateVersionsRequest 请求对象
+     * @return DeleteLaunchTemplateVersionsResponse
+     */
+    public DeleteLaunchTemplateVersionsResponse deleteLaunchTemplateVersions(
+        DeleteLaunchTemplateVersionsRequest request) {
+        return hcClient.syncInvokeHttp(request, EcsMeta.deleteLaunchTemplateVersions);
+    }
+
+    /**
+     * 删除模板版本
+     *
+     * 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request DeleteLaunchTemplateVersionsRequest 请求对象
+     * @return SyncInvoker<DeleteLaunchTemplateVersionsRequest, DeleteLaunchTemplateVersionsResponse>
+     */
+    public SyncInvoker<DeleteLaunchTemplateVersionsRequest, DeleteLaunchTemplateVersionsResponse> deleteLaunchTemplateVersionsInvoker(
+        DeleteLaunchTemplateVersionsRequest request) {
+        return new SyncInvoker<>(request, EcsMeta.deleteLaunchTemplateVersions, hcClient);
     }
 
     /**
@@ -3157,6 +3282,36 @@ public class EcsClient {
     public SyncInvoker<ShowServerTagsRequest, ShowServerTagsResponse> showServerTagsInvoker(
         ShowServerTagsRequest request) {
         return new SyncInvoker<>(request, EcsMeta.showServerTags, hcClient);
+    }
+
+    /**
+     * 修改模板默认版本
+     *
+     * 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateLaunchTemplateDefaultVersionRequest 请求对象
+     * @return UpdateLaunchTemplateDefaultVersionResponse
+     */
+    public UpdateLaunchTemplateDefaultVersionResponse updateLaunchTemplateDefaultVersion(
+        UpdateLaunchTemplateDefaultVersionRequest request) {
+        return hcClient.syncInvokeHttp(request, EcsMeta.updateLaunchTemplateDefaultVersion);
+    }
+
+    /**
+     * 修改模板默认版本
+     *
+     * 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateLaunchTemplateDefaultVersionRequest 请求对象
+     * @return SyncInvoker<UpdateLaunchTemplateDefaultVersionRequest, UpdateLaunchTemplateDefaultVersionResponse>
+     */
+    public SyncInvoker<UpdateLaunchTemplateDefaultVersionRequest, UpdateLaunchTemplateDefaultVersionResponse> updateLaunchTemplateDefaultVersionInvoker(
+        UpdateLaunchTemplateDefaultVersionRequest request) {
+        return new SyncInvoker<>(request, EcsMeta.updateLaunchTemplateDefaultVersion, hcClient);
     }
 
     /**

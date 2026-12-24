@@ -1,8 +1,13 @@
 package com.huaweicloud.sdk.ecs.v2.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -39,6 +44,75 @@ public class ChangeServerChargeModePrepaidOption {
     @JsonProperty(value = "auto_renew")
 
     private Boolean autoRenew;
+
+    /**
+     * 费用分期模式。
+     */
+    public static final class FeeInstallModeEnum {
+
+        /**
+         * Enum ZERO_PAY for value: "zero_pay"
+         */
+        public static final FeeInstallModeEnum ZERO_PAY = new FeeInstallModeEnum("zero_pay");
+
+        private static final Map<String, FeeInstallModeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, FeeInstallModeEnum> createStaticFields() {
+            Map<String, FeeInstallModeEnum> map = new HashMap<>();
+            map.put("zero_pay", ZERO_PAY);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        FeeInstallModeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static FeeInstallModeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new FeeInstallModeEnum(value));
+        }
+
+        public static FeeInstallModeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof FeeInstallModeEnum) {
+                return this.value.equals(((FeeInstallModeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "fee_install_mode")
+
+    private FeeInstallModeEnum feeInstallMode;
 
     public ChangeServerChargeModePrepaidOption withIncludeDataDisks(Boolean includeDataDisks) {
         this.includeDataDisks = includeDataDisks;
@@ -142,6 +216,23 @@ public class ChangeServerChargeModePrepaidOption {
         this.autoRenew = autoRenew;
     }
 
+    public ChangeServerChargeModePrepaidOption withFeeInstallMode(FeeInstallModeEnum feeInstallMode) {
+        this.feeInstallMode = feeInstallMode;
+        return this;
+    }
+
+    /**
+     * 费用分期模式。
+     * @return feeInstallMode
+     */
+    public FeeInstallModeEnum getFeeInstallMode() {
+        return feeInstallMode;
+    }
+
+    public void setFeeInstallMode(FeeInstallModeEnum feeInstallMode) {
+        this.feeInstallMode = feeInstallMode;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -154,12 +245,14 @@ public class ChangeServerChargeModePrepaidOption {
         return Objects.equals(this.includeDataDisks, that.includeDataDisks)
             && Objects.equals(this.includePublicips, that.includePublicips)
             && Objects.equals(this.periodType, that.periodType) && Objects.equals(this.periodNum, that.periodNum)
-            && Objects.equals(this.autoPay, that.autoPay) && Objects.equals(this.autoRenew, that.autoRenew);
+            && Objects.equals(this.autoPay, that.autoPay) && Objects.equals(this.autoRenew, that.autoRenew)
+            && Objects.equals(this.feeInstallMode, that.feeInstallMode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(includeDataDisks, includePublicips, periodType, periodNum, autoPay, autoRenew);
+        return Objects
+            .hash(includeDataDisks, includePublicips, periodType, periodNum, autoPay, autoRenew, feeInstallMode);
     }
 
     @Override
@@ -172,6 +265,7 @@ public class ChangeServerChargeModePrepaidOption {
         sb.append("    periodNum: ").append(toIndentedString(periodNum)).append("\n");
         sb.append("    autoPay: ").append(toIndentedString(autoPay)).append("\n");
         sb.append("    autoRenew: ").append(toIndentedString(autoRenew)).append("\n");
+        sb.append("    feeInstallMode: ").append(toIndentedString(feeInstallMode)).append("\n");
         sb.append("}");
         return sb.toString();
     }

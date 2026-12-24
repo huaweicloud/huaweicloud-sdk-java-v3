@@ -31,6 +31,11 @@ public class ShowAutoEnlargePolicyResponse extends SdkResponse {
 
     private Integer stepPercent;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "consider_standby_disk")
+
+    private Boolean considerStandbyDisk;
+
     public ShowAutoEnlargePolicyResponse withSwitchOption(Boolean switchOption) {
         this.switchOption = switchOption;
         return this;
@@ -99,6 +104,23 @@ public class ShowAutoEnlargePolicyResponse extends SdkResponse {
         this.stepPercent = stepPercent;
     }
 
+    public ShowAutoEnlargePolicyResponse withConsiderStandbyDisk(Boolean considerStandbyDisk) {
+        this.considerStandbyDisk = considerStandbyDisk;
+        return this;
+    }
+
+    /**
+     * 备机磁盘使用率达到trigger_threshold字段配置的阈值时，是否触发实例扩容，仅RDS for MySQL的主备实例支持。
+     * @return considerStandbyDisk
+     */
+    public Boolean getConsiderStandbyDisk() {
+        return considerStandbyDisk;
+    }
+
+    public void setConsiderStandbyDisk(Boolean considerStandbyDisk) {
+        this.considerStandbyDisk = considerStandbyDisk;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -110,12 +132,13 @@ public class ShowAutoEnlargePolicyResponse extends SdkResponse {
         ShowAutoEnlargePolicyResponse that = (ShowAutoEnlargePolicyResponse) obj;
         return Objects.equals(this.switchOption, that.switchOption) && Objects.equals(this.limitSize, that.limitSize)
             && Objects.equals(this.triggerThreshold, that.triggerThreshold)
-            && Objects.equals(this.stepPercent, that.stepPercent);
+            && Objects.equals(this.stepPercent, that.stepPercent)
+            && Objects.equals(this.considerStandbyDisk, that.considerStandbyDisk);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(switchOption, limitSize, triggerThreshold, stepPercent);
+        return Objects.hash(switchOption, limitSize, triggerThreshold, stepPercent, considerStandbyDisk);
     }
 
     @Override
@@ -126,6 +149,7 @@ public class ShowAutoEnlargePolicyResponse extends SdkResponse {
         sb.append("    limitSize: ").append(toIndentedString(limitSize)).append("\n");
         sb.append("    triggerThreshold: ").append(toIndentedString(triggerThreshold)).append("\n");
         sb.append("    stepPercent: ").append(toIndentedString(stepPercent)).append("\n");
+        sb.append("    considerStandbyDisk: ").append(toIndentedString(considerStandbyDisk)).append("\n");
         sb.append("}");
         return sb.toString();
     }

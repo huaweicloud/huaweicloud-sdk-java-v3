@@ -49,6 +49,11 @@ public class PoolSpecModelResources {
     private PoolSpecModelDataVolumes dataVolumes;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "variant")
+
+    private String variant;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "volumeGroupConfigs")
 
     private PoolSpecModelVolumeGroupConfigs volumeGroupConfigs;
@@ -217,6 +222,23 @@ public class PoolSpecModelResources {
         this.dataVolumes = dataVolumes;
     }
 
+    public PoolSpecModelResources withVariant(String variant) {
+        this.variant = variant;
+        return this;
+    }
+
+    /**
+     * **参数解释**：资源规格对应芯片的版本（如 a5-e），取自 ResourceFlavor 的 XPU.Variant。 **约束限制**：仅用于接口返回展示，不落 CR；创建/更新请求中传入该字段会被忽略。纯 CPU 规格或规格查询失败时不返回。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @return variant
+     */
+    public String getVariant() {
+        return variant;
+    }
+
+    public void setVariant(String variant) {
+        this.variant = variant;
+    }
+
     public PoolSpecModelResources withVolumeGroupConfigs(PoolSpecModelVolumeGroupConfigs volumeGroupConfigs) {
         this.volumeGroupConfigs = volumeGroupConfigs;
         return this;
@@ -256,13 +278,13 @@ public class PoolSpecModelResources {
         return Objects.equals(this.flavor, that.flavor) && Objects.equals(this.count, that.count)
             && Objects.equals(this.maxCount, that.maxCount) && Objects.equals(this.azs, that.azs)
             && Objects.equals(this.extendParams, that.extendParams) && Objects.equals(this.os, that.os)
-            && Objects.equals(this.dataVolumes, that.dataVolumes)
+            && Objects.equals(this.dataVolumes, that.dataVolumes) && Objects.equals(this.variant, that.variant)
             && Objects.equals(this.volumeGroupConfigs, that.volumeGroupConfigs);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(flavor, count, maxCount, azs, extendParams, os, dataVolumes, volumeGroupConfigs);
+        return Objects.hash(flavor, count, maxCount, azs, extendParams, os, dataVolumes, variant, volumeGroupConfigs);
     }
 
     @Override
@@ -276,6 +298,7 @@ public class PoolSpecModelResources {
         sb.append("    extendParams: ").append(toIndentedString(extendParams)).append("\n");
         sb.append("    os: ").append(toIndentedString(os)).append("\n");
         sb.append("    dataVolumes: ").append(toIndentedString(dataVolumes)).append("\n");
+        sb.append("    variant: ").append(toIndentedString(variant)).append("\n");
         sb.append("    volumeGroupConfigs: ").append(toIndentedString(volumeGroupConfigs)).append("\n");
         sb.append("}");
         return sb.toString();

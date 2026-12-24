@@ -57,6 +57,8 @@ import com.huaweicloud.sdk.rds.v3.model.CheckInstanceForUpgradeRequest;
 import com.huaweicloud.sdk.rds.v3.model.CheckInstanceForUpgradeResponse;
 import com.huaweicloud.sdk.rds.v3.model.CheckWeakpwdRequest;
 import com.huaweicloud.sdk.rds.v3.model.CheckWeakpwdResponse;
+import com.huaweicloud.sdk.rds.v3.model.CloseAutoSqlLimitingRequest;
+import com.huaweicloud.sdk.rds.v3.model.CloseAutoSqlLimitingResponse;
 import com.huaweicloud.sdk.rds.v3.model.CollectInstanceStatisticRequest;
 import com.huaweicloud.sdk.rds.v3.model.CollectInstanceStatisticResponse;
 import com.huaweicloud.sdk.rds.v3.model.CollectPublicationMonitorRequest;
@@ -435,6 +437,8 @@ import com.huaweicloud.sdk.rds.v3.model.ModifySupabaseApplicationStorageRequest;
 import com.huaweicloud.sdk.rds.v3.model.ModifySupabaseApplicationStorageResponse;
 import com.huaweicloud.sdk.rds.v3.model.NotifyReplaceNodeRequest;
 import com.huaweicloud.sdk.rds.v3.model.NotifyReplaceNodeResponse;
+import com.huaweicloud.sdk.rds.v3.model.OpenAutoSqlLimitingRequest;
+import com.huaweicloud.sdk.rds.v3.model.OpenAutoSqlLimitingResponse;
 import com.huaweicloud.sdk.rds.v3.model.QueryAutoSqlLimitingRequest;
 import com.huaweicloud.sdk.rds.v3.model.QueryAutoSqlLimitingResponse;
 import com.huaweicloud.sdk.rds.v3.model.QueryNewBackupEncryptionRequest;
@@ -9754,6 +9758,36 @@ public class RdsAsyncClient {
     }
 
     /**
+     * 关闭自治限流
+     *
+     * 关闭指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CloseAutoSqlLimitingRequest 请求对象
+     * @return CompletableFuture<CloseAutoSqlLimitingResponse>
+     */
+    public CompletableFuture<CloseAutoSqlLimitingResponse> closeAutoSqlLimitingAsync(
+        CloseAutoSqlLimitingRequest request) {
+        return hcClient.asyncInvokeHttp(request, RdsMeta.closeAutoSqlLimiting);
+    }
+
+    /**
+     * 关闭自治限流
+     *
+     * 关闭指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CloseAutoSqlLimitingRequest 请求对象
+     * @return AsyncInvoker<CloseAutoSqlLimitingRequest, CloseAutoSqlLimitingResponse>
+     */
+    public AsyncInvoker<CloseAutoSqlLimitingRequest, CloseAutoSqlLimitingResponse> closeAutoSqlLimitingAsyncInvoker(
+        CloseAutoSqlLimitingRequest request) {
+        return new AsyncInvoker<>(request, RdsMeta.closeAutoSqlLimiting, hcClient);
+    }
+
+    /**
      * 查询sql统计列表
      *
      * 查询sql统计列表
@@ -9780,6 +9814,35 @@ public class RdsAsyncClient {
     public AsyncInvoker<ListSqlStatisticsRequest, ListSqlStatisticsResponse> listSqlStatisticsAsyncInvoker(
         ListSqlStatisticsRequest request) {
         return new AsyncInvoker<>(request, RdsMeta.listSqlStatistics, hcClient);
+    }
+
+    /**
+     * 设置自治限流
+     *
+     * 设置指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request OpenAutoSqlLimitingRequest 请求对象
+     * @return CompletableFuture<OpenAutoSqlLimitingResponse>
+     */
+    public CompletableFuture<OpenAutoSqlLimitingResponse> openAutoSqlLimitingAsync(OpenAutoSqlLimitingRequest request) {
+        return hcClient.asyncInvokeHttp(request, RdsMeta.openAutoSqlLimiting);
+    }
+
+    /**
+     * 设置自治限流
+     *
+     * 设置指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request OpenAutoSqlLimitingRequest 请求对象
+     * @return AsyncInvoker<OpenAutoSqlLimitingRequest, OpenAutoSqlLimitingResponse>
+     */
+    public AsyncInvoker<OpenAutoSqlLimitingRequest, OpenAutoSqlLimitingResponse> openAutoSqlLimitingAsyncInvoker(
+        OpenAutoSqlLimitingRequest request) {
+        return new AsyncInvoker<>(request, RdsMeta.openAutoSqlLimiting, hcClient);
     }
 
     /**

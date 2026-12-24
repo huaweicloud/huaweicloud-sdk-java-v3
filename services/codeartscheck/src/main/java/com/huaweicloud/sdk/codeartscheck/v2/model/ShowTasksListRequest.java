@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ShowTasksListRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "page")
 
     private Integer page;
@@ -89,6 +94,25 @@ public class ShowTasksListRequest {
     @JsonProperty(value = "repo_url_full_match")
 
     private String repoUrlFullMatch;
+
+    public ShowTasksListRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ShowTasksListRequest withPage(Integer page) {
         this.page = page;
@@ -379,8 +403,9 @@ public class ShowTasksListRequest {
             return false;
         }
         ShowTasksListRequest that = (ShowTasksListRequest) obj;
-        return Objects.equals(this.page, that.page) && Objects.equals(this.pageSize, that.pageSize)
-            && Objects.equals(this.search, that.search) && Objects.equals(this.projectId, that.projectId)
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.page, that.page)
+            && Objects.equals(this.pageSize, that.pageSize) && Objects.equals(this.search, that.search)
+            && Objects.equals(this.projectId, that.projectId)
             && Objects.equals(this.reviewResultTypes, that.reviewResultTypes)
             && Objects.equals(this.jobStatusTypes, that.jobStatusTypes)
             && Objects.equals(this.orderByExecuteTime, that.orderByExecuteTime)
@@ -393,7 +418,8 @@ public class ShowTasksListRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(page,
+        return Objects.hash(xLanguage,
+            page,
             pageSize,
             search,
             projectId,
@@ -415,6 +441,7 @@ public class ShowTasksListRequest {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTasksListRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    page: ").append(toIndentedString(page)).append("\n");
         sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
         sb.append("    search: ").append(toIndentedString(search)).append("\n");

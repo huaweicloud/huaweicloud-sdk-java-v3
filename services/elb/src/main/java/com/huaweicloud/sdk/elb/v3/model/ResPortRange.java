@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * 端口监听范围（闭区间)，最多指定20个端口组，每个组范围不可有重叠部分 仅当protocol_port为0时可以传入。
+ * 端口监听范围（闭区间），最多指定20个端口组，每个组范围不可有重叠部分 仅当protocol_port为0时可以传入。
  */
 public class ResPortRange {
 
@@ -26,7 +26,7 @@ public class ResPortRange {
     }
 
     /**
-     * **参数解释**：起始端口。 **取值范围**：1-65535
+     * **参数解释**： 起始端口。 **取值范围**： 1-65535
      * @return startPort
      */
     public Integer getStartPort() {
@@ -43,7 +43,7 @@ public class ResPortRange {
     }
 
     /**
-     * **参数解释**：结束端口。 **取值范围**：1-65535
+     * **参数解释**： 结束端口。 **取值范围**： 1-65535
      * @return endPort
      */
     public Integer getEndPort() {

@@ -11,6 +11,11 @@ import java.util.Objects;
 public class SparkSqlErrorDto {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "code")
+
+    private String code;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "message")
 
     private String message;
@@ -34,6 +39,23 @@ public class SparkSqlErrorDto {
     @JsonProperty(value = "start_position")
 
     private Integer startPosition;
+
+    public SparkSqlErrorDto withCode(String code) {
+        this.code = code;
+        return this;
+    }
+
+    /**
+     * **参数解释**：作业失败错误码，格式为AIDataLake.<8位码>。 **取值范围**：长度不超过32个字符。
+     * @return code
+     */
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
 
     public SparkSqlErrorDto withMessage(String message) {
         this.message = message;
@@ -129,20 +151,21 @@ public class SparkSqlErrorDto {
             return false;
         }
         SparkSqlErrorDto that = (SparkSqlErrorDto) obj;
-        return Objects.equals(this.message, that.message) && Objects.equals(this.sqlState, that.sqlState)
-            && Objects.equals(this.errorClass, that.errorClass) && Objects.equals(this.line, that.line)
-            && Objects.equals(this.startPosition, that.startPosition);
+        return Objects.equals(this.code, that.code) && Objects.equals(this.message, that.message)
+            && Objects.equals(this.sqlState, that.sqlState) && Objects.equals(this.errorClass, that.errorClass)
+            && Objects.equals(this.line, that.line) && Objects.equals(this.startPosition, that.startPosition);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(message, sqlState, errorClass, line, startPosition);
+        return Objects.hash(code, message, sqlState, errorClass, line, startPosition);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class SparkSqlErrorDto {\n");
+        sb.append("    code: ").append(toIndentedString(code)).append("\n");
         sb.append("    message: ").append(toIndentedString(message)).append("\n");
         sb.append("    sqlState: ").append(toIndentedString(sqlState)).append("\n");
         sb.append("    errorClass: ").append(toIndentedString(errorClass)).append("\n");

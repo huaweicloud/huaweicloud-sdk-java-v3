@@ -318,7 +318,7 @@ public class ServerResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "endpoints")
 
-    private List<EndpointsRes> endpoints = null;
+    private List<ServerEndpoint> endpoints = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "volumes")
@@ -617,12 +617,12 @@ public class ServerResponse {
         this.vpcId = vpcId;
     }
 
-    public ServerResponse withEndpoints(List<EndpointsRes> endpoints) {
+    public ServerResponse withEndpoints(List<ServerEndpoint> endpoints) {
         this.endpoints = endpoints;
         return this;
     }
 
-    public ServerResponse addEndpointsItem(EndpointsRes endpointsItem) {
+    public ServerResponse addEndpointsItem(ServerEndpoint endpointsItem) {
         if (this.endpoints == null) {
             this.endpoints = new ArrayList<>();
         }
@@ -630,7 +630,7 @@ public class ServerResponse {
         return this;
     }
 
-    public ServerResponse withEndpoints(Consumer<List<EndpointsRes>> endpointsSetter) {
+    public ServerResponse withEndpoints(Consumer<List<ServerEndpoint>> endpointsSetter) {
         if (this.endpoints == null) {
             this.endpoints = new ArrayList<>();
         }
@@ -642,11 +642,11 @@ public class ServerResponse {
      * **参数解释**：服务器私有IP信息。
      * @return endpoints
      */
-    public List<EndpointsRes> getEndpoints() {
+    public List<ServerEndpoint> getEndpoints() {
         return endpoints;
     }
 
-    public void setEndpoints(List<EndpointsRes> endpoints) {
+    public void setEndpoints(List<ServerEndpoint> endpoints) {
         this.endpoints = endpoints;
     }
 

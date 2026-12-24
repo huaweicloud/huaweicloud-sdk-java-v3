@@ -57,6 +57,8 @@ import com.huaweicloud.sdk.ecs.v2.model.BatchStopServersResponse;
 import com.huaweicloud.sdk.ecs.v2.model.BatchUpdateServersNameRequest;
 import com.huaweicloud.sdk.ecs.v2.model.BatchUpdateServersNameRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.BatchUpdateServersNameResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CancelScheduledEventRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CancelScheduledEventResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerChargeModeRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerChargeModeRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.ChangeServerChargeModeResponse;
@@ -75,15 +77,22 @@ import com.huaweicloud.sdk.ecs.v2.model.ChangeVpcResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateVersionRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateVersionRequestBody;
+import com.huaweicloud.sdk.ecs.v2.model.CreateLaunchTemplateVersionResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreatePostPaidServersRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreatePostPaidServersRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.CreatePostPaidServersResponse;
+import com.huaweicloud.sdk.ecs.v2.model.CreateScheduledEventRequest;
+import com.huaweicloud.sdk.ecs.v2.model.CreateScheduledEventResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServerGroupRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServerGroupRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServerGroupResponse;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServersRequest;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServersRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.CreateServersResponse;
+import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplateVersionsRequest;
+import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplateVersionsResponse;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplatesRequest;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteLaunchTemplatesResponse;
 import com.huaweicloud.sdk.ecs.v2.model.DeleteRecycleBinServerRequest;
@@ -105,6 +114,7 @@ import com.huaweicloud.sdk.ecs.v2.model.DetachServerVolumeResponse;
 import com.huaweicloud.sdk.ecs.v2.model.DisassociateServerVirtualIpRequest;
 import com.huaweicloud.sdk.ecs.v2.model.DisassociateServerVirtualIpRequestBody;
 import com.huaweicloud.sdk.ecs.v2.model.DisassociateServerVirtualIpResponse;
+import com.huaweicloud.sdk.ecs.v2.model.Event;
 import com.huaweicloud.sdk.ecs.v2.model.ExecuteServerDumpRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ExecuteServerDumpResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ExecuteServerRedeployRequest;
@@ -241,6 +251,9 @@ import com.huaweicloud.sdk.ecs.v2.model.ShowServerRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerResponse;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerTagsRequest;
 import com.huaweicloud.sdk.ecs.v2.model.ShowServerTagsResponse;
+import com.huaweicloud.sdk.ecs.v2.model.UpdateLaunchTemplateDefaultVersionRequest;
+import com.huaweicloud.sdk.ecs.v2.model.UpdateLaunchTemplateDefaultVersionRequestBody;
+import com.huaweicloud.sdk.ecs.v2.model.UpdateLaunchTemplateDefaultVersionResponse;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateMetadataOptionsRequest;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateMetadataOptionsResponse;
 import com.huaweicloud.sdk.ecs.v2.model.UpdateNicInfoRequestBody;
@@ -782,6 +795,35 @@ public class EcsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CancelScheduledEventRequest, CancelScheduledEventResponse> cancelScheduledEvent =
+        genForCancelScheduledEvent();
+
+    private static HttpRequestDef<CancelScheduledEventRequest, CancelScheduledEventResponse> genForCancelScheduledEvent() {
+        // basic
+        HttpRequestDef.Builder<CancelScheduledEventRequest, CancelScheduledEventResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, CancelScheduledEventRequest.class, CancelScheduledEventResponse.class)
+            .withName("CancelScheduledEvent")
+            .withUri("/v3/{project_id}/instance-scheduled-events/{id}/actions/cancel")
+            .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CancelScheduledEventRequest::getId, CancelScheduledEventRequest::setId));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(CancelScheduledEventResponse::getXRequestId,
+                CancelScheduledEventResponse::setXRequestId));
+        return builder.build();
+    }
+
     public static final HttpRequestDef<ChangeServerChargeModeRequest, ChangeServerChargeModeResponse> changeServerChargeMode =
         genForChangeServerChargeMode();
 
@@ -966,6 +1008,39 @@ public class EcsMeta {
         return builder.build();
     }
 
+    public static final HttpRequestDef<CreateLaunchTemplateVersionRequest, CreateLaunchTemplateVersionResponse> createLaunchTemplateVersion =
+        genForCreateLaunchTemplateVersion();
+
+    private static HttpRequestDef<CreateLaunchTemplateVersionRequest, CreateLaunchTemplateVersionResponse> genForCreateLaunchTemplateVersion() {
+        // basic
+        HttpRequestDef.Builder<CreateLaunchTemplateVersionRequest, CreateLaunchTemplateVersionResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.POST,
+                    CreateLaunchTemplateVersionRequest.class,
+                    CreateLaunchTemplateVersionResponse.class)
+                .withName("CreateLaunchTemplateVersion")
+                .withUri("/v3/{project_id}/launch-template-versions")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<CreateLaunchTemplateVersionRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(CreateLaunchTemplateVersionRequestBody.class),
+            f -> f.withMarshaller(CreateLaunchTemplateVersionRequest::getBody,
+                CreateLaunchTemplateVersionRequest::setBody));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(CreateLaunchTemplateVersionResponse::getXRequestId,
+                CreateLaunchTemplateVersionResponse::setXRequestId));
+        return builder.build();
+    }
+
     public static final HttpRequestDef<CreatePostPaidServersRequest, CreatePostPaidServersResponse> createPostPaidServers =
         genForCreatePostPaidServers();
 
@@ -992,6 +1067,41 @@ public class EcsMeta {
 
         // response
 
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<CreateScheduledEventRequest, CreateScheduledEventResponse> createScheduledEvent =
+        genForCreateScheduledEvent();
+
+    private static HttpRequestDef<CreateScheduledEventRequest, CreateScheduledEventResponse> genForCreateScheduledEvent() {
+        // basic
+        HttpRequestDef.Builder<CreateScheduledEventRequest, CreateScheduledEventResponse> builder = HttpRequestDef
+            .builder(HttpMethod.POST, CreateScheduledEventRequest.class, CreateScheduledEventResponse.class)
+            .withName("CreateScheduledEvent")
+            .withUri("/v3/{project_id}/instances/{instance_id}/scheduled-events")
+            .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateScheduledEventRequest::getInstanceId,
+                CreateScheduledEventRequest::setInstanceId));
+        builder.<Event>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(Event.class),
+            f -> f.withMarshaller(CreateScheduledEventRequest::getBody, CreateScheduledEventRequest::setBody));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(CreateScheduledEventResponse::getXRequestId,
+                CreateScheduledEventResponse::setXRequestId));
         return builder.build();
     }
 
@@ -1043,6 +1153,39 @@ public class EcsMeta {
 
         // response
 
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<DeleteLaunchTemplateVersionsRequest, DeleteLaunchTemplateVersionsResponse> deleteLaunchTemplateVersions =
+        genForDeleteLaunchTemplateVersions();
+
+    private static HttpRequestDef<DeleteLaunchTemplateVersionsRequest, DeleteLaunchTemplateVersionsResponse> genForDeleteLaunchTemplateVersions() {
+        // basic
+        HttpRequestDef.Builder<DeleteLaunchTemplateVersionsRequest, DeleteLaunchTemplateVersionsResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.DELETE,
+                    DeleteLaunchTemplateVersionsRequest.class,
+                    DeleteLaunchTemplateVersionsResponse.class)
+                .withName("DeleteLaunchTemplateVersions")
+                .withUri("/v3/{project_id}/launch-template-versions/{template_version_id}")
+                .withContentType("application/json");
+
+        // requests
+        builder.<String>withRequestField("template_version_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteLaunchTemplateVersionsRequest::getTemplateVersionId,
+                DeleteLaunchTemplateVersionsRequest::setTemplateVersionId));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(DeleteLaunchTemplateVersionsResponse::getXRequestId,
+                DeleteLaunchTemplateVersionsResponse::setXRequestId));
         return builder.build();
     }
 
@@ -3295,6 +3438,45 @@ public class EcsMeta {
 
         // response
 
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<UpdateLaunchTemplateDefaultVersionRequest, UpdateLaunchTemplateDefaultVersionResponse> updateLaunchTemplateDefaultVersion =
+        genForUpdateLaunchTemplateDefaultVersion();
+
+    private static HttpRequestDef<UpdateLaunchTemplateDefaultVersionRequest, UpdateLaunchTemplateDefaultVersionResponse> genForUpdateLaunchTemplateDefaultVersion() {
+        // basic
+        HttpRequestDef.Builder<UpdateLaunchTemplateDefaultVersionRequest, UpdateLaunchTemplateDefaultVersionResponse> builder =
+            HttpRequestDef
+                .builder(HttpMethod.PUT,
+                    UpdateLaunchTemplateDefaultVersionRequest.class,
+                    UpdateLaunchTemplateDefaultVersionResponse.class)
+                .withName("UpdateLaunchTemplateDefaultVersion")
+                .withUri("/v3/{project_id}/launch-templates/{launch_template_id}")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("launch_template_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateLaunchTemplateDefaultVersionRequest::getLaunchTemplateId,
+                UpdateLaunchTemplateDefaultVersionRequest::setLaunchTemplateId));
+        builder.<UpdateLaunchTemplateDefaultVersionRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpdateLaunchTemplateDefaultVersionRequestBody.class),
+            f -> f.withMarshaller(UpdateLaunchTemplateDefaultVersionRequest::getBody,
+                UpdateLaunchTemplateDefaultVersionRequest::setBody));
+
+        // response
+
+        builder.<String>withResponseField("X-Request-Id",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            String.class,
+            f -> f.withMarshaller(UpdateLaunchTemplateDefaultVersionResponse::getXRequestId,
+                UpdateLaunchTemplateDefaultVersionResponse::setXRequestId));
         return builder.build();
     }
 

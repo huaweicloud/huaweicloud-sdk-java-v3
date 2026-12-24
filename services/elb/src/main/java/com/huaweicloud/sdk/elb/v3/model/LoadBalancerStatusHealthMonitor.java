@@ -36,7 +36,7 @@ public class LoadBalancerStatusHealthMonitor {
     }
 
     /**
-     * **参数解释**：健康检查器协议类型。  **取值范围**：TCP、UDP_CONNECT、HTTP。UDP_CONNECT即UDP协议。
+     * **参数解释**： 健康检查器协议类型。  **取值范围**： TCP、UDP_CONNECT、HTTP。UDP_CONNECT即UDP协议。
      * @return type
      */
     public String getType() {
@@ -53,7 +53,7 @@ public class LoadBalancerStatusHealthMonitor {
     }
 
     /**
-     * **参数解释**：健康检查器ID。  **取值范围**：不涉及
+     * **参数解释**： 健康检查器ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -70,7 +70,7 @@ public class LoadBalancerStatusHealthMonitor {
     }
 
     /**
-     * **参数解释**：健康检查器名称。  **取值范围**：不涉及
+     * **参数解释**： 健康检查器名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -87,7 +87,7 @@ public class LoadBalancerStatusHealthMonitor {
     }
 
     /**
-     * **参数解释**：健康检查器的配置状态。  **取值范围**：ACTIVE表示使用中。
+     * **参数解释**： 健康检查器的配置状态。  **取值范围**： ACTIVE表示使用中。
      * @return provisioningStatus
      */
     public String getProvisioningStatus() {

@@ -380,6 +380,11 @@ public class ClusterSpec {
     private ClusterOps clusterOps;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "oidcProvider")
+
+    private ClusterSpecOidcProvider oidcProvider;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "encryptionConfig")
 
     private EncryptionConfig encryptionConfig;
@@ -1023,6 +1028,32 @@ public class ClusterSpec {
         this.clusterOps = clusterOps;
     }
 
+    public ClusterSpec withOidcProvider(ClusterSpecOidcProvider oidcProvider) {
+        this.oidcProvider = oidcProvider;
+        return this;
+    }
+
+    public ClusterSpec withOidcProvider(Consumer<ClusterSpecOidcProvider> oidcProviderSetter) {
+        if (this.oidcProvider == null) {
+            this.oidcProvider = new ClusterSpecOidcProvider();
+            oidcProviderSetter.accept(this.oidcProvider);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get oidcProvider
+     * @return oidcProvider
+     */
+    public ClusterSpecOidcProvider getOidcProvider() {
+        return oidcProvider;
+    }
+
+    public void setOidcProvider(ClusterSpecOidcProvider oidcProvider) {
+        this.oidcProvider = oidcProvider;
+    }
+
     public ClusterSpec withEncryptionConfig(EncryptionConfig encryptionConfig) {
         this.encryptionConfig = encryptionConfig;
         return this;
@@ -1131,7 +1162,7 @@ public class ClusterSpec {
             && Objects.equals(this.enableDistMgt, that.enableDistMgt)
             && Objects.equals(this.deletionProtection, that.deletionProtection)
             && Objects.equals(this.configurationsOverride, that.configurationsOverride)
-            && Objects.equals(this.clusterOps, that.clusterOps)
+            && Objects.equals(this.clusterOps, that.clusterOps) && Objects.equals(this.oidcProvider, that.oidcProvider)
             && Objects.equals(this.encryptionConfig, that.encryptionConfig)
             && Objects.equals(this.certificateAuthority, that.certificateAuthority)
             && Objects.equals(this.secretConfig, that.secretConfig);
@@ -1168,6 +1199,7 @@ public class ClusterSpec {
             deletionProtection,
             configurationsOverride,
             clusterOps,
+            oidcProvider,
             encryptionConfig,
             certificateAuthority,
             secretConfig);
@@ -1208,6 +1240,7 @@ public class ClusterSpec {
         sb.append("    deletionProtection: ").append(toIndentedString(deletionProtection)).append("\n");
         sb.append("    configurationsOverride: ").append(toIndentedString(configurationsOverride)).append("\n");
         sb.append("    clusterOps: ").append(toIndentedString(clusterOps)).append("\n");
+        sb.append("    oidcProvider: ").append(toIndentedString(oidcProvider)).append("\n");
         sb.append("    encryptionConfig: ").append(toIndentedString(encryptionConfig)).append("\n");
         sb.append("    certificateAuthority: ").append(toIndentedString(certificateAuthority)).append("\n");
         sb.append("    secretConfig: ").append(toIndentedString(secretConfig)).append("\n");

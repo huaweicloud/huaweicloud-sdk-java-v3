@@ -46,7 +46,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：边起点id。  **取值范围**：不涉及
+     * **参数解释**： 边起点ID。  **取值范围**： 不涉及
      * @return source
      */
     public String getSource() {
@@ -63,7 +63,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：边终点id。  **取值范围**：不涉及
+     * **参数解释**： 边终点ID。  **取值范围**： 不涉及
      * @return target
      */
     public String getTarget() {
@@ -80,7 +80,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：边起点类型。  **取值范围**：不涉及
+     * **参数解释**： 边起点类型。  **取值范围**： 不涉及
      * @return sourceType
      */
     public String getSourceType() {
@@ -97,7 +97,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：边终点类型。  **取值范围**：不涉及
+     * **参数解释**： 边终点类型。  **取值范围**： 不涉及
      * @return targetType
      */
     public String getTargetType() {
@@ -114,7 +114,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：边label信息。  **取值范围**：不涉及
+     * **参数解释**： 边标签信息。  **取值范围**： 不涉及
      * @return label
      */
     public String getLabel() {
@@ -131,7 +131,7 @@ public class TopologyEdge {
     }
 
     /**
-     * **参数解释**：label id。  **取值范围**：不涉及
+     * **参数解释**： 标签ID。  **取值范围**： 不涉及
      * @return labelId
      */
     public String getLabelId() {

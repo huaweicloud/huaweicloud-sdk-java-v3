@@ -41,6 +41,7 @@ public class CcAsyncClient {
      * @param request BatchCreateDeleteTagsRequest 请求对象
      * @return CompletableFuture<BatchCreateDeleteTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<BatchCreateDeleteTagsResponse> batchCreateDeleteTagsAsync(
         BatchCreateDeleteTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.batchCreateDeleteTags);
@@ -56,6 +57,7 @@ public class CcAsyncClient {
      * @param request BatchCreateDeleteTagsRequest 请求对象
      * @return AsyncInvoker<BatchCreateDeleteTagsRequest, BatchCreateDeleteTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<BatchCreateDeleteTagsRequest, BatchCreateDeleteTagsResponse> batchCreateDeleteTagsAsyncInvoker(
         BatchCreateDeleteTagsRequest request) {
         return new AsyncInvoker<>(request, CcMeta.batchCreateDeleteTags, hcClient);
@@ -71,6 +73,7 @@ public class CcAsyncClient {
      * @param request CreateTagRequest 请求对象
      * @return CompletableFuture<CreateTagResponse>
      */
+    @Deprecated
     public CompletableFuture<CreateTagResponse> createTagAsync(CreateTagRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.createTag);
     }
@@ -85,6 +88,7 @@ public class CcAsyncClient {
      * @param request CreateTagRequest 请求对象
      * @return AsyncInvoker<CreateTagRequest, CreateTagResponse>
      */
+    @Deprecated
     public AsyncInvoker<CreateTagRequest, CreateTagResponse> createTagAsyncInvoker(CreateTagRequest request) {
         return new AsyncInvoker<>(request, CcMeta.createTag, hcClient);
     }
@@ -99,6 +103,7 @@ public class CcAsyncClient {
      * @param request DeleteTagRequest 请求对象
      * @return CompletableFuture<DeleteTagResponse>
      */
+    @Deprecated
     public CompletableFuture<DeleteTagResponse> deleteTagAsync(DeleteTagRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.deleteTag);
     }
@@ -113,6 +118,7 @@ public class CcAsyncClient {
      * @param request DeleteTagRequest 请求对象
      * @return AsyncInvoker<DeleteTagRequest, DeleteTagResponse>
      */
+    @Deprecated
     public AsyncInvoker<DeleteTagRequest, DeleteTagResponse> deleteTagAsyncInvoker(DeleteTagRequest request) {
         return new AsyncInvoker<>(request, CcMeta.deleteTag, hcClient);
     }
@@ -127,6 +133,7 @@ public class CcAsyncClient {
      * @param request ListDomainTagsRequest 请求对象
      * @return CompletableFuture<ListDomainTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<ListDomainTagsResponse> listDomainTagsAsync(ListDomainTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.listDomainTags);
     }
@@ -141,6 +148,7 @@ public class CcAsyncClient {
      * @param request ListDomainTagsRequest 请求对象
      * @return AsyncInvoker<ListDomainTagsRequest, ListDomainTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<ListDomainTagsRequest, ListDomainTagsResponse> listDomainTagsAsyncInvoker(
         ListDomainTagsRequest request) {
         return new AsyncInvoker<>(request, CcMeta.listDomainTags, hcClient);
@@ -156,6 +164,7 @@ public class CcAsyncClient {
      * @param request ListResourceByFilterTagRequest 请求对象
      * @return CompletableFuture<ListResourceByFilterTagResponse>
      */
+    @Deprecated
     public CompletableFuture<ListResourceByFilterTagResponse> listResourceByFilterTagAsync(
         ListResourceByFilterTagRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.listResourceByFilterTag);
@@ -171,6 +180,7 @@ public class CcAsyncClient {
      * @param request ListResourceByFilterTagRequest 请求对象
      * @return AsyncInvoker<ListResourceByFilterTagRequest, ListResourceByFilterTagResponse>
      */
+    @Deprecated
     public AsyncInvoker<ListResourceByFilterTagRequest, ListResourceByFilterTagResponse> listResourceByFilterTagAsyncInvoker(
         ListResourceByFilterTagRequest request) {
         return new AsyncInvoker<>(request, CcMeta.listResourceByFilterTag, hcClient);
@@ -186,6 +196,7 @@ public class CcAsyncClient {
      * @param request ListTagsRequest 请求对象
      * @return CompletableFuture<ListTagsResponse>
      */
+    @Deprecated
     public CompletableFuture<ListTagsResponse> listTagsAsync(ListTagsRequest request) {
         return hcClient.asyncInvokeHttp(request, CcMeta.listTags);
     }
@@ -200,6 +211,7 @@ public class CcAsyncClient {
      * @param request ListTagsRequest 请求对象
      * @return AsyncInvoker<ListTagsRequest, ListTagsResponse>
      */
+    @Deprecated
     public AsyncInvoker<ListTagsRequest, ListTagsResponse> listTagsAsyncInvoker(ListTagsRequest request) {
         return new AsyncInvoker<>(request, CcMeta.listTags, hcClient);
     }

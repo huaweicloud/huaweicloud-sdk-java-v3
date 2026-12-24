@@ -101,6 +101,81 @@ public class CoreRunInvokeConfig {
 
     private CoreRunFileTransferConfig fileTransferConfig;
 
+    /**
+     * **参数解释**: 智能体运行时调用URL的匹配模式。 **约束限制**: 不涉及。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH **默认值**: ACCURATE_MATCH 
+     */
+    public static final class UrlMatchTypeEnum {
+
+        /**
+         * Enum ACCURATE_MATCH for value: "ACCURATE_MATCH"
+         */
+        public static final UrlMatchTypeEnum ACCURATE_MATCH = new UrlMatchTypeEnum("ACCURATE_MATCH");
+
+        /**
+         * Enum PREFIX_MATCH for value: "PREFIX_MATCH"
+         */
+        public static final UrlMatchTypeEnum PREFIX_MATCH = new UrlMatchTypeEnum("PREFIX_MATCH");
+
+        private static final Map<String, UrlMatchTypeEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, UrlMatchTypeEnum> createStaticFields() {
+            Map<String, UrlMatchTypeEnum> map = new HashMap<>();
+            map.put("ACCURATE_MATCH", ACCURATE_MATCH);
+            map.put("PREFIX_MATCH", PREFIX_MATCH);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        UrlMatchTypeEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static UrlMatchTypeEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new UrlMatchTypeEnum(value));
+        }
+
+        public static UrlMatchTypeEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof UrlMatchTypeEnum) {
+                return this.value.equals(((UrlMatchTypeEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "url_match_type")
+
+    private UrlMatchTypeEnum urlMatchType;
+
     public CoreRunInvokeConfig withPort(Integer port) {
         this.port = port;
         return this;
@@ -163,6 +238,23 @@ public class CoreRunInvokeConfig {
         this.fileTransferConfig = fileTransferConfig;
     }
 
+    public CoreRunInvokeConfig withUrlMatchType(UrlMatchTypeEnum urlMatchType) {
+        this.urlMatchType = urlMatchType;
+        return this;
+    }
+
+    /**
+     * **参数解释**: 智能体运行时调用URL的匹配模式。 **约束限制**: 不涉及。 **取值范围**: - ACCURATE_MATCH - PREFIX_MATCH **默认值**: ACCURATE_MATCH 
+     * @return urlMatchType
+     */
+    public UrlMatchTypeEnum getUrlMatchType() {
+        return urlMatchType;
+    }
+
+    public void setUrlMatchType(UrlMatchTypeEnum urlMatchType) {
+        this.urlMatchType = urlMatchType;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -173,12 +265,13 @@ public class CoreRunInvokeConfig {
         }
         CoreRunInvokeConfig that = (CoreRunInvokeConfig) obj;
         return Objects.equals(this.port, that.port) && Objects.equals(this.protocol, that.protocol)
-            && Objects.equals(this.fileTransferConfig, that.fileTransferConfig);
+            && Objects.equals(this.fileTransferConfig, that.fileTransferConfig)
+            && Objects.equals(this.urlMatchType, that.urlMatchType);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(port, protocol, fileTransferConfig);
+        return Objects.hash(port, protocol, fileTransferConfig, urlMatchType);
     }
 
     @Override
@@ -188,6 +281,7 @@ public class CoreRunInvokeConfig {
         sb.append("    port: ").append(toIndentedString(port)).append("\n");
         sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
         sb.append("    fileTransferConfig: ").append(toIndentedString(fileTransferConfig)).append("\n");
+        sb.append("    urlMatchType: ").append(toIndentedString(urlMatchType)).append("\n");
         sb.append("}");
         return sb.toString();
     }

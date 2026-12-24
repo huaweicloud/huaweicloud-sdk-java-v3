@@ -52,7 +52,7 @@ public class CreateRedirectPoolsExtendConfig {
     }
 
     /**
-     * **参数解释**：是否开启url重定向。
+     * **参数解释**： 是否开启url重定向。 **约束限制**： 不涉及。 **取值范围**： 不涉及。 **默认取值**： false。
      * @return rewriteUrlEnable
      */
     public Boolean getRewriteUrlEnable() {

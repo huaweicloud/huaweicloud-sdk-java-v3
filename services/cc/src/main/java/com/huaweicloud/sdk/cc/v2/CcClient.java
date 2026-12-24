@@ -39,6 +39,7 @@ public class CcClient {
      * @param request BatchCreateDeleteTagsRequest 请求对象
      * @return BatchCreateDeleteTagsResponse
      */
+    @Deprecated
     public BatchCreateDeleteTagsResponse batchCreateDeleteTags(BatchCreateDeleteTagsRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.batchCreateDeleteTags);
     }
@@ -53,6 +54,7 @@ public class CcClient {
      * @param request BatchCreateDeleteTagsRequest 请求对象
      * @return SyncInvoker<BatchCreateDeleteTagsRequest, BatchCreateDeleteTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<BatchCreateDeleteTagsRequest, BatchCreateDeleteTagsResponse> batchCreateDeleteTagsInvoker(
         BatchCreateDeleteTagsRequest request) {
         return new SyncInvoker<>(request, CcMeta.batchCreateDeleteTags, hcClient);
@@ -68,6 +70,7 @@ public class CcClient {
      * @param request CreateTagRequest 请求对象
      * @return CreateTagResponse
      */
+    @Deprecated
     public CreateTagResponse createTag(CreateTagRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.createTag);
     }
@@ -82,6 +85,7 @@ public class CcClient {
      * @param request CreateTagRequest 请求对象
      * @return SyncInvoker<CreateTagRequest, CreateTagResponse>
      */
+    @Deprecated
     public SyncInvoker<CreateTagRequest, CreateTagResponse> createTagInvoker(CreateTagRequest request) {
         return new SyncInvoker<>(request, CcMeta.createTag, hcClient);
     }
@@ -96,6 +100,7 @@ public class CcClient {
      * @param request DeleteTagRequest 请求对象
      * @return DeleteTagResponse
      */
+    @Deprecated
     public DeleteTagResponse deleteTag(DeleteTagRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.deleteTag);
     }
@@ -110,6 +115,7 @@ public class CcClient {
      * @param request DeleteTagRequest 请求对象
      * @return SyncInvoker<DeleteTagRequest, DeleteTagResponse>
      */
+    @Deprecated
     public SyncInvoker<DeleteTagRequest, DeleteTagResponse> deleteTagInvoker(DeleteTagRequest request) {
         return new SyncInvoker<>(request, CcMeta.deleteTag, hcClient);
     }
@@ -124,6 +130,7 @@ public class CcClient {
      * @param request ListDomainTagsRequest 请求对象
      * @return ListDomainTagsResponse
      */
+    @Deprecated
     public ListDomainTagsResponse listDomainTags(ListDomainTagsRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.listDomainTags);
     }
@@ -138,6 +145,7 @@ public class CcClient {
      * @param request ListDomainTagsRequest 请求对象
      * @return SyncInvoker<ListDomainTagsRequest, ListDomainTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<ListDomainTagsRequest, ListDomainTagsResponse> listDomainTagsInvoker(
         ListDomainTagsRequest request) {
         return new SyncInvoker<>(request, CcMeta.listDomainTags, hcClient);
@@ -153,6 +161,7 @@ public class CcClient {
      * @param request ListResourceByFilterTagRequest 请求对象
      * @return ListResourceByFilterTagResponse
      */
+    @Deprecated
     public ListResourceByFilterTagResponse listResourceByFilterTag(ListResourceByFilterTagRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.listResourceByFilterTag);
     }
@@ -167,6 +176,7 @@ public class CcClient {
      * @param request ListResourceByFilterTagRequest 请求对象
      * @return SyncInvoker<ListResourceByFilterTagRequest, ListResourceByFilterTagResponse>
      */
+    @Deprecated
     public SyncInvoker<ListResourceByFilterTagRequest, ListResourceByFilterTagResponse> listResourceByFilterTagInvoker(
         ListResourceByFilterTagRequest request) {
         return new SyncInvoker<>(request, CcMeta.listResourceByFilterTag, hcClient);
@@ -182,6 +192,7 @@ public class CcClient {
      * @param request ListTagsRequest 请求对象
      * @return ListTagsResponse
      */
+    @Deprecated
     public ListTagsResponse listTags(ListTagsRequest request) {
         return hcClient.syncInvokeHttp(request, CcMeta.listTags);
     }
@@ -196,6 +207,7 @@ public class CcClient {
      * @param request ListTagsRequest 请求对象
      * @return SyncInvoker<ListTagsRequest, ListTagsResponse>
      */
+    @Deprecated
     public SyncInvoker<ListTagsRequest, ListTagsResponse> listTagsInvoker(ListTagsRequest request) {
         return new SyncInvoker<>(request, CcMeta.listTags, hcClient);
     }

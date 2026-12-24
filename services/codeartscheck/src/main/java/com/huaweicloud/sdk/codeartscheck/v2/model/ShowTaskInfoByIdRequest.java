@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ShowTaskInfoByIdRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "task_id")
 
     private String taskId;
@@ -29,6 +34,25 @@ public class ShowTaskInfoByIdRequest {
     @JsonProperty(value = "operator")
 
     private String operator;
+
+    public ShowTaskInfoByIdRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ShowTaskInfoByIdRequest withTaskId(String taskId) {
         this.taskId = taskId;
@@ -107,19 +131,21 @@ public class ShowTaskInfoByIdRequest {
             return false;
         }
         ShowTaskInfoByIdRequest that = (ShowTaskInfoByIdRequest) obj;
-        return Objects.equals(this.taskId, that.taskId) && Objects.equals(this.mergeId, that.mergeId)
-            && Objects.equals(this.jobId, that.jobId) && Objects.equals(this.operator, that.operator);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.taskId, that.taskId)
+            && Objects.equals(this.mergeId, that.mergeId) && Objects.equals(this.jobId, that.jobId)
+            && Objects.equals(this.operator, that.operator);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(taskId, mergeId, jobId, operator);
+        return Objects.hash(xLanguage, taskId, mergeId, jobId, operator);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTaskInfoByIdRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
         sb.append("    mergeId: ").append(toIndentedString(mergeId)).append("\n");
         sb.append("    jobId: ").append(toIndentedString(jobId)).append("\n");

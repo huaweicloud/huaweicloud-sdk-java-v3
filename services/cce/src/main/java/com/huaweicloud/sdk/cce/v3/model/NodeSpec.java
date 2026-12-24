@@ -29,6 +29,11 @@ public class NodeSpec {
     private String az;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "provisionOptions")
+
+    private NodeProvisionOptions provisionOptions;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "os")
 
     private String os;
@@ -208,13 +213,18 @@ public class NodeSpec {
 
     private NodeSpecNodeNameTemplate nodeNameTemplate;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "customSecurityGroups")
+
+    private List<String> customSecurityGroups = null;
+
     public NodeSpec withFlavor(String flavor) {
         this.flavor = flavor;
         return this;
     }
 
     /**
-     * 节点的规格，CCE支持的节点规格请参考[节点规格说明](https://support.huaweicloud.com/api-cce/cce_02_0368.html)获取。 
+     * **参数解释**： 节点的规格，CCE支持的节点规格请参考[节点规格说明](https://support.huaweicloud.com/api-cce/cce_02_0368.html)获取。 **约束限制**： 若创建节点时未配置spec.provisionOptions参数，则该参数为必选参数。若已配置spec.provisionOptions参数，则该参数不允许配置。 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return flavor
      */
     public String getFlavor() {
@@ -231,7 +241,7 @@ public class NodeSpec {
     }
 
     /**
-     * 待创建节点所在的可用区，需要指定可用区（AZ）的名称，不填或者填random选择随机可用区。 [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/endpoint?CCE)](tag:hws) [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/intl/zh-cn/endpoint?CCE)](tag:hws_hk) 
+     * **参数解释**： 待创建节点所在的可用区，需要指定可用区（AZ）的名称，不填或者填random选择随机可用区。 [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/endpoint?CCE)](tag:hws) [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/intl/zh-cn/endpoint?CCE)](tag:hws_hk) **约束限制**： 若创建节点时未配置spec.provisionOptions参数，则该参数为必选参数。若已配置spec.provisionOptions参数，则该参数不允许配置。 **取值范围**： 不涉及 **默认取值**： 不涉及 
      * @return az
      */
     public String getAz() {
@@ -240,6 +250,32 @@ public class NodeSpec {
 
     public void setAz(String az) {
         this.az = az;
+    }
+
+    public NodeSpec withProvisionOptions(NodeProvisionOptions provisionOptions) {
+        this.provisionOptions = provisionOptions;
+        return this;
+    }
+
+    public NodeSpec withProvisionOptions(Consumer<NodeProvisionOptions> provisionOptionsSetter) {
+        if (this.provisionOptions == null) {
+            this.provisionOptions = new NodeProvisionOptions();
+            provisionOptionsSetter.accept(this.provisionOptions);
+        }
+
+        return this;
+    }
+
+    /**
+     * Get provisionOptions
+     * @return provisionOptions
+     */
+    public NodeProvisionOptions getProvisionOptions() {
+        return provisionOptions;
+    }
+
+    public void setProvisionOptions(NodeProvisionOptions provisionOptions) {
+        this.provisionOptions = provisionOptions;
     }
 
     public NodeSpec withOs(String os) {
@@ -777,6 +813,39 @@ public class NodeSpec {
         this.nodeNameTemplate = nodeNameTemplate;
     }
 
+    public NodeSpec withCustomSecurityGroups(List<String> customSecurityGroups) {
+        this.customSecurityGroups = customSecurityGroups;
+        return this;
+    }
+
+    public NodeSpec addCustomSecurityGroupsItem(String customSecurityGroupsItem) {
+        if (this.customSecurityGroups == null) {
+            this.customSecurityGroups = new ArrayList<>();
+        }
+        this.customSecurityGroups.add(customSecurityGroupsItem);
+        return this;
+    }
+
+    public NodeSpec withCustomSecurityGroups(Consumer<List<String>> customSecurityGroupsSetter) {
+        if (this.customSecurityGroups == null) {
+            this.customSecurityGroups = new ArrayList<>();
+        }
+        customSecurityGroupsSetter.accept(this.customSecurityGroups);
+        return this;
+    }
+
+    /**
+     * **参数解释**： 节点自定义安全组相关配置。  - 未指定安全组ID，新建节点将添加集群默认安全组。  - 指定有效安全组ID，新建节点将使用指定安全组。  - 指定安全组，应避免对CCE运行依赖的端口规则进行修改。[详细设置请参考[集群安全组规则配置](https://support.huaweicloud.com/cce_faq/cce_faq_00265.html)。](tag:hws)[详细设置请参考[集群安全组规则配置](https://support.huaweicloud.com/intl/zh-cn/cce_faq/cce_faq_00265.html)。](tag:hws_hk)  **约束限制**： 仅支持创建节点关联安全组时使用。 **取值范围**： 不涉及 **默认取值**： []
+     * @return customSecurityGroups
+     */
+    public List<String> getCustomSecurityGroups() {
+        return customSecurityGroups;
+    }
+
+    public void setCustomSecurityGroups(List<String> customSecurityGroups) {
+        this.customSecurityGroups = customSecurityGroups;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -787,11 +856,12 @@ public class NodeSpec {
         }
         NodeSpec that = (NodeSpec) obj;
         return Objects.equals(this.flavor, that.flavor) && Objects.equals(this.az, that.az)
-            && Objects.equals(this.os, that.os) && Objects.equals(this.login, that.login)
-            && Objects.equals(this.rootVolume, that.rootVolume) && Objects.equals(this.dataVolumes, that.dataVolumes)
-            && Objects.equals(this.storage, that.storage) && Objects.equals(this.publicIP, that.publicIP)
-            && Objects.equals(this.nodeNicSpec, that.nodeNicSpec) && Objects.equals(this.count, that.count)
-            && Objects.equals(this.billingMode, that.billingMode) && Objects.equals(this.taints, that.taints)
+            && Objects.equals(this.provisionOptions, that.provisionOptions) && Objects.equals(this.os, that.os)
+            && Objects.equals(this.login, that.login) && Objects.equals(this.rootVolume, that.rootVolume)
+            && Objects.equals(this.dataVolumes, that.dataVolumes) && Objects.equals(this.storage, that.storage)
+            && Objects.equals(this.publicIP, that.publicIP) && Objects.equals(this.nodeNicSpec, that.nodeNicSpec)
+            && Objects.equals(this.count, that.count) && Objects.equals(this.billingMode, that.billingMode)
+            && Objects.equals(this.taints, that.taints)
             && Objects.equals(this.waitPostInstallFinish, that.waitPostInstallFinish)
             && Objects.equals(this.k8sTags, that.k8sTags) && Objects.equals(this.ecsGroupId, that.ecsGroupId)
             && Objects.equals(this.dedicatedHostId, that.dedicatedHostId)
@@ -801,13 +871,15 @@ public class NodeSpec {
             && Objects.equals(this.hostnameConfig, that.hostnameConfig)
             && Objects.equals(this.serverEnterpriseProjectID, that.serverEnterpriseProjectID)
             && Objects.equals(this.partition, that.partition)
-            && Objects.equals(this.nodeNameTemplate, that.nodeNameTemplate);
+            && Objects.equals(this.nodeNameTemplate, that.nodeNameTemplate)
+            && Objects.equals(this.customSecurityGroups, that.customSecurityGroups);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(flavor,
             az,
+            provisionOptions,
             os,
             login,
             rootVolume,
@@ -829,7 +901,8 @@ public class NodeSpec {
             hostnameConfig,
             serverEnterpriseProjectID,
             partition,
-            nodeNameTemplate);
+            nodeNameTemplate,
+            customSecurityGroups);
     }
 
     @Override
@@ -838,6 +911,7 @@ public class NodeSpec {
         sb.append("class NodeSpec {\n");
         sb.append("    flavor: ").append(toIndentedString(flavor)).append("\n");
         sb.append("    az: ").append(toIndentedString(az)).append("\n");
+        sb.append("    provisionOptions: ").append(toIndentedString(provisionOptions)).append("\n");
         sb.append("    os: ").append(toIndentedString(os)).append("\n");
         sb.append("    login: ").append(toIndentedString(login)).append("\n");
         sb.append("    rootVolume: ").append(toIndentedString(rootVolume)).append("\n");
@@ -860,6 +934,7 @@ public class NodeSpec {
         sb.append("    serverEnterpriseProjectID: ").append(toIndentedString(serverEnterpriseProjectID)).append("\n");
         sb.append("    partition: ").append(toIndentedString(partition)).append("\n");
         sb.append("    nodeNameTemplate: ").append(toIndentedString(nodeNameTemplate)).append("\n");
+        sb.append("    customSecurityGroups: ").append(toIndentedString(customSecurityGroups)).append("\n");
         sb.append("}");
         return sb.toString();
     }

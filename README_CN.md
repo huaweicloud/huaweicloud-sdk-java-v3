@@ -24,7 +24,7 @@
 - 要使用华为云 Java SDK 访问指定服务的 API
   ，您需要确认已在 [华为云控制台](https://console.huaweicloud.com/console/?locale=zh-cn&region=cn-north-4#/home) 开通当前服务。
 
-- 华为云 Java SDK 支持 **Java JDK 1.8** 及其以上版本。
+- 自 3.2.228 版本起，华为云 Java SDK 要求 **Java JDK 17** 及以上版本，**不再支持 JDK 1.8**。
 
 ## 隐私声明
 

@@ -27,7 +27,7 @@ public class UpdateHealthMonitorRequest {
     }
 
     /**
-     * **参数解释**：健康检查ID  **约束限制**：不涉及  **取值范围**：不涉及  **默认取值**：不涉及
+     * **参数解释**： 健康检查ID。获取方式请参见[查询健康检查列表](ListHealthMonitors.xml)。  **约束限制**： 不涉及  **取值范围**： 不涉及  **默认取值**： 不涉及
      * @return healthmonitorId
      */
     public String getHealthmonitorId() {

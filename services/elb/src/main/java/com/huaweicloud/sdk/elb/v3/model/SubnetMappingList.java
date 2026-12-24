@@ -26,7 +26,7 @@ public class SubnetMappingList {
     }
 
     /**
-     * **参数解释**：源监听器下后端服务器所在VPC的子网ID。  **约束限制**：不涉及  **取值范围**：标准的UUID格式，长度为36个字符。  **默认取值**：不涉及
+     * **参数解释**： 源监听器下后端服务器所在VPC的子网ID。  **约束限制**： 不涉及  **取值范围**： 标准的UUID格式，长度为36个字符。  **默认取值**： 不涉及
      * @return subnetCidrId
      */
     public String getSubnetCidrId() {
@@ -43,7 +43,7 @@ public class SubnetMappingList {
     }
 
     /**
-     * **参数解释**：新监听器下后端服务器需要绑定的VPC子网ID。  **约束限制**：该VPC子网ID需要存在，且与源子网网段相同。  **取值范围**：标准的UUID格式，长度为36个字符。  **默认取值**：不涉及
+     * **参数解释**： 新监听器下后端服务器需要绑定的VPC子网ID。  **约束限制**： 该VPC子网ID需要存在，且与源子网网段相同。  **取值范围**： 标准的UUID格式，长度为36个字符。  **默认取值**： 不涉及
      * @return dstSubnetCidrId
      */
     public String getDstSubnetCidrId() {

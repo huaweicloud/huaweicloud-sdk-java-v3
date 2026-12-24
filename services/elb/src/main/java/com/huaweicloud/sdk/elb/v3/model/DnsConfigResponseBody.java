@@ -89,7 +89,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：自定义域名解析配置ID。
+     * **参数解释**： 自定义域名解析配置ID。  **取值范围**： 不涉及。
      * @return id
      */
     public String getId() {
@@ -106,7 +106,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：负载均衡器的IPv4虚拟IP地址。
+     * **参数解释**： 负载均衡器的IPv4虚拟IP地址。  **取值范围**： 不涉及。
      * @return vipAddress
      */
     public String getVipAddress() {
@@ -123,7 +123,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：双栈类型负载均衡器的IPv6地址。  **约束限制**：[不支持IPv6，请勿使用。](tag:dt)
+     * **参数解释**： 双栈类型负载均衡器的IPv6地址。  **取值范围**： 不涉及  **约束限制**： [不支持IPv6，请勿使用。](tag:dt)
      * @return ipv6VipAddress
      */
     public String getIpv6VipAddress() {
@@ -156,7 +156,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：负载均衡器绑定的EIP。  注：该字段与publicips一致。
+     * **参数解释**： 负载均衡器绑定的EIP。  注：该字段与publicips一致。  **取值范围**： 不涉及。
      * @return eips
      */
     public List<EipInfo> getEips() {
@@ -206,7 +206,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：是否配置公网域名。 **取值范围**：   true：开启公网域名   false：关闭公网域名
+     * **参数解释**： 是否配置公网域名。 **取值范围**：   true：开启公网域名   false：关闭公网域名
      * @return publicDomainNameEnable
      */
     public Boolean getPublicDomainNameEnable() {
@@ -223,7 +223,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：公网域名所使用的zone名称。 **约束限制**：   公网域名只能使用公网类型的zone。   当配置公网域名开关打开时，该字段不能置空。   所填的公网zone必须在云解析服务已注册过。
+     * **参数解释**： 公网域名所使用的zone名称。 **取值范围**： 不涉及。 **约束限制**：   公网域名只能使用公网类型的zone。   当配置公网域名开关打开时，该字段不能置空。   所填的公网zone必须在云解析服务已注册过。
      * @return publicDnsZoneName
      */
     public String getPublicDnsZoneName() {
@@ -240,7 +240,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：   负载均衡实例的公网域名。 **约束限制**：   根据负载均衡实例id，局点id和zone信息以如下格式生成：   {lb_id}.elb.{region_id}.{zone_name}
+     * **参数解释**：   负载均衡实例的公网域名。 **约束限制**：   根据负载均衡实例id，局点id和zone信息以如下格式生成：   {lb_id}.elb.{region_id}.{zone_name} **取值范围**： 不涉及。
      * @return publicDomainName
      */
     public String getPublicDomainName() {
@@ -291,7 +291,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：   私网域名所使用的zone的名称。 **约束限制**：   私网域名既能使用公网zone，也能使用私网zone，zone的类型在private_dns_zone_type字段中指定。   当配置私网域名开关打开时，该字段不能置空。   所填的私网zone必须在云解析服务已注册过。
+     * **参数解释**：   私网域名所使用的zone的名称。 **约束限制**：   私网域名既能使用公网zone，也能使用私网zone，zone的类型在private_dns_zone_type字段中指定。   当配置私网域名开关打开时，该字段不能置空。   所填的私网zone必须在云解析服务已注册过。 **取值范围**： 不涉及。
      * @return privateDnsZoneName
      */
     public String getPrivateDnsZoneName() {
@@ -308,7 +308,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：负载均衡实例的私网域名。 **约束限制**：   根据负载均衡实例id，局点id和zone信息以如下格式生成：   {lb_id}-internal.elb.{region_id}.{zone_name}
+     * **参数解释**： 负载均衡实例的私网域名。 **约束限制**：   根据负载均衡实例id，局点id和zone信息以如下格式生成：   {lb_id}-internal.elb.{region_id}.{zone_name} **取值范围**： 不涉及。
      * @return privateDomainName
      */
     public String getPrivateDomainName() {
@@ -325,7 +325,7 @@ public class DnsConfigResponseBody {
     }
 
     /**
-     * **参数解释**：私网域名所使用的zone的类型。 **约束限制**：不涉及 **取值范围**：private public **默认取值**：private
+     * **参数解释**： 私网域名所使用的zone的类型。 **约束限制**： 不涉及 **取值范围**：   private：私网域名    public：公网域名 **默认取值**： private
      * @return privateDnsZoneType
      */
     public String getPrivateDnsZoneType() {

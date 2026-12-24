@@ -31,7 +31,7 @@ public class ListenerIpGroup {
     }
 
     /**
-     * **参数解释**：监听器关联的访问控制组的ID。 关联多个IP地址组时ID使用逗号分隔。  **取值范围**：不涉及
+     * **参数解释**： 监听器关联的访问控制组的ID。 关联多个IP地址组时ID使用逗号分隔。  **取值范围**： 不涉及
      * @return ipgroupId
      */
     public String getIpgroupId() {
@@ -48,7 +48,7 @@ public class ListenerIpGroup {
     }
 
     /**
-     * **参数解释**：访问控制组的状态。 开启访问控制的监听器，允许直接删除。  **取值范围**： - true:开启访问控制。 - false：关闭访问控制。
+     * **参数解释**： 访问控制组的状态。 开启访问控制的监听器，允许直接删除。  **取值范围**： - true:开启访问控制。 - false：关闭访问控制。
      * @return enableIpgroup
      */
     public Boolean getEnableIpgroup() {
@@ -65,7 +65,7 @@ public class ListenerIpGroup {
     }
 
     /**
-     * **参数解释**：访问控制组的类型。  **取值范围**： - white:白名单，只允许指定ip访问。 - black:黑名单，不允许指定ip访问。
+     * **参数解释**： 访问控制组的类型。  **取值范围**： - white:白名单，只允许指定ip访问。 - black:黑名单，不允许指定ip访问。
      * @return type
      */
     public String getType() {

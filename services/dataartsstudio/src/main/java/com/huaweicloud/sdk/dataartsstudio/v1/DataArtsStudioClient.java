@@ -25,6 +25,8 @@ import com.huaweicloud.sdk.dataartsstudio.v1.model.AuthorizeApiToInstanceRequest
 import com.huaweicloud.sdk.dataartsstudio.v1.model.AuthorizeApiToInstanceResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApplyRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApplyResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApprovalOpenApiRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveApprovalOpenApiResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveSecurityApplicationsRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchApproveSecurityApplicationsResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchAssociateClassificationToEntitiesRequest;
@@ -61,6 +63,8 @@ import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchOfflineRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchOfflineResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchPublishRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchPublishResponse;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectApprovalOpenApiRequest;
+import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectApprovalOpenApiResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectSecurityApplicationsRequest;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchRejectSecurityApplicationsResponse;
 import com.huaweicloud.sdk.dataartsstudio.v1.model.BatchSyncMetadataRequest;
@@ -1110,6 +1114,35 @@ public class DataArtsStudioClient {
     /**
      * 批量审批通过工单
      *
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchApproveApprovalOpenApiRequest 请求对象
+     * @return BatchApproveApprovalOpenApiResponse
+     */
+    public BatchApproveApprovalOpenApiResponse batchApproveApprovalOpenApi(BatchApproveApprovalOpenApiRequest request) {
+        return hcClient.syncInvokeHttp(request, DataArtsStudioMeta.batchApproveApprovalOpenApi);
+    }
+
+    /**
+     * 批量审批通过工单
+     *
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchApproveApprovalOpenApiRequest 请求对象
+     * @return SyncInvoker<BatchApproveApprovalOpenApiRequest, BatchApproveApprovalOpenApiResponse>
+     */
+    public SyncInvoker<BatchApproveApprovalOpenApiRequest, BatchApproveApprovalOpenApiResponse> batchApproveApprovalOpenApiInvoker(
+        BatchApproveApprovalOpenApiRequest request) {
+        return new SyncInvoker<>(request, DataArtsStudioMeta.batchApproveApprovalOpenApi, hcClient);
+    }
+
+    /**
+     * 批量审批通过工单
+     *
      * 批量审批通过工单
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -1647,6 +1680,35 @@ public class DataArtsStudioClient {
      */
     public SyncInvoker<BatchPublishRequest, BatchPublishResponse> batchPublishInvoker(BatchPublishRequest request) {
         return new SyncInvoker<>(request, DataArtsStudioMeta.batchPublish, hcClient);
+    }
+
+    /**
+     * 批量审批拒绝工单
+     *
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchRejectApprovalOpenApiRequest 请求对象
+     * @return BatchRejectApprovalOpenApiResponse
+     */
+    public BatchRejectApprovalOpenApiResponse batchRejectApprovalOpenApi(BatchRejectApprovalOpenApiRequest request) {
+        return hcClient.syncInvokeHttp(request, DataArtsStudioMeta.batchRejectApprovalOpenApi);
+    }
+
+    /**
+     * 批量审批拒绝工单
+     *
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request BatchRejectApprovalOpenApiRequest 请求对象
+     * @return SyncInvoker<BatchRejectApprovalOpenApiRequest, BatchRejectApprovalOpenApiResponse>
+     */
+    public SyncInvoker<BatchRejectApprovalOpenApiRequest, BatchRejectApprovalOpenApiResponse> batchRejectApprovalOpenApiInvoker(
+        BatchRejectApprovalOpenApiRequest request) {
+        return new SyncInvoker<>(request, DataArtsStudioMeta.batchRejectApprovalOpenApi, hcClient);
     }
 
     /**

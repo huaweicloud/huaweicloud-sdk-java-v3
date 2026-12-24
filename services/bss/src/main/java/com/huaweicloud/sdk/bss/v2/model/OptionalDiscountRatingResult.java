@@ -79,6 +79,11 @@ public class OptionalDiscountRatingResult {
 
     private Integer installmentPeriodType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "segment_installment_amounts")
+
+    private List<SegmentInstallmentAmount> segmentInstallmentAmounts = null;
+
     public OptionalDiscountRatingResult withDiscountId(String discountId) {
         this.discountId = discountId;
         return this;
@@ -102,7 +107,7 @@ public class OptionalDiscountRatingResult {
     }
 
     /**
-     * 总额，即最终优惠后的金额。 amount= official_website_amount - discountAmount。
+     * 总额，即最终优惠后的金额。 amount= official_website_amount - discount_amount。
      * @return amount
      */
     public BigDecimal getAmount() {
@@ -256,7 +261,7 @@ public class OptionalDiscountRatingResult {
     }
 
     /**
-     * 分期金额的官网价。  说明： 暂只支持CloudPond产品。
+     * 固定分期价格场景下，分期金额的官网价。
      * @return installmentOfficialWebsiteAmount
      */
     public String getInstallmentOfficialWebsiteAmount() {
@@ -274,7 +279,7 @@ public class OptionalDiscountRatingResult {
     }
 
     /**
-     * 分期金额的折扣价。  说明： 暂只支持CloudPond产品。
+     * 固定分期价格场景下，分期金额的折扣价。
      * @return installmentOfficialDiscountAmount
      */
     public String getInstallmentOfficialDiscountAmount() {
@@ -291,7 +296,7 @@ public class OptionalDiscountRatingResult {
     }
 
     /**
-     * 分期金额的成交价。  说明： 分期金额的成交价=分期金额的官网价-分期金额的折扣价。暂只支持CloudPond产品。
+     * 固定分期价格场景下，分期金额的成交价。 说明：分期金额的成交价=分期金额的官网价-分期金额的折扣价。
      * @return installmentAmount
      */
     public String getInstallmentAmount() {
@@ -308,7 +313,7 @@ public class OptionalDiscountRatingResult {
     }
 
     /**
-     * 分期付款的周期类型。 2：月 3：年 说明： 暂只支持CloudPond产品。
+     * 分期付款的周期类型。 2：月 3：年
      * @return installmentPeriodType
      */
     public Integer getInstallmentPeriodType() {
@@ -317,6 +322,42 @@ public class OptionalDiscountRatingResult {
 
     public void setInstallmentPeriodType(Integer installmentPeriodType) {
         this.installmentPeriodType = installmentPeriodType;
+    }
+
+    public OptionalDiscountRatingResult withSegmentInstallmentAmounts(
+        List<SegmentInstallmentAmount> segmentInstallmentAmounts) {
+        this.segmentInstallmentAmounts = segmentInstallmentAmounts;
+        return this;
+    }
+
+    public OptionalDiscountRatingResult addSegmentInstallmentAmountsItem(
+        SegmentInstallmentAmount segmentInstallmentAmountsItem) {
+        if (this.segmentInstallmentAmounts == null) {
+            this.segmentInstallmentAmounts = new ArrayList<>();
+        }
+        this.segmentInstallmentAmounts.add(segmentInstallmentAmountsItem);
+        return this;
+    }
+
+    public OptionalDiscountRatingResult withSegmentInstallmentAmounts(
+        Consumer<List<SegmentInstallmentAmount>> segmentInstallmentAmountsSetter) {
+        if (this.segmentInstallmentAmounts == null) {
+            this.segmentInstallmentAmounts = new ArrayList<>();
+        }
+        segmentInstallmentAmountsSetter.accept(this.segmentInstallmentAmounts);
+        return this;
+    }
+
+    /**
+     * 不固定分期价格场景下，分期金额信息，具体参见表SegmentInstallmentAmount。
+     * @return segmentInstallmentAmounts
+     */
+    public List<SegmentInstallmentAmount> getSegmentInstallmentAmounts() {
+        return segmentInstallmentAmounts;
+    }
+
+    public void setSegmentInstallmentAmounts(List<SegmentInstallmentAmount> segmentInstallmentAmounts) {
+        this.segmentInstallmentAmounts = segmentInstallmentAmounts;
     }
 
     @Override
@@ -337,7 +378,8 @@ public class OptionalDiscountRatingResult {
             && Objects.equals(this.installmentOfficialWebsiteAmount, that.installmentOfficialWebsiteAmount)
             && Objects.equals(this.installmentOfficialDiscountAmount, that.installmentOfficialDiscountAmount)
             && Objects.equals(this.installmentAmount, that.installmentAmount)
-            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType);
+            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType)
+            && Objects.equals(this.segmentInstallmentAmounts, that.segmentInstallmentAmounts);
     }
 
     @Override
@@ -354,7 +396,8 @@ public class OptionalDiscountRatingResult {
             installmentOfficialWebsiteAmount,
             installmentOfficialDiscountAmount,
             installmentAmount,
-            installmentPeriodType);
+            installmentPeriodType,
+            segmentInstallmentAmounts);
     }
 
     @Override
@@ -378,6 +421,7 @@ public class OptionalDiscountRatingResult {
             .append("\n");
         sb.append("    installmentAmount: ").append(toIndentedString(installmentAmount)).append("\n");
         sb.append("    installmentPeriodType: ").append(toIndentedString(installmentPeriodType)).append("\n");
+        sb.append("    segmentInstallmentAmounts: ").append(toIndentedString(segmentInstallmentAmounts)).append("\n");
         sb.append("}");
         return sb.toString();
     }

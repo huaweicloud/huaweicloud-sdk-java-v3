@@ -85,6 +85,21 @@ public class FreeResourceRecord {
 
     private String expireTime;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "common_package_exchange_ratio")
+
+    private String commonPackageExchangeRatio;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "deduct_usage_amount")
+
+    private String deductUsageAmount;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "usage_measure_id")
+
+    private Integer usageMeasureId;
+
     public FreeResourceRecord withDeductTime(String deductTime) {
         this.deductTime = deductTime;
         return this;
@@ -340,6 +355,57 @@ public class FreeResourceRecord {
         this.expireTime = expireTime;
     }
 
+    public FreeResourceRecord withCommonPackageExchangeRatio(String commonPackageExchangeRatio) {
+        this.commonPackageExchangeRatio = commonPackageExchangeRatio;
+        return this;
+    }
+
+    /**
+     * 抵扣系数
+     * @return commonPackageExchangeRatio
+     */
+    public String getCommonPackageExchangeRatio() {
+        return commonPackageExchangeRatio;
+    }
+
+    public void setCommonPackageExchangeRatio(String commonPackageExchangeRatio) {
+        this.commonPackageExchangeRatio = commonPackageExchangeRatio;
+    }
+
+    public FreeResourceRecord withDeductUsageAmount(String deductUsageAmount) {
+        this.deductUsageAmount = deductUsageAmount;
+        return this;
+    }
+
+    /**
+     * 资源实例原始用量
+     * @return deductUsageAmount
+     */
+    public String getDeductUsageAmount() {
+        return deductUsageAmount;
+    }
+
+    public void setDeductUsageAmount(String deductUsageAmount) {
+        this.deductUsageAmount = deductUsageAmount;
+    }
+
+    public FreeResourceRecord withUsageMeasureId(Integer usageMeasureId) {
+        this.usageMeasureId = usageMeasureId;
+        return this;
+    }
+
+    /**
+     * 资源实例原始用量度量单位
+     * @return usageMeasureId
+     */
+    public Integer getUsageMeasureId() {
+        return usageMeasureId;
+    }
+
+    public void setUsageMeasureId(Integer usageMeasureId) {
+        this.usageMeasureId = usageMeasureId;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -361,7 +427,10 @@ public class FreeResourceRecord {
             && Objects.equals(this.remainingAmount, that.remainingAmount)
             && Objects.equals(this.usedAmount, that.usedAmount) && Objects.equals(this.measureId, that.measureId)
             && Objects.equals(this.effectiveTime, that.effectiveTime)
-            && Objects.equals(this.expireTime, that.expireTime);
+            && Objects.equals(this.expireTime, that.expireTime)
+            && Objects.equals(this.commonPackageExchangeRatio, that.commonPackageExchangeRatio)
+            && Objects.equals(this.deductUsageAmount, that.deductUsageAmount)
+            && Objects.equals(this.usageMeasureId, that.usageMeasureId);
     }
 
     @Override
@@ -380,7 +449,10 @@ public class FreeResourceRecord {
             usedAmount,
             measureId,
             effectiveTime,
-            expireTime);
+            expireTime,
+            commonPackageExchangeRatio,
+            deductUsageAmount,
+            usageMeasureId);
     }
 
     @Override
@@ -402,6 +474,9 @@ public class FreeResourceRecord {
         sb.append("    measureId: ").append(toIndentedString(measureId)).append("\n");
         sb.append("    effectiveTime: ").append(toIndentedString(effectiveTime)).append("\n");
         sb.append("    expireTime: ").append(toIndentedString(expireTime)).append("\n");
+        sb.append("    commonPackageExchangeRatio: ").append(toIndentedString(commonPackageExchangeRatio)).append("\n");
+        sb.append("    deductUsageAmount: ").append(toIndentedString(deductUsageAmount)).append("\n");
+        sb.append("    usageMeasureId: ").append(toIndentedString(usageMeasureId)).append("\n");
         sb.append("}");
         return sb.toString();
     }

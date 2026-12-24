@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * **参数解释**：创建证书请求参数。  **约束限制**：不涉及
+ * **参数解释**： 创建证书请求参数。  **约束限制**： 不涉及
  */
 public class CreateCertificateOption {
 
@@ -51,7 +51,7 @@ public class CreateCertificateOption {
     private String projectId;
 
     /**
-     * **参数解释**：证书的类型。  **约束限制**：不涉及  **取值范围**： - server：服务器证书。 - client：CA证书。 - server_sm：服务器SM双证书。  **默认取值**：server
+     * **参数解释**： 证书的类型。  **约束限制**： 不涉及  **取值范围**： - server：服务器证书。 - client：CA证书。 - server_sm：服务器SM双证书。  **默认取值**： server
      */
     public static final class TypeEnum {
 
@@ -157,7 +157,7 @@ public class CreateCertificateOption {
     private String source;
 
     /**
-     * **参数解释**：修改保护状态。  **约束限制**：不涉及  **取值范围**： - nonProtection: 不保护 - consoleProtection: 控制台修改保护，即禁止通过控制台修改。  **默认取值**：nonProtection
+     * **参数解释**： 修改保护状态。  **约束限制**： 不涉及  **取值范围**： - nonProtection：不保护。 - consoleProtection：控制台修改保护，即禁止通过控制台修改。  **默认取值**： nonProtection
      */
     public static final class ProtectionStatusEnum {
 
@@ -242,7 +242,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：证书的管理状态。该字段当前无用，设置为true或者false都不影响证书使用。  **约束限制**：不涉及  **取值范围**： - true：表示证书可用。 - false：表示证书不可用。  **默认取值**：true
+     * **参数解释**： 证书的管理状态。该字段当前无用，设置为true或者false都不影响证书使用。  **约束限制**： 不涉及  **取值范围**： - true：表示证书可用。 - false：表示证书不可用。  **默认取值**： true
      * @return adminStateUp
      */
     public Boolean getAdminStateUp() {
@@ -259,7 +259,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：证书内容。支持最大11层证书链(含证书和证书链)。  **约束限制**：不涉及  **取值范围**：PEM编码格式，最大长度20000个字符。  **默认取值**：不涉及
+     * **参数解释**： 证书内容。支持最大11层证书链(含证书和证书链)。  **约束限制**： 不涉及  **取值范围**： PEM编码格式，最大长度20000个字符。  **默认取值**： 不涉及
      * @return certificate
      */
     public String getCertificate() {
@@ -276,7 +276,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：证书的描述。  **约束限制**：不涉及  **取值范围**：0-255个字符。  **默认取值**：不涉及
+     * **参数解释**： 证书的描述。  **约束限制**： 不涉及  **取值范围**： 长度不超过255个字符，允许除< 和 >外的字符。  **默认取值**： 不涉及
      * @return description
      */
     public String getDescription() {
@@ -293,7 +293,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：服务器证书所签域名。  **约束限制**：该字段仅type为server时有效（其他类型证书，字段可传入，但不会生效）。  **取值范围**：总长度为0-10000，由若干普通域名或泛域名组成，域名之间以\",\"分隔，不超过100个域名。 - 普通域名：由若干字符串组成，字符串间以\".\"分隔，单个字符串长度不超过63个字符，只能包含英文字母、数字或\"-\"，且必须以字母或数字开头和结尾。例：www.test.com。 - 泛域名：在普通域名的基础上仅允许首字母为\"\\*\"。例：\\*.test.com。  **默认取值**：不涉及
+     * **参数解释**： 服务器证书所签域名。  **约束限制**： 该字段仅type为server时有效（其他类型证书，字段可传入，但不会生效）。  **取值范围**： 总长度为0-10000，由若干普通域名或泛域名组成，域名之间以\",\"分隔，不超过100个域名。 - 普通域名：由若干字符串组成，字符串间以\".\"分隔，单个字符串长度不超过63个字符，只能包含英文字母、数字或\"-\"，且必须以字母或数字开头和结尾。例：www.test.com。 - 泛域名：在普通域名的基础上仅允许首字母为\"\\*\"。例：\\*.test.com。  **默认取值**： 不涉及
      * @return domain
      */
     public String getDomain() {
@@ -310,7 +310,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：证书的名称。  **约束限制**：不涉及  **取值范围**：0-255个字符。  **默认取值**：不涉及
+     * **参数解释**： 证书的名称。  **约束限制**： 不涉及  **取值范围**： 长度不超过255个字符，允许字母、数字、空格、()&/:*-_. 及中文。  **默认取值**： 不涉及
      * @return name
      */
     public String getName() {
@@ -327,7 +327,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：服务器证书的私钥。  **约束限制**： - 当type为server和server_sm时，创建时必须传入。 - 当type为其他值时，字段无用，可以不传入；若传入则必须符合PEM格式。  **取值范围**：PEM编码格式，最大长度8192个字符。  **默认取值**：不涉及
+     * **参数解释**： 服务器证书的私钥。  **约束限制**： - 当type为server和server_sm时，创建时必须传入。 - 当type为其他值时，字段无用，可以不传入；若传入则必须符合PEM格式。  **取值范围**： PEM编码格式，最大长度8192个字符。  **默认取值**： 不涉及
      * @return privateKey
      */
     public String getPrivateKey() {
@@ -344,7 +344,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：项目ID。获取方式请参见[获取项目ID](elb_fl_0008.xml)。  **约束限制**：不涉及  **取值范围**：长度为32个字符，由小写字母和数字组成。  **默认取值**：不涉及  > 该字段实际无效，最终使用url中的project_id。
+     * **参数解释**： 项目ID。获取方式请参见[获取项目ID](elb_fl_0008.xml)。  **约束限制**： 不涉及  **取值范围**： 长度为32个字符，由小写字母和数字组成。  **默认取值**： 不涉及  > 该字段实际无效，最终使用url中的project_id。
      * @return projectId
      */
     public String getProjectId() {
@@ -361,7 +361,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：证书的类型。  **约束限制**：不涉及  **取值范围**： - server：服务器证书。 - client：CA证书。 - server_sm：服务器SM双证书。  **默认取值**：server
+     * **参数解释**： 证书的类型。  **约束限制**： 不涉及  **取值范围**： - server：服务器证书。 - client：CA证书。 - server_sm：服务器SM双证书。  **默认取值**： server
      * @return type
      */
     public TypeEnum getType() {
@@ -378,7 +378,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：资源所属的企业项目ID。创建时不传则资源属于default企业项目，返回enterprise_project_id=\"0\"。  **约束限制**：不能传入空字符串\"\"或不存在的企业项目ID。  **取值范围**：不涉及  **默认取值**：\"0\"  [不支持该字段，请勿使用。](tag:dt,hcso_dt)
+     * **参数解释**： 资源所属的企业项目ID。通过企业项目管理控制台获取。创建时不传则资源属于default企业项目，返回enterprise_project_id=\"0\"。  **约束限制**： 不能传入空字符串\"\"或不存在的企业项目ID。  **取值范围**： 不涉及  **默认取值**： \"0\"  [不支持该字段，请勿使用。](tag:dt,hcso_dt)
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -395,7 +395,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：服务器SM双证书的证书内容。支持最大11层证书链(含证书和证书链)。  **约束限制**：仅当type为server_sm时，才支持且必须传入。  **取值范围**：PEM编码格式。最大长度20000字符。  **默认取值**：不涉及
+     * **参数解释**： 服务器SM双证书的证书内容。支持最大11层证书链(含证书和证书链)。  **约束限制**： 仅当type为server_sm时，才支持且必须传入。  **取值范围**： PEM编码格式。最大长度20000字符。  **默认取值**： 不涉及
      * @return encCertificate
      */
     public String getEncCertificate() {
@@ -412,7 +412,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：服务器SM双证书的私钥。  **约束限制**：仅当type为server_sm时，才支持且必须传入。  **取值范围**：PEM编码格式，最大长度8192个字符。  **默认取值**：不涉及
+     * **参数解释**： 服务器SM双证书的私钥。  **约束限制**： 仅当type为server_sm时，才支持且必须传入。  **取值范围**： PEM编码格式，最大长度8192个字符。  **默认取值**： 不涉及
      * @return encPrivateKey
      */
     public String getEncPrivateKey() {
@@ -429,7 +429,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：云证书与管理服务（CCM）中的证书ID。  **约束限制**：仅记录证书ID，不验证其是否真实存在云证书与管理服务中。并且需要将云证书与管理服务中对应证书的内容手动设置到当前接口相应字段中（可能涉及字段certificate、private_key、enc_certificate和enc_private_key）  **取值范围**：不涉及  **默认取值**：不涉及
+     * **参数解释**： 云证书与管理服务（CCM）中的证书ID。  **约束限制**： 仅记录证书ID，不验证其是否真实存在云证书与管理服务中。并且需要将云证书与管理服务中对应证书的内容手动设置到当前接口相应字段中（可能涉及字段certificate、private_key、enc_certificate和enc_private_key）  **取值范围**： 不涉及  **默认取值**： 不涉及
      * @return scmCertificateId
      */
     public String getScmCertificateId() {
@@ -446,7 +446,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：标记当前证书来源。  **约束限制**：无  **取值范围**： - scm：表示关联云证书与管理服务（CCM）中的证书。 - 空值：表示自有证书。  **默认取值**：当scm_certificate_id不为空，默认取值为\"scm\"。否则默认为空值。
+     * **参数解释**： 标记当前证书来源。  **约束限制**： 无  **取值范围**： - scm：表示关联云证书与管理服务（CCM）中的证书。 - 空值：表示自有证书。  **默认取值**： 当scm_certificate_id不为空，默认取值为\"scm\"。否则默认为空值。
      * @return source
      */
     public String getSource() {
@@ -463,7 +463,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：修改保护状态。  **约束限制**：不涉及  **取值范围**： - nonProtection: 不保护 - consoleProtection: 控制台修改保护，即禁止通过控制台修改。  **默认取值**：nonProtection
+     * **参数解释**： 修改保护状态。  **约束限制**： 不涉及  **取值范围**： - nonProtection：不保护。 - consoleProtection：控制台修改保护，即禁止通过控制台修改。  **默认取值**： nonProtection
      * @return protectionStatus
      */
     public ProtectionStatusEnum getProtectionStatus() {
@@ -480,7 +480,7 @@ public class CreateCertificateOption {
     }
 
     /**
-     * **参数解释**：修改保护的原因。  **约束限制**：仅当protection_status为consoleProtection时有效。  **取值范围**：不涉及  **默认取值**：空
+     * **参数解释**： 修改保护的原因。  **约束限制**： 仅当protection_status为consoleProtection时有效。  **取值范围**： 不涉及  **默认取值**： 空字符串
      * @return protectionReason
      */
     public String getProtectionReason() {

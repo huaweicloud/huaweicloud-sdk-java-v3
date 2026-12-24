@@ -49,7 +49,7 @@ public class PolicyLabel {
     }
 
     /**
-     * **参数解释**：转发策略id。  **取值范围**：不涉及
+     * **参数解释**： 转发策略ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -66,7 +66,7 @@ public class PolicyLabel {
     }
 
     /**
-     * **参数解释**：转发策略名称。  **取值范围**：不涉及
+     * **参数解释**： 转发策略名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -83,7 +83,7 @@ public class PolicyLabel {
     }
 
     /**
-     * **参数解释**：转发策略优先级。  **取值范围**：不涉及
+     * **参数解释**： 转发策略优先级。  **取值范围**： 不涉及
      * @return priority
      */
     public Integer getPriority() {
@@ -100,7 +100,7 @@ public class PolicyLabel {
     }
 
     /**
-     * **参数解释**：转发策略action。  **取值范围**：不涉及
+     * **参数解释**： 转发策略动作，如转发至后端服务器组、重定向至监听器、重定向至URL、重定向至域名、写固定响应报文等。  **取值范围**： 不涉及
      * @return action
      */
     public String getAction() {
@@ -117,7 +117,7 @@ public class PolicyLabel {
     }
 
     /**
-     * **参数解释**：转发策略是否启用。  **取值范围**：不涉及
+     * **参数解释**： 转发策略是否启用。  **取值范围**： 不涉及
      * @return adminStateUp
      */
     public Boolean getAdminStateUp() {

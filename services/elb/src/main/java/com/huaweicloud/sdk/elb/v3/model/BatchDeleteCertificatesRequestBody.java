@@ -40,7 +40,7 @@ public class BatchDeleteCertificatesRequestBody {
     }
 
     /**
-     * 待删除的证书id列表。
+     * 待删除的证书ID列表。
      * @return certificates
      */
     public List<String> getCertificates() {

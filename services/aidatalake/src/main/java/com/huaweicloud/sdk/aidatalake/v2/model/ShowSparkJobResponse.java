@@ -52,9 +52,9 @@ public class ShowSparkJobResponse extends SdkResponse {
     private String state;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "state_message")
+    @JsonProperty(value = "error")
 
-    private String stateMessage;
+    private SparkJobError error;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "job_config")
@@ -255,21 +255,30 @@ public class ShowSparkJobResponse extends SdkResponse {
         this.state = state;
     }
 
-    public ShowSparkJobResponse withStateMessage(String stateMessage) {
-        this.stateMessage = stateMessage;
+    public ShowSparkJobResponse withError(SparkJobError error) {
+        this.error = error;
+        return this;
+    }
+
+    public ShowSparkJobResponse withError(Consumer<SparkJobError> errorSetter) {
+        if (this.error == null) {
+            this.error = new SparkJobError();
+            errorSetter.accept(this.error);
+        }
+
         return this;
     }
 
     /**
-     * **参数解释**：作业状态消息，当作业异常结束时显示相关信息。 **取值范围**：长度为0~512个字符。
-     * @return stateMessage
+     * Get error
+     * @return error
      */
-    public String getStateMessage() {
-        return stateMessage;
+    public SparkJobError getError() {
+        return error;
     }
 
-    public void setStateMessage(String stateMessage) {
-        this.stateMessage = stateMessage;
+    public void setError(SparkJobError error) {
+        this.error = error;
     }
 
     public ShowSparkJobResponse withJobConfig(ShowSparkJobArtifactResponse jobConfig) {
@@ -660,7 +669,7 @@ public class ShowSparkJobResponse extends SdkResponse {
         return Objects.equals(this.jobId, that.jobId) && Objects.equals(this.clientToken, that.clientToken)
             && Objects.equals(this.name, that.name) && Objects.equals(this.endpointName, that.endpointName)
             && Objects.equals(this.catalogName, that.catalogName) && Objects.equals(this.jobAgency, that.jobAgency)
-            && Objects.equals(this.state, that.state) && Objects.equals(this.stateMessage, that.stateMessage)
+            && Objects.equals(this.state, that.state) && Objects.equals(this.error, that.error)
             && Objects.equals(this.jobConfig, that.jobConfig)
             && Objects.equals(this.resourceConfig, that.resourceConfig)
             && Objects.equals(this.restoreStrategy, that.restoreStrategy)
@@ -683,7 +692,7 @@ public class ShowSparkJobResponse extends SdkResponse {
             catalogName,
             jobAgency,
             state,
-            stateMessage,
+            error,
             jobConfig,
             resourceConfig,
             restoreStrategy,
@@ -713,7 +722,7 @@ public class ShowSparkJobResponse extends SdkResponse {
         sb.append("    catalogName: ").append(toIndentedString(catalogName)).append("\n");
         sb.append("    jobAgency: ").append(toIndentedString(jobAgency)).append("\n");
         sb.append("    state: ").append(toIndentedString(state)).append("\n");
-        sb.append("    stateMessage: ").append(toIndentedString(stateMessage)).append("\n");
+        sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("    jobConfig: ").append(toIndentedString(jobConfig)).append("\n");
         sb.append("    resourceConfig: ").append(toIndentedString(resourceConfig)).append("\n");
         sb.append("    restoreStrategy: ").append(toIndentedString(restoreStrategy)).append("\n");

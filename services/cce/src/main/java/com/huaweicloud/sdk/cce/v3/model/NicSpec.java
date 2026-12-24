@@ -122,7 +122,7 @@ public class NicSpec {
     }
 
     /**
-     * 网卡所在子网的网络ID列表，支持节点池配置多个子网，最多支持配置20个子网。
+     * **参数解释**： 网卡所在子网的网络ID列表，支持节点池配置多个子网。 **约束限制**： - 创建节点时，不支持传该参数，仅节点池支持配置多个子网。 - 最多支持配置20个子网。
      * @return subnetList
      */
     public List<String> getSubnetList() {

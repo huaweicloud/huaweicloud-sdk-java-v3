@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ShowTaskListByProjectIdRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "project_id")
 
     private String projectId;
@@ -24,6 +29,25 @@ public class ShowTaskListByProjectIdRequest {
     @JsonProperty(value = "limit")
 
     private Integer limit;
+
+    public ShowTaskListByProjectIdRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ShowTaskListByProjectIdRequest withProjectId(String projectId) {
         this.projectId = projectId;
@@ -88,19 +112,20 @@ public class ShowTaskListByProjectIdRequest {
             return false;
         }
         ShowTaskListByProjectIdRequest that = (ShowTaskListByProjectIdRequest) obj;
-        return Objects.equals(this.projectId, that.projectId) && Objects.equals(this.offset, that.offset)
-            && Objects.equals(this.limit, that.limit);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.projectId, that.projectId)
+            && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(projectId, offset, limit);
+        return Objects.hash(xLanguage, projectId, offset, limit);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTaskListByProjectIdRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");

@@ -69,7 +69,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的ID。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -86,7 +86,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的项目ID。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的项目ID。  **取值范围**： 不涉及
      * @return projectId
      */
     public String getProjectId() {
@@ -103,7 +103,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的名称。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -120,7 +120,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的描述。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的描述。  **取值范围**： 不涉及
      * @return description
      */
     public String getDescription() {
@@ -186,7 +186,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的TLS协议列表。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的TLS协议列表。  **取值范围**： 不涉及
      * @return protocols
      */
     public List<String> getProtocols() {
@@ -219,7 +219,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：自定义安全策略的加密套件列表。  **取值范围**：不涉及
+     * **参数解释**： 自定义安全策略的加密套件列表。  **取值范围**： 不涉及
      * @return ciphers
      */
     public List<String> getCiphers() {
@@ -236,7 +236,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：资源所属的企业项目ID。  **取值范围**： - \"0\"：表示资源属于default企业项目。 - UUID格式的字符串，表示非默认企业项目。  [不支持该字段，请勿使用。](tag:dt,hcso_dt)
+     * **参数解释**： 资源所属的企业项目ID。  **取值范围**： - \"0\"：表示资源属于default企业项目。 - UUID格式的字符串，表示非默认企业项目。  [不支持该字段，请勿使用。](tag:dt,hcso_dt)
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -253,7 +253,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：创建时间。  **取值范围**：格式：yyyy-MM-dd'T'HH:mm:ss'Z'，UTC时区。
+     * **参数解释**： 创建时间。  **取值范围**： 格式：yyyy-MM-dd'T'HH:mm:ss'Z'，UTC时区。
      * @return createdAt
      */
     public String getCreatedAt() {
@@ -270,7 +270,7 @@ public class SecurityPolicy {
     }
 
     /**
-     * **参数解释**：更新时间。  **取值范围**：格式：yyyy-MM-dd'T'HH:mm:ss'Z'，UTC时区。
+     * **参数解释**： 更新时间。  **取值范围**： 格式：yyyy-MM-dd'T'HH:mm:ss'Z'，UTC时区。
      * @return updatedAt
      */
     public String getUpdatedAt() {

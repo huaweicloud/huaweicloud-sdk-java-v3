@@ -12,6 +12,11 @@ import java.util.function.Consumer;
 public class UpdateCodeGateRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "operator")
 
     private String operator;
@@ -20,6 +25,25 @@ public class UpdateCodeGateRequest {
     @JsonProperty(value = "body")
 
     private UpdateCodeGateRequestBody body;
+
+    public UpdateCodeGateRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public UpdateCodeGateRequest withOperator(String operator) {
         this.operator = operator;
@@ -73,18 +97,20 @@ public class UpdateCodeGateRequest {
             return false;
         }
         UpdateCodeGateRequest that = (UpdateCodeGateRequest) obj;
-        return Objects.equals(this.operator, that.operator) && Objects.equals(this.body, that.body);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.operator, that.operator)
+            && Objects.equals(this.body, that.body);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(operator, body);
+        return Objects.hash(xLanguage, operator, body);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class UpdateCodeGateRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
         sb.append("    body: ").append(toIndentedString(body)).append("\n");
         sb.append("}");

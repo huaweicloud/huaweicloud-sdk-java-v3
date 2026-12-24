@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ShowTaskPathTreeRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "project_id")
 
     private String projectId;
@@ -34,6 +39,25 @@ public class ShowTaskPathTreeRequest {
     @JsonProperty(value = "limit")
 
     private Integer limit;
+
+    public ShowTaskPathTreeRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ShowTaskPathTreeRequest withProjectId(String projectId) {
         this.projectId = projectId;
@@ -132,20 +156,21 @@ public class ShowTaskPathTreeRequest {
             return false;
         }
         ShowTaskPathTreeRequest that = (ShowTaskPathTreeRequest) obj;
-        return Objects.equals(this.projectId, that.projectId) && Objects.equals(this.taskId, that.taskId)
-            && Objects.equals(this.currentPath, that.currentPath) && Objects.equals(this.offset, that.offset)
-            && Objects.equals(this.limit, that.limit);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.projectId, that.projectId)
+            && Objects.equals(this.taskId, that.taskId) && Objects.equals(this.currentPath, that.currentPath)
+            && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(projectId, taskId, currentPath, offset, limit);
+        return Objects.hash(xLanguage, projectId, taskId, currentPath, offset, limit);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTaskPathTreeRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
         sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
         sb.append("    currentPath: ").append(toIndentedString(currentPath)).append("\n");

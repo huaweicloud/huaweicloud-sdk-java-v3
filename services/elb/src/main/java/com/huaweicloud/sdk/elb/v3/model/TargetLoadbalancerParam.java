@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释**：负载均衡器复制新实例参数对象。  **约束限制**：不涉及
+ * **参数解释**： 负载均衡器复制新实例参数对象。  **约束限制**： 不涉及
  */
 public class TargetLoadbalancerParam {
 
@@ -79,7 +79,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例名称。  **约束限制**：不涉及  **取值范围**：不涉及  **默认取值**：不传时使用源ELB名称加\"-copy-{x}\"的后缀作为新实例名称。{x}代表数字序号。
+     * **参数解释**： 新实例名称。  **约束限制**： 不涉及  **取值范围**： 不涉及  **默认取值**： 不传时使用源ELB名称加\"-copy-{x}\"的后缀作为新实例名称。{x}代表数字序号。
      * @return name
      */
     public String getName() {
@@ -112,7 +112,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例所属可用区。  **约束限制**：仅支持源ELB独享型复制场景设置该字段。  **取值范围**：不涉及  **默认取值**：不传时使用源ELB的availability_zone_list。
+     * **参数解释**： 新实例所属可用区。数组元素为可用区编码，例如az-01，获取方式请参见[查询可用区列表](ListAvailabilityZones.xml)。  **约束限制**： 仅支持源ELB独享型复制场景设置该字段。  **取值范围**： 不涉及  **默认取值**： 不传时使用源ELB的availability_zone_list。
      * @return availabilityZoneList
      */
     public List<String> getAvailabilityZoneList() {
@@ -129,7 +129,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例所属子网的ipv4子网ID。  **约束限制**：所选子网必须与源ELB在同一个vpc内。  **取值范围**：不涉及  **默认取值**：不传时使用源ELB的vip_subnet_cidr_id。
+     * **参数解释**： 新实例所属子网的ipv4子网ID。获取方式请参见查询子网列表（VPC服务）。  **约束限制**： 所选子网必须与源ELB在同一个vpc内。  **取值范围**： 不涉及  **默认取值**： 不传时使用源ELB的vip_subnet_cidr_id。
      * @return vipSubnetCidrId
      */
     public String getVipSubnetCidrId() {
@@ -146,7 +146,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例的ipv4私网地址。  **约束限制**：仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**：不涉及  **默认取值**：不传时随机分配vip_subnet_cidr_id对应子网的可用IP地址。
+     * **参数解释**： 新实例的ipv4私网地址。  **约束限制**： 仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**： 不涉及  **默认取值**： 不传时随机分配vip_subnet_cidr_id对应子网的可用IP地址。
      * @return vipAddress
      */
     public String getVipAddress() {
@@ -163,7 +163,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例ipv6网络所属的子网网络ID。  **约束限制**： - 仅支持源ELB独享型复制场景设置该字段。 - 所选子网必须与源负载均衡器在同一个vpc内。  **取值范围**：不涉及  **默认取值**：不传时使用源ELB的ipv6_vip_virsubnet_id。
+     * **参数解释**： 新实例ipv6网络所属的子网网络ID。获取方式请参见查询子网列表（VPC服务）。  **约束限制**： - 仅支持源ELB独享型复制场景设置该字段。 - 所选子网必须与源负载均衡器在同一个vpc内。  **取值范围**： 不涉及  **默认取值**： 不传时使用源ELB的ipv6_vip_virsubnet_id。
      * @return ipv6VipVirsubnetId
      */
     public String getIpv6VipVirsubnetId() {
@@ -180,7 +180,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例的ipv6地址。  **约束限制**：仅支持源ELB为独享型复制场景设置该字段。  **取值范围**：不涉及  **默认取值**：不传时随机分配ipv6_vip_virsubnet_id对应子网的可用IP地址。
+     * **参数解释**： 新实例的ipv6地址。  **约束限制**： 仅支持源ELB为独享型复制场景设置该字段。  **取值范围**： 不涉及  **默认取值**： 不传时随机分配ipv6_vip_virsubnet_id对应子网的可用IP地址。
      * @return ipv6VipAddress
      */
     public String getIpv6VipAddress() {
@@ -213,7 +213,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例后端子网的网络ID。  **约束限制**： - 仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。 - 所选子网必须与源负载均衡器在同一个vpc内。  **取值范围**：不涉及  **默认取值**：不传时使用源负载均衡器的后端子网。
+     * **参数解释**： 新实例后端子网的网络ID。  **约束限制**： - 仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。 - 所选子网必须与源负载均衡器在同一个vpc内。  **取值范围**： 不涉及  **默认取值**： 不传时使用源负载均衡器的后端子网。
      * @return elbVirsubnetIds
      */
     public List<String> getElbVirsubnetIds() {
@@ -230,7 +230,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例4层规格。  **约束限制**：仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**：不涉及  **默认取值**：不传时保持与源负载均衡器的4层规格一致。
+     * **参数解释**： 新实例的4层规格ID。获取方式请参见[查询规格列表](ListFlavors.xml)。  **约束限制**： 仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**： 不涉及  **默认取值**： 不传时保持与源负载均衡器的4层规格一致。
      * @return l4FlavorId
      */
     public String getL4FlavorId() {
@@ -247,7 +247,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例7层规格。  **约束限制**：仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**：不涉及  **默认取值**：不传时保持与源负载均衡器的7层规格一致。
+     * **参数解释**： 新实例的7层规格ID。获取方式请参见[查询规格列表](ListFlavors.xml)。  **约束限制**： 仅支持源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置该字段。  **取值范围**： 不涉及  **默认取值**： 不传时保持与源负载均衡器的7层规格一致。
      * @return l7FlavorId
      */
     public String getL7FlavorId() {
@@ -264,7 +264,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：资源所属的企业项目ID。  **约束限制**：不涉及  **取值范围**：不涉及  **默认取值**：不传时保持与源负载均衡器的企业项目一致。
+     * **参数解释**： 资源所属的企业项目ID。通过企业项目管理控制台获取。  **约束限制**： 不涉及  **取值范围**： 不涉及  **默认取值**： 不传时保持与源负载均衡器的企业项目一致。
      * @return enterpriseProjectId
      */
     public String getEnterpriseProjectId() {
@@ -281,7 +281,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例是否复用源ELB的后端服务器组。  **约束限制**： - 设置为true时，需要开启后端服务器组的多实例挂载功能。 - 请求参数enterprise_project_id使用与源ELB不同的其他企业项目时，该参数失效。 - 仅源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置为true。  **取值范围**： - false：新创建后端服务器组。 - true：复用源ELB的后端服务器组。  **默认取值**：false
+     * **参数解释**： 新实例是否复用源ELB的后端服务器组。  **约束限制**： - 设置为true时，需要开启后端服务器组的多实例挂载功能。 - 请求参数enterprise_project_id使用与源ELB不同的其他企业项目时，该参数失效。 - 仅源ELB独享型复制场景、源ELB共享型复制为独享型场景支持设置为true。  **取值范围**： - false：新创建后端服务器组。 - true：复用源ELB的后端服务器组。  **默认取值**： false
      * @return reusePool
      */
     public Boolean getReusePool() {
@@ -298,7 +298,7 @@ public class TargetLoadbalancerParam {
     }
 
     /**
-     * **参数解释**：新实例类型。  **约束限制**：不涉及  **取值范围**： - false：复制为共享型实例，此时源ELB必须是共享型。 - true：复制为独享型实例，源ELB可以是共享型或独享型。  **默认取值**： - 源ELB是独享型复制场景默认为true。 - 源ELB是共享型复制场景默认为false。
+     * **参数解释**： 新实例类型。  **约束限制**： 不涉及  **取值范围**： - false：复制为共享型实例，此时源ELB必须是共享型。 - true：复制为独享型实例，源ELB可以是共享型或独享型。  **默认取值**： - 源ELB是独享型复制场景默认为true。 - 源ELB是共享型复制场景默认为false。
      * @return guaranteed
      */
     public Boolean getGuaranteed() {

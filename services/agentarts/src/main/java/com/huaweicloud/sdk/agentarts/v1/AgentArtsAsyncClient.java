@@ -86,6 +86,8 @@ import com.huaweicloud.sdk.agentarts.v1.model.BatchUpdateOpsEvaluationTaskCustom
 import com.huaweicloud.sdk.agentarts.v1.model.BatchUpdateOpsEvaluationTaskCustomLabelValuesResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CheckOpsEvaluationTaskNameResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentProjectTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.CreateCoreBrowserProfileRequest;
@@ -448,6 +450,10 @@ import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ResumeOpsAnalysisTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.SearchCoreSpaceMemoriesResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentProjectTaskResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.ShowCoreAgentVersionRequest;
@@ -600,6 +606,10 @@ import com.huaweicloud.sdk.agentarts.v1.model.SyncCoreGatewayTargetsRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.SyncCoreGatewayTargetsResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.TagOpsTraceLabelResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskResponse;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskStatusRequest;
+import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentProjectTaskStatusResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentRequest;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreAgentResponse;
 import com.huaweicloud.sdk.agentarts.v1.model.UpdateCoreBrowserRequest;
@@ -1382,6 +1392,36 @@ public class AgentArtsAsyncClient {
     public AsyncInvoker<CreateCoreAgentRequest, CreateCoreAgentResponse> createCoreAgentAsyncInvoker(
         CreateCoreAgentRequest request) {
         return new AsyncInvoker<>(request, AgentArtsMeta.createCoreAgent, hcClient);
+    }
+
+    /**
+     * 创建项目任务
+     *
+     * 在项目下创建任务，初始状态 RUNNING。name 与 description 均必填；description 为下发给 Coordinator 的任务指令。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateCoreAgentProjectTaskRequest 请求对象
+     * @return CompletableFuture<CreateCoreAgentProjectTaskResponse>
+     */
+    public CompletableFuture<CreateCoreAgentProjectTaskResponse> createCoreAgentProjectTaskAsync(
+        CreateCoreAgentProjectTaskRequest request) {
+        return hcClient.asyncInvokeHttp(request, AgentArtsMeta.createCoreAgentProjectTask);
+    }
+
+    /**
+     * 创建项目任务
+     *
+     * 在项目下创建任务，初始状态 RUNNING。name 与 description 均必填；description 为下发给 Coordinator 的任务指令。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request CreateCoreAgentProjectTaskRequest 请求对象
+     * @return AsyncInvoker<CreateCoreAgentProjectTaskRequest, CreateCoreAgentProjectTaskResponse>
+     */
+    public AsyncInvoker<CreateCoreAgentProjectTaskRequest, CreateCoreAgentProjectTaskResponse> createCoreAgentProjectTaskAsyncInvoker(
+        CreateCoreAgentProjectTaskRequest request) {
+        return new AsyncInvoker<>(request, AgentArtsMeta.createCoreAgentProjectTask, hcClient);
     }
 
     /**
@@ -4343,6 +4383,70 @@ public class AgentArtsAsyncClient {
     }
 
     /**
+     * 查询项目详情
+     *
+     * 该接口用于查询指定项目的详情，返回项目基本信息、用户标签、已绑定智能体详情，以及关联的知识库和记忆库ID。项目不存在或不属于当前租户时返回404。
+     * **适用场景：**
+     * 项目详情页展示项目基本信息、已绑定智能体详情（含is_coordinator主智能体标识，字段与已绑定智能体列表接口一致）以及关联的知识库和记忆库ID。知识库和记忆库的名称等信息请调用对应的知识库、记忆库查询接口获取。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowCoreAgentProjectRequest 请求对象
+     * @return CompletableFuture<ShowCoreAgentProjectResponse>
+     */
+    public CompletableFuture<ShowCoreAgentProjectResponse> showCoreAgentProjectAsync(
+        ShowCoreAgentProjectRequest request) {
+        return hcClient.asyncInvokeHttp(request, AgentArtsMeta.showCoreAgentProject);
+    }
+
+    /**
+     * 查询项目详情
+     *
+     * 该接口用于查询指定项目的详情，返回项目基本信息、用户标签、已绑定智能体详情，以及关联的知识库和记忆库ID。项目不存在或不属于当前租户时返回404。
+     * **适用场景：**
+     * 项目详情页展示项目基本信息、已绑定智能体详情（含is_coordinator主智能体标识，字段与已绑定智能体列表接口一致）以及关联的知识库和记忆库ID。知识库和记忆库的名称等信息请调用对应的知识库、记忆库查询接口获取。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowCoreAgentProjectRequest 请求对象
+     * @return AsyncInvoker<ShowCoreAgentProjectRequest, ShowCoreAgentProjectResponse>
+     */
+    public AsyncInvoker<ShowCoreAgentProjectRequest, ShowCoreAgentProjectResponse> showCoreAgentProjectAsyncInvoker(
+        ShowCoreAgentProjectRequest request) {
+        return new AsyncInvoker<>(request, AgentArtsMeta.showCoreAgentProject, hcClient);
+    }
+
+    /**
+     * 查询任务详情
+     *
+     * 查询指定项目任务的详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowCoreAgentProjectTaskRequest 请求对象
+     * @return CompletableFuture<ShowCoreAgentProjectTaskResponse>
+     */
+    public CompletableFuture<ShowCoreAgentProjectTaskResponse> showCoreAgentProjectTaskAsync(
+        ShowCoreAgentProjectTaskRequest request) {
+        return hcClient.asyncInvokeHttp(request, AgentArtsMeta.showCoreAgentProjectTask);
+    }
+
+    /**
+     * 查询任务详情
+     *
+     * 查询指定项目任务的详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ShowCoreAgentProjectTaskRequest 请求对象
+     * @return AsyncInvoker<ShowCoreAgentProjectTaskRequest, ShowCoreAgentProjectTaskResponse>
+     */
+    public AsyncInvoker<ShowCoreAgentProjectTaskRequest, ShowCoreAgentProjectTaskResponse> showCoreAgentProjectTaskAsyncInvoker(
+        ShowCoreAgentProjectTaskRequest request) {
+        return new AsyncInvoker<>(request, AgentArtsMeta.showCoreAgentProjectTask, hcClient);
+    }
+
+    /**
      * 获取智能体版本详情
      *
      * 根据agent_id和version获取智能体某个历史版本的完整配置快照。
@@ -5254,6 +5358,66 @@ public class AgentArtsAsyncClient {
     public AsyncInvoker<UpdateCoreAgentRequest, UpdateCoreAgentResponse> updateCoreAgentAsyncInvoker(
         UpdateCoreAgentRequest request) {
         return new AsyncInvoker<>(request, AgentArtsMeta.updateCoreAgent, hcClient);
+    }
+
+    /**
+     * 更新任务基础信息
+     *
+     * 仅更新任务基础信息（名称、描述），不改变任务状态，也不修改创建时写入的 metadata；任务描述为派发时的原始输入。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCoreAgentProjectTaskRequest 请求对象
+     * @return CompletableFuture<UpdateCoreAgentProjectTaskResponse>
+     */
+    public CompletableFuture<UpdateCoreAgentProjectTaskResponse> updateCoreAgentProjectTaskAsync(
+        UpdateCoreAgentProjectTaskRequest request) {
+        return hcClient.asyncInvokeHttp(request, AgentArtsMeta.updateCoreAgentProjectTask);
+    }
+
+    /**
+     * 更新任务基础信息
+     *
+     * 仅更新任务基础信息（名称、描述），不改变任务状态，也不修改创建时写入的 metadata；任务描述为派发时的原始输入。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCoreAgentProjectTaskRequest 请求对象
+     * @return AsyncInvoker<UpdateCoreAgentProjectTaskRequest, UpdateCoreAgentProjectTaskResponse>
+     */
+    public AsyncInvoker<UpdateCoreAgentProjectTaskRequest, UpdateCoreAgentProjectTaskResponse> updateCoreAgentProjectTaskAsyncInvoker(
+        UpdateCoreAgentProjectTaskRequest request) {
+        return new AsyncInvoker<>(request, AgentArtsMeta.updateCoreAgentProjectTask, hcClient);
+    }
+
+    /**
+     * 上报任务状态与子任务
+     *
+     * 数据面 Agent 与 Console 共用的任务状态上报接口。主 Agent 按 A2A 协议采集子任务状态后，统一上报主任务状态与子任务列表快照。 仅更新状态、异常原因与子任务列表，不修改名称、描述等基础信息与 metadata。 状态迁移必须符合状态机：RUNNING 与 ABNORMAL 可互转；RUNNING/ABNORMAL 可迁移到 COMPLETED/FAILED/STOPPED；终态不可再变更；同状态重复上报幂等成功（ABNORMAL 重复上报可刷新 abnormal_reason）。非法迁移返回 409。 字段为空语义：不传或 null 表示不修改；空数组/空字符串表示清空。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCoreAgentProjectTaskStatusRequest 请求对象
+     * @return CompletableFuture<UpdateCoreAgentProjectTaskStatusResponse>
+     */
+    public CompletableFuture<UpdateCoreAgentProjectTaskStatusResponse> updateCoreAgentProjectTaskStatusAsync(
+        UpdateCoreAgentProjectTaskStatusRequest request) {
+        return hcClient.asyncInvokeHttp(request, AgentArtsMeta.updateCoreAgentProjectTaskStatus);
+    }
+
+    /**
+     * 上报任务状态与子任务
+     *
+     * 数据面 Agent 与 Console 共用的任务状态上报接口。主 Agent 按 A2A 协议采集子任务状态后，统一上报主任务状态与子任务列表快照。 仅更新状态、异常原因与子任务列表，不修改名称、描述等基础信息与 metadata。 状态迁移必须符合状态机：RUNNING 与 ABNORMAL 可互转；RUNNING/ABNORMAL 可迁移到 COMPLETED/FAILED/STOPPED；终态不可再变更；同状态重复上报幂等成功（ABNORMAL 重复上报可刷新 abnormal_reason）。非法迁移返回 409。 字段为空语义：不传或 null 表示不修改；空数组/空字符串表示清空。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request UpdateCoreAgentProjectTaskStatusRequest 请求对象
+     * @return AsyncInvoker<UpdateCoreAgentProjectTaskStatusRequest, UpdateCoreAgentProjectTaskStatusResponse>
+     */
+    public AsyncInvoker<UpdateCoreAgentProjectTaskStatusRequest, UpdateCoreAgentProjectTaskStatusResponse> updateCoreAgentProjectTaskStatusAsyncInvoker(
+        UpdateCoreAgentProjectTaskStatusRequest request) {
+        return new AsyncInvoker<>(request, AgentArtsMeta.updateCoreAgentProjectTaskStatus, hcClient);
     }
 
     /**

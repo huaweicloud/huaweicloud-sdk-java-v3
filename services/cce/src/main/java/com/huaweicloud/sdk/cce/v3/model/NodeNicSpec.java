@@ -71,7 +71,7 @@ public class NodeNicSpec {
     }
 
     /**
-     * 扩展网卡 >创建节点池添加节点时不支持该参数。
+     * 扩展网卡 >创建节点池添加节点时不支持该参数。 >若已配置spec.provisionOptions参数，则该参数不允许配置。
      * @return extNics
      */
     public List<NicSpec> getExtNics() {

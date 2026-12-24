@@ -120,6 +120,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(CheckParametersRequest::getLanguage, CheckParametersRequest::setLanguage));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CheckParametersRequest::getXLanguage, CheckParametersRequest::setXLanguage));
 
         // response
         builder.<List<TaskCheckParameters>>withResponseField("body",
@@ -173,6 +178,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(CheckRecordRequest::getEndTime, CheckRecordRequest::setEndTime));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CheckRecordRequest::getXLanguage, CheckRecordRequest::setXLanguage));
 
         // response
 
@@ -224,6 +234,12 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(CheckRulesetParametersRequest::getLimit, CheckRulesetParametersRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CheckRulesetParametersRequest::getXLanguage,
+                CheckRulesetParametersRequest::setXLanguage));
 
         // response
 
@@ -242,6 +258,11 @@ public class CodeArtsCheckMeta {
                 .withContentType("application/json");
 
         // requests
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateRulesetRequest::getXLanguage, CreateRulesetRequest::setXLanguage));
         builder.<Ruleset>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -269,6 +290,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(CreateTaskRequest::getProjectId, CreateTaskRequest::setProjectId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(CreateTaskRequest::getXLanguage, CreateTaskRequest::setXLanguage));
         builder.<CreateTaskRequestV2>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -302,6 +328,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(DeleteRulesetRequest::getRulesetId, DeleteRulesetRequest::setRulesetId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteRulesetRequest::getXLanguage, DeleteRulesetRequest::setXLanguage));
 
         // response
 
@@ -324,6 +355,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(DeleteTaskRequest::getTaskId, DeleteTaskRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(DeleteTaskRequest::getXLanguage, DeleteTaskRequest::setXLanguage));
 
         // response
 
@@ -381,6 +417,12 @@ public class CodeArtsCheckMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListCriterionSetsByLanguageRequest::getIsReliable,
                 ListCriterionSetsByLanguageRequest::setIsReliable));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListCriterionSetsByLanguageRequest::getXLanguage,
+                ListCriterionSetsByLanguageRequest::setXLanguage));
 
         // response
 
@@ -418,6 +460,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListRulesRequest::getLimit, ListRulesRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListRulesRequest::getXLanguage, ListRulesRequest::setXLanguage));
 
         // response
 
@@ -455,6 +502,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListRulesetsRequest::getLimit, ListRulesetsRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListRulesetsRequest::getXLanguage, ListRulesetsRequest::setXLanguage));
 
         // response
 
@@ -483,6 +535,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListTaskParameterRequest::getTaskId, ListTaskParameterRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListTaskParameterRequest::getXLanguage, ListTaskParameterRequest::setXLanguage));
         builder.<ConfigTaskParameterBody>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -516,6 +573,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ListTaskRulesetRequest::getTaskId, ListTaskRulesetRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListTaskRulesetRequest::getXLanguage, ListTaskRulesetRequest::setXLanguage));
 
         // response
         builder.<List<TaskRulesetInfo>>withResponseField("body",
@@ -575,6 +637,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ListTemplateRulesRequest::getLimit, ListTemplateRulesRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ListTemplateRulesRequest::getXLanguage, ListTemplateRulesRequest::setXLanguage));
 
         // response
 
@@ -597,6 +664,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(RunTaskRequest::getTaskId, RunTaskRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(RunTaskRequest::getXLanguage, RunTaskRequest::setXLanguage));
         builder.<RunRequestV2>withRequestField("body",
             LocationType.Body,
             FieldExistence.NULL_IGNORE,
@@ -635,6 +707,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(SetDefaulTemplateRequest::getLanguage, SetDefaulTemplateRequest::setLanguage));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(SetDefaulTemplateRequest::getXLanguage, SetDefaulTemplateRequest::setXLanguage));
 
         // response
 
@@ -658,6 +735,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowProgressDetailRequest::getTaskId, ShowProgressDetailRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowProgressDetailRequest::getXLanguage, ShowProgressDetailRequest::setXLanguage));
 
         // response
 
@@ -686,6 +768,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTaskCmetricsRequest::getTaskId, ShowTaskCmetricsRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskCmetricsRequest::getXLanguage, ShowTaskCmetricsRequest::setXLanguage));
 
         // response
 
@@ -729,6 +816,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTaskDefectsRequest::getSeverity, ShowTaskDefectsRequest::setSeverity));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskDefectsRequest::getXLanguage, ShowTaskDefectsRequest::setXLanguage));
 
         // response
 
@@ -754,6 +846,12 @@ public class CodeArtsCheckMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTaskDefectsStatisticRequest::getTaskId,
                 ShowTaskDefectsStatisticRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskDefectsStatisticRequest::getXLanguage,
+                ShowTaskDefectsStatisticRequest::setXLanguage));
 
         // response
 
@@ -777,6 +875,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTaskDetailRequest::getTaskId, ShowTaskDetailRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskDetailRequest::getXLanguage, ShowTaskDetailRequest::setXLanguage));
 
         // response
 
@@ -810,6 +913,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTaskInfoByIdRequest::getJobId, ShowTaskInfoByIdRequest::setJobId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskInfoByIdRequest::getXLanguage, ShowTaskInfoByIdRequest::setXLanguage));
         builder.<String>withRequestField("operator",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
@@ -850,6 +958,12 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ShowTaskListByProjectIdRequest::getLimit, ShowTaskListByProjectIdRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskListByProjectIdRequest::getXLanguage,
+                ShowTaskListByProjectIdRequest::setXLanguage));
 
         // response
 
@@ -893,6 +1007,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ShowTaskPathTreeRequest::getLimit, ShowTaskPathTreeRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskPathTreeRequest::getXLanguage, ShowTaskPathTreeRequest::setXLanguage));
 
         // response
 
@@ -931,6 +1050,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ShowTaskSettingsRequest::getLimit, ShowTaskSettingsRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTaskSettingsRequest::getXLanguage, ShowTaskSettingsRequest::setXLanguage));
 
         // response
 
@@ -963,6 +1087,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTasklogRequest::getExecuteId, ShowTasklogRequest::setExecuteId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTasklogRequest::getXLanguage, ShowTasklogRequest::setXLanguage));
 
         // response
 
@@ -1060,6 +1189,11 @@ public class CodeArtsCheckMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(ShowTasksListRequest::getRepoUrlFullMatch,
                 ShowTasksListRequest::setRepoUrlFullMatch));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTasksListRequest::getXLanguage, ShowTasksListRequest::setXLanguage));
         builder.<String>withRequestField("operator",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
@@ -1103,6 +1237,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NULL_IGNORE,
             TypeCasts.uncheckedConversion(Integer.class),
             f -> f.withMarshaller(ShowTasksRulesetsRequest::getLimit, ShowTasksRulesetsRequest::setLimit));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ShowTasksRulesetsRequest::getXLanguage, ShowTasksRulesetsRequest::setXLanguage));
 
         // response
 
@@ -1125,6 +1264,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(StopTaskByIdRequest::getTaskId, StopTaskByIdRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(StopTaskByIdRequest::getXLanguage, StopTaskByIdRequest::setXLanguage));
 
         // response
 
@@ -1143,6 +1287,11 @@ public class CodeArtsCheckMeta {
                 .withContentType("application/json");
 
         // requests
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateCodeGateRequest::getXLanguage, UpdateCodeGateRequest::setXLanguage));
         builder.<String>withRequestField("operator",
             LocationType.Header,
             FieldExistence.NULL_IGNORE,
@@ -1176,6 +1325,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpdateDefectStatusRequest::getTaskId, UpdateDefectStatusRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateDefectStatusRequest::getXLanguage, UpdateDefectStatusRequest::setXLanguage));
         builder.<UpdateDefectRequestBody>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -1209,6 +1363,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpdateIgnorePathRequest::getTaskId, UpdateIgnorePathRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateIgnorePathRequest::getXLanguage, UpdateIgnorePathRequest::setXLanguage));
         builder.<UpdateIgnorePathRequestBody>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -1237,6 +1396,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpdateTaskRulesetRequest::getTaskId, UpdateTaskRulesetRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateTaskRulesetRequest::getXLanguage, UpdateTaskRulesetRequest::setXLanguage));
         builder.<List<UpdateTaskRulesetItem>>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -1271,6 +1435,11 @@ public class CodeArtsCheckMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpdateTaskSettingsRequest::getTaskId, UpdateTaskSettingsRequest::setTaskId));
+        builder.<String>withRequestField("X-Language",
+            LocationType.Header,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(UpdateTaskSettingsRequest::getXLanguage, UpdateTaskSettingsRequest::setXLanguage));
         builder.<UpdateTaskSettingsRequestBody>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,

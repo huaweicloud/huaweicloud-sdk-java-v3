@@ -279,7 +279,7 @@ public class NodePoolSpecUpdate {
     }
 
     /**
-     * **参数解释：** 是否同步节点池资源标签。 **约束限制**： 不涉及 **取值范围：** - 填写为refresh，节点池资源标签标签的改动将会被同步更新到存量节点上。 - 填写为ignore，节点池资源标签标签将不会同步更新到存量节点上。  **默认取值：** 无
+     * **参数解释：** 是否同步节点池资源标签。 **约束限制**： 不涉及 **取值范围：** - 填写为refresh，节点池资源标签的改动将会被同步更新到存量节点上。 - 填写为ignore，节点池资源标签将不会同步更新到存量节点上。  **默认取值：** 无
      * @return userTagsPolicyOnExistingNodes
      */
     public String getUserTagsPolicyOnExistingNodes() {

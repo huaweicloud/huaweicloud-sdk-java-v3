@@ -3,7 +3,10 @@ package com.huaweicloud.sdk.bss.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * OptionalDiscountRatingResultV2
@@ -64,6 +67,11 @@ public class OptionalDiscountRatingResultV2 {
     @JsonProperty(value = "installment_period_type")
 
     private Integer installmentPeriodType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "segment_installment_amounts")
+
+    private List<SegmentInstallmentAmount> segmentInstallmentAmounts = null;
 
     public OptionalDiscountRatingResultV2 withDiscountId(String discountId) {
         this.discountId = discountId;
@@ -191,7 +199,7 @@ public class OptionalDiscountRatingResultV2 {
     }
 
     /**
-     * 分期金额的官网价。单位为元
+     * 固定分期价格场景下，分期金额的官网价。
      * @return installmentOfficialWebsiteAmount
      */
     public String getInstallmentOfficialWebsiteAmount() {
@@ -209,7 +217,7 @@ public class OptionalDiscountRatingResultV2 {
     }
 
     /**
-     * 分期金额的折扣价。单位为元
+     * 固定分期价格场景下，分期金额的折扣价。
      * @return installmentOfficialDiscountAmount
      */
     public String getInstallmentOfficialDiscountAmount() {
@@ -226,7 +234,7 @@ public class OptionalDiscountRatingResultV2 {
     }
 
     /**
-     * 分期金额的成交价。单位为元
+     * 固定分期价格场景下，分期金额的成交价。
      * @return installmentAmount
      */
     public String getInstallmentAmount() {
@@ -254,6 +262,42 @@ public class OptionalDiscountRatingResultV2 {
         this.installmentPeriodType = installmentPeriodType;
     }
 
+    public OptionalDiscountRatingResultV2 withSegmentInstallmentAmounts(
+        List<SegmentInstallmentAmount> segmentInstallmentAmounts) {
+        this.segmentInstallmentAmounts = segmentInstallmentAmounts;
+        return this;
+    }
+
+    public OptionalDiscountRatingResultV2 addSegmentInstallmentAmountsItem(
+        SegmentInstallmentAmount segmentInstallmentAmountsItem) {
+        if (this.segmentInstallmentAmounts == null) {
+            this.segmentInstallmentAmounts = new ArrayList<>();
+        }
+        this.segmentInstallmentAmounts.add(segmentInstallmentAmountsItem);
+        return this;
+    }
+
+    public OptionalDiscountRatingResultV2 withSegmentInstallmentAmounts(
+        Consumer<List<SegmentInstallmentAmount>> segmentInstallmentAmountsSetter) {
+        if (this.segmentInstallmentAmounts == null) {
+            this.segmentInstallmentAmounts = new ArrayList<>();
+        }
+        segmentInstallmentAmountsSetter.accept(this.segmentInstallmentAmounts);
+        return this;
+    }
+
+    /**
+     * 不固定分期价格场景下，分期金额信息，具体参见表SegmentInstallmentAmount。
+     * @return segmentInstallmentAmounts
+     */
+    public List<SegmentInstallmentAmount> getSegmentInstallmentAmounts() {
+        return segmentInstallmentAmounts;
+    }
+
+    public void setSegmentInstallmentAmounts(List<SegmentInstallmentAmount> segmentInstallmentAmounts) {
+        this.segmentInstallmentAmounts = segmentInstallmentAmounts;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -271,7 +315,8 @@ public class OptionalDiscountRatingResultV2 {
             && Objects.equals(this.installmentOfficialWebsiteAmount, that.installmentOfficialWebsiteAmount)
             && Objects.equals(this.installmentOfficialDiscountAmount, that.installmentOfficialDiscountAmount)
             && Objects.equals(this.installmentAmount, that.installmentAmount)
-            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType);
+            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType)
+            && Objects.equals(this.segmentInstallmentAmounts, that.segmentInstallmentAmounts);
     }
 
     @Override
@@ -286,7 +331,8 @@ public class OptionalDiscountRatingResultV2 {
             installmentOfficialWebsiteAmount,
             installmentOfficialDiscountAmount,
             installmentAmount,
-            installmentPeriodType);
+            installmentPeriodType,
+            segmentInstallmentAmounts);
     }
 
     @Override
@@ -308,6 +354,7 @@ public class OptionalDiscountRatingResultV2 {
             .append("\n");
         sb.append("    installmentAmount: ").append(toIndentedString(installmentAmount)).append("\n");
         sb.append("    installmentPeriodType: ").append(toIndentedString(installmentPeriodType)).append("\n");
+        sb.append("    segmentInstallmentAmounts: ").append(toIndentedString(segmentInstallmentAmounts)).append("\n");
         sb.append("}");
         return sb.toString();
     }

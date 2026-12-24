@@ -3,7 +3,10 @@ package com.huaweicloud.sdk.bss.v2.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * OfficialWebsiteRatingResultV2
@@ -24,6 +27,11 @@ public class OfficialWebsiteRatingResultV2 {
     @JsonProperty(value = "installment_period_type")
 
     private Integer installmentPeriodType;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "segment_installment_official_website_amounts")
+
+    private List<SegmentInstallmentOfficialWebsiteAmount> segmentInstallmentOfficialWebsiteAmounts = null;
 
     public OfficialWebsiteRatingResultV2 withOfficialWebsiteAmount(String officialWebsiteAmount) {
         this.officialWebsiteAmount = officialWebsiteAmount;
@@ -48,7 +56,7 @@ public class OfficialWebsiteRatingResultV2 {
     }
 
     /**
-     * 分期金额的官网价。单位为元
+     * 固定分期价格场景下，分期金额的官网价。
      * @return installmentOfficialWebsiteAmount
      */
     public String getInstallmentOfficialWebsiteAmount() {
@@ -76,6 +84,43 @@ public class OfficialWebsiteRatingResultV2 {
         this.installmentPeriodType = installmentPeriodType;
     }
 
+    public OfficialWebsiteRatingResultV2 withSegmentInstallmentOfficialWebsiteAmounts(
+        List<SegmentInstallmentOfficialWebsiteAmount> segmentInstallmentOfficialWebsiteAmounts) {
+        this.segmentInstallmentOfficialWebsiteAmounts = segmentInstallmentOfficialWebsiteAmounts;
+        return this;
+    }
+
+    public OfficialWebsiteRatingResultV2 addSegmentInstallmentOfficialWebsiteAmountsItem(
+        SegmentInstallmentOfficialWebsiteAmount segmentInstallmentOfficialWebsiteAmountsItem) {
+        if (this.segmentInstallmentOfficialWebsiteAmounts == null) {
+            this.segmentInstallmentOfficialWebsiteAmounts = new ArrayList<>();
+        }
+        this.segmentInstallmentOfficialWebsiteAmounts.add(segmentInstallmentOfficialWebsiteAmountsItem);
+        return this;
+    }
+
+    public OfficialWebsiteRatingResultV2 withSegmentInstallmentOfficialWebsiteAmounts(
+        Consumer<List<SegmentInstallmentOfficialWebsiteAmount>> segmentInstallmentOfficialWebsiteAmountsSetter) {
+        if (this.segmentInstallmentOfficialWebsiteAmounts == null) {
+            this.segmentInstallmentOfficialWebsiteAmounts = new ArrayList<>();
+        }
+        segmentInstallmentOfficialWebsiteAmountsSetter.accept(this.segmentInstallmentOfficialWebsiteAmounts);
+        return this;
+    }
+
+    /**
+     * 不固定分期价格场景下，分期金额官网价信息，具体参见表SegmentInstallmentOfficialWebsiteAmount。
+     * @return segmentInstallmentOfficialWebsiteAmounts
+     */
+    public List<SegmentInstallmentOfficialWebsiteAmount> getSegmentInstallmentOfficialWebsiteAmounts() {
+        return segmentInstallmentOfficialWebsiteAmounts;
+    }
+
+    public void setSegmentInstallmentOfficialWebsiteAmounts(
+        List<SegmentInstallmentOfficialWebsiteAmount> segmentInstallmentOfficialWebsiteAmounts) {
+        this.segmentInstallmentOfficialWebsiteAmounts = segmentInstallmentOfficialWebsiteAmounts;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -87,12 +132,16 @@ public class OfficialWebsiteRatingResultV2 {
         OfficialWebsiteRatingResultV2 that = (OfficialWebsiteRatingResultV2) obj;
         return Objects.equals(this.officialWebsiteAmount, that.officialWebsiteAmount)
             && Objects.equals(this.installmentOfficialWebsiteAmount, that.installmentOfficialWebsiteAmount)
-            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType);
+            && Objects.equals(this.installmentPeriodType, that.installmentPeriodType) && Objects
+                .equals(this.segmentInstallmentOfficialWebsiteAmounts, that.segmentInstallmentOfficialWebsiteAmounts);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(officialWebsiteAmount, installmentOfficialWebsiteAmount, installmentPeriodType);
+        return Objects.hash(officialWebsiteAmount,
+            installmentOfficialWebsiteAmount,
+            installmentPeriodType,
+            segmentInstallmentOfficialWebsiteAmounts);
     }
 
     @Override
@@ -104,6 +153,9 @@ public class OfficialWebsiteRatingResultV2 {
             .append(toIndentedString(installmentOfficialWebsiteAmount))
             .append("\n");
         sb.append("    installmentPeriodType: ").append(toIndentedString(installmentPeriodType)).append("\n");
+        sb.append("    segmentInstallmentOfficialWebsiteAmounts: ")
+            .append(toIndentedString(segmentInstallmentOfficialWebsiteAmounts))
+            .append("\n");
         sb.append("}");
         return sb.toString();
     }

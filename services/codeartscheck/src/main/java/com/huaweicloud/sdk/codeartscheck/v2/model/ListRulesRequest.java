@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ListRulesRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "rule_languages")
 
     private String ruleLanguages;
@@ -29,6 +34,25 @@ public class ListRulesRequest {
     @JsonProperty(value = "limit")
 
     private Integer limit;
+
+    public ListRulesRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ListRulesRequest withRuleLanguages(String ruleLanguages) {
         this.ruleLanguages = ruleLanguages;
@@ -110,20 +134,21 @@ public class ListRulesRequest {
             return false;
         }
         ListRulesRequest that = (ListRulesRequest) obj;
-        return Objects.equals(this.ruleLanguages, that.ruleLanguages)
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.ruleLanguages, that.ruleLanguages)
             && Objects.equals(this.ruleSeverity, that.ruleSeverity) && Objects.equals(this.offset, that.offset)
             && Objects.equals(this.limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(ruleLanguages, ruleSeverity, offset, limit);
+        return Objects.hash(xLanguage, ruleLanguages, ruleSeverity, offset, limit);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ListRulesRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    ruleLanguages: ").append(toIndentedString(ruleLanguages)).append("\n");
         sb.append("    ruleSeverity: ").append(toIndentedString(ruleSeverity)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");

@@ -11,6 +11,11 @@ import java.util.Objects;
 public class ShowTaskDefectsRequest {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+
+    private String xLanguage;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "task_id")
 
     private String taskId;
@@ -34,6 +39,25 @@ public class ShowTaskDefectsRequest {
     @JsonProperty(value = "severity")
 
     private String severity;
+
+    public ShowTaskDefectsRequest withXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+     * @return xLanguage
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "X-Language")
+    public String getXLanguage() {
+        return xLanguage;
+    }
+
+    public void setXLanguage(String xLanguage) {
+        this.xLanguage = xLanguage;
+    }
 
     public ShowTaskDefectsRequest withTaskId(String taskId) {
         this.taskId = taskId;
@@ -132,20 +156,21 @@ public class ShowTaskDefectsRequest {
             return false;
         }
         ShowTaskDefectsRequest that = (ShowTaskDefectsRequest) obj;
-        return Objects.equals(this.taskId, that.taskId) && Objects.equals(this.offset, that.offset)
-            && Objects.equals(this.limit, that.limit) && Objects.equals(this.statusIds, that.statusIds)
-            && Objects.equals(this.severity, that.severity);
+        return Objects.equals(this.xLanguage, that.xLanguage) && Objects.equals(this.taskId, that.taskId)
+            && Objects.equals(this.offset, that.offset) && Objects.equals(this.limit, that.limit)
+            && Objects.equals(this.statusIds, that.statusIds) && Objects.equals(this.severity, that.severity);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(taskId, offset, limit, statusIds, severity);
+        return Objects.hash(xLanguage, taskId, offset, limit, statusIds, severity);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ShowTaskDefectsRequest {\n");
+        sb.append("    xLanguage: ").append(toIndentedString(xLanguage)).append("\n");
         sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
         sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
         sb.append("    limit: ").append(toIndentedString(limit)).append("\n");

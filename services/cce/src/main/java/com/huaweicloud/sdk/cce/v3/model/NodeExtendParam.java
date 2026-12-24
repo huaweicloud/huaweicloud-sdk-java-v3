@@ -91,6 +91,11 @@ public class NodeExtendParam {
     private String alphaCceNodeImageID;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "enabledCESMonitoring")
+
+    private Boolean enabledCESMonitoring;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "chargingMode")
 
     private Integer chargingMode;
@@ -560,6 +565,23 @@ public class NodeExtendParam {
         this.alphaCceNodeImageID = alphaCceNodeImageID;
     }
 
+    public NodeExtendParam withEnabledCESMonitoring(Boolean enabledCESMonitoring) {
+        this.enabledCESMonitoring = enabledCESMonitoring;
+        return this;
+    }
+
+    /**
+     * **参数解释**： 是否开启云监控（CES）。开启后，节点安装完成时将自动安装 CES Agent，用户可在 CES 控制台查看主机监控指标和告警。  **约束限制**： - 该配置仅在镜像已内置 UniAgent 时生效。部分公共镜像已内置，[例如 Huawei Cloud EulerOS 2.0、Ubuntu 22.04 等，](tag:hws,hws_hk)私有镜像需用户自行内置。  **取值范围**： - true：开启 CES 监控 - false：关闭 CES 监控  **默认取值**： false
+     * @return enabledCESMonitoring
+     */
+    public Boolean getEnabledCESMonitoring() {
+        return enabledCESMonitoring;
+    }
+
+    public void setEnabledCESMonitoring(Boolean enabledCESMonitoring) {
+        this.enabledCESMonitoring = enabledCESMonitoring;
+    }
+
     public NodeExtendParam withChargingMode(Integer chargingMode) {
         this.chargingMode = chargingMode;
         return this;
@@ -836,6 +858,7 @@ public class NodeExtendParam {
             && Objects.equals(this.alphaCcePreInstall, that.alphaCcePreInstall)
             && Objects.equals(this.alphaCcePostInstall, that.alphaCcePostInstall)
             && Objects.equals(this.alphaCceNodeImageID, that.alphaCceNodeImageID)
+            && Objects.equals(this.enabledCESMonitoring, that.enabledCESMonitoring)
             && Objects.equals(this.chargingMode, that.chargingMode) && Objects.equals(this.marketType, that.marketType)
             && Objects.equals(this.spotPrice, that.spotPrice) && Objects.equals(this.agencyName, that.agencyName)
             && Objects.equals(this.kubeReservedMem, that.kubeReservedMem)
@@ -868,6 +891,7 @@ public class NodeExtendParam {
             alphaCcePreInstall,
             alphaCcePostInstall,
             alphaCceNodeImageID,
+            enabledCESMonitoring,
             chargingMode,
             marketType,
             spotPrice,
@@ -904,6 +928,7 @@ public class NodeExtendParam {
         sb.append("    alphaCcePreInstall: ").append(toIndentedString(alphaCcePreInstall)).append("\n");
         sb.append("    alphaCcePostInstall: ").append(toIndentedString(alphaCcePostInstall)).append("\n");
         sb.append("    alphaCceNodeImageID: ").append(toIndentedString(alphaCceNodeImageID)).append("\n");
+        sb.append("    enabledCESMonitoring: ").append(toIndentedString(enabledCESMonitoring)).append("\n");
         sb.append("    chargingMode: ").append(toIndentedString(chargingMode)).append("\n");
         sb.append("    marketType: ").append(toIndentedString(marketType)).append("\n");
         sb.append("    spotPrice: ").append(toIndentedString(spotPrice)).append("\n");

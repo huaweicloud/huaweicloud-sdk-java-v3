@@ -12,12 +12,12 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释**：转发到的url配置。  [不支持该字段，请勿使用。](tag:hcso_dt)  [荷兰region不支持该字段，请勿使用。](tag:dt)
+ * **参数解释**： 转发到的url配置。  [不支持该字段，请勿使用。](tag:hcso_dt)  [荷兰region不支持该字段，请勿使用。](tag:dt)
  */
 public class RedirectUrlConfig {
 
     /**
-     * **参数解释**：重定向的协议。  **取值范围**： - HTTP - HTTPS - ${protocol}，表示继承原值（即与被转发请求保持一致）。
+     * **参数解释**： 重定向的协议。  **取值范围**： - HTTP - HTTPS - ${protocol}，表示继承原值（即与被转发请求保持一致）。
      */
     public static final class ProtocolEnum {
 
@@ -118,7 +118,7 @@ public class RedirectUrlConfig {
     private String query;
 
     /**
-     * **参数解释**：重定向后的返回码。  **取值范围**： - 301 - 302 - 303 - 307 - 308
+     * **参数解释**： 重定向后的返回码。  **取值范围**： - 301：永久重定向 - 302：临时重定向 - 303：使用GET方法重定向 - 307：临时重定向（保持原始方法） - 308：永久重定向（保持原始方法）
      */
     public static final class StatusCodeEnum {
 
@@ -226,7 +226,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向的协议。  **取值范围**： - HTTP - HTTPS - ${protocol}，表示继承原值（即与被转发请求保持一致）。
+     * **参数解释**： 重定向的协议。  **取值范围**： - HTTP - HTTPS - ${protocol}，表示继承原值（即与被转发请求保持一致）。
      * @return protocol
      */
     public ProtocolEnum getProtocol() {
@@ -243,7 +243,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向的主机名。  **取值范围**：只能包含英文字母、数字、“-”、“.”。且必须以字母、数字开头。
+     * **参数解释**： 重定向的主机名。  **取值范围**： 只能包含英文字母、数字、“-”、“.”。且必须以字母、数字开头。
      * @return host
      */
     public String getHost() {
@@ -260,7 +260,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向到的端口。  **取值范围**：不涉及
+     * **参数解释**： 重定向到的端口。  **取值范围**： 不涉及
      * @return port
      */
     public String getPort() {
@@ -277,7 +277,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向的路径。  **取值范围**：支持英文字母、数字、_~';@^-%#&$.*+?,=!:|\\/()\\[\\]{}，且必须以\"/\"开头。
+     * **参数解释**： 重定向的路径。  **取值范围**： 支持英文字母、数字、_~';@^-%#&$.*+?,=!:|\\/()\\[\\]{}，且必须以\"/\"开头。
      * @return path
      */
     public String getPath() {
@@ -294,7 +294,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向的查询字符串。举例如下： 将query设置为：${query}&name=my_name，则在转发符合条件的URL（如https://www.example.com:8080/elb?type=loadbalancer）时，将会重定向到https://www.example.com:8080/elb?type=loadbalancer&name=my_name。在例子中${query}表示type=loadbalancer。  **取值范围**：只能包含英文字母、数字和特殊字符：!$&'()\\*+,-./:;=?@^_`。字母区分大小写。其中$1，$2会匹配请求url通配符星号（\\*）
+     * **参数解释**： 重定向的查询字符串。举例如下： 将query设置为：${query}&name=my_name，则在转发符合条件的URL（如https://www.example.com:8080/elb?type=loadbalancer）时，将会重定向到https://www.example.com:8080/elb?type=loadbalancer&name=my_name。在例子中${query}表示type=loadbalancer。  **取值范围**： 只能包含英文字母、数字和特殊字符：!$&'()\\*+,-./:;=?@^_`。字母区分大小写。其中$1，$2会匹配请求url通配符星号（\\*）
      * @return query
      */
     public String getQuery() {
@@ -311,7 +311,7 @@ public class RedirectUrlConfig {
     }
 
     /**
-     * **参数解释**：重定向后的返回码。  **取值范围**： - 301 - 302 - 303 - 307 - 308
+     * **参数解释**： 重定向后的返回码。  **取值范围**： - 301：永久重定向 - 302：临时重定向 - 303：使用GET方法重定向 - 307：临时重定向（保持原始方法） - 308：永久重定向（保持原始方法）
      * @return statusCode
      */
     public StatusCodeEnum getStatusCode() {

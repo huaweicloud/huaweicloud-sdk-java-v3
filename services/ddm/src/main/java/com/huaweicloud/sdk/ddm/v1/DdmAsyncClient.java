@@ -13,6 +13,8 @@ import com.huaweicloud.sdk.ddm.v1.model.CancelMigrationRequest;
 import com.huaweicloud.sdk.ddm.v1.model.CancelMigrationResponse;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeDatabaseVersionRequest;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeDatabaseVersionResponse;
+import com.huaweicloud.sdk.ddm.v1.model.ChangeRelatedDnsRequest;
+import com.huaweicloud.sdk.ddm.v1.model.ChangeRelatedDnsResponse;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeStrategyRequest;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeStrategyResponse;
 import com.huaweicloud.sdk.ddm.v1.model.CheckDataNodeConnectionRequest;
@@ -3815,6 +3817,35 @@ public class DdmAsyncClient {
     public AsyncInvoker<BatchModifyReadWriteStrategyRequest, BatchModifyReadWriteStrategyResponse> batchModifyReadWriteStrategyAsyncInvoker(
         BatchModifyReadWriteStrategyRequest request) {
         return new AsyncInvoker<>(request, DdmMeta.batchModifyReadWriteStrategy, hcClient);
+    }
+
+    /**
+     * 更换关联数据节点V3
+     *
+     * 更换关联数据节点V3
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ChangeRelatedDnsRequest 请求对象
+     * @return CompletableFuture<ChangeRelatedDnsResponse>
+     */
+    public CompletableFuture<ChangeRelatedDnsResponse> changeRelatedDnsAsync(ChangeRelatedDnsRequest request) {
+        return hcClient.asyncInvokeHttp(request, DdmMeta.changeRelatedDns);
+    }
+
+    /**
+     * 更换关联数据节点V3
+     *
+     * 更换关联数据节点V3
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @param request ChangeRelatedDnsRequest 请求对象
+     * @return AsyncInvoker<ChangeRelatedDnsRequest, ChangeRelatedDnsResponse>
+     */
+    public AsyncInvoker<ChangeRelatedDnsRequest, ChangeRelatedDnsResponse> changeRelatedDnsAsyncInvoker(
+        ChangeRelatedDnsRequest request) {
+        return new AsyncInvoker<>(request, DdmMeta.changeRelatedDns, hcClient);
     }
 
     /**

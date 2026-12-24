@@ -4,9 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -298,7 +296,7 @@ public class IssueVO {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "child_issues")
 
-    private Map<String, IssueVO> childIssues = null;
+    private List<IssueVO> childIssues = null;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "activate_times")
@@ -1693,22 +1691,22 @@ public class IssueVO {
         this.project = project;
     }
 
-    public IssueVO withChildIssues(Map<String, IssueVO> childIssues) {
+    public IssueVO withChildIssues(List<IssueVO> childIssues) {
         this.childIssues = childIssues;
         return this;
     }
 
-    public IssueVO putChildIssuesItem(String key, IssueVO childIssuesItem) {
+    public IssueVO addChildIssuesItem(IssueVO childIssuesItem) {
         if (this.childIssues == null) {
-            this.childIssues = new HashMap<>();
+            this.childIssues = new ArrayList<>();
         }
-        this.childIssues.put(key, childIssuesItem);
+        this.childIssues.add(childIssuesItem);
         return this;
     }
 
-    public IssueVO withChildIssues(Consumer<Map<String, IssueVO>> childIssuesSetter) {
+    public IssueVO withChildIssues(Consumer<List<IssueVO>> childIssuesSetter) {
         if (this.childIssues == null) {
-            this.childIssues = new HashMap<>();
+            this.childIssues = new ArrayList<>();
         }
         childIssuesSetter.accept(this.childIssues);
         return this;
@@ -1718,11 +1716,11 @@ public class IssueVO {
      * **参数解释：**  子工作项列表。 **取值范围：**  不涉及。
      * @return childIssues
      */
-    public Map<String, IssueVO> getChildIssues() {
+    public List<IssueVO> getChildIssues() {
         return childIssues;
     }
 
-    public void setChildIssues(Map<String, IssueVO> childIssues) {
+    public void setChildIssues(List<IssueVO> childIssues) {
         this.childIssues = childIssues;
     }
 

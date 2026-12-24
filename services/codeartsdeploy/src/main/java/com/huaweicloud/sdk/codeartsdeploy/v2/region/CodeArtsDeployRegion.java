@@ -41,6 +41,18 @@ public class CodeArtsDeployRegion {
     public static final Region TR_WEST_1 =
         new Region("tr-west-1", "https://codearts-deploy.tr-west-1.myhuaweicloud.com");
 
+    public static final Region LA_SOUTH_2 =
+        new Region("la-south-2", "https://codearts-deploy.la-south-2.myhuaweicloud.com");
+
+    public static final Region AF_NORTH_1 =
+        new Region("af-north-1", "https://codearts-deploy.af-north-1.myhuaweicloud.com");
+
+    public static final Region AF_SOUTH_1 =
+        new Region("af-south-1", "https://codearts-deploy.af-south-1.myhuaweicloud.com");
+
+    public static final Region ME_EAST_1 =
+        new Region("me-east-1", "https://codearts-deploy.me-east-1.myhuaweicloud.com");
+
     private static final IRegionProvider PROVIDER = RegionProviderChain.getDefaultRegionProviderChain("CODEARTSDEPLOY");
 
     private static final Map<String, Region> STATIC_FIELDS = createStaticFields();
@@ -56,6 +68,10 @@ public class CodeArtsDeployRegion {
         map.put("sa-brazil-1", SA_BRAZIL_1);
         map.put("la-north-2", LA_NORTH_2);
         map.put("tr-west-1", TR_WEST_1);
+        map.put("la-south-2", LA_SOUTH_2);
+        map.put("af-north-1", AF_NORTH_1);
+        map.put("af-south-1", AF_SOUTH_1);
+        map.put("me-east-1", ME_EAST_1);
         return Collections.unmodifiableMap(map);
     }
 

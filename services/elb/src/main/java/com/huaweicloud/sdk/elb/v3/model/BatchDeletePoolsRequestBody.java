@@ -40,7 +40,7 @@ public class BatchDeletePoolsRequestBody {
     }
 
     /**
-     * 待删除的后端服务器组id列表。
+     * **参数解释**：待删除的后端服务器组id列表。
      * @return pools
      */
     public List<String> getPools() {

@@ -21,7 +21,7 @@ public class ApiVersionInfo {
     private String id;
 
     /**
-     * **参数解释**：API版本的状态。  **取值范围**： - CURRENT：当前版本，当前所支持的API版本中最高的版本。 - STABLE：稳定版本，其他可用版本。 - DEPRECATED：废弃版本。
+     * **参数解释**： API版本的状态。  **取值范围**： - CURRENT：当前版本，当前所支持的API版本中最高的版本。 - STABLE：稳定版本，其他可用版本。 - DEPRECATED：废弃版本。
      */
     public static final class StatusEnum {
 
@@ -107,7 +107,7 @@ public class ApiVersionInfo {
     }
 
     /**
-     * **参数解释**：API版本号。  **取值范围**：由高到低版本分别为v3，v2，v2.0。
+     * **参数解释**： API版本号。  **取值范围**： 由高到低版本分别为v3，v2，v2.0。
      * @return id
      */
     public String getId() {
@@ -124,7 +124,7 @@ public class ApiVersionInfo {
     }
 
     /**
-     * **参数解释**：API版本的状态。  **取值范围**： - CURRENT：当前版本，当前所支持的API版本中最高的版本。 - STABLE：稳定版本，其他可用版本。 - DEPRECATED：废弃版本。
+     * **参数解释**： API版本的状态。  **取值范围**： - CURRENT：当前版本，当前所支持的API版本中最高的版本。 - STABLE：稳定版本，其他可用版本。 - DEPRECATED：废弃版本。
      * @return status
      */
     public StatusEnum getStatus() {

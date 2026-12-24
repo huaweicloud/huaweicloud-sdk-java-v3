@@ -76,7 +76,7 @@ public class ListenerInsertHeaders {
     private String xForwardedTLSCipherAlias;
 
     /**
-     * **参数解释**：处理X-Forwarded-For头字段的模式： 配置 append，将请求发送至后端服务之前把最后一跳 IP 加入X-Forwarded-For头字段； 配置 remove，请求发送至后端服务之前删除X-Forwarded-For标头，无论请求是否携带X-Forwarded-For头字段； 配置preserve，保留请求中已有的X-Forwarded-For标头；  **约束限制**：仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段；  **取值范围**：append、remove、preserve  **默认取值**：append
+     * **参数解释**： 处理X-Forwarded-For头字段的模式： 配置 append，将请求发送至后端服务之前把最后一跳 IP 加入X-Forwarded-For头字段； 配置 remove，请求发送至后端服务之前删除X-Forwarded-For标头，无论请求是否携带X-Forwarded-For头字段； 配置preserve，保留请求中已有的X-Forwarded-For标头；  **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段；  **取值范围**： append、remove、preserve  **默认取值**： append
      */
     public static final class XForwardedForProcessingModeEnum {
 
@@ -272,7 +272,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-ELB-IP设为true可以将ELB实例的eip地址从报文的http头中带到后端服务器。
+     * **参数解释**： X-Forwarded-ELB-IP设为true可以将ELB实例的eip地址从报文的http头中带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将ELB实例的eip地址从报文的http头中带到后端服务器。 - false：不将ELB实例的eip地址从报文的http头中带到后端服务器。 **默认取值**： false。
      * @return xForwardedELBIP
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -291,7 +291,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-Port设为true可以将ELB实例的监听端口从报文的http头中带到后端服务器。
+     * **参数解释**： X-Forwarded-Port设为true可以将ELB实例的监听端口从报文的http头中带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将ELB实例的监听端口从报文的http头中带到后端服务器。 - false：不将ELB实例的监听端口从报文的http头中带到后端服务器。 **默认取值**： false。
      * @return xForwardedPort
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -310,7 +310,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-For-Port设为true可以将客户端的源端口从报文的http头中带到后端服务器。
+     * **参数解释**： X-Forwarded-For-Port设为true可以将客户端的源端口从报文的http头中带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS协议的监听器支持该字段。 **取值范围**： - true：将客户端的源端口从报文的http头中带到后端服务器。 - false：不将客户端的源端口从报文的http头中带到后端服务器。 **默认取值**： false。
      * @return xForwardedForPort
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -329,7 +329,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-Host设为true可以将客户请求头的X-Forwarded-Host设置为请求头的Host带到后端服务器。
+     * **参数解释**： X-Forwarded-Host设为true可以将客户请求头的X-Forwarded-Host设置为请求头的Host带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将客户请求头的X-Forwarded-Host设置为请求头的Host带到后端服务器。 - false：不将客户请求头的X-Forwarded-Host设置为请求头的Host带到后端服务器。 **默认取值**： true。
      * @return xForwardedHost
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -348,7 +348,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-Proto设为true可以将负载均衡器实例的监听协议通过报文的http头带到后端服务器。
+     * **参数解释**： X-Forwarded-Proto设为true可以将负载均衡器实例的监听协议通过报文的http头带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将负载均衡器实例的监听协议通过报文的http头带到后端服务器。 - false：不将负载均衡器实例的监听协议通过报文的http头带到后端服务器。 **默认取值**： true。
      * @return xForwardedProto
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -367,7 +367,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Real-IP设为true可以将客户端的IP通过报文的http头带到后端服务器。
+     * **参数解释**： X-Real-IP设为true可以将客户端的IP通过报文的http头带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS协议的监听器支持该字段。 **取值范围**： - true：将客户端的IP通过报文的http头带到后端服务器。 - false：不将客户端的IP通过报文的http头带到后端服务器。 **默认取值**： true。
      * @return xRealIP
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -386,7 +386,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-ELB-ID设为true可以将负载均衡器实例的ID通过报文的http头带到后端服务器。
+     * **参数解释**： X-Forwarded-ELB-ID设为true可以将负载均衡器实例的ID通过报文的http头带到后端服务器。 **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将负载均衡器实例的ID通过报文的http头带到后端服务器。 - false：不将负载均衡器实例的ID通过报文的http头带到后端服务器。 **默认取值**： false。
      * @return xForwardedELBID
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -405,7 +405,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-TLS-Certificate-ID设为true可以将负载均衡器实例的证书ID通过报文的http头带到后端服务器。
+     * **参数解释**： X-Forwarded-TLS-Certificate-ID设为true可以将负载均衡器实例的证书ID通过报文的http头带到后端服务器。 **约束限制**： 仅HTTPS、TERMINATED_HTTPS、TLS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将负载均衡器实例的证书ID通过报文的http头带到后端服务器。 - false：不将负载均衡器实例的证书ID通过报文的http头带到后端服务器。 **默认取值**： false。
      * @return xForwardedTLSCertificateID
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -424,7 +424,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-TLS-Protocol设为true可以将负载均衡器实例的算法协议通过报文的http头带到后端服务器。
+     * **参数解释**： X-Forwarded-TLS-Protocol设为true可以将负载均衡器实例的算法协议通过报文的http头带到后端服务器。 **约束限制**： 仅HTTPS、TERMINATED_HTTPS、TLS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将负载均衡器实例的算法协议通过报文的http头带到后端服务器。 - false：不将负载均衡器实例的算法协议通过报文的http头带到后端服务器。 **默认取值**： false。
      * @return xForwardedTLSProtocol
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -443,7 +443,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：X-Forwarded-TLS-Cipher设为true可以将负载均衡器实例的算法套件通过报文的http头带到后端服务器。
+     * **参数解释**： X-Forwarded-TLS-Cipher设为true可以将负载均衡器实例的算法套件通过报文的http头带到后端服务器。 **约束限制**： 仅HTTPS、TERMINATED_HTTPS、TLS、QUIC协议的监听器支持该字段。 **取值范围**： - true：将负载均衡器实例的算法套件通过报文的http头带到后端服务器。 - false：不将负载均衡器实例的算法套件通过报文的http头带到后端服务器。 **默认取值**： false。
      * @return xForwardedTLSCipher
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -462,7 +462,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-TLS-Protocol头字段名称。  **约束限制**：只有当 X-Forwarded-TLS-Protocol 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-TLS-Protocol头字段名称。  **约束限制**： 只有当 X-Forwarded-TLS-Protocol 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTLSProtocolAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -481,7 +481,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-TLS-Cipher头字段名称。  **约束限制**：只有当 X-Forwarded-TLS-Cipher 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-TLS-Cipher头字段名称。  **约束限制**： 只有当 X-Forwarded-TLS-Cipher 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTLSCipherAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -501,7 +501,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：处理X-Forwarded-For头字段的模式： 配置 append，将请求发送至后端服务之前把最后一跳 IP 加入X-Forwarded-For头字段； 配置 remove，请求发送至后端服务之前删除X-Forwarded-For标头，无论请求是否携带X-Forwarded-For头字段； 配置preserve，保留请求中已有的X-Forwarded-For标头；  **约束限制**：仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段；  **取值范围**：append、remove、preserve  **默认取值**：append
+     * **参数解释**： 处理X-Forwarded-For头字段的模式： 配置 append，将请求发送至后端服务之前把最后一跳 IP 加入X-Forwarded-For头字段； 配置 remove，请求发送至后端服务之前删除X-Forwarded-For标头，无论请求是否携带X-Forwarded-For头字段； 配置preserve，保留请求中已有的X-Forwarded-For标头；  **约束限制**： 仅HTTP、HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段；  **取值范围**： append、remove、preserve  **默认取值**： append
      * @return xForwardedForProcessingMode
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -520,7 +520,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-subjectdn头字段获取访问负载均衡实例客户端证书的所有者信息。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-subjectdn头字段获取访问负载均衡实例客户端证书的所有者信息。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert-subjectdn头字段获取访问负载均衡实例客户端证书的所有者信息。 - false：不通过X-Forwarded-Clientcert-subjectdn头字段获取访问负载均衡实例客户端证书的所有者信息。  **默认取值**： false
      * @return xForwardedClientcertSubjectdnEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -539,7 +539,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-subjectdn头字段名称。  **约束限制**：只有当 X-Forwarded-Clientcert-subjectdn-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-subjectdn头字段名称。  **约束限制**： 只有当 X-Forwarded-Clientcert-subjectdn-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertSubjectdnAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -558,7 +558,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-issuerdn头字段获取访问负载均衡实例客户端证书的发行者信息。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-issuerdn头字段获取访问负载均衡实例客户端证书的发行者信息。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert-issuerdn头字段获取访问负载均衡实例客户端证书的发行者信息。 - false：不通过X-Forwarded-Clientcert-issuerdn头字段获取访问负载均衡实例客户端证书的发行者信息。  **默认取值**： false
      * @return xForwardedClientcertIssuerdnEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -577,7 +577,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-issuerdn头字段名称。  **约束限制**：只有当 X-Forwarded-Clientcert-issuerdn-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-issuerdn头字段名称。  **约束限制**： 只有当 X-Forwarded-Clientcert-issuerdn-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertIssuerdnAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -597,7 +597,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-fingerprint头字段获取访问负载均衡实例客户端证书的指纹取值。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-fingerprint头字段获取访问负载均衡实例客户端证书的指纹取值。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert-fingerprint头字段获取访问负载均衡实例客户端证书的指纹取值。 - false：不通过X-Forwarded-Clientcert-fingerprint头字段获取访问负载均衡实例客户端证书的指纹取值。  **默认取值**： false
      * @return xForwardedClientcertFingerprintEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -616,7 +616,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-fingerprint头字段名称。  **约束限制**：只有当 X-Forwarded-Clientcert-fingerprint-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-fingerprint头字段名称。  **约束限制**： 只有当 X-Forwarded-Clientcert-fingerprint-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertFingerprintAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -636,7 +636,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-clientverify头字段获取对访问负载均衡实例客户端证书的校验结果。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-clientverify头字段获取对访问负载均衡实例客户端证书的校验结果。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert-clientverify头字段获取对访问负载均衡实例客户端证书的校验结果。 - false：不通过X-Forwarded-Clientcert-clientverify头字段获取对访问负载均衡实例客户端证书的校验结果。  **默认取值**： false
      * @return xForwardedClientcertClientverifyEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -656,7 +656,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-clientverify头字段名称。  **约束限制**：只有当 X-Forwarded-Clientcert-clientverify-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-clientverify头字段名称。  **约束限制**： 只有当 X-Forwarded-Clientcert-clientverify-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertClientverifyAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -676,7 +676,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-serialnumber 头字段获取客户端证书的序列号信息。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-serialnumber 头字段获取客户端证书的序列号信息。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert-serialnumber头字段获取客户端证书的序列号信息。 - false：不通过X-Forwarded-Clientcert-serialnumber头字段获取客户端证书的序列号信息。  **默认取值**： false
      * @return xForwardedClientcertSerialnumberEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -696,7 +696,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-serialnumber头字段名称。  **约束限制**：只有当X-Forwarded-Clientcert-serialnumber-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-serialnumber头字段名称。  **约束限制**： 只有当X-Forwarded-Clientcert-serialnumber-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertSerialnumberAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -715,7 +715,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert 头字段获取客户端证书的内容。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert 头字段获取客户端证书的内容。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： - true：通过X-Forwarded-Clientcert头字段获取客户端证书的内容。 - false：不通过X-Forwarded-Clientcert头字段获取客户端证书的内容。  **默认取值**： false
      * @return xForwardedClientcertEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -734,7 +734,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert头字段名称。  **约束限制**：只有当X-Forwarded-Clientcert-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC、TLS协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert头字段名称。  **约束限制**： 只有当X-Forwarded-Clientcert-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC、TLS协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -753,7 +753,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-ciphers 头字段获取客户端支持的TLS加密套件。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-ciphers 头字段获取客户端支持的TLS加密套件。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Clientcert-ciphers头字段获取客户端支持的TLS加密套件。 - false：不通过X-Forwarded-Clientcert-ciphers头字段获取客户端支持的TLS加密套件。  **默认取值**： false
      * @return xForwardedClientcertCiphersEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -772,7 +772,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-ciphers头字段名称。  **约束限制**：只有当X-Forwarded-Clientcert-ciphers-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-ciphers头字段名称。  **约束限制**： 只有当X-Forwarded-Clientcert-ciphers-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertCiphersAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -791,7 +791,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Clientcert-end 头字段获取客户端证书的结束日期。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Clientcert-end 头字段获取客户端证书的结束日期。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Clientcert-end头字段获取客户端证书的结束日期。 - false：不通过X-Forwarded-Clientcert-end头字段获取客户端证书的结束日期。  **默认取值**： false
      * @return xForwardedClientcertEndEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -810,7 +810,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Clientcert-end头字段名称。  **约束限制**：只有当X-Forwarded-Clientcert-end-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC、TLS协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Clientcert-end头字段名称。  **约束限制**： 只有当X-Forwarded-Clientcert-end-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC、TLS协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedClientcertEndAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -829,7 +829,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Tls-Alpn-Protocol 头字段获取客户端和服务器之间ALPN（Application-Layer Protocol Negotiation）协商的应用层协议。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Tls-Alpn-Protocol 头字段获取客户端和服务器之间ALPN（Application-Layer Protocol Negotiation）协商的应用层协议。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Tls-Alpn-Protocol头字段获取客户端和服务器之间ALPN（Application-Layer Protocol Negotiation）协商的应用层协议。 - false：不通过X-Forwarded-Tls-Alpn-Protocol头字段获取客户端和服务器之间ALPN（Application-Layer Protocol Negotiation）协商的应用层协议。  **默认取值**： false
      * @return xForwardedTlsAlpnProtocolEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -848,7 +848,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Tls-Alpn-Protocol头字段名称。  **约束限制**：只有当X-Forwarded-Tls-Alpn-Protocol-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Tls-Alpn-Protocol头字段名称。  **约束限制**： 只有当X-Forwarded-Tls-Alpn-Protocol-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTlsAlpnProtocolAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -867,7 +867,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Tls-Sni 头字段获取客户端访问的sni证书的域名。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Tls-Sni 头字段获取客户端访问的sni证书的域名。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Tls-Sni头字段获取客户端访问的sni证书的域名。 - false：不通过X-Forwarded-Tls-Sni头字段获取客户端访问的sni证书的域名。  **默认取值**： false
      * @return xForwardedTlsSniEnable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -886,7 +886,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Tls-Sni头字段名称。  **约束限制**：只有当X-Forwarded-Tls-Sni-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Tls-Sni头字段名称。  **约束限制**： 只有当X-Forwarded-Tls-Sni-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTlsSniAlias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -905,7 +905,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Tls-Ja3头字段获取访问负载均衡实例客户端的ja3指纹。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Tls-Ja3头字段获取访问负载均衡实例客户端的ja3指纹。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Tls-Ja3头字段获取访问负载均衡实例客户端的ja3指纹。 - false：不通过X-Forwarded-Tls-Ja3头字段获取访问负载均衡实例客户端的ja3指纹。  **默认取值**： false
      * @return xForwardedTlsJa3Enable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -924,7 +924,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Tls-Ja3头字段名称。  **约束限制**：只有当X-Forwarded-Tls-Ja3-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Tls-Ja3头字段名称。  **约束限制**： 只有当X-Forwarded-Tls-Ja3-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTlsJa3Alias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -943,7 +943,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：是否通过X-Forwarded-Tls-Ja4头字段获取访问负载均衡实例客户端的ja4指纹。  **约束限制**：仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**：true、false  **默认取值**：false
+     * **参数解释**： 是否通过X-Forwarded-Tls-Ja4头字段获取访问负载均衡实例客户端的ja4指纹。  **约束限制**： 仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段。  **取值范围**： - true：通过X-Forwarded-Tls-Ja4头字段获取访问负载均衡实例客户端的ja4指纹。 - false：不通过X-Forwarded-Tls-Ja4头字段获取访问负载均衡实例客户端的ja4指纹。  **默认取值**： false
      * @return xForwardedTlsJa4Enable
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -962,7 +962,7 @@ public class ListenerInsertHeaders {
     }
 
     /**
-     * **参数解释**：自定义X-Forwarded-Tls-Ja4头字段名称。  **约束限制**：只有当X-Forwarded-Tls-Ja4-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**：1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**：无
+     * **参数解释**： 自定义X-Forwarded-Tls-Ja4头字段名称。  **约束限制**： 只有当X-Forwarded-Tls-Ja4-enable 的值为 true 时，此值才会生效。仅HTTPS、TERMINATED_HTTPS、QUIC协议的监听器支持该字段  **取值范围**： 1~40 个字符。支持字母 a~z、短划线（-）、下划线（_）和数字。  **默认取值**： 无
      * @return xForwardedTlsJa4Alias
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -989,6 +989,99 @@ public class DeleteClusterRequest {
 
     private PeriodicNodePolicyEnum periodicNodePolicy;
 
+    /**
+     * **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
+     */
+    public static final class DeleteBackupsEnum {
+
+        /**
+         * Enum TRUE for value: "true"
+         */
+        public static final DeleteBackupsEnum TRUE = new DeleteBackupsEnum("true");
+
+        /**
+         * Enum BLOCK for value: "block"
+         */
+        public static final DeleteBackupsEnum BLOCK = new DeleteBackupsEnum("block");
+
+        /**
+         * Enum TRY for value: "try"
+         */
+        public static final DeleteBackupsEnum TRY = new DeleteBackupsEnum("try");
+
+        /**
+         * Enum FALSE for value: "false"
+         */
+        public static final DeleteBackupsEnum FALSE = new DeleteBackupsEnum("false");
+
+        /**
+         * Enum SKIP for value: "skip"
+         */
+        public static final DeleteBackupsEnum SKIP = new DeleteBackupsEnum("skip");
+
+        private static final Map<String, DeleteBackupsEnum> STATIC_FIELDS = createStaticFields();
+
+        private static Map<String, DeleteBackupsEnum> createStaticFields() {
+            Map<String, DeleteBackupsEnum> map = new HashMap<>();
+            map.put("true", TRUE);
+            map.put("block", BLOCK);
+            map.put("try", TRY);
+            map.put("false", FALSE);
+            map.put("skip", SKIP);
+            return Collections.unmodifiableMap(map);
+        }
+
+        private String value;
+
+        DeleteBackupsEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static DeleteBackupsEnum fromValue(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value)).orElse(new DeleteBackupsEnum(value));
+        }
+
+        public static DeleteBackupsEnum valueOf(String value) {
+            if (value == null) {
+                return null;
+            }
+            return java.util.Optional.ofNullable(STATIC_FIELDS.get(value))
+                .orElseThrow(() -> new IllegalArgumentException("Unexpected value '" + value + "'"));
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof DeleteBackupsEnum) {
+                return this.value.equals(((DeleteBackupsEnum) obj).value);
+            }
+            return false;
+        }
+
+        @Override
+        public int hashCode() {
+            return this.value.hashCode();
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(value = "delete_backups")
+
+    private DeleteBackupsEnum deleteBackups;
+
     public DeleteClusterRequest withClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
@@ -1193,6 +1286,23 @@ public class DeleteClusterRequest {
         this.periodicNodePolicy = periodicNodePolicy;
     }
 
+    public DeleteClusterRequest withDeleteBackups(DeleteBackupsEnum deleteBackups) {
+        this.deleteBackups = deleteBackups;
+        return this;
+    }
+
+    /**
+     * **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
+     * @return deleteBackups
+     */
+    public DeleteBackupsEnum getDeleteBackups() {
+        return deleteBackups;
+    }
+
+    public void setDeleteBackups(DeleteBackupsEnum deleteBackups) {
+        this.deleteBackups = deleteBackups;
+    }
+
     @Override
     public boolean equals(java.lang.Object obj) {
         if (this == obj) {
@@ -1209,7 +1319,8 @@ public class DeleteClusterRequest {
             && Objects.equals(this.ltsReclaimPolicy, that.ltsReclaimPolicy)
             && Objects.equals(this.tobedeleted, that.tobedeleted)
             && Objects.equals(this.ondemandNodePolicy, that.ondemandNodePolicy)
-            && Objects.equals(this.periodicNodePolicy, that.periodicNodePolicy);
+            && Objects.equals(this.periodicNodePolicy, that.periodicNodePolicy)
+            && Objects.equals(this.deleteBackups, that.deleteBackups);
     }
 
     @Override
@@ -1225,7 +1336,8 @@ public class DeleteClusterRequest {
             ltsReclaimPolicy,
             tobedeleted,
             ondemandNodePolicy,
-            periodicNodePolicy);
+            periodicNodePolicy,
+            deleteBackups);
     }
 
     @Override
@@ -1244,6 +1356,7 @@ public class DeleteClusterRequest {
         sb.append("    tobedeleted: ").append(toIndentedString(tobedeleted)).append("\n");
         sb.append("    ondemandNodePolicy: ").append(toIndentedString(ondemandNodePolicy)).append("\n");
         sb.append("    periodicNodePolicy: ").append(toIndentedString(periodicNodePolicy)).append("\n");
+        sb.append("    deleteBackups: ").append(toIndentedString(deleteBackups)).append("\n");
         sb.append("}");
         return sb.toString();
     }

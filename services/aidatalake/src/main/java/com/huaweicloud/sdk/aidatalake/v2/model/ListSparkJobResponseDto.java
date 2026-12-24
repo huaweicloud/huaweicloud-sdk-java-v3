@@ -125,9 +125,9 @@ public class ListSparkJobResponseDto {
     private String state;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty(value = "state_message")
+    @JsonProperty(value = "error")
 
-    private String stateMessage;
+    private SparkJobError error;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(value = "metric_statistics")
@@ -276,21 +276,30 @@ public class ListSparkJobResponseDto {
         this.state = state;
     }
 
-    public ListSparkJobResponseDto withStateMessage(String stateMessage) {
-        this.stateMessage = stateMessage;
+    public ListSparkJobResponseDto withError(SparkJobError error) {
+        this.error = error;
+        return this;
+    }
+
+    public ListSparkJobResponseDto withError(Consumer<SparkJobError> errorSetter) {
+        if (this.error == null) {
+            this.error = new SparkJobError();
+            errorSetter.accept(this.error);
+        }
+
         return this;
     }
 
     /**
-     * **参数解释**：作业状态消息，当作业异常结束时显示相关信息。 **取值范围**：长度为0~512个字符。
-     * @return stateMessage
+     * Get error
+     * @return error
      */
-    public String getStateMessage() {
-        return stateMessage;
+    public SparkJobError getError() {
+        return error;
     }
 
-    public void setStateMessage(String stateMessage) {
-        this.stateMessage = stateMessage;
+    public void setError(SparkJobError error) {
+        this.error = error;
     }
 
     public ListSparkJobResponseDto withMetricStatistics(SparkJobMetricStatistics metricStatistics) {
@@ -508,8 +517,7 @@ public class ListSparkJobResponseDto {
         return Objects.equals(this.jobId, that.jobId) && Objects.equals(this.clientToken, that.clientToken)
             && Objects.equals(this.name, that.name) && Objects.equals(this.endpointName, that.endpointName)
             && Objects.equals(this.jobType, that.jobType) && Objects.equals(this.state, that.state)
-            && Objects.equals(this.stateMessage, that.stateMessage)
-            && Objects.equals(this.metricStatistics, that.metricStatistics)
+            && Objects.equals(this.error, that.error) && Objects.equals(this.metricStatistics, that.metricStatistics)
             && Objects.equals(this.retryTimes, that.retryTimes) && Objects.equals(this.createTime, that.createTime)
             && Objects.equals(this.startTime, that.startTime) && Objects.equals(this.endTime, that.endTime)
             && Objects.equals(this.createUser, that.createUser) && Objects.equals(this.logUrl, that.logUrl)
@@ -524,7 +532,7 @@ public class ListSparkJobResponseDto {
             endpointName,
             jobType,
             state,
-            stateMessage,
+            error,
             metricStatistics,
             retryTimes,
             createTime,
@@ -546,7 +554,7 @@ public class ListSparkJobResponseDto {
         sb.append("    endpointName: ").append(toIndentedString(endpointName)).append("\n");
         sb.append("    jobType: ").append(toIndentedString(jobType)).append("\n");
         sb.append("    state: ").append(toIndentedString(state)).append("\n");
-        sb.append("    stateMessage: ").append(toIndentedString(stateMessage)).append("\n");
+        sb.append("    error: ").append(toIndentedString(error)).append("\n");
         sb.append("    metricStatistics: ").append(toIndentedString(metricStatistics)).append("\n");
         sb.append("    retryTimes: ").append(toIndentedString(retryTimes)).append("\n");
         sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");

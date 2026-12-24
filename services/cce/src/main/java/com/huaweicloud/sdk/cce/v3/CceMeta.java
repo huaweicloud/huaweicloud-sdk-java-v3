@@ -1337,6 +1337,11 @@ public class CceMeta {
             TypeCasts.uncheckedConversion(DeleteClusterRequest.PeriodicNodePolicyEnum.class),
             f -> f.withMarshaller(DeleteClusterRequest::getPeriodicNodePolicy,
                 DeleteClusterRequest::setPeriodicNodePolicy));
+        builder.<DeleteClusterRequest.DeleteBackupsEnum>withRequestField("delete_backups",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(DeleteClusterRequest.DeleteBackupsEnum.class),
+            f -> f.withMarshaller(DeleteClusterRequest::getDeleteBackups, DeleteClusterRequest::setDeleteBackups));
 
         // response
 
@@ -1464,11 +1469,6 @@ public class CceMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(DeleteReleaseRequest::getClusterId, DeleteReleaseRequest::setClusterId));
-        builder.<String>withRequestField("show_resources",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(DeleteReleaseRequest::getShowResources, DeleteReleaseRequest::setShowResources));
 
         // response
         builder.<String>withResponseField("body",
@@ -3856,11 +3856,6 @@ public class CceMeta {
             FieldExistence.NON_NULL_NON_EMPTY,
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpdateReleaseRequest::getClusterId, UpdateReleaseRequest::setClusterId));
-        builder.<String>withRequestField("show_resources",
-            LocationType.Query,
-            FieldExistence.NULL_IGNORE,
-            TypeCasts.uncheckedConversion(String.class),
-            f -> f.withMarshaller(UpdateReleaseRequest::getShowResources, UpdateReleaseRequest::setShowResources));
         builder.<UpdateReleaseReqBody>withRequestField("body",
             LocationType.Body,
             FieldExistence.NON_NULL_NON_EMPTY,
@@ -4466,6 +4461,12 @@ public class CceMeta {
             TypeCasts.uncheckedConversion(DeleteAutopilotClusterRequest.LtsReclaimPolicyEnum.class),
             f -> f.withMarshaller(DeleteAutopilotClusterRequest::getLtsReclaimPolicy,
                 DeleteAutopilotClusterRequest::setLtsReclaimPolicy));
+        builder.<DeleteAutopilotClusterRequest.DeleteBackupsEnum>withRequestField("delete_backups",
+            LocationType.Query,
+            FieldExistence.NULL_IGNORE,
+            TypeCasts.uncheckedConversion(DeleteAutopilotClusterRequest.DeleteBackupsEnum.class),
+            f -> f.withMarshaller(DeleteAutopilotClusterRequest::getDeleteBackups,
+                DeleteAutopilotClusterRequest::setDeleteBackups));
 
         // response
 

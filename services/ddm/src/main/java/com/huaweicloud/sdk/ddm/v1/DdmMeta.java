@@ -18,6 +18,9 @@ import com.huaweicloud.sdk.ddm.v1.model.CancelMigrationRequest;
 import com.huaweicloud.sdk.ddm.v1.model.CancelMigrationResponse;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeDatabaseVersionRequest;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeDatabaseVersionResponse;
+import com.huaweicloud.sdk.ddm.v1.model.ChangeRelatedDnsReq;
+import com.huaweicloud.sdk.ddm.v1.model.ChangeRelatedDnsRequest;
+import com.huaweicloud.sdk.ddm.v1.model.ChangeRelatedDnsResponse;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeStrategyRequest;
 import com.huaweicloud.sdk.ddm.v1.model.ChangeStrategyResponse;
 import com.huaweicloud.sdk.ddm.v1.model.CheckDataNodeConnectionRequest;
@@ -4013,6 +4016,34 @@ public class DdmMeta {
             TypeCasts.uncheckedConversion(BatchModifyReadAndWriteStrategyRequest.class),
             f -> f.withMarshaller(BatchModifyReadWriteStrategyRequest::getBody,
                 BatchModifyReadWriteStrategyRequest::setBody));
+
+        // response
+
+        return builder.build();
+    }
+
+    public static final HttpRequestDef<ChangeRelatedDnsRequest, ChangeRelatedDnsResponse> changeRelatedDns =
+        genForChangeRelatedDns();
+
+    private static HttpRequestDef<ChangeRelatedDnsRequest, ChangeRelatedDnsResponse> genForChangeRelatedDns() {
+        // basic
+        HttpRequestDef.Builder<ChangeRelatedDnsRequest, ChangeRelatedDnsResponse> builder =
+            HttpRequestDef.builder(HttpMethod.POST, ChangeRelatedDnsRequest.class, ChangeRelatedDnsResponse.class)
+                .withName("ChangeRelatedDns")
+                .withUri("/v3/{project_id}/instances/{instance_id}/change-related-dns")
+                .withContentType("application/json;charset=UTF-8");
+
+        // requests
+        builder.<String>withRequestField("instance_id",
+            LocationType.Path,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(String.class),
+            f -> f.withMarshaller(ChangeRelatedDnsRequest::getInstanceId, ChangeRelatedDnsRequest::setInstanceId));
+        builder.<ChangeRelatedDnsReq>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(ChangeRelatedDnsReq.class),
+            f -> f.withMarshaller(ChangeRelatedDnsRequest::getBody, ChangeRelatedDnsRequest::setBody));
 
         // response
 

@@ -44,7 +44,7 @@ public class ListenerNode {
     }
 
     /**
-     * **参数解释**：监听器id。  **取值范围**：不涉及
+     * **参数解释**： 监听器ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {
@@ -61,7 +61,7 @@ public class ListenerNode {
     }
 
     /**
-     * **参数解释**：监听器名称。  **取值范围**：不涉及
+     * **参数解释**： 监听器名称。  **取值范围**： 不涉及
      * @return name
      */
     public String getName() {
@@ -78,7 +78,7 @@ public class ListenerNode {
     }
 
     /**
-     * **参数解释**：监听器协议。  **取值范围**：不涉及
+     * **参数解释**： 监听器协议。  **取值范围**： 不涉及
      * @return protocol
      */
     public String getProtocol() {
@@ -95,7 +95,7 @@ public class ListenerNode {
     }
 
     /**
-     * **参数解释**：监听器监听端口。  **取值范围**：不涉及
+     * **参数解释**： 监听器监听端口。  **取值范围**： 不涉及
      * @return protocolPort
      */
     public Integer getProtocolPort() {
@@ -128,7 +128,7 @@ public class ListenerNode {
     }
 
     /**
-     * **参数解释**：全端口监听，指定端口监听范围（闭区间)，最多指定10个端口组，每个组范围不可有重叠部分 >仅当protocol_port为0时可以传入。
+     * **参数解释**： 全端口监听，指定端口监听范围（闭区间），最多指定10个端口组，每个组范围不可有重叠部分。 >仅当protocol_port为0时返回该字段。
      * @return portRanges
      */
     public List<PortRange> getPortRanges() {

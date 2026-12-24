@@ -87,6 +87,7 @@ import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointRequest;
 import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointRequestBody;
 import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointResponse;
 import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointServiceRequest;
+import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointServiceRequestBody;
 import com.huaweicloud.sdk.vpcep.v1.model.UpgradeEndpointServiceResponse;
 
 @SuppressWarnings("unchecked")
@@ -1041,7 +1042,7 @@ public class VpcepMeta {
             .builder(HttpMethod.POST, UpgradeEndpointServiceRequest.class, UpgradeEndpointServiceResponse.class)
             .withName("UpgradeEndpointService")
             .withUri("/v2/{project_id}/vpc-endpoint-services/{vpc_endpoint_service_id}/upgrade")
-            .withContentType("application/json");
+            .withContentType("application/json;charset=UTF-8");
 
         // requests
         builder.<String>withRequestField("vpc_endpoint_service_id",
@@ -1050,6 +1051,11 @@ public class VpcepMeta {
             TypeCasts.uncheckedConversion(String.class),
             f -> f.withMarshaller(UpgradeEndpointServiceRequest::getVpcEndpointServiceId,
                 UpgradeEndpointServiceRequest::setVpcEndpointServiceId));
+        builder.<UpgradeEndpointServiceRequestBody>withRequestField("body",
+            LocationType.Body,
+            FieldExistence.NON_NULL_NON_EMPTY,
+            TypeCasts.uncheckedConversion(UpgradeEndpointServiceRequestBody.class),
+            f -> f.withMarshaller(UpgradeEndpointServiceRequest::getBody, UpgradeEndpointServiceRequest::setBody));
 
         // response
 

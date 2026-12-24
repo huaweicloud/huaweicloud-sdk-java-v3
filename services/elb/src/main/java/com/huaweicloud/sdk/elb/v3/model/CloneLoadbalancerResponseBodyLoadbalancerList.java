@@ -21,7 +21,7 @@ public class CloneLoadbalancerResponseBodyLoadbalancerList {
     }
 
     /**
-     * **参数解释**：新实例的ID。  **取值范围**：不涉及
+     * **参数解释**： 新实例的ID。  **取值范围**： 不涉及
      * @return id
      */
     public String getId() {

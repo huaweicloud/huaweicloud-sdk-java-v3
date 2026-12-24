@@ -21,7 +21,7 @@ public class ShowSecurityPolicyRequest {
     }
 
     /**
-     * **参数解释**：自定义安全策略的ID。  **约束限制**：不涉及  **取值范围**：不涉及  **默认取值**：不涉及
+     * **参数解释**： 自定义安全策略的ID。获取方式请参见[查询自定义安全策略列表](ListSecurityPolicies.xml)。  **约束限制**： 不涉及  **取值范围**： 不涉及  **默认取值**： 不涉及
      * @return securityPolicyId
      */
     public String getSecurityPolicyId() {

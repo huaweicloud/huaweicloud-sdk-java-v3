@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * **参数解释**：更新IP地址组请求参数。  **约束限制**：不涉及
+ * **参数解释**： 更新IP地址组请求参数。  **约束限制**： 不涉及
  */
 public class UpdateIpGroupOption {
 
@@ -34,7 +34,7 @@ public class UpdateIpGroupOption {
     }
 
     /**
-     * **参数解释**：IP地址组的描述信息。  **约束限制**：不涉及  **取值范围**：长度为0-255个字符。  **默认取值**：不涉及
+     * **参数解释**： IP地址组的描述信息。  **约束限制**： 不涉及  **取值范围**： 长度为0-255个字符。  **默认取值**： 不涉及
      * @return description
      */
     public String getDescription() {
@@ -51,7 +51,7 @@ public class UpdateIpGroupOption {
     }
 
     /**
-     * **参数解释**：IP地址组的名称  **约束限制**：不涉及  **取值范围**：长度为0-255个字符。  **默认取值**：不涉及
+     * **参数解释**： IP地址组的名称。  **约束限制**： 不涉及  **取值范围**： 长度为0-255个字符。  **默认取值**： 不涉及
      * @return name
      */
     public String getName() {
@@ -84,7 +84,7 @@ public class UpdateIpGroupOption {
     }
 
     /**
-     * **参数解释**：IP地址组的IP列表。 注意：只支持全量更新，即IP地址组中的ip_list将被全量覆盖，不在请求参数中的IP地址将被移除。  **约束限制**：不涉及
+     * **参数解释**： IP地址组的IP列表。 注意：只支持全量更新，即IP地址组中的ip_list将被全量覆盖，不在请求参数中的IP地址将被移除。  **约束限制**： 不涉及
      * @return ipList
      */
     public List<UpdateIpGroupIpOption> getIpList() {

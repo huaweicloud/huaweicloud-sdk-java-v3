@@ -30,7 +30,7 @@ public class BatchDeleteListenersResponse extends SdkResponse {
     }
 
     /**
-     * 批量删除任务id
+     * **参数解释**： 批量删除任务ID。  **取值范围**： 不涉及。
      * @return jobId
      */
     public String getJobId() {
@@ -63,7 +63,7 @@ public class BatchDeleteListenersResponse extends SdkResponse {
     }
 
     /**
-     * 待删除的监听器id列表。
+     * **参数解释**： 待删除的监听器ID列表。  **取值范围**： 不涉及。
      * @return listenerIds
      */
     public List<String> getListenerIds() {

@@ -26,7 +26,7 @@ public class SlowStart {
     }
 
     /**
-     * **参数解释**：慢启动的开关。  **取值范围**： - true：开启。 - false：关闭。 
+     * **参数解释**： 慢启动的开关。  **取值范围**： - true：开启。 - false：关闭。 
      * @return enable
      */
     public Boolean getEnable() {
@@ -43,7 +43,7 @@ public class SlowStart {
     }
 
     /**
-     * **参数解释**：慢启动的持续时间。  **取值范围**：30-1200，单位：秒。
+     * **参数解释**： 慢启动的持续时间。  **取值范围**： 30-1200，单位：秒。
      * minimum: 30
      * maximum: 1200
      * @return duration
