@@ -14,7 +14,7 @@ jobs:
       - name: Set up Maven Central Repository
         uses: actions/setup-java@v5
         with:
-          java-version: '8.0.352'
+          java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
           server-id: 'central'

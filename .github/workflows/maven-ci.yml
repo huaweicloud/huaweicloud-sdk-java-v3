@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:  
       matrix:  
-        java-version: [8.0.352, 11.0.23, 17.0.11, 21.0.3]
+        java-version: [17.0.11, 21.0.3]
     steps:
       - uses: actions/checkout@v6
       - name: Set up Java ${{ matrix.java-version }}
